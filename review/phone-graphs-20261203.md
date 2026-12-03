@@ -79,3 +79,68 @@ The phone rule that enlarges ticks and axis titles caused the overlaps, which we
 - **No learners.** The test checks sizes and overlaps. Whether learners find the numbered list under a drawing easier to read than small labels in it has not been tried.
 - **Lab settings.** The test draws each control at its default and its ends. Settings in between, and combinations of two controls, were sampled only by the walk.
 - **Test width.** The test draws graphs in the page's main column. Inside a lesson card the picture is a little narrower, which is why the walk found a 7.8 px digit that the test, drawing the same picture slightly wider, measured at 9 px or more.
+
+## Update, later on 2026-12-03: the other pictures
+
+**Which pictures.** Seven more pages draw their own pictures. They now opt in to the same fitter by marking the picture `data-fit-labels`:
+- Coordinate Geometry's plot;
+- the Algebra explanation plot (`/explain/`);
+- Think in Motion's graph and track;
+- the Linear Algebra vector plane;
+- the lab pictures of Probability, Number Theory and Discrete Mathematics.
+
+**What changed in the fitter.**
+- **Inferred ticks.** These pictures do not mark their axis ticks, so a number with a short unit in a row or column of three or more such numbers is treated as a tick. It only slides along its axis and keeps one size with the others. Course graphs mark their ticks and are not affected.
+- **Pictures redrawn in place.** A picture whose labels are replaced inside the same `svg`, as Think in Motion does when a slider moves, is fitted again. The fitter's own markers do not set this off.
+- **Nudges.** A short label may move up to about one and a half letter heights to find room.
+- **Fingerprint.** `graph-labels.js` is now fingerprinted like the other shared assets, so browsers do not keep an old copy.
+
+**Wide screens too.** Several of these pictures had small labels on a desktop as well, because they are shown smaller than they are drawn. At 1280 px:
+- Probability and Number Theory labs: 8.5 px;
+- the explanation plot: 9.2 px;
+- Think in Motion: 10.4 px.
+
+Labels under 12 px on screen now grow on any screen width.
+
+**Results, as each page first opens:**
+
+| Page | 375 px before | 375 px after | 1280 px before | 1280 px after |
+| --- | --- | --- | --- | --- |
+| Coordinate Geometry plot | 8.2 | 12 | 14.9 | 14.9 |
+| Explanation plot | 5.1 | 12 | 9.2 | 12 |
+| Think in Motion graph | 5.6 | 12 | 10.4 | 12 |
+| Linear Algebra vector plane | 7.5 | 12 | 13.8 | 13.8 |
+| Probability lab | 10.1 | 12 | 8.5 | 12 |
+| Number Theory lab | 10.1 | 12 | 8.5 | 12 |
+| Discrete Mathematics lab | 13.8 | 13.8 | 11.6 | 12 |
+
+The table gives the smallest label in px. No labels overlap or leave a picture at 320, 375 or 1280 px. The phone test now covers these seven pages as well: 801 pictures in all.
+
+**Gaps.**
+- **First view only.** The test checks these pages as they first open. Moving sliders and pressing buttons was sampled by hand (three settings on each page), and one state stays small: in the explanation plot, when the vector lies on the x-axis, the "T(v)" label is squeezed between the enlarged ticks, at 9 px at 375 px and 7 px at 320 px.
+- **Algorithms.** The flowchart and route map still scroll sideways on phones. Their labels sit inside boxes and cannot simply grow, so they need their own phone layout.
+
+## Update, later on 2026-12-03: Algorithms on phones
+
+The last item: the Algorithms flowcharts and route map scrolled sideways on phones, and "the step a learner needs can start off screen" (spot-check-20261126.md).
+
+**Route map.**
+- On screens up to 720 px wide, the 920-unit map, which scrolled about three screens sideways, is replaced by a list of the same map, by level.
+- Each algorithm is a button that opens it, in number order within its level. The map's own columns run 10, 6, 7 …, which the spot-check had flagged.
+- Under each button is a "Leads to" line naming the algorithms its arrows point to, with the arrow's label. The current algorithm is marked, and the suggested next one has a badge.
+- Wider screens keep the drawn map.
+
+**Flowcharts.**
+- **Size.** On phones the 16 hand-laid flowcharts are now shown at their full size, where they were shrunk to 85%. Box text is 12.5 px and branch labels 11 px; at 85% the labels were 9.4 px. They still scroll sideways where they are wider than the screen.
+- **Why the step went off screen.** Every step redraws the flowchart, and a redraw sent the scroll back to the left edge.
+- **Follow.** A redraw now keeps the scroll position, then moves only as far as needed to show the current box. A box wider than the screen is centred, so its words are in view. A different algorithm starts from the left.
+
+**Test.** The phone test now opens all 16 algorithms from the list at 375 px and runs up to 25 steps of each, answering predictions along the way: 369 steps. At every step, the current box must be in view and the flowchart text at least 11 px. It also checks:
+- that the drawn map is hidden;
+- that each level lists its algorithms in number order;
+- that the page does not scroll sideways.
+
+**Gaps.**
+- **Still sideways.** The flowcharts still scroll sideways on phones. A learner who wants to see a whole branch, or to choose a box in a "pick the next box" question, still scrolls.
+- **Not redrawn.** Redrawing the 16 flowcharts for a narrow screen remains possible future work.
+- **Tablets.** Screens between 720 and 860 px still scroll the drawn map a little.

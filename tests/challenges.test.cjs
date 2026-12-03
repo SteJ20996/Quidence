@@ -112,3 +112,27 @@ test('bank 17 adds the course\'s gambling-harm notice to the Kelly problem only,
  for(const t of now.tasks){const html=h.host.innerHTML;assert.equal(/f-notice/.test(html),t.id==='qr-c04',t.id);if(t.id==='qr-c04'){assert.match(html,/role="note"/);assert.match(html,/1-800-MY-RESET/);break;}h.fill(t);h.submit();h.click('next');}
 });
 
+
+test('the report offers each answered problem a self-check of the explanation, saved beside the attempt',()=>{
+ const h=harness('ab01');h.click('resume');for(const t of D.MODULES.ab01.tasks){h.fill(t);h.submit();h.click('next');}
+ assert.equal(h.controller.current().view,'report');
+ const forms=h.host.all().filter(e=>e.dataset.fSelf!==undefined);assert.equal(forms.length,D.MODULES.ab01.tasks.length,'one self-check per problem');
+ assert.match(h.host.innerHTML,/Check your explanation/);assert.match(h.host.innerHTML,/does not change your answer, your explanation or any score/);
+ const first=D.MODULES.ab01.tasks[0],form=()=>h.host.querySelector('[data-f-self="'+first.id+'"]');
+ // Saving with a question left open is refused and nothing is stored.
+ h.host.events.submit({target:form(),preventDefault(){}});assert.match(h.host.innerHTML,/Choose Yes, Partly or Not yet for each of the four questions/);
+ assert.equal(h.controller.current().records[first.id].selfChecks,undefined);
+ const answers=h.controller.current().records[first.id].submissions.map(x=>JSON.stringify(x.answer));
+ for(const [k,v] of [['answers','yes'],['steps','partly'],['why','notyet'],['enough','yes']]){const r=form().all().find(e=>e.attrs.name===k&&e.attrs.value===v);assert(r,k);r.checked=true;}
+ form().querySelector('[name="note"]').value='Say which property makes the matrix invertible.';
+ h.host.events.submit({target:form(),preventDefault(){}});
+ assert.match(h.host.innerHTML,/Your check is saved beside this attempt/);assert.match(h.host.innerHTML,/Your saved check/);assert.match(h.host.innerHTML,/<li>Answers the question: <strong>yes<\/strong><\/li><li>Steps hold: <strong>partly<\/strong><\/li><li>Says why: <strong>not yet<\/strong><\/li>/);
+ const saved=h.controller.current().records[first.id];assert.equal(saved.selfChecks.length,1);assert.deepEqual(JSON.parse(JSON.stringify(saved.selfChecks[0].marks)),{answers:'yes',steps:'partly',why:'notyet',enough:'yes'});
+ assert.deepEqual(saved.submissions.map(x=>JSON.stringify(x.answer)),answers,'the answer and explanation are unchanged');
+ // The check is in the saved portfolio, and the portfolio still restores.
+ const stored=JSON.parse(h.map.get(E.SCHEMA||'cluevera_challenge_portfolio_v1')||[...h.map.values()].find(v=>/selfChecks/.test(v)));assert.ok(E.hydrate(stored),'the saved portfolio restores');assert.match(JSON.stringify(stored),/Say which property makes the matrix invertible/);
+ // The report copy kept in this browser gains a new version with the check; the earlier version is kept.
+ const reports=JSON.parse(h.map.get('cluevera_saved_reports_v1')),item=reports.items.find(x=>x.module==='ab01');
+ assert.ok(item.versions.length>=2,'a new report version is kept');assert.equal(JSON.stringify(item.versions.at(-2).payload).includes('selfChecks'),false);
+ assert.equal(item.versions.at(-1).payload.session.records[first.id].selfChecks.length,1);
+});

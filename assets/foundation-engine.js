@@ -168,6 +168,14 @@ function review(s,t,points,note){
  r.reviews.push({submission:r.submissions.length,points,note:note.trim(),at:stamp()});return true;
 }
 function latestReview(s,t){const r=s.records[t.id];return r?.reviews.filter(x=>x.submission===r.submissions.length).at(-1)||null;}
+// The learner's own check of an explanation against four questions, after seeing the reference mathematics. It is
+// added beside the attempt it checks; it never changes the answer, the explanation or any score.
+const SELF_CHECK=[['answers','It answers what the question asks.','Answers the question'],['steps','Each step holds under the given conditions.','Steps hold'],['why','It says why: the rule, idea or relationship behind each step.','Says why'],['enough','The steps are enough to reach the answer.','Enough to reach the answer']],SELF_MARKS={yes:'yes',partly:'partly',notyet:'not yet'};
+function selfCheck(s,t,marks,note=''){
+ const r=s.records[t.id];if(!r||!last(s,t)||!object(marks)||Object.keys(marks).length!==SELF_CHECK.length||SELF_CHECK.some(([k])=>!Object.hasOwn(SELF_MARKS,marks[k]))||typeof note!=='string'||note.length>2000)return false;
+ (r.selfChecks||(r.selfChecks=[])).push({submission:r.submissions.length,marks:Object.fromEntries(SELF_CHECK.map(([k])=>[k,marks[k]])),note:note.trim(),at:stamp()});return true;
+}
+function latestSelfCheck(s,t){const r=s.records[t.id];return r?.selfChecks?.filter(x=>x.submission===r.submissions.length).at(-1)||null;}
 function reviewPart(s,t,field,points,note){
  const r=s.records[t.id];if(!settings.projects||!r||!last(s,t)||!t.fields.some(f=>f.id===field)||![null,0,1,2].includes(points)||typeof note!=='string'||!note.trim()||note.length>2000)return false;
  (r.partReviews||(r.partReviews=[])).push({field,submission:r.submissions.length,points,note:note.trim(),at:stamp()});return true;
@@ -235,7 +243,7 @@ function markdown(s){
   for(const [i,a]of (r?.submissions||[]).entries())out+='Attempt '+(i+1)+' · '+a.objective.state+' · '+a.at+'\n'+(a.answer.notStudied?'Student marked this topic not studied.\n':'')+(a.answer.unsure?'Student selected “I’m not sure”.\n':'')+answerMarkdown(t,a.answer)+'\nStudent explanation:\n'+quoteOriginal(a.answer.explanation)+'\nOther help reported: '+a.answer.otherHelp+'\nEarlier report viewed: '+a.feedbackSeen+'\n\n';
   if(!r?.submissions.length)out+='No submitted answer.\n\n';else if(r.status==='draft')out+='Current revision is not submitted. Draft explanation:\n'+quoteOriginal(r.draft.explanation)+'\n\n';
   for(const x of r?.partReviews||[])out+='Local review of part '+x.field+' on attempt '+x.submission+': '+(x.points===null?'open':x.points+'/2')+'\n'+quoteOriginal(x.note)+'\n';
-  out+='Reference mathematics: '+t.solution+'\nNext check: '+t.next+'\n';for(const x of r?.reviews||[])out+='Local review of attempt '+x.submission+': '+(x.points===null?'open':x.points+'/2')+'\n'+quoteOriginal(x.note)+'\n';out+='\n';
+  out+='Reference mathematics: '+t.solution+'\nNext check: '+t.next+'\n';for(const x of r?.selfChecks||[])out+='Self-check of attempt '+x.submission+': '+SELF_CHECK.map(([k,text])=>text.replace(/\.$/,'')+': '+SELF_MARKS[x.marks[k]]).join('; ')+'\n'+(x.note?quoteOriginal(x.note)+'\n':'');for(const x of r?.reviews||[])out+='Local review of attempt '+x.submission+': '+(x.points===null?'open':x.points+'/2')+'\n'+quoteOriginal(x.note)+'\n';out+='\n';
  }
  return out+'These are task observations. All original explanations and earlier attempts remain available for review.\n';
 }
@@ -257,6 +265,7 @@ function hydrate(value){
     if(r.status==='submitted'&&JSON.stringify(r.draft)!==JSON.stringify(r.submissions.at(-1).answer))return null;
     if(r.partReviews!==undefined&&(!settings.projects||!Array.isArray(r.partReviews)||r.partReviews.some(x=>!object(x)||!t.fields.some(f=>f.id===x.field)||!Number.isInteger(x.submission)||x.submission<1||x.submission>r.submissions.length||![null,0,1,2].includes(x.points)||typeof x.note!=='string'||!x.note.trim()||x.note.length>2000||!Number.isFinite(Date.parse(x.at)))))return null;
     if(r.reviews.some(x=>!object(x)||!Number.isInteger(x.submission)||x.submission<1||x.submission>r.submissions.length||![null,0,1,2].includes(x.points)||typeof x.note!=='string'||!x.note.trim()||x.note.length>2000||!Number.isFinite(Date.parse(x.at))))return null;
+    if(r.selfChecks!==undefined&&(!Array.isArray(r.selfChecks)||r.selfChecks.some(x=>!object(x)||!Number.isInteger(x.submission)||x.submission<1||x.submission>r.submissions.length||!object(x.marks)||Object.keys(x.marks).length!==SELF_CHECK.length||SELF_CHECK.some(([k])=>!Object.hasOwn(SELF_MARKS,x.marks[k]))||typeof x.note!=='string'||x.note.length>2000||!Number.isFinite(Date.parse(x.at)))))return null;
    }
    if(s.view==='report'&&!done(s))return null;
   }
@@ -264,7 +273,7 @@ function hydrate(value){
  const migrated=clone(value);for(const id of Object.keys(B.MODULES))if(!migrated.modules[id])migrated.modules[id]={active:null,sessions:[]};
  return migrated;
 }
-const api={settings,SCHEMA,NUMERIC_POLICY,RATIO_FLOAT_POLICY,PREVIOUS_NUMERIC_POLICY,LEGACY_NUMERIC_POLICY,subjectTitle,authoredText,displayTask,studentTaskNote,numberMatches,numeric,numericFormatIssues,minimumPlaces,fresh,session,createSession,definition,partOf,scopeOf,checkName,tasks,task,blank,record,edit,validate,evaluate,submit,last,done,review,latestReview,reviewPart,latestPartReview,observations,componentChecks,evidenceSummary,studentSummary,scopeReview,nextChecks,portable,answerText,markdown,hydrate};
+const api={settings,SELF_CHECK,SELF_MARKS,selfCheck,latestSelfCheck,SCHEMA,NUMERIC_POLICY,RATIO_FLOAT_POLICY,PREVIOUS_NUMERIC_POLICY,LEGACY_NUMERIC_POLICY,subjectTitle,authoredText,displayTask,studentTaskNote,numberMatches,numeric,numericFormatIssues,minimumPlaces,fresh,session,createSession,definition,partOf,scopeOf,checkName,tasks,task,blank,record,edit,validate,evaluate,submit,last,done,review,latestReview,reviewPart,latestPartReview,observations,componentChecks,evidenceSummary,studentSummary,scopeReview,nextChecks,portable,answerText,markdown,hydrate};
 return api;
 }
 const api=build(B,X);api.forBank=build;

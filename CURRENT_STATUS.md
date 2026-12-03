@@ -1,3 +1,40 @@
+## 2026-12-03 · Learners check their own explanations
+
+- **Where:** in the report of every foundation check, understanding check and field project. Each answered problem has a "Check your explanation" section after the reference mathematics.
+- **What the learner does:** answers four questions with Yes, Partly or Not yet, and may add a note:
+  - it answers the question;
+  - each step holds;
+  - it says why;
+  - the steps are enough.
+  The questions follow the dimensions in `EXPLANATION_REVIEW_PLAN.md`.
+- **How it is saved:** beside the attempt. It never changes the answer, the explanation or any score, and later checks are added, not overwritten.
+- **Exports and records:** it is in the exports, and older records restore unchanged.
+- **Not scored:** self-assessment is a structured second look, not assessment. Lessons and proof projects are not covered yet.
+- **Details:** `review/self-check-20261203.md`.
+
+## 2026-12-03 · Algorithms on phones: the route map as a list, the flowchart follows the step
+
+- **Route map:** on phones it is a list by level, in number order. Each algorithm is a button that opens it, with the algorithms it leads to named underneath. It used to scroll about three screens sideways.
+- **Flowcharts:** on phones they are shown at full size, so labels are 11 px or more (were 9.4 px).
+  - A redraw no longer jumps back to the left edge, which was why the current step went off screen.
+  - The current box is kept in view; a box wider than the screen is centred.
+- **Tests:** the phone test opens all 16 algorithms and checks 369 steps at 375 px.
+- **Left:** wide flowcharts still scroll sideways on phones. Details are in `review/phone-graphs-20261203.md`.
+
+## 2026-12-03 · Readable labels on the other pictures
+
+- **Seven more pages** now use the same label fitter as the course graphs:
+  - Coordinate Geometry's plot;
+  - the Algebra explanation plot;
+  - Think in Motion;
+  - the Linear Algebra vector plane;
+  - the lab pictures of Probability, Number Theory and Discrete Mathematics.
+- **Fitter changes:** unmarked axis ticks are recognised and only slide along their axis, and pictures redrawn in place are fitted again.
+- **Smallest labels at 375 px:** from 5.1–10.1 px to 12 px or more.
+- **Desktop:** labels that were small on a desktop too now grow; Probability and Number Theory labs were 8.5 px there.
+- **Tests:** the phone test covers these pages, 801 pictures in all.
+- **Left:** the Algorithms flowchart and route map, which need their own phone layout. Details are in `review/phone-graphs-20261203.md`.
+
 ## 2026-12-03 · Course graphs readable on phones
 
 - **The problem:** on phones the course graphs of Integrated Science, Quantitative Reasoning and Physics 1 and 2 shrank with the screen, labels to 5–9 px. Both spot-checks had left this open.

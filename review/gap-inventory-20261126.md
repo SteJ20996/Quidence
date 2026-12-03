@@ -68,12 +68,12 @@ The notes record 57 open items; the main ones follow. The source notes give the 
 
 **Site-wide layout.** Both spot-checks repeat these items:
 - chart labels shrink to 5–9 px on phones (*update 2026-12-03: fixed for the course graphs of Integrated Science, Quantitative Reasoning and Physics 1–2; see phone-graphs-20261203.md*);
-- flowcharts scroll sideways;
+- flowcharts scroll sideways (*update 2026-12-03: the route map is a list on phones and the flowchart keeps the current step in view; see phone-graphs-20261203.md*);
 - knowledge-map edges run through labels, and its route numbering is out of order;
 - outlined labels that cannot be clicked look like buttons.
 
 **Checks and records.**
-- **No review.** Explanations and proofs are saved "pending review", and there is no reviewer.
+- **No review.** Explanations and proofs are saved "pending review", and there is no reviewer. *Update 2026-12-03: learners can now check their own explanations against four questions in check and project reports; no one else reviews them yet (self-check-20261203.md).*
 - **Exact matching** counts a right number from a wrong method as a match, and a sensible different rounding as a mismatch.
 - **Storage.** Records live only in one browser's storage. Accounts and sync are paused.
 
