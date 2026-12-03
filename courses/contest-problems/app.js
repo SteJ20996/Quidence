@@ -73,8 +73,7 @@ function solution(p){
 }
 function answerLine(p){return`<p class="takeaway"><b>Answer</b>(${p.answer}) ${esc(p.choices[K.LETTERS.indexOf(p.answer)])}</p>`;}
 function tail(p){
- const how=p.idea.how==='idea'?'Idea borrowed from':'Adapted from';
- return`<p class="trap"><b>Trap</b>${esc(p.trap)}</p><p class="takeaway"><b>Takeaway</b>${esc(p.takeaway)}</p><p class="source">${how} ${esc(p.idea.source)}. This version has a new story and new wording; see “About these problems” for the original.</p>`;
+ return`<p class="trap"><b>Trap</b>${esc(p.trap)}</p><p class="takeaway"><b>Takeaway</b>${esc(p.takeaway)}</p><p class="source">The method is also used in ${esc(p.idea.source)}, a different problem; see “About these problems”.</p>`;
 }
 
 // ---- Unit head ----
@@ -196,8 +195,8 @@ function showAbout(){
  showModal('About these problems',`<p>These problems are for students preparing for contests such as the AMC 10. AMC is a trademark of the Mathematical Association of America (MAA); Quidence is not affiliated with, sponsored by or endorsed by the MAA.</p>
 <h3>Scoring and the 1/4 rule</h3><p>The AMC 10 has used this scoring since 2007: 6 points for a right answer, 1.5 for a blank and 0 for a wrong answer. If you think your answer is right with chance p, answering is worth 6p points on average and a blank is worth 1.5, so answering pays on average exactly when p is more than 1/4. A blind guess among five choices is worth 6 × 1/5 = 1.2, less than a blank. Rule out one choice and it is worth 1.5, the same as a blank; rule out two and it is worth 2. Rules can change, so check the current contest rules with the MAA.</p>
 <p>The sureness levels treat the choices you have not ruled out as equally likely. That is a model: a choice you merely dislike is not ruled out.</p>
-<h3>Where the problems come from</h3><p>Each problem keeps the idea of a published contest problem and is written again with a new story and new wording. The original problems are © MAA; the Art of Problem Solving wiki has their statements and community solutions. Solve the version here first: the numbers and answers may differ. Problem 24 is new; problems 3, 22, 24 and 25 borrow the method of the same contest problem.</p>
-<ul>${ORDER.map(id=>{const p=BANK.problems[id];return`<li>${p.n}. ${esc(p.title)}: ${p.idea.how==='idea'?'idea from':'adapted from'} <a href="https://artofproblemsolving.com/wiki/index.php/${esc(p.idea.page)}" target="_blank" rel="noopener">${esc(p.idea.source)}</a></li>`;}).join('')}</ul>
+<h3>Where the problems come from</h3><p>The problems are written for Quidence. Each one uses a method that also appears in a published contest problem, but it asks a different question about a different setting. That contest problem is named below, for credit and for more practice with the same method; it is © MAA, and the Art of Problem Solving wiki has its statement and community solutions.</p>
+<ul>${ORDER.map(id=>{const p=BANK.problems[id];return`<li>${p.n}. ${esc(p.title)}: the method also appears in <a href="https://artofproblemsolving.com/wiki/index.php/${esc(p.idea.page)}" target="_blank" rel="noopener">${esc(p.idea.source)}</a></li>`;}).join('')}</ul>
 <h3>How the answers were checked</h3><p>Every answer is recomputed by a program from the problem itself, by trying every case where possible, and each problem is checked to have exactly one correct choice. The problems have not yet been tried with learners, so the tiers are a first estimate of difficulty.</p>`);
 }
 function showSession(){
@@ -223,8 +222,8 @@ document.addEventListener('change',e=>{
  const t=e.target;if(t.id==='problem-select'){t.value==='sets'?($('sets').hidden=false,$('sets').scrollIntoView({block:'start'})):go({kind:'problem',id:t.value});return;}
  if(view.kind==='problem'&&(t.name==='choice'||t.name==='sure')){const d=drafts[view.id]||(drafts[view.id]={choice:null,sure:null});if(t.name==='choice')d.choice=t.value;else d.sure=Number(t.value);render();document.querySelector(`input[name="${t.name}"][value="${t.value}"]`)?.focus();return;}
  const run=openRun();if(!run||view.kind!=='set')return;
- const m=t.name?.match(/^(set|setsure)-(t\d+)$/);
- if(m){const id=m[2],a=run.answers[id];
+ const m=t.name?.match(/^(set|setsure)-(.+)$/);
+ if(m&&run.problems.includes(m[2])){const id=m[2],a=run.answers[id];
   if(m[1]==='set'){if(a){K.answerSet(run,id,{choice:t.value,sure:a.sure,blank:a.blank});changed();}else setDrafts[id]={choice:t.value};}
   else{const choice=a?a.choice:setDrafts[id]?.choice;if(choice){K.answerSet(run,id,{choice,sure:Number(t.value),blank:a?a.blank:false});delete setDrafts[id];changed();}}
   render();document.querySelector(`input[name="${t.name}"][value="${t.value}"]`)?.focus();return;}

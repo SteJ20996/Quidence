@@ -1,20 +1,25 @@
-## 2026-12-03 · Contest Problem Solving: a pilot with 25 thinking problems
+## 2026-12-03 · Contest Problem Solving: a pilot, cut to 2 problems by a rights review
 
-- **Where:** `courses/contest-problems/`, for students preparing for contests such as the AMC 10. It carries a notice that Quidence is not affiliated with the MAA. Not yet on the homepage or the knowledge map.
-- **Content:** 25 problems in 8 units and three tiers, from the thinking-problems bank written in Duet.
-  - Every statement is written again with a new story, names and wording. Problem 24 is new.
-  - Each problem names the contest problem it comes from.
+- **Where:** `courses/contest-problems/`, for students preparing for contests such as the AMC 10. It carries a notice that Quidence is not affiliated with the MAA. Not yet on the homepage or the knowledge map, and **not ready to publish**: 2 problems do not make a section.
+- **Rights review:** the 25 rewritten thinking problems were compared with the original contest problems (22 of 23 originals found, from a dataset that copies the AoPS wiki).
+  - **23 withdrawn.** Each kept the original's setup and question with new names, story or numbers; six also shared answer choices, four even used the original's answer as a wrong choice.
+  - **2 kept** (now problems 1 and 2). Each shares only a method with a contest problem and asks a different question.
+  - The record is `review/source-decisions/2026-12-03-contest-problems.json`. It is an AI-assisted screening, not legal advice; the 2 problems stay not-cleared.
 - **What the learner does:**
-  - opens worked examples one step at a time;
   - on practice problems, picks a choice, says how sure they are, and sees what the 1/4 rule says, then answers or leaves it blank;
-  - sits timed sets scored 6 / 1.5 / 0, then reads a report on points, the 1/4 rule and calibration.
+  - sits a timed set scored 6 / 1.5 / 0, then reads a report on points, the 1/4 rule and calibration;
+  - worked examples, one step at a time, are in the engine but no current problem uses one.
 - **Records:** one strict record. An unreadable record, or one changed in another tab, is never overwritten. Exports are Markdown and JSON.
-- **Checked:** a test recomputes every answer in exact arithmetic and confirms exactly one correct choice; a browser test covers 5 widths.
+- **Checked:**
+  - the answers are recomputed in exact arithmetic;
+  - a test refuses a problem marked "adapted" or edited since the review;
+  - the engine is tested on a stand-in bank of arithmetic problems;
+  - a browser test covers the engine and the real page at 5 widths.
 - **The three PDFs:** all 95 answers are right. They contain a wrong pace claim and gaps in the geometry toolkit's proofs, and their originality claim does not hold.
 - **Left:**
-  - rights are not cleared, and no rewrite was compared with its original;
+  - new problems that share only methods, each compared before it is added;
   - difficulty is not calibrated;
-  - the Bridge and Geometry banks are not done yet.
+  - the Bridge and Geometry banks would need new problems too.
 - **Details:** `review/contest-problems-20261203.md`.
 
 ## 2026-12-03 · Learners check their own explanations

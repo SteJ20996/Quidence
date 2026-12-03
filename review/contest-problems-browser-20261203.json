@@ -1,7 +1,9 @@
 {
-  "problems": 25,
-  "examplesRead": 8,
+  "fixtureProblems": 8,
+  "realProblems": 2,
+  "examplesRead": 2,
   "layouts": 5,
+  "realLayouts": 5,
   "errors": [],
   "failedRequests": [],
   "result": "passed"
