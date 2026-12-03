@@ -1,20 +1,21 @@
 <!doctype html>
 <html lang="en">
-<head><script src="../../assets/seo-config.js?v=5f9d89055a31" defer></script><script src="../../assets/seo.js?v=8a21ff77c560" defer></script><script src="../../assets/themes.js?v=c86a7b4e5664"></script><meta charset="utf-8">
+<head><script src="../../assets/seo-config.js?v=aae08a37dc55" defer></script><script src="../../assets/seo.js?v=8a21ff77c560" defer></script><script src="../../assets/themes.js?v=c86a7b4e5664"></script><meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#153f44">
-  <meta name="description" data-no-translate content="Practise multiple-choice contest problems for students preparing for contests such as the AMC 10: worked examples, hints, timed sets, and when to answer or leave a question blank.">
+  <meta name="description" data-no-translate content="Practise multiple-choice contest problems, thinking and geometry, for students preparing for contests such as the AMC 10: worked examples, hints, timed sets, and when to answer or leave a question blank.">
   <title data-no-translate>Contest Problem Solving · Quidence</title>
   <link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon-32.png?v=1702287fff8a"><link rel="icon" href="../../assets/favicon.svg?v=165d01ace11e" type="image/svg+xml" sizes="any">
-  <link rel="stylesheet" href="style.css?v=fed642bd05ad">
+  <link rel="stylesheet" href="style.css?v=6a75816d5631">
   <script src="../../assets/brand.js?v=5e1e8e8106d6" defer></script>
   <link rel="stylesheet" href="../../assets/i18n.css?v=a9ed6b756f62">
   <script src="../../assets/i18n.js?v=b55de58679fd" defer></script><script src="../../assets/graph-labels.js?v=a712e6d8eccf" defer></script>
   <script src="../../assets/sync-policy.js?v=1f66a8517d49" defer></script>
   <script src="../../assets/local-records.js?v=7b0b5265dda6" defer></script>
   <script src="core.js?v=7f31868b7d56" defer></script>
-  <script src="bank.js?v=320b15c2b7a8" defer></script>
-  <script src="app.js?v=a4ada3308f5e" defer></script>
+  <script src="geometry.js?v=ccc20b075f6b" defer></script>
+  <script src="bank.js?v=6f1983481446" defer></script>
+  <script src="app.js?v=f33fbf60b648" defer></script>
 <link rel="stylesheet" href="../../assets/color-review.css?v=c13ae8edfc91">
 <link rel="stylesheet" href="../../assets/themes.css?v=b8716c6a6ba5">
 <link rel="stylesheet" href="../../assets/paper-explorer.css?v=3151549b9178">
@@ -31,15 +32,16 @@
   </header>
   <main class="shell">
     <section class="intro">
-      <div><p class="eyebrow">MATHEMATICS <span aria-hidden="true">/</span> CONTEST PROBLEM SOLVING</p><h1>Find the short way in.</h1><p class="intro-copy">Multiple-choice problems for students preparing for contests such as the AMC 10. Work through an example one step at a time, try the practice problems, then sit a timed set and decide when an answer is worth the risk.</p></div>
-      <div class="intro-note"><span class="spark" aria-hidden="true" data-no-translate>6 · 1.5 · 0</span><div><span>Pilot: thinking problems</span><small>24 problems · 8 units · 3 timed sets</small></div></div>
+      <div><p class="eyebrow">MATHEMATICS <span aria-hidden="true">/</span> CONTEST PROBLEM SOLVING</p><h1>Find the short way in.</h1><p class="intro-copy">Multiple-choice problems for students preparing for contests such as the AMC 10, in two banks: thinking problems and geometry problems. Work through an example one step at a time, try the practice problems, then sit a timed set and decide when an answer is worth the risk.</p></div>
+      <div class="intro-note"><span class="spark" aria-hidden="true" data-no-translate>6 · 1.5 · 0</span><div><span>Pilot: thinking and geometry</span><small>48 problems · 16 units · 6 timed sets</small></div></div>
     </section>
     <div class="topbar"><span class="topbar-links"><a href="../probability/" class="text-button">Probability projects ↗</a><a href="../discrete-math/" class="text-button">Discrete Mathematics projects ↗</a></span><span>Notice → Plan → Work it out → Check</span><button id="about" class="text-button">About these problems <span aria-hidden="true">↗</span></button></div>
     <p class="content-language-note">Quidence is in English. Your answers and saved work stay exactly as you made them.</p>
     <div id="loading" role="status">Loading the problems…</div>
     <div class="layout" id="app" hidden data-no-translate>
+      <div class="bank-switch" id="banks" role="group" aria-labelledby="bank-label" hidden></div>
       <aside class="route-card" aria-label="Units and problems">
-        <div class="route-heading"><span class="eyebrow">THINKING PROBLEMS</span><h2>Pick a unit</h2><p>Each unit opens with a worked example.</p></div>
+        <div class="route-heading"><span class="eyebrow" id="route-eyebrow">THINKING PROBLEMS</span><h2>Pick a unit</h2><p>Each unit opens with a worked example.</p></div>
         <nav id="route" aria-label="Units and problems"></nav>
       </aside>
       <div class="mobile-picker"><label for="problem-select">Pick a problem</label><select id="problem-select"></select></div>

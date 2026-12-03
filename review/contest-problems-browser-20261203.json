@@ -7,5 +7,7 @@
   "realLayouts": 5,
   "errors": [],
   "failedRequests": [],
+  "geometryProblems": 24,
+  "geometryExamplesRead": 8,
   "result": "passed"
 }

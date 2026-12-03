@@ -22,6 +22,7 @@ async function main(){
   await context.addInitScript(k=>{if(!sessionStorage.getItem('seeded')){localStorage.setItem(k,'es');sessionStorage.setItem('seeded','1');}},LOCALE);
   await open(page);
   assert.equal(await page.locator('.route-item').count(),8);
+  assert.equal(await page.locator('#banks').isVisible(),false,'one bank, no bank switch');
   assert.equal(await page.locator('#quidence-language,#language,[data-language-host]').count(),0,'no language control');
   assert.match(await page.locator('.notice').textContent(),/AMC is a trademark of the Mathematical Association of America \(MAA\)\. Quidence is not affiliated/);
   assert.equal(await stored(page),null,'opening the page writes nothing');
@@ -134,27 +135,76 @@ async function main(){
   await corrupt.close();
 
   // The real page: its problems, their sources, a set at contest pace, and layouts with screenshots.
-  const RB=REAL.BANKS.thinking,RO=RB.units.flatMap(u=>u.problems),real=await browser.newContext({viewport:{width:1440,height:900},reducedMotion:'reduce'}),rp=await real.newPage();watch(rp);await open(rp);
-  assert.equal(await rp.locator('.route-item').count(),RO.length);assert.match(await rp.locator('.intro-note small').textContent(),new RegExp(`^${RO.length} problems · ${RB.units.length} units · ${RB.sets.length} timed sets?$`));
+  const RB=REAL.BANKS.thinking,RO=RB.units.flatMap(u=>u.problems),GB=REAL.BANKS.geometry,GO=GB.units.flatMap(u=>u.problems);
+  const real=await browser.newContext({viewport:{width:1440,height:900},reducedMotion:'reduce'}),rp=await real.newPage();watch(rp);await open(rp);
+  const banks=Object.values(REAL.BANKS),count=b=>b.units.flatMap(u=>u.problems).length;
+  // A new visit with a link: a change of hash alone does not load the page again, so reload it.
+  const visit=async hash=>{await rp.goto(origin+'/courses/contest-problems/'+hash);await rp.reload();await rp.locator('#app').waitFor({state:'visible'});};
+  assert.equal(await rp.locator('.route-item').count(),RO.length);
+  assert.equal(await rp.locator('.intro-note small').textContent(),`${banks.reduce((s,b)=>s+count(b),0)} problems · ${banks.reduce((s,b)=>s+b.units.length,0)} units · ${banks.reduce((s,b)=>s+b.sets.length,0)} timed sets`);
+  // The two banks, thinking first; the eyebrow over the route names the bank shown.
+  assert.deepEqual(await rp.locator('#banks button').evaluateAll(b=>b.map(x=>[x.dataset.bank,x.getAttribute('aria-pressed')])),[['thinking','true'],['geometry','false']]);
+  assert.equal(await rp.locator('#route-eyebrow').textContent(),'THINKING PROBLEMS');
   // Each worked example is read to the end; each practice problem is answered. Only a problem that borrows a method
-  // from a contest problem names it under the solution.
-  for(const id of RO){const p=RB.problems[id];await rp.locator(`.route-item[data-problem="${id}"]`).click();assert.equal(await rp.locator('#work .statement').textContent(),p.text);
-   if(p.kind==='example'){await rp.locator('#all-steps').click();assert.equal(await rp.locator('#work .step').count(),p.steps.length,id);result.realExamplesRead++;}
-   else{await rp.locator('input[name="choice"][value="'+p.answer+'"]').check();await rp.locator('input[name="sure"][value="95"]').check();await rp.locator('#submit').click();
-    assert.match(await rp.locator('#result').textContent(),/Right: 6 points\./,id);}
-   if(p.idea)assert.equal(await rp.locator('#work .source').textContent(),`The method is also used in ${p.idea.source}, a different problem; see “About these problems”.`);
-   else assert.equal(await rp.locator('#work .source').count(),0,id+' names no contest problem');}
+  // from a contest problem names it under the solution. Every geometry problem shows its figure.
+  async function runBank(bank,order,key){
+   for(const id of order){const p=bank.problems[id];await rp.locator(`.route-item[data-problem="${id}"]`).click();assert.equal(await rp.locator('#work .statement').textContent(),p.text);
+    if(p.figure)assert.ok(await rp.locator('#work .figure svg').evaluate(s=>{const r=s.getBoundingClientRect();return r.width>100&&r.height>60&&r.right<=innerWidth;}),'figure '+id);
+    if(p.kind==='example'){await rp.locator('#all-steps').click();assert.equal(await rp.locator('#work .step').count(),p.steps.length,id);result[key]++;}
+    else{await rp.locator('input[name="choice"][value="'+p.answer+'"]').check();await rp.locator('input[name="sure"][value="95"]').check();await rp.locator('#submit').click();
+     assert.match(await rp.locator('#result').textContent(),/Right: 6 points\./,id);}
+    if(p.idea)assert.equal(await rp.locator('#work .source').textContent(),`The method is also used in ${p.idea.source}, a different problem; see “About these problems”.`);
+    else assert.equal(await rp.locator('#work .source').count(),0,id+' names no contest problem');}
+  }
+  await runBank(RB,RO,'realExamplesRead');
   await rp.locator('#about').click();const links=await rp.locator('#modal-body a[href^="https://artofproblemsolving.com/wiki/index.php/"]').evaluateAll(a=>a.map(x=>x.getAttribute('href')));
-  const credited=RO.filter(id=>RB.problems[id].idea);assert.ok(credited.length>=1);
-  assert.deepEqual(links,credited.map(id=>'https://artofproblemsolving.com/wiki/index.php/'+RB.problems[id].idea.page));assert.doesNotMatch(await rp.locator('#modal-body').textContent(),/adapted|new story/i);await rp.locator('#close-modal').click();
+  const credited=RO.filter(id=>RB.problems[id].idea);assert.ok(credited.length>=1);assert.deepEqual(GO.filter(id=>GB.problems[id].idea),[]);
+  assert.deepEqual(links,credited.map(id=>'https://artofproblemsolving.com/wiki/index.php/'+RB.problems[id].idea.page));assert.doesNotMatch(await rp.locator('#modal-body').textContent(),/adapted|new story/i);
+  assert.match(await rp.locator('#modal-body').textContent(),/could not compare figures/);await rp.locator('#close-modal').click();
   const pace=RB.sets.find(s=>s.id==='pace');
   await rp.locator('[data-start="pace"]').click();await rp.locator('[data-confirm-start="pace"]').click();assert.equal(await rp.locator('.set-problem').count(),pace.problems.length);
   await rp.locator('#finish-bottom').click();await rp.locator('#confirm-finish').click();assert.match(await rp.locator('#work .stats').textContent(),new RegExp(`of ${6*pace.problems.length} points`));
+
+  // The geometry bank: every problem, with its figure, under its own route.
+  await rp.locator('[data-bank="geometry"]').click();
+  assert.equal(await rp.locator('[data-bank="geometry"]').getAttribute('aria-pressed'),'true');assert.equal(await rp.locator('#route-eyebrow').textContent(),'GEOMETRY PROBLEMS');
+  assert.equal(await rp.locator('.route-item').count(),GO.length);assert.equal(await rp.evaluate(()=>location.hash),'#'+GO[0]);
+  result.geometryProblems=GO.length;result.geometryExamplesRead=0;await runBank(GB,GO,'geometryExamplesRead');
+  await rp.locator('#session').click();const sums=await rp.locator('#modal-body .stats').allTextContents();
+  assert.deepEqual(sums.map(t=>t.match(/^(\d+)of (\d+) practice/).slice(1)),banks.map(b=>{const n=String(b.units.flatMap(u=>u.problems).filter(id=>b.problems[id].kind==='practice').length);return[n,n];}));
+  assert.deepEqual(await rp.locator('#modal-body h3').allTextContents(),['Thinking problems','Geometry problems']);await rp.locator('#close-modal').click();
+
+  // One clock: a geometry set is open, so no thinking set can start, and the banner follows the learner to the other
+  // bank and back. A reload returns to the open set, in its own bank.
+  const warm=GB.sets.find(s=>s.id==='tier-a');
+  await rp.locator('[data-start="tier-a"]').click();await rp.locator('[data-confirm-start="tier-a"]').click();assert.equal(await rp.locator('.set-problem').count(),warm.problems.length);
+  const first=GB.problems[warm.problems[0]];await rp.locator(`input[name="set-${first.id}"][value="${first.answer}"]`).check();await rp.locator(`input[name="setsure-${first.id}"][value="95"]`).check();
+  await rp.locator('[data-bank="thinking"]').click();assert.equal(await rp.locator('#route-eyebrow').textContent(),'THINKING PROBLEMS');
+  assert.match(await rp.locator('.set-banner').textContent(),/Geometry problems · 1 of 6 answered/);
+  assert.equal(await rp.locator('[data-start]').count(),0,'no set starts while another is open');assert.equal(await rp.locator('.set-item button[disabled]').count(),RB.sets.length);
+  await rp.locator('#set-banner [data-go="set"]').click();assert.equal(await rp.locator('#route-eyebrow').textContent(),'GEOMETRY PROBLEMS');assert.equal(await rp.locator('.set-problem').count(),warm.problems.length);
+  await visit('#t05');
+  assert.equal(await rp.locator('#route-eyebrow').textContent(),'GEOMETRY PROBLEMS');assert.equal(await rp.locator('.set-problem').count(),warm.problems.length,'the open set, after a reload');
+  // Time runs out while the page is closed: the set is finished on the next visit, whichever bank the link points to.
+  await rp.evaluate(k=>{const d=JSON.parse(localStorage.getItem(k)),run=d.banks.geometry.sets.at(-1);run.startedAt=new Date(Date.now()-3*3600000).toISOString();localStorage.setItem(k,JSON.stringify(d));},KEY);
+  await visit('#t05');
+  assert.equal(await rp.locator('#toast').isVisible(),true);assert.match(await rp.locator('#toast').textContent(),/Time is up/);assert.match(await rp.locator('#work .stats').textContent(),new RegExp(`^${6+1.5*(warm.problems.length-1)}of ${6*warm.problems.length} points`));
+  const ended=JSON.parse(await stored(rp)).banks.geometry.sets.at(-1);assert.equal(Date.parse(ended.finishedAt)-Date.parse(ended.startedAt),ended.limit*1000);
+  // A link to a geometry problem opens the geometry bank.
+  await visit('#g13');
+  assert.equal(await rp.locator('#route-eyebrow').textContent(),'GEOMETRY PROBLEMS');assert.equal(await rp.locator('#work .statement').textContent(),GB.problems.g13.text);
+  assert.match(K.markdown(JSON.parse(await stored(rp)),REAL.BANKS),/## Thinking problems[\s\S]*## Geometry problems/);
+
   for(const width of[1440,1024,768,375,320]){
    await rp.setViewportSize({width,height:900});await rp.reload();await rp.locator('#app').waitFor({state:'visible'});const phone=width<=720;
-   for(const id of RO){if(phone)await rp.locator('#problem-select').selectOption(id);else await rp.locator(`.route-item[data-problem="${id}"]`).click();assert.equal(await rp.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false,`real overflow ${id} at ${width}`);}
-   await rp.locator('[data-report]').first().click();assert.equal(await rp.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false,'real report overflow at '+width);
-   if([1440,375].includes(width)){if(phone)await rp.locator('#problem-select').selectOption(RO[0]);else await rp.locator(`.route-item[data-problem="${RO[0]}"]`).click();await rp.screenshot({path:path.join(__dirname,'../review/screenshots/contest-problems-'+width+'-20261203.webp'),type:'webp',fullPage:true});}
+   for(const[bankId,order]of[['thinking',RO],['geometry',GO]]){
+    await rp.locator(`[data-bank="${bankId}"]`).click();assert.equal(await rp.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false,`real overflow ${bankId} at ${width}`);
+    for(const id of order){if(phone)await rp.locator('#problem-select').selectOption(id);else await rp.locator(`.route-item[data-problem="${id}"]`).click();assert.equal(await rp.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false,`real overflow ${id} at ${width}`);
+     if(REAL.BANKS[bankId].problems[id].figure)assert.ok(await rp.locator('#work .figure svg').evaluate(s=>{const r=s.getBoundingClientRect();return r.width>100&&r.right<=innerWidth;}),`figure ${id} at ${width}`);}
+    await rp.locator('[data-report]').first().click();assert.equal(await rp.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false,`real report overflow ${bankId} at ${width}`);
+    if([1440,375].includes(width)){const shot=bankId==='thinking'?RO[0]:'g13';if(phone)await rp.locator('#problem-select').selectOption(shot);else await rp.locator(`.route-item[data-problem="${shot}"]`).click();
+     await rp.evaluate(()=>scrollTo(0,0));await rp.screenshot({path:path.join(__dirname,`../review/screenshots/contest-${bankId==='thinking'?'problems':'geometry'}-${width}-20261203.webp`),type:'webp',fullPage:true});}
+   }
    result.realLayouts++;
   }
   await real.close();

@@ -1,0 +1,565 @@
+{
+ "schema": "quidence-source-preliminary-1",
+ "date": "2026-12-03",
+ "status": "preliminary-not-cleared",
+ "scope": "The 24 geometry problems written for Contest Problem Solving on 2026-12-03 (bank contest-geometry-1, not published), and the drafts replaced before any of them was added.",
+ "request": "The user asked for a geometry bank: eight units by method, three problems each, every problem with a figure, screened the same way as the new thinking problems. A draft open to an objection is not used.",
+ "preparedBy": "AI-assisted screening (Claude Code). Not legal advice, and not a human reviewer's decision.",
+ "humanReviewer": null,
+ "criteria": {
+  "principle": "The same standard as review/source-decisions/2026-12-03-contest-new-problems.json: methods are free to use, and a problem is not used if it keeps a published problem's setup and question (W1), shares 3 or more of its answer choices or uses its answer as a choice (W2), or shares distinctive wording (W3). W1 applies to any problem found, from a contest or a textbook. The figures were drawn for Quidence from each problem's own numbers.",
+  "standard": "A draft that is a standard exercise with many close versions was also replaced, even when no single version was found."
+ },
+ "sourcesUsed": {
+  "collection": "project-numina/NuminaMath-1.5 on Hugging Face, about 900,000 problems from contests, olympiads, textbooks and synthetic sets, searched with the datasets-server full-text search on 2026-12-03.",
+  "checks": "One to three keyword queries per draft, listed with each problem; the top 8 rows of each query were read. Statements are described here in our own words; no text from the collection is copied into the site."
+ },
+ "limits": [
+  "Full-text search finds problems with similar words; a problem told in very different words can be missed.",
+  "Geometry depends on figures, and the search could not compare figures: many problems in the collection say \"as shown in the figure\" and give the numbers only in a picture. A problem with the same figure and different words would be missed.",
+  "The collection is large but not complete, so finding no match does not prove that none exists.",
+  "Several problems are standard uses of their method, such as the sum of the angles of a polygon (g01) or a shortest path found by reflection (g24). Many versions of these exist, and none with the same setup and question was found; a human reviewer should still look at them.",
+  "The same AI wrote the problems and screened them. W1 is a judgement made by reading."
+ ],
+ "interpretation": "The 24 problems remain not-cleared in review/source-ledger.json until a human reviewer records a decision. Any change to a problem changes its fingerprint and needs a new entry here; tests/contest-problems.test.cjs checks this.",
+ "items": [
+  {
+   "taskId": "g01",
+   "title": "Around the park",
+   "unit": "turning",
+   "bankVersion": "contest-geometry-1",
+   "fingerprint": "89e8c9a6dc4871d8ba3f40390c92ad77787635be9bc09f08bc1d8b15ac6dc21c",
+   "queries": [
+    "walking around a hexagon turns left at five corners find the interior angle at the sixth corner",
+    "sum of exterior angles turns polygon one turn is a right turn reflex interior angle",
+    "path turns left 80 75 90 85 70 degrees angle at the last corner"
+   ],
+   "nearest": {
+    "found": "Hexagons and other polygons with five inside angles given, asking for the sixth (synthetic_math, several versions), and exercises on the sum of the outside angles.",
+    "differs": "Ours gives the turns of a walk, not the inside angles, and the sixth corner is a right turn, so its inside angle is over 180°. It is still close to a standard exercise; a human reviewer should look at it."
+   },
+   "outcome": "kept",
+   "reasons": [
+    "None of W1–W3 applies: no problem found keeps its setup and question, and it shares no answer choices or distinctive wording with the problems found."
+   ]
+  },
+  {
+   "taskId": "g02",
+   "title": "Left 50, right 20",
+   "unit": "turning",
+   "bankVersion": "contest-geometry-1",
+   "fingerprint": "4b193bd6d9886988cd73e6c813f25bd96750a9285e6dcc9ed2b7f2fd34bc9a28",
+   "queries": [
+    "robot walks 1 meter turns left 50 degrees walks turns right 20 degrees repeats returns to starting point",
+    "robot moves forward turns left then turns right alternately how many steps to return to start"
+   ],
+   "nearest": {
+    "found": "A robot that turns left by 45° after every step, and walkers that turn right by 30° or 18° each time, asking when they are back (cn_k12, synthetic_math).",
+    "differs": "Ours alternates a left and a right turn, so the path turns 30° per pair of steps; none found alternates two turns."
+   },
+   "outcome": "kept",
+   "reasons": [
+    "None of W1–W3 applies: no problem found keeps its setup and question, and it shares no answer choices or distinctive wording with the problems found."
+   ]
+  },
+  {
+   "taskId": "g03",
+   "title": "Five sticks, one bend",
+   "unit": "turning",
+   "bankVersion": "contest-geometry-1",
+   "fingerprint": "f55104db7705f4a4dc60dacd26b595e85232a3f2efd67fe9bce431acf8f355bf",
+   "queries": [
+    "five equal sticks joined by hinges closed shape star same angle at each hinge",
+    "five-pointed star equal segments same turn angle at each vertex closed path turning 720 degrees"
+   ],
+   "nearest": {
+    "found": "Counting regular star polygons, and paths of sticks joined at right angles (synthetic_math, aops_forum).",
+    "differs": "None asks for the angle of a closed loop of five equal sticks with equal turns that is not a pentagon; ours is answered by the five-pointed star turning twice around."
+   },
+   "outcome": "kept",
+   "reasons": [
+    "None of W1–W3 applies: no problem found keeps its setup and question, and it shares no answer choices or distinctive wording with the problems found."
+   ]
+  },
+  {
+   "taskId": "g04",
+   "title": "A point on a segment from a corner",
+   "unit": "height",
+   "bankVersion": "contest-geometry-1",
+   "fingerprint": "109eb5c10406a9be930afc7a0df0937ff08e4611d9dc03fbf0baf7c212d13ab8",
+   "queries": [
+    "triangle area 40 point D on BC BD:DC 2:3 point E on AD AE:ED 3:1 area of triangle ABE",
+    "point E on segment AD where D on BC ratio find area of triangle ABE fraction of triangle ABC",
+    "D is on BC with BD:DC = 2:3 and E is on AD with AE:ED = 3:1 area of triangle ABE",
+    "in triangle ABC point D on side BC point E on segment AD ratios given area of triangle ABE if area of ABC is"
+   ],
+   "nearest": {
+    "found": "A point D on BC with BD = 4 and DC = 8 and a point E between B and D (synthetic_math); a triangle with AD : DC = 1 : 2 and E the midpoint of BD (amc_aime).",
+    "differs": "Different points and ratios: ours puts E on the segment from A to D and asks for triangle ABE, by two steps of equal heights. No shared choices."
+   },
+   "outcome": "kept",
+   "reasons": [
+    "None of W1–W3 applies: no problem found keeps its setup and question, and it shares no answer choices or distinctive wording with the problems found."
+   ]
+  },
+  {
+   "taskId": "g05",
+   "title": "Four points on a line",
+   "unit": "height",
+   "bankVersion": "contest-geometry-1",
+   "fingerprint": "7225d096a05b2e16581b4a447777a450dc5b5a172881c25f5da4b4db7eaea458",
+   "queries": [
+    "points A B C D on a line point P not on the line areas of triangles PAB PBC PAD find ratio",
+    "four collinear points point off the line triangle areas same height find area of triangle QAC"
+   ],
+   "nearest": {
+    "found": "Points P inside a convex quadrilateral that make triangles of equal area (olympiads, aops_forum).",
+    "differs": "A different setup; ours has four points on a line and two points off it, and uses that triangles with a common height have areas in the ratio of their bases."
+   },
+   "outcome": "kept",
+   "reasons": [
+    "None of W1–W3 applies: no problem found keeps its setup and question, and it shares no answer choices or distinctive wording with the problems found."
+   ]
+  },
+  {
+   "taskId": "g06",
+   "title": "A point on a side of a hexagon",
+   "unit": "height",
+   "bankVersion": "contest-geometry-1",
+   "fingerprint": "7bc43fb062adb5662d00f1daf3b378818aab306035402b01e37e552310b2ccd5",
+   "queries": [
+    "regular hexagon point P on side DE sum of areas of triangles PBC and PFA",
+    "regular hexagon area point on a side area of triangles formed with other sides constant"
+   ],
+   "nearest": {
+    "found": "A point P inside a regular hexagon ABCDEF with the areas of triangles PBC and PAD given, asking for the hexagon's area (aops_forum).",
+    "differs": "A different question: ours puts P on side DE and asks for the sum of the areas of PBC and PFA, which is the same wherever P is."
+   },
+   "outcome": "kept",
+   "reasons": [
+    "None of W1–W3 applies: no problem found keeps its setup and question, and it shares no answer choices or distinctive wording with the problems found."
+   ]
+  },
+  {
+   "taskId": "g07",
+   "title": "Distances to three sides",
+   "unit": "twoways",
+   "bankVersion": "contest-geometry-1",
+   "fingerprint": "01d55a34b142adbd25fede93459ae2b38f740e8561a718b2bc598574d9d5ad65",
+   "queries": [
+    "isosceles triangle sides 10 10 12 point inside distance to base 2 distance to one side 3 find distance to the other side",
+    "point inside triangle distances to the three sides area of triangle sum weighted by side lengths"
+   ],
+   "nearest": {
+    "found": "Proofs that the sum of the distances from a point to the sides is constant in an equilateral triangle or a regular polygon (several collections), and regions inside an isosceles triangle with base 12 and height 18 (aops_forum).",
+    "differs": "Ours is isosceles, not equilateral, so the distances are weighted by the sides; it gives two distances and asks for the third."
+   },
+   "outcome": "kept",
+   "reasons": [
+    "None of W1–W3 applies: no problem found keeps its setup and question, and it shares no answer choices or distinctive wording with the problems found."
+   ]
+  },
+  {
+   "taskId": "g08",
+   "title": "A frame with mitred corners",
+   "unit": "twoways",
+   "bankVersion": "contest-geometry-1",
+   "fingerprint": "ef7375c3657305bff77201ccd6c8e8609e2c5304545373d2cee4c0ae91517992",
+   "queries": [
+    "picture frame width 2 around a 10 by 14 picture mitered corners area of one piece",
+    "frame made of four trapezoid pieces with 45 degree corners area of the longer piece"
+   ],
+   "nearest": {
+    "found": "Picture-frame problems that give the frame's area and ask for the picture's size (several collections), and a frame made of eight identical trapezoids (olympiads).",
+    "differs": "Ours gives the picture and the width and asks for the area of one mitred piece. No shared choices."
+   },
+   "outcome": "kept",
+   "reasons": [
+    "None of W1–W3 applies: no problem found keeps its setup and question, and it shares no answer choices or distinctive wording with the problems found."
+   ]
+  },
+  {
+   "taskId": "g09",
+   "title": "Inside a parallelogram",
+   "unit": "twoways",
+   "bankVersion": "contest-geometry-1",
+   "fingerprint": "6e8b06e1f7fc49e04490664d1c78b55c8f2aeb5c15c12f7aed44c1de6d0cf053",
+   "queries": [
+    "point inside a parallelogram with sides 8 and 12 distances to the longer sides 2 and 3 sum of distances to the shorter sides",
+    "parallelogram point inside sum of distances to two opposite sides equals the height distances to the other pair"
+   ],
+   "nearest": {
+    "found": "A point inside a rectangle with its distances to the corners given (cn_k12), and points inside a hexagon with distances to the sides (olympiads).",
+    "differs": "A different setup and question: ours asks for the sum of the distances to the short sides, from the area counted two ways. Screened as a draft with distances 2 and 3; the numbers were changed to 3 and 4 afterwards, so that the figure's feet fall on the sides. The setup and question did not change."
+   },
+   "outcome": "kept",
+   "reasons": [
+    "None of W1–W3 applies: no problem found keeps its setup and question, and it shares no answer choices or distinctive wording with the problems found."
+   ]
+  },
+  {
+   "taskId": "g10",
+   "title": "A diagonal and a slant",
+   "unit": "similar",
+   "bankVersion": "contest-geometry-1",
+   "fingerprint": "9d34291ca6eb05e8853f253c6b62e2620fea3fb7d8f63dec44e067c6ac998e2a",
+   "queries": [
+    "rectangle ABCD AB 9 AD 4 point E on CD DE 3 AE intersects diagonal BD at P area",
+    "rectangle point on side segment from corner meets diagonal area of quadrilateral BCEP"
+   ],
+   "nearest": {
+    "found": "A 2 × 1 rectangle with points on two sides and an area to find (synthetic_math), and diagonals of cyclic quadrilaterals (several collections).",
+    "differs": "None has a segment from a corner to a side crossing a diagonal of a 9 × 4 rectangle; ours finds the cut with similar triangles."
+   },
+   "outcome": "kept",
+   "reasons": [
+    "None of W1–W3 applies: no problem found keeps its setup and question, and it shares no answer choices or distinctive wording with the problems found."
+   ]
+  },
+  {
+   "taskId": "g11",
+   "title": "A board over two crates",
+   "unit": "similar",
+   "bankVersion": "contest-geometry-1",
+   "fingerprint": "5901a30b5bb1db7dfb935776a7075995a79abcafdd2cc8adef52f5c0324c4789",
+   "queries": [
+    "board rests on the floor and touches the top edges of two boxes of heights 30 and 50",
+    "plank leaning over two crates of different heights how far from the first crate does it touch the floor"
+   ],
+   "nearest": {
+    "found": "None close. The searches returned problems about packing crates and stacking cubes.",
+    "differs": "Not applicable."
+   },
+   "outcome": "kept",
+   "reasons": [
+    "None of W1–W3 applies: no problem found keeps its setup and question, and it shares no answer choices or distinctive wording with the problems found."
+   ]
+  },
+  {
+   "taskId": "g12",
+   "title": "Two lamps, two shadows",
+   "unit": "similar",
+   "bankVersion": "contest-geometry-1",
+   "fingerprint": "283a1ed1e396201e0bd0fc001786fcd7a3c575220ebe864de47e02b24695aca6",
+   "queries": [
+    "two lamp posts of heights 9 and 6 meters 16 meters apart person between them shadows equal length",
+    "person standing between two street lights casts two shadows where are the shadows equal"
+   ],
+   "nearest": {
+    "found": "Shadows under a single lamp post, for example a person walking towards a lamp 8 m away (synthetic_math, olympiads).",
+    "differs": "Ours has two lamps and asks where the two shadows are equal; none found has two lamps."
+   },
+   "outcome": "kept",
+   "reasons": [
+    "None of W1–W3 applies: no problem found keeps its setup and question, and it shares no answer choices or distinctive wording with the problems found."
+   ]
+  },
+  {
+   "taskId": "g13",
+   "title": "A line across a hexagon",
+   "unit": "coordinates",
+   "bankVersion": "contest-geometry-1",
+   "fingerprint": "cadbdd2a8d4c7f32a012cd1833873b85714b59146293f1a7362c2fd873f6429a",
+   "queries": [
+    "regular hexagon side 2 midpoint of CD segment AM intersects diagonal BE find BP",
+    "regular hexagon ABCDEF M midpoint of side CD line AM meets BE ratio"
+   ],
+   "nearest": {
+    "found": "Regular hexagons with the midpoints of sides joined and areas of the triangles formed (synthetic_math).",
+    "differs": "None asks for a length where a segment from a corner to a midpoint crosses a long diagonal; ours puts the hexagon on coordinates."
+   },
+   "outcome": "kept",
+   "reasons": [
+    "None of W1–W3 applies: no problem found keeps its setup and question, and it shares no answer choices or distinctive wording with the problems found."
+   ]
+  },
+  {
+   "taskId": "g14",
+   "title": "A strip across a square",
+   "unit": "coordinates",
+   "bankVersion": "contest-geometry-1",
+   "fingerprint": "d9bd19b1c66a25fa5c86b156a04c22d13cd4dd5043de5c1a5c4f5857d2b6570d",
+   "queries": [
+    "area of the region |x|+|y| <= 6 and |x-y| <= 2",
+    "area of the set of points satisfying |x| + |y| ≤ 6 and |x − y| ≤ 2",
+    "area of the region bounded by absolute value x plus absolute value y at most 6 and absolute value of x minus y at most 2",
+    "find the area of the region defined by the inequalities |x| + |y| \\le 6 and |x - y| \\le 2",
+    "intersection of a square |x|+|y| and a strip |x-y| area"
+   ],
+   "nearest": {
+    "found": "The area of the region |x + 2y| + |2x − y| ≤ 8 (synthetic_math), and of |x + y| + |x − y| ≤ 4 (metamath).",
+    "differs": "Each of those is one tilted square; ours cuts a square with a strip and finds a rectangle. No shared choices."
+   },
+   "outcome": "kept",
+   "reasons": [
+    "None of W1–W3 applies: no problem found keeps its setup and question, and it shares no answer choices or distinctive wording with the problems found."
+   ]
+  },
+  {
+   "taskId": "g15",
+   "title": "How many points?",
+   "unit": "coordinates",
+   "bankVersion": "contest-geometry-1",
+   "fingerprint": "d1b2ec2333da4c63b22841fadc057700d71394850d17644825b281a39f28a272",
+   "queries": [
+    "how many points P satisfy PA^2 + PB^2 = 50 where A = (0,0) and B = (6,8)",
+    "locus of points P such that PA squared plus PB squared is constant circle centered at the midpoint",
+    "sum of squares of distances to two points equals constant number of points"
+   ],
+   "nearest": {
+    "found": "Loci of points with a constant sum of squared distances to two or more points, asking for the locus (olympiads, several collections).",
+    "differs": "Ours asks how many points there are, and the numbers make the circle shrink to a single point; the found problems describe a circle."
+   },
+   "outcome": "kept",
+   "reasons": [
+    "None of W1–W3 applies: no problem found keeps its setup and question, and it shares no answer choices or distinctive wording with the problems found."
+   ]
+  },
+  {
+   "taskId": "g16",
+   "title": "A kite with two right angles",
+   "unit": "right",
+   "bankVersion": "contest-geometry-1",
+   "fingerprint": "dc4ce9766d4eea1eafc398858a8c2324fc8c883c396a516d08d903aa966305c0",
+   "queries": [
+    "kite with sides 6 6 8 8 and two right angles find the length of the shorter diagonal",
+    "quadrilateral ABCD AB=AD=6 CB=CD=8 angle B = angle D = 90 find BD"
+   ],
+   "nearest": {
+    "found": "Kites with given sides or diagonals, asking for a perimeter or an area (synthetic_math).",
+    "differs": "None has two right angles and asks for the short diagonal; ours uses the two areas of the triangles."
+   },
+   "outcome": "kept",
+   "reasons": [
+    "None of W1–W3 applies: no problem found keeps its setup and question, and it shares no answer choices or distinctive wording with the problems found."
+   ]
+  },
+  {
+   "taskId": "g17",
+   "title": "A rope with 60 knots",
+   "unit": "right",
+   "bankVersion": "contest-geometry-1",
+   "fingerprint": "70f4cf537101d898677f009c03c2d4b8a96ff67642ddff62d11ec39bf21e6780",
+   "queries": [
+    "rope with 60 equally spaced knots right triangle how many different right triangles",
+    "right triangles with integer sides and perimeter 60 how many",
+    "how many right triangles with integer side lengths have perimeter 60",
+    "Pythagorean triples with perimeter 60",
+    "find all right triangles with integer sides whose perimeter is 60"
+   ],
+   "nearest": {
+    "found": "Triangles with whole-number sides and a given perimeter, such as 8 or 2000 (synthetic_math, olympiads), and the well-known 12-knot rope that makes a 3-4-5 triangle.",
+    "differs": "Ours asks how many right triangles a 60-knot loop can make, by listing the Pythagorean triples with perimeter 60. No problem found asks this."
+   },
+   "outcome": "kept",
+   "reasons": [
+    "None of W1–W3 applies: no problem found keeps its setup and question, and it shares no answer choices or distinctive wording with the problems found."
+   ]
+  },
+  {
+   "taskId": "g18",
+   "title": "Two right triangles on one side",
+   "unit": "right",
+   "bankVersion": "contest-geometry-1",
+   "fingerprint": "dd69c5bd4becb990c11ea1267c72eb0fa6e1e8144f6cec6b27230a8d8430ca4a",
+   "queries": [
+    "two right triangles share the hypotenuse AB on opposite sides one is isosceles distance between the right angle vertices",
+    "right triangles ACB and ADB with right angles at C and D on opposite sides of AB AC 6 BC 8 AD = BD find CD"
+   ],
+   "nearest": {
+    "found": "None close. The searches returned right triangles on a common hypotenuse with other questions.",
+    "differs": "Not applicable."
+   },
+   "outcome": "kept",
+   "reasons": [
+    "None of W1–W3 applies: no problem found keeps its setup and question, and it shares no answer choices or distinctive wording with the problems found."
+   ]
+  },
+  {
+   "taskId": "g19",
+   "title": "Two segments on a clock",
+   "unit": "circles",
+   "bankVersion": "contest-geometry-1",
+   "fingerprint": "8b016e1f4584d22fff194b9eecf2c8ecb5e3de5330b36ed366b557a741e181a0",
+   "queries": [
+    "clock face segment from 12 to 5 and segment from 1 to 9 angle between them",
+    "chords joining numbers on a clock face intersect find the acute angle"
+   ],
+   "nearest": {
+    "found": "The angle between the hands of a clock at a given time (synthetic_math, many versions), and a star polygon drawn on a clock face (aops_forum).",
+    "differs": "Ours joins numbers on the clock face with chords and asks for the angle between two chords, from the arcs they cut off."
+   },
+   "outcome": "kept",
+   "reasons": [
+    "None of W1–W3 applies: no problem found keeps its setup and question, and it shares no answer choices or distinctive wording with the problems found."
+   ]
+  },
+  {
+   "taskId": "g20",
+   "title": "Tangents from the common line",
+   "unit": "circles",
+   "bankVersion": "contest-geometry-1",
+   "fingerprint": "eb4fb82ba8f63fdb1e367c52898d8c36f63fdb065f344f055b552cf1f6264de8",
+   "queries": [
+    "two circles intersect at A and B point P on line AB tangents from P to both circles are equal PA 9 PB 4",
+    "point on the common chord extended tangent lengths to two intersecting circles power of a point"
+   ],
+   "nearest": {
+    "found": "Tangent and secant lengths from one point to one circle, the power of a point (metamath, synthetic_math, cn_k12).",
+    "differs": "Ours has two circles and a point on their common chord, so the two tangents are equal, and adds a right angle between them."
+   },
+   "outcome": "kept",
+   "reasons": [
+    "None of W1–W3 applies: no problem found keeps its setup and question, and it shares no answer choices or distinctive wording with the problems found."
+   ]
+  },
+  {
+   "taskId": "g21",
+   "title": "Cut off by a tangent",
+   "unit": "circles",
+   "bankVersion": "contest-geometry-1",
+   "fingerprint": "a92ae5ddf96fff056e32f72501e62c7550728c15e9ee44c0d60460fc3b49a75d",
+   "queries": [
+    "triangle 13 14 15 line tangent to the incircle parallel to side BC cuts off a triangle perimeter",
+    "line parallel to BC tangent to the inscribed circle meets AB and AC perimeter of the small triangle",
+    "a tangent to the incircle parallel to BC meets AB at D and AC at E find the perimeter of triangle ADE",
+    "tangent to the inscribed circle parallel to one side cuts off a triangle whose perimeter is"
+   ],
+   "nearest": {
+    "found": "Three triangles cut off by tangents to the incircle, parallel to the sides, given their perimeters and asking for the big triangle's (olympiads); the sum of their inradii (several collections); the longest tangent segment parallel to a side (aops_forum).",
+    "differs": "Ours asks the direct question for one cut-off triangle of the 13-14-15 triangle: its perimeter, which is twice the tangent length from A. No shared choices."
+   },
+   "outcome": "kept",
+   "reasons": [
+    "None of W1–W3 applies: no problem found keeps its setup and question, and it shares no answer choices or distinctive wording with the problems found."
+   ]
+  },
+  {
+   "taskId": "g22",
+   "title": "Two bounces in a corridor",
+   "unit": "reflect",
+   "bankVersion": "contest-geometry-1",
+   "fingerprint": "3b223a6e472d81c79a7977fc83f289f5ae6b8b40f86fce4467bf453589134fd9",
+   "queries": [
+    "ball bounces off the top wall then the bottom wall of a corridor 4 wide reaches a point 24 along length of path",
+    "reflection two parallel mirrors light ray bounces twice total path length unfold"
+   ],
+   "nearest": {
+    "found": "A ball on a 12 × 10 pool table aimed at a corner pocket (aops_forum), and a ball fired at 45° on a 5 × 2 table (olympiads).",
+    "differs": "Ours bounces once off each wall of a corridor and asks for the length of the path, by reflecting B twice."
+   },
+   "outcome": "kept",
+   "reasons": [
+    "None of W1–W3 applies: no problem found keeps its setup and question, and it shares no answer choices or distinctive wording with the problems found."
+   ]
+  },
+  {
+   "taskId": "g23",
+   "title": "A corner of two mirrors",
+   "unit": "reflect",
+   "bankVersion": "contest-geometry-1",
+   "fingerprint": "29bef12f9940ac48d448425a3220c49a671cc80d4b97df0a0351d8a0ddf820ec",
+   "queries": [
+    "laser reflects off two perpendicular mirrors distance between the incoming ray and the outgoing ray",
+    "corner reflector two mirrors at right angle reflected ray parallel to incident ray how far apart",
+    "light ray from point (6,4) aimed at (3,0) reflects off the x-axis then the y-axis"
+   ],
+   "nearest": {
+    "found": "Two mirrors at a right angle and a laser from A that hits both and reaches B, asking for the total distance (aops_forum); three perpendicular mirrors, proving the ray comes back parallel (olympiads).",
+    "differs": "Ours asks for the distance between the incoming and the outgoing beam, which are parallel; it does not ask for a path length."
+   },
+   "outcome": "kept",
+   "reasons": [
+    "None of W1–W3 applies: no problem found keeps its setup and question, and it shares no answer choices or distinctive wording with the problems found."
+   ]
+  },
+  {
+   "taskId": "g24",
+   "title": "A pump at a river bend",
+   "unit": "reflect",
+   "bankVersion": "contest-geometry-1",
+   "fingerprint": "8646ee1f2830c658f438074321bfd73790508f656a921507f8271a5f9116923b",
+   "queries": [
+    "river bends at a right angle pumping station on either bank shortest pipe from A to river to B",
+    "point P on the positive x-axis or the positive y-axis minimize PA+PB reflection compare",
+    "village A and village B L-shaped river shortest path touching the river"
+   ],
+   "nearest": {
+    "found": "A point P on the y-axis that makes PA + PB least (cn_k12, many versions); a farmer who walks to a river and then to a barn (olympiads); the longest boat that turns a right-angle bend of a river (aops_forum).",
+    "differs": "Ours allows the pump on either of two perpendicular banks, so both reflections must be compared. The one-line version is a standard exercise; a human reviewer should look at this one."
+   },
+   "outcome": "kept",
+   "reasons": [
+    "None of W1–W3 applies: no problem found keeps its setup and question, and it shares no answer choices or distinctive wording with the problems found."
+   ]
+  }
+ ],
+ "replaced": [
+  {
+   "draft": "A right triangle with legs 6 and 8, and a circle with its centre on the hypotenuse that touches both legs; its radius.",
+   "nearest": "The same setup, a circle centred on the hypotenuse and tangent to both legs, for a right triangle with legs 15 and 8 (aops_forum).",
+   "criterion": "W1",
+   "reason": "Same setup and question with other numbers."
+  },
+  {
+   "draft": "A point that moves halfway to (8, 0), then halfway to (0, 8), again and again; the two points it comes close to.",
+   "nearest": "A point that moves halfway towards given vertices in turn, asking where it ends up (olympiads).",
+   "criterion": "W1",
+   "reason": "Same setup and question with other points."
+  },
+  {
+   "draft": "The area of a trapezoid with parallel sides 10 and 25 and legs 9 and 12.",
+   "nearest": "Many exercises that find a trapezoid's height and area from its bases and legs (orca_math and others).",
+   "criterion": "standard",
+   "reason": "A standard exercise with many close versions."
+  },
+  {
+   "draft": "A right triangle with hypotenuse 13 and an inscribed circle of radius 2; its area.",
+   "nearest": "A right triangle with an inscribed circle of radius 5 and hypotenuse 34, asking for its area (aops_forum).",
+   "criterion": "W1",
+   "reason": "Same setup and question with other numbers."
+  },
+  {
+   "draft": "A ball on a 6 × 8 table that bounces off all four cushions and comes back to its start; the length of its path.",
+   "nearest": "The shortest closed path from a point on a rectangle that touches every side (olympiads, from a Polish olympiad).",
+   "criterion": "W1",
+   "reason": "The same closed path touching all four sides, with the answer twice the diagonal."
+  },
+  {
+   "draft": "An ant on the surface of a cube of side 2, from a corner to the centre of the opposite face; the shortest route.",
+   "nearest": "Shortest routes on the surface of a cube between corners and other points (olympiads, aops_forum, many versions).",
+   "criterion": "standard",
+   "reason": "A standard exercise with many close versions."
+  },
+  {
+   "draft": "A ball that bounces off the x-axis and then the y-axis on its way from (3, 1) to (1, 5); the length of its path.",
+   "nearest": "Two perpendicular mirrors and a laser from A that hits both and reaches B, asking for the total distance (aops_forum).",
+   "criterion": "W1",
+   "reason": "Same setup and question with other points."
+  },
+  {
+   "draft": "An ant on a tent shaped like a triangular prism, from a bottom corner at one end to the opposite bottom corner at the other end; the shortest route.",
+   "nearest": "Shortest routes on the surfaces of boxes and other solids (many collections).",
+   "criterion": "standard",
+   "reason": "An ant on the surface of a solid is a standard exercise with many close versions, most of them on boxes."
+  },
+  {
+   "draft": "A laser fired from the midpoint of one side of a square room with mirror walls that comes back to its start; the length of its path.",
+   "nearest": "A square with midpoints M and N and a laser from M that reflects off three sides back to M, asking for the area it encloses (aops_forum).",
+   "criterion": "W1",
+   "reason": "The same setup; only the question about the path is different."
+  },
+  {
+   "draft": "A ball fired at 45° from a corner of a rectangular table; how many times it passes the centre.",
+   "nearest": "A ball released at 45° from a corner of a rectangular table, about where it goes and whether it reaches a pocket (olympiads).",
+   "criterion": "W1",
+   "reason": "The same setup with a different question about where the ball goes."
+  },
+  {
+   "draft": "A person between two parallel mirrors 5 m apart; the distance to the third image.",
+   "nearest": "A standard physics exercise on images between parallel mirrors; not in the mathematics collection.",
+   "criterion": "standard",
+   "reason": "A standard exercise in physics textbooks."
+  }
+ ]
+}
