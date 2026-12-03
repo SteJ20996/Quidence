@@ -143,19 +143,25 @@ function attemptList(atts){
 // ---- Timed sets ----
 function renderSetsCard(){
  const o=openAny(),done=bankRec().sets.filter(r=>r.finishedAt).slice().reverse();
- let html=`<span class="eyebrow">PRACTICE LIKE THE CONTEST</span><h2 id="sets-title">Timed sets</h2><p>A clock, an answer sheet and the 6 / 1.5 / 0 scoring. Say how sure you are for every answer: the report compares your choices with the 1/4 rule and shows how often each level of sureness was right. The sets reuse the practice problems, so the report keeps apart the points on any you have already met. The clock keeps running if you close the page.</p>`;
+ let html=`<span class="eyebrow">PRACTICE LIKE THE CONTEST</span><h2 id="sets-title">Timed sets</h2><p>A clock, an answer sheet and the 6 / 1.5 / 0 scoring. Say how sure you are for every answer: the report compares your choices with the 1/4 rule and shows how often each level of sureness was right. The sets reuse the practice problems, so the report keeps apart the points on any you have already met. The clock keeps running if you close the page. When you start, you can choose time and a half, double time or no time limit.</p>`;
  html+=`<div class="set-list">${BANK.sets.map(s=>`<div class="set-item"><h3>${esc(s.title)}</h3><p>${esc(s.lead)}</p><p>${s.problems.length} problems · ${s.minutes} minutes</p><div class="actions">${o?o.bank===BANK.id&&o.run.set===s.id?'<button class="primary" data-go="set">Back to this set</button>':'<button disabled>Finish your open set first</button>':`<button class="primary" data-start="${s.id}">Start</button>`}</div></div>`).join('')}</div>`;
- if(done.length)html+=`<div class="past"><p class="next-prompt">Finished sets</p><ul>${done.map(r=>{const def=K.setsOf(BANK,r.version).find(x=>x.id===r.set),rep=K.setReport(BANK,r);return`<li>${esc(def.title)}, ${esc(r.finishedAt.slice(0,16).replace('T',' '))} UTC: ${rep.points} of ${rep.max} points · <button class="text-button" data-report="${esc(r.id)}">See the report</button></li>`;}).join('')}</ul></div>`;
+ if(done.length)html+=`<div class="past"><p class="next-prompt">Finished sets</p><ul>${done.map(r=>{const def=K.setsOf(BANK,r.version).find(x=>x.id===r.set),rep=K.setReport(BANK,r);return`<li>${esc(def.title)}${rep.time!==null&&rep.time!==1?` (${K.TIME_WORDS[rep.time]})`:''}, ${esc(r.finishedAt.slice(0,16).replace('T',' '))} UTC: ${rep.points} of ${rep.max} points · <button class="text-button" data-report="${esc(r.id)}">See the report</button></li>`;}).join('')}</ul></div>`;
  $('sets').innerHTML=html;$('sets').hidden=view.kind==='set';
 }
 function renderBanner(){
  const o=openAny();if(!o){$('set-banner').innerHTML='';return;}
  const run=o.run,bank=B.BANKS[o.bank],def=K.setsOf(bank,run.version).find(x=>x.id===run.set),left=K.remaining(run),n=Object.keys(run.answers).length;
- $('set-banner').innerHTML=`<div class="set-banner"><span><b>${esc(def.title)}</b>${BANK_IDS.length>1?` · ${esc(bank.title)}`:''} · ${n} of ${run.problems.length} answered</span><span class="timer${left<120?' low':''}" role="timer" aria-label="Time left">${clock(left)}</span><span>${view.kind==='set'?'<button id="finish">Finish now</button>':'<button data-go="set">Back to the set</button>'}</span></div>`;
+ $('set-banner').innerHTML=`<div class="set-banner"><span><b>${esc(def.title)}</b>${BANK_IDS.length>1?` · ${esc(bank.title)}`:''} · ${n} of ${run.problems.length} answered</span>${timerHtml(run)}<span>${view.kind==='set'?'<button id="finish">Finish now</button>':'<button data-go="set">Back to the set</button>'}</span></div>`;
 }
+// The clock in the banner: time left, or the time taken when the set has no limit.
+function timerHtml(run){
+ if(run.limit===null)return`<span class="timer" role="timer" aria-label="Time taken, no time limit">${clock(K.elapsed(run))} taken</span>`;
+ const left=K.remaining(run);return`<span class="timer${left<120?' low':''}" role="timer" aria-label="Time left">${clock(left)}</span>`;
+}
+function timeLabel(run,def){const t=K.timeOf(run,def);return t===0?'no time limit':`${K.minutesText(run.limit/60)} minutes${t===1?'':` (${K.TIME_WORDS[t]})`}`;}
 function renderSet(run){
  const def=K.setsOf(BANK,run.version).find(x=>x.id===run.set);
- let html=`<div class="kicker"><span>TIMED SET</span><span>${run.problems.length} problems · ${def.minutes} minutes</span></div><h3>${esc(def.title)}</h3><p class="next-prompt">An answer is saved once you pick a choice and say how sure you are. Tick “leave it blank” to score 1.5 instead; your choice is then kept as a private guess.</p>`;
+ let html=`<div class="kicker"><span>TIMED SET</span><span>${run.problems.length} problems · ${timeLabel(run,def)}</span></div><h2 class="work-title">${esc(def.title)}</h2><p class="next-prompt">An answer is saved once you pick a choice and say how sure you are. Tick “leave it blank” to score 1.5 instead; your choice is then kept as a private guess.</p>`;
  run.problems.forEach((id,i)=>{const p=K.problem(BANK,run.version,id),a=run.answers[id],d=setDrafts[id]||{},choice=a?a.choice:d.choice??null,sure=a?a.sure:null;
   html+=`<section class="set-problem" data-set-problem="${id}" aria-label="Question ${i+1}"><div class="kicker"><span>QUESTION ${i+1} OF ${run.problems.length}</span><span>${a?a.blank?'Blank':'Answered':choice?'Choose how sure you are':'Not answered'}</span></div>${statement(p)}${choiceList(p,{name:'set-'+id,picked:choice})}`;
   if(choice)html+=sureList('setsure-'+id,sure);
@@ -167,8 +173,9 @@ function renderSet(run){
 }
 function renderReport(run){
  const def=K.setsOf(BANK,run.version).find(x=>x.id===run.set),r=K.setReport(BANK,run,K.seenBefore(rec,BANK,run)),c=r.calibration,ruleWord={answer:'answer',blank:'blank',either:'either'},seenWord={practice:'met in practice',set:'met in an earlier set'};
- let html=`<div class="kicker"><span>REPORT</span><span>Finished ${esc(run.finishedAt.slice(0,16).replace('T',' '))} UTC</span></div><h3>${esc(def.title)}</h3>`;
+ let html=`<div class="kicker"><span>REPORT</span><span>Finished ${esc(run.finishedAt.slice(0,16).replace('T',' '))} UTC</span></div><h2 class="work-title">${esc(def.title)}</h2>`;
  html+=`<div class="stats"><div><span>${fmt(r.points)}</span>of ${r.max} points</div><div><span>${r.right}</span>right · ${r.wrong} wrong · ${r.blank} blank</div><div><span>${fmt(r.rulePoints)}</span>points with the 1/4 rule</div></div>`;
+ if(K.timeText(r))html+=`<p class="note" id="time-note">${esc(K.timeText(r))}</p>`;
  if(r.fresh.count<r.rows.length)html+=`<p class="met-note" id="met-note">${esc(K.metText(r))}</p>`;
  html+=`<p class="note">“With the 1/4 rule” keeps your choices and your own sureness, but answers exactly when the sureness is above 1/4 and leaves a blank when it is below. It tests your answer-or-blank decisions against your own judgement, not against hindsight.</p>`;
  html+=`<table class="report-table"><thead><tr><th>Problem</th><th>Your answer</th><th>How sure</th><th>Result</th><th>1/4 rule</th></tr></thead><tbody>${r.rows.map(x=>`<tr${x.seen?' class="met"':''}><td>${x.n}. ${esc(x.title)}${x.seen?`<span class="met-tag">${seenWord[x.seen]}</span>`:''}</td><td>${x.choice===null?'—':x.blank?`blank (${x.choice})`:`(${x.choice})`}</td><td>${x.sure?esc(K.sureOf(x.sure).label):'—'}</td><td class="v-${x.verdict}">${x.verdict}, ${fmt(x.points)}</td><td>${ruleWord[x.rule]}, ${fmt(x.rulePoints)}</td></tr>`).join('')}</tbody></table>`;
@@ -189,14 +196,25 @@ function render(){
   w.innerHTML=(p.kind==='example'?renderExample(p):renderPractice(p))+`<div class="pager"><button data-problem="${ORDER[i-1]||''}"${i?'':' disabled'}>← Previous</button><button data-problem="${ORDER[i+1]||''}"${i<ORDER.length-1?'':' disabled'}>Next →</button></div>`;}
  syncTimer();
 }
-function go(next,focus=true){
+// scroll brings the new view into sight; moveFocus puts keyboard and screen-reader focus on its heading, since the
+// button that was pressed is usually gone after the render. The problem list keeps its focus: arrow keys change it.
+function go(next,scroll=true,moveFocus=scroll){
  if(next.kind==='set'){const o=openAny();if(o)useBank(o.bank);}
  view=next;if(next.kind==='problem')history.replaceState(null,'','#'+next.id);else history.replaceState(null,'',location.pathname+location.search);
- render();if(focus)($(next.kind==='set'?'set-banner':'work')).scrollIntoView({block:'start'});
+ render();if(scroll)($(next.kind==='set'?'set-banner':'work')).scrollIntoView({block:'start'});
+ const h=moveFocus&&$('work').querySelector('h2,h3');if(h){h.tabIndex=-1;h.focus({preventScroll:true});}
+}
+// Spoken warnings before time runs out, once each as the clock passes them; a set shorter than a warning skips it.
+const WARNINGS=[[300,'5 minutes left.'],[60,'1 minute left.']];
+let lastLeft=null;
+function warn(run,left){
+ if(lastLeft!==null&&run.limit!==null)for(const[at,text]of WARNINGS)if(run.limit>at&&lastLeft>at&&left<=at){announce(text);toast(text);}
+ lastLeft=left;
 }
 function syncTimer(){
- if(!openAny()){clearInterval(tick);tick=null;return;}
- if(!tick)tick=setInterval(()=>{const o=openAny();if(!o){clearInterval(tick);tick=null;return;}const r=o.run;if(K.remaining(r)<=0){finish(r,true);return;}const t=document.querySelector('.timer');if(t){const left=K.remaining(r);t.textContent=clock(left);t.classList.toggle('low',left<120);}},1000);
+ if(!openAny()){clearInterval(tick);tick=null;lastLeft=null;return;}
+ if(!tick){lastLeft=K.remaining(openAny().run);tick=setInterval(()=>{const o=openAny();if(!o){clearInterval(tick);tick=null;lastLeft=null;return;}const r=o.run,left=K.remaining(r);if(left<=0){finish(r,true);return;}warn(r,left);
+  const t=document.querySelector('.timer');if(t){if(r.limit===null)t.textContent=clock(K.elapsed(r))+' taken';else{t.textContent=clock(left);t.classList.toggle('low',left<120);}}},1000);}
 }
 function finish(run,timeUp=false){
  const end=timeUp?new Date(Math.min(Date.now(),Date.parse(run.startedAt)+run.limit*1000)).toISOString():new Date().toISOString();
@@ -205,6 +223,12 @@ function finish(run,timeUp=false){
 }
 
 // ---- Dialogs ----
+// The time a set is taken with. Contests give some students extra time, often time and a half or double time; practice
+// should match it. Without a limit the clock counts up.
+function timeChoice(s){
+ const label=t=>t===0?'No time limit':`${K.TIME_WORDS[t][0].toUpperCase()+K.TIME_WORDS[t].slice(1)}: ${K.minutesText(s.minutes*t)} minutes`;
+ return`<fieldset class="sure time-choice"><legend>Time</legend>${K.TIMES.map(t=>`<label class="choice"><input type="radio" name="set-time" value="${t}"${t===1?' checked':''}><span>${label(t)}</span></label>`).join('')}</fieldset><p class="note">If you get extra time in contests, practise with the same extra time. Without a limit the clock counts up, and the report says how long you took.</p>`;
+}
 function showModal(title,body){$('modal-title').textContent=title;$('modal-body').innerHTML=body;if(!$('modal').open)$('modal').showModal();}
 function showAbout(){
  showModal('About these problems',`<p>These problems are for students preparing for contests such as the AMC 10. AMC is a trademark of the Mathematical Association of America (MAA); Quidence is not affiliated with, sponsored by or endorsed by the MAA.</p>
@@ -239,7 +263,7 @@ function reset(){
 
 // ---- Events ----
 document.addEventListener('change',e=>{
- const t=e.target;if(t.id==='problem-select'){t.value==='sets'?($('sets').hidden=false,$('sets').scrollIntoView({block:'start'})):go({kind:'problem',id:t.value});return;}
+ const t=e.target;if(t.id==='problem-select'){t.value==='sets'?($('sets').hidden=false,$('sets').scrollIntoView({block:'start'})):go({kind:'problem',id:t.value},true,false);return;}
  if(view.kind==='problem'&&(t.name==='choice'||t.name==='sure')){const d=drafts[view.id]||(drafts[view.id]={choice:null,sure:null});if(t.name==='choice')d.choice=t.value;else d.sure=Number(t.value);render();document.querySelector(`input[name="${t.name}"][value="${t.value}"]`)?.focus();return;}
  const run=openRun();if(!run||view.kind!=='set')return;
  const m=t.name?.match(/^(set|setsure)-(.+)$/);
@@ -256,8 +280,8 @@ document.addEventListener('click',e=>{
  if(b.dataset.go){b.dataset.go==='set'?go({kind:'set'}):go({kind:'problem',id:ORDER[0]});return;}
  if(b.dataset.report){go({kind:'report',run:b.dataset.report});return;}
  if(b.dataset.guess&&p){K.example(rec,BANK,id,{guess:b.dataset.guess});changed();render();return;}
- if(b.dataset.start){if(openAny()){toast('Finish your open set first.');return;}const s=BANK.sets.find(x=>x.id===b.dataset.start),met=Object.keys(K.metBefore(rec,BANK,s.problems,BANK.version,Date.now())).length;showModal('Start '+s.title+'?',`<p>${s.problems.length} problems in ${s.minutes} minutes. The clock keeps running if you close the page, and the solutions to these problems stay hidden until you finish.</p>${met?`<p class="met-note">You have already met ${met===s.problems.length?`all ${met}`:`${met} of these ${s.problems.length}`} problems in practice or an earlier set. The report shows your points on ${met===s.problems.length?'them':'the others'} separately${met===s.problems.length?', as practice rather than a fresh test':''}.</p>`:''}<div class="modal-actions"><button class="primary" data-confirm-start="${s.id}">Start the clock</button><button id="close-dialog">Not now</button></div>`);return;}
- if(b.dataset.confirmStart){const run=openAny()?null:K.startSet(rec,BANK,b.dataset.confirmStart);$('modal').close();if(run){changed();go({kind:'set'});announce('The clock has started.');}return;}
+ if(b.dataset.start){if(openAny()){toast('Finish your open set first.');return;}const s=BANK.sets.find(x=>x.id===b.dataset.start),met=Object.keys(K.metBefore(rec,BANK,s.problems,BANK.version,Date.now())).length;showModal('Start '+s.title+'?',`<p>${s.problems.length} problems. The clock keeps running if you close the page, and the solutions to these problems stay hidden until you finish.</p>${timeChoice(s)}${met?`<p class="met-note">You have already met ${met===s.problems.length?`all ${met}`:`${met} of these ${s.problems.length}`} problems in practice or an earlier set. The report shows your points on ${met===s.problems.length?'them':'the others'} separately${met===s.problems.length?', as practice rather than a fresh test':''}.</p>`:''}<div class="modal-actions"><button class="primary" data-confirm-start="${s.id}">Start the clock</button><button id="close-dialog">Not now</button></div>`);return;}
+ if(b.dataset.confirmStart){const time=Number(document.querySelector('input[name="set-time"]:checked')?.value??1),run=openAny()?null:K.startSet(rec,BANK,b.dataset.confirmStart,undefined,time);$('modal').close();if(run){changed();go({kind:'set'});announce(run.limit===null?'The set has started, with no time limit.':`The clock has started: ${K.minutesText(run.limit/60)} minutes.`);}return;}
  if(b.dataset.clear){const run=openRun();delete setDrafts[b.dataset.clear];if(run&&run.answers[b.dataset.clear]){K.clearAnswer(run,b.dataset.clear);changed();}render();return;}
  switch(b.id){
   case'next-step':{const e=bankRec().examples[id]||{shown:0};K.example(rec,BANK,id,{shown:e.shown+1});changed();render();document.querySelectorAll('.step')[e.shown]?.setAttribute('tabindex','-1');document.querySelectorAll('.step')[e.shown]?.focus();break;}

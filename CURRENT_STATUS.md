@@ -1,3 +1,13 @@
+## 2026-12-03 · Contest Problem Solving: extra time, time warnings and keyboard focus
+
+- **What:** fixes from an accessibility check of `courses/contest-problems/` (axe-core 4.10 in every state at 1,440 and 375 px, and a walk of the keyboard focus).
+  - **Extra time.** The window that starts a timed set offers standard time, time and a half, double time or no time limit, so a learner who gets extra time in contests can practise with it. Without a limit the clock counts up. The set, the report, the list of finished sets and the Markdown notes say which time was used. Records stay in the same format: the time is read back from the stored limit, and a limit that matches none of the four is refused.
+  - **Warnings.** Five minutes and one minute before the end, a screen reader hears it and the same words appear on screen.
+  - **Focus.** After picking a problem, starting a set or finishing one, focus goes to the new heading instead of falling back to the top of the page. The phone problem list keeps its focus.
+  - **Headings.** A set and its report no longer jump from a level-1 to a level-3 heading.
+- **Checked:** `npm test`, and the contest browser test with and without the Inter font (CI has none), both now covering the time choice, the warnings and focus. axe-core finds nothing new; it still flags the site-wide theme picker as outside a landmark (a best practice, the same on every page).
+- **Not done:** no session with a screen reader or a disabled learner. Automated checks find only part of what such a session would.
+
 ## 2026-12-03 · Contest Problem Solving: problems met before a set, and a human review page
 
 - **Problems met before a timed set.** The sets reuse the practice problems, so a learner may already have seen an answer when a set begins.

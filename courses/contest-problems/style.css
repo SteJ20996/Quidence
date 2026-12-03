@@ -77,7 +77,9 @@ h1{font-size:clamp(27px,2.5vw,36px);letter-spacing:-1.1px;font-weight:600;margin
 .kicker{display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap}
 .kicker span:first-child{font-size:10px;letter-spacing:1px;color:var(--green);font-weight:600}
 .kicker span:last-child{font-size:11px;color:var(--muted)}
-.step-card h3{font-size:21px;font-weight:550;letter-spacing:-.4px;line-height:1.3;margin:8px 0 14px}
+.step-card h3,.step-card .work-title{font-size:21px;font-weight:550;letter-spacing:-.4px;line-height:1.3;margin:8px 0 14px}
+.step-card :is(h2,h3):focus:not(:focus-visible){outline:none}
+.step-card :is(h2,h3):focus-visible{outline:3px solid #c58b35;outline-offset:3px}
 .statement{font-size:15px;line-height:1.75;margin-bottom:18px;max-width:760px}
 .figure{margin:0 0 18px;max-width:330px}
 .figure svg{width:100%;height:auto;display:block;background:#f8fbfa;border:1px solid #e7eeeb;border-radius:10px}
@@ -204,7 +206,7 @@ h1{font-size:29px;letter-spacing:-.8px}
 .mobile-picker label{display:block;font-size:11px;color:var(--muted);margin-bottom:6px}
 .mobile-picker select{width:100%;background:transparent;color:var(--ink);border:0;min-height:44px;font-size:16px}
 .step-card{padding:20px 16px}
-.step-card h3{font-size:19px}
+.step-card h3,.step-card .work-title{font-size:19px}
 .statement{font-size:15px}
 .figure{max-width:100%}
 .choice{font-size:15px}
