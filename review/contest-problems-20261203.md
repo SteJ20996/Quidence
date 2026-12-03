@@ -209,10 +209,9 @@ The scripts and reports are in this session's scratchpad. They are not part of t
 ## Gaps
 
 - **48 problems are a pilot, not a course.** Each method gets one example and two practice problems: enough to meet it, not to practise it. More problems need the same screening, and the test refuses a problem until a record has an entry for it.
-- **Not on the homepage or the knowledge map yet.** The page is reachable by its address and the sitemap, and it links to the Probability and Discrete Mathematics pages, but nothing links to it.
-  - The homepage has five visual styles. Its Subjects view, the knowledge map and several tests are built from the course catalogue.
-  - A course in the catalogue is also expected to have foundation and diagnostic checks, which this section does not have.
-  - It needs a decision on where it belongs, for example a "Contest preparation" group.
+- **On the homepage before review.** Since 2026-12-03 the course is in the catalogue, in its own group, Contest Preparation, and on the knowledge map. It went there before any human reviewer looked at the problems, by the user's decision. Visibility does not change the rights position, but it raises the cost of a problem that later has to be withdrawn.
+  - The card says the rights screening and difficulty remain pending review.
+  - The catalogue expects foundation and diagnostic checks, and an Intuition Lab activity. This course has none, and the card lists them as not available yet.
 - **Difficulty is not calibrated.** The tiers are the writer's estimate, and no learner has tried the problems. Some Tier C problems may be easier than their tier: thinking 20 and 21, and geometry 19 and 21, which are one step once the method is known.
 - **The Bridge bank (40).** Rewriting it the same way would fail the same review; it would need new problems that share only methods. The Geometry PDF's 30 problems are replaced by the new geometry bank, and its toolkit, with the corrections above, is not used.
 - **Answers already seen.** The answer key is in the page's JavaScript. That is acceptable for practice, not for assessment. A timed set reuses practice problems, so a learner who practised them already knows the answers, and the report does not flag this.

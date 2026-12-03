@@ -7,7 +7,7 @@ const selected={},W=200,H=124,routes={};
 const t=v=>v[lang];const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const strings={
  nav:tr('Knowledge map'),puzzle:tr('A little puzzle break'),
- eyebrow:tr('Four connected worlds · design preview'),
+ eyebrow:tr('Five connected worlds · design preview'),
  title:tr('Knowledge Map'),
  subtitle:tr('Find a starting point. Follow a connection. Build your own route.'),
  all:tr('All'),style:tr('Preview style'),course:tr('COURSE'),concept:tr('CONCEPT'),branch:tr('EXPLORE'),bridge:tr('CONNECTION'),

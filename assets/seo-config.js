@@ -27,11 +27,11 @@ const COURSES={
   'integrated-science':['/courses/integrated-science/','Integrated Science 6–10','Explore cells, energy, atoms, forces, ecosystems, evolution, inheritance, reactions and climate through interactive models aligned with California’s integrated science, Living Earth, and Chemistry in the Earth System courses.'],
   'physics-2':['/courses/physics-2/','Physics 2 Foundations','Explore heat, electric fields, circuits, magnetism, optics, waves, and photons after basic mechanics.'],
   algorithms:['/courses/algorithms/','Algorithms','Follow classic algorithms step by step as flowcharts, numbered steps and code in Python, Java and MATLAB, then find counterexamples, bottlenecks and improvements.'],
+  'contest-problems':['/courses/contest-problems/','Contest Problem Solving','Practise multiple-choice contest problems, thinking and geometry, for students preparing for contests such as the AMC 10: worked examples, hints, timed sets, and when to answer or leave a question blank.'],
 };
 const PAGES={
   '/checks/':{en:['Test your understanding','Choose an interactive model and explanation activity or continue with the original subject check.']},
   '/explain/':{en:['Math Voice Lab','Explore six mathematics models, explain your reasoning, and keep original responses with local recording and scripted follow-ups. This activity is English only.'],fixedLocale:'en'},
-  '/courses/contest-problems/':{en:['Contest Problem Solving','Practise multiple-choice contest problems, thinking and geometry, for students preparing for contests such as the AMC 10: worked examples, hints, timed sets, and when to answer or leave a question blank.'],sitemap:true},
   '/cross-disciplinary/':{en:['Cross-disciplinary Projects','Work through problems that need several subjects at once, with animated models, checked answers and step-by-step reference proofs.'],sitemap:true},
   '/intuition/':{en:['Intuition Lab','Test a mathematical hunch with interactive models, calculations and reflection across sixteen subjects.'],sitemap:true},
   '/modules/ad01/dist/checks/':{en:['Calculus · Test your understanding','Choose a graph-based reasoning activity or the original four-problem Calculus check.']},
@@ -63,7 +63,7 @@ function resolve(input){
   const url=new URL(input,ORIGIN),pathname=normalizePath(url.pathname),locale='en';
   let page=PAGES[pathname],moduleId=null;
   if(ACTIVITIES[pathname]){
-    const id=url.searchParams.get('module'),valid=pathname==='/checks/'?['ab01','ae01','af01','ac01','geometry','algebra-2'].includes(id):pathname==='/foundations/'?FOUNDATION_IDS.has(id):Object.hasOwn(COURSES,id)&&id!=='ac01'&&(!['number-theory','discrete-math','probability','coordinate-geometry','algorithms','integrated-science','quantitative'].includes(id)||pathname==='/diagnostics/')||id==='physics';
+    const id=url.searchParams.get('module'),valid=pathname==='/checks/'?['ab01','ae01','af01','ac01','geometry','algebra-2'].includes(id):pathname==='/foundations/'?FOUNDATION_IDS.has(id):Object.hasOwn(COURSES,id)&&id!=='ac01'&&id!=='contest-problems'&&(!['number-theory','discrete-math','probability','coordinate-geometry','algorithms','integrated-science','quantitative'].includes(id)||pathname==='/diagnostics/')||id==='physics';
     const title=id==='aa01'?'Pre-Algebra and Algebra I':id==='physics'?'Physics':COURSES[id]?.[1];
     moduleId=valid?id:null;
     const label=ACTIVITIES[pathname].en;

@@ -1,3 +1,18 @@
+## 2026-12-03 · Contest Problem Solving on the homepage
+
+- **What:** the course is now in the course catalogue, in a new fifth group, **Contest Preparation**, after Computer Science. It appears wherever the catalogue does:
+  - in all four homepage appearances (Classic, Paper Explorer, Learning Atlas, Geometric Studio): its card, a category button, the left subject rail, the question form's subject list, and its own cover picture and icons;
+  - in the Classic knowledge map, as a fifth chapter with 14 points: three entry points (counting and chance, contest problems, angles and areas), nine method points that group its 16 units, and two further directions (olympiad combinatorics and geometry). Its points have their own map, like Computer Science;
+  - in the illustrated map that the other three appearances show, as a fifth world with seven points;
+  - in the sitemap and page descriptions as a course rather than a single page.
+- **What the card says:** "48 problems … The problems were written for Quidence; their rights screening and difficulty remain pending review." It keeps its own records, as Algorithms does, and the homepage does not offer to add it to a learning report. It has no foundation check, diagnostic check or Intuition Lab activity, and the card lists them as not available yet.
+- **Layout:** seven category buttons did not fit in one row in two appearances.
+  - Paper Explorer: between 921 and 1,360 px the buttons form two rows of four (three columns up to 920 px, as before).
+  - Learning Atlas: between 1,001 and 1,120 px the buttons are a little narrower.
+  - Classic: the left subject rail now needs about 1,250 px. It stays pinned only in a window at least that tall; in a 1,200 px window it now scrolls with the page, with nothing cut off. The test checks this at 1,080, 1,200 and a new 1,320 px height.
+- **Checked:** `npm test`, and the browser tests for the four homepage appearances, the knowledge map, the contest page and the other pages that share the catalogue.
+- **Left:** the problems are now visible from the homepage before any human reviewer has looked at their rights or difficulty. That was a deliberate choice; it makes the human review more urgent, not less.
+
 ## 2026-12-03 · Contest Problem Solving: a geometry bank
 
 - **What:** a second bank on `courses/contest-problems/`, 24 geometry problems in 8 units, one per method: turning, same height, area two ways, similar triangles, coordinates, right triangles, circles, reflect and unfold. Each unit is a worked example and two practice problems, and every problem has a figure drawn from its own numbers.

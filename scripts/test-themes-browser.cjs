@@ -32,7 +32,7 @@ async function main(){
     assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),`${width} ${theme}: overflow`);result.alignedHomeLayouts++;
     if(theme==='classic'){
      // Course cards share aligned rows; Algorithms and the cross-disciplinary projects sit in their own sections without row alignment.
-     const cards=await page.locator('.subject-card:not(.cross,.algorithms)').evaluateAll(es=>es.map(e=>{
+     const cards=await page.locator('.subject-card:not(.cross,.algorithms,.contest)').evaluateAll(es=>es.map(e=>{
       const card=e.getBoundingClientRect(),box=selector=>{const el=e.querySelector(selector);if(!el)return null;const r=el.getBoundingClientRect();return{top:r.top-card.top,bottom:r.bottom-card.top,height:r.height,inside:r.left>=card.left&&r.right<=card.right+1&&r.bottom<=card.bottom+1&&el.scrollWidth<=el.clientWidth+1};};
       return{id:e.dataset.subject,top:card.top,height:card.height,slots:['.topic-label','.version','.subject-picture','h3',':scope>p',':scope>.subject-link','a[href*="foundations/"]','.challenge-link:not([href*="foundations/"])','.project-link','.scope-note'].map(box)};
      }));
@@ -48,8 +48,8 @@ async function main(){
       assert.equal(card.height,peer.height,card.id+' card height');
       card.slots.forEach((slot,i)=>{if(slot&&peer.slots[i])assert.equal(slot.top,peer.slots[i].top,card.id+' slot '+i+' alignment');});
      }
-     const own=await page.locator('.cs-group .subject-card').evaluateAll(es=>es.map(e=>{const card=e.getBoundingClientRect();return{id:e.dataset.subject,parts:[...e.querySelectorAll('.topic-label,.version,.subject-picture,h3,.course-bridge-label,:scope>p,:scope>.subject-link,.availability-note,.scope-note')].map(el=>{const r=el.getBoundingClientRect();return{top:r.top,bottom:r.bottom,inside:r.left>=card.left&&r.right<=card.right+1&&r.bottom<=card.bottom+1&&el.scrollWidth<=el.clientWidth+1};})};}));
-     assert.deepEqual(own.map(c=>c.id),['algorithms']);
+     const own=await page.locator(':is(.cs-group,.contest-group) .subject-card').evaluateAll(es=>es.map(e=>{const card=e.getBoundingClientRect();return{id:e.dataset.subject,parts:[...e.querySelectorAll('.topic-label,.version,.subject-picture,h3,.course-bridge-label,:scope>p,:scope>.subject-link,.availability-note,.scope-note')].map(el=>{const r=el.getBoundingClientRect();return{top:r.top,bottom:r.bottom,inside:r.left>=card.left&&r.right<=card.right+1&&r.bottom<=card.bottom+1&&el.scrollWidth<=el.clientWidth+1};})};}));
+     assert.deepEqual(own.map(c=>c.id),['algorithms','contest-problems']);
      for(const card of own){assert(card.parts.every(p=>p.inside),`${width} ${card.id}: clipped card content`);for(let i=1;i<card.parts.length;i++)assert(card.parts[i].top>=card.parts[i-1].bottom-1,card.id+' card reading order overlaps');}
      const physics=cards.find(c=>c.id==='physics-1');for(const card of cards){assert.equal(card.height,physics.height,card.id+' matches Physics 1 height');card.slots.forEach((slot,i)=>{if(slot&&physics.slots[i])assert.equal(slot.top,physics.slots[i].top,card.id+' matches Physics 1 slot '+i);});}
      result.classicCardLayouts++;
@@ -118,7 +118,7 @@ async function main(){
     result.layouts++;
    }
    await page.goto(origin+'/?view=courses');await page.waitForFunction(()=>window.QuidenceI18n?.locale==='en');
-   assert.equal(await page.locator('.subject-card:visible').count(),23);
+   assert.equal(await page.locator('.subject-card:visible').count(),24);
    await page.screenshot({path:path.join(shots,theme+'-courses.png')});
    await page.evaluate(()=>document.querySelectorAll('details').forEach(d=>{d.open=true;}));
    assert.deepEqual(await page.evaluate(linkLikeControls),[],theme+' homepage course cards: every link and control must look like a button');result.buttonChecks++;
