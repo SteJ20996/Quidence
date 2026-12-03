@@ -3,10 +3,15 @@
 // sure the learner is, and an answer-or-blank decision; timed sets are scored with the 6 / 1.5 / 0 rule.
 // The saved record follows the course pattern: a record that cannot be read, or that another tab changed, is never
 // overwritten. New work is then kept on screen and can be exported, and the saved original can be exported as it is.
-const K=QuidenceContest,B=QuidenceContestBank,BANK=B.BANKS.thinking,KEY='quidence_contest_problems_v1';
+// There may be several banks (thinking problems, geometry problems). Each keeps its own answers in the record, but
+// only one timed set runs at a time, so there is a single clock.
+const K=QuidenceContest,B=QuidenceContestBank,BANK_IDS=Object.keys(B.BANKS),KEY='quidence_contest_problems_v1';
 const storage={getItem:k=>(window.QuidenceStorage||window.localStorage).getItem(k),setItem:(k,v)=>(window.QuidenceStorage||window.localStorage).setItem(k,v),removeItem:k=>(window.QuidenceStorage||window.localStorage).removeItem(k)};
 const $=id=>document.getElementById(id),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const ORDER=BANK.units.flatMap(u=>u.problems),PRACTICE=ORDER.filter(id=>BANK.problems[id].kind==='practice');
+let BANK,ORDER,PRACTICE;
+function useBank(id){BANK=B.BANKS[id];ORDER=BANK.units.flatMap(u=>u.problems);PRACTICE=ORDER.filter(x=>BANK.problems[x].kind==='practice');}
+useBank(BANK_IDS[0]);
+const bankOf=id=>BANK_IDS.find(b=>Object.hasOwn(B.BANKS[b].problems,id))||null;
 let rec=K.fresh(),view={kind:'problem',id:ORDER[0]},drafts={},setDrafts={},hintOpen={},retry={},toastTimer,tick=null;
 let storeAvailable=true,blockedOriginal=null,lastStored=null,saveBlocked=false,blockedReason='unreadable',unsaved=false;
 
@@ -14,6 +19,9 @@ const unitOf=id=>BANK.units.find(u=>u.problems.includes(id));
 const tierOf=u=>BANK.tiers.find(t=>t.id===u.tier);
 const bankRec=()=>rec.banks[BANK.id]||{practice:{},examples:{},sets:[]};
 const openRun=()=>K.openSet(rec,BANK);
+// The open timed set in any bank, with the bank it belongs to.
+function openAny(){for(const id of BANK_IDS){const run=K.openSet(rec,B.BANKS[id]);if(run)return{bank:id,run};}return null;}
+const bankOfRun=run=>BANK_IDS.find(id=>rec.banks[id]?.sets.includes(run))||BANK.id;
 const runById=id=>bankRec().sets.find(r=>r.id===id)||null;
 const fmt=x=>Number.isInteger(x)?String(x):String(x);
 const chance=s=>`${s.n} in ${s.d}`;
@@ -48,7 +56,12 @@ function problemState(id){
  const a=b.practice[id]?.[0];if(!a)return['Practice',''];
  return a.verdict==='right'?['Right · 6 points','right']:a.verdict==='wrong'?['Wrong · 0 points','wrong']:['Blank · 1.5 points',''];
 }
+function renderBanks(){
+ const el=$('banks');if(BANK_IDS.length<2){el.hidden=true;el.innerHTML='';return;}
+ el.hidden=false;el.innerHTML=`<span class="bank-label" id="bank-label">Problem bank</span>`+BANK_IDS.map(id=>{const b=B.BANKS[id],n=b.units.reduce((s,u)=>s+u.problems.length,0);return`<button data-bank="${id}" aria-pressed="${id===BANK.id}"><span>${esc(b.title)}</span><small>${n} problems · ${b.units.length} units</small></button>`;}).join('');
+}
 function renderRoute(){
+ $('route-eyebrow').textContent=BANK.title.toUpperCase();
  const cur=view.kind==='problem'?view.id:null,tried=PRACTICE.filter(id=>bankRec().practice[id]).length;
  $('route').innerHTML=`<p class="route-tier">${tried} of ${PRACTICE.length} practice problems tried</p>`+BANK.tiers.map(t=>`<p class="route-tier">${esc(t.title.toUpperCase())} · ${esc(t.like)}</p>`+BANK.units.filter(u=>u.tier===t.id).map(u=>`<div class="route-unit"><p class="route-unit-name">${esc(u.title)}</p>`+u.problems.map(id=>{const p=BANK.problems[id],[sub,cls]=problemState(id);return`<button class="route-item" data-problem="${id}" aria-current="${id===cur}"><span class="route-number">${p.n}</span><span><span class="route-name">${esc(p.title)}</span><span class="route-sub ${cls}">${esc(sub)}</span></span></button>`;}).join('')+'</div>').join('')).join('');
  $('problem-select').innerHTML=BANK.units.map((u,i)=>`<optgroup label="Unit ${i+1}: ${esc(u.title)}">`+u.problems.map(id=>{const p=BANK.problems[id];return`<option value="${id}"${id===cur?' selected':''}>${p.n}. ${esc(p.title)} (${esc(problemState(id)[0])})</option>`;}).join('')+'</optgroup>').join('')+`<option value="sets"${cur?'':' selected'}>Timed sets</option>`;
@@ -129,16 +142,16 @@ function attemptList(atts){
 
 // ---- Timed sets ----
 function renderSetsCard(){
- const run=openRun(),done=bankRec().sets.filter(r=>r.finishedAt).slice().reverse();
+ const o=openAny(),done=bankRec().sets.filter(r=>r.finishedAt).slice().reverse();
  let html=`<span class="eyebrow">PRACTICE LIKE THE CONTEST</span><h2 id="sets-title">Timed sets</h2><p>A clock, an answer sheet and the 6 / 1.5 / 0 scoring. Say how sure you are for every answer: the report compares your choices with the 1/4 rule and shows how often each level of sureness was right. The clock keeps running if you close the page.</p>`;
- html+=`<div class="set-list">${BANK.sets.map(s=>`<div class="set-item"><h3>${esc(s.title)}</h3><p>${esc(s.lead)}</p><p>${s.problems.length} problems · ${s.minutes} minutes</p><div class="actions">${run?run.set===s.id?'<button class="primary" data-go="set">Back to this set</button>':'<button disabled>Finish your open set first</button>':`<button class="primary" data-start="${s.id}">Start</button>`}</div></div>`).join('')}</div>`;
+ html+=`<div class="set-list">${BANK.sets.map(s=>`<div class="set-item"><h3>${esc(s.title)}</h3><p>${esc(s.lead)}</p><p>${s.problems.length} problems · ${s.minutes} minutes</p><div class="actions">${o?o.bank===BANK.id&&o.run.set===s.id?'<button class="primary" data-go="set">Back to this set</button>':'<button disabled>Finish your open set first</button>':`<button class="primary" data-start="${s.id}">Start</button>`}</div></div>`).join('')}</div>`;
  if(done.length)html+=`<div class="past"><p class="next-prompt">Finished sets</p><ul>${done.map(r=>{const def=K.setsOf(BANK,r.version).find(x=>x.id===r.set),rep=K.setReport(BANK,r);return`<li>${esc(def.title)}, ${esc(r.finishedAt.slice(0,16).replace('T',' '))} UTC: ${rep.points} of ${rep.max} points · <button class="text-button" data-report="${esc(r.id)}">See the report</button></li>`;}).join('')}</ul></div>`;
  $('sets').innerHTML=html;$('sets').hidden=view.kind==='set';
 }
 function renderBanner(){
- const run=openRun();if(!run){$('set-banner').innerHTML='';return;}
- const def=K.setsOf(BANK,run.version).find(x=>x.id===run.set),left=K.remaining(run),n=Object.keys(run.answers).length;
- $('set-banner').innerHTML=`<div class="set-banner"><span><b>${esc(def.title)}</b> · ${n} of ${run.problems.length} answered</span><span class="timer${left<120?' low':''}" role="timer" aria-label="Time left">${clock(left)}</span><span>${view.kind==='set'?'<button id="finish">Finish now</button>':'<button data-go="set">Back to the set</button>'}</span></div>`;
+ const o=openAny();if(!o){$('set-banner').innerHTML='';return;}
+ const run=o.run,bank=B.BANKS[o.bank],def=K.setsOf(bank,run.version).find(x=>x.id===run.set),left=K.remaining(run),n=Object.keys(run.answers).length;
+ $('set-banner').innerHTML=`<div class="set-banner"><span><b>${esc(def.title)}</b>${BANK_IDS.length>1?` · ${esc(bank.title)}`:''} · ${n} of ${run.problems.length} answered</span><span class="timer${left<120?' low':''}" role="timer" aria-label="Time left">${clock(left)}</span><span>${view.kind==='set'?'<button id="finish">Finish now</button>':'<button data-go="set">Back to the set</button>'}</span></div>`;
 }
 function renderSet(run){
  const def=K.setsOf(BANK,run.version).find(x=>x.id===run.set);
@@ -167,7 +180,7 @@ function renderReport(run){
 // ---- Rendering ----
 function render(){
  const run=openRun();if(view.kind==='set'&&!run)view={kind:'problem',id:ORDER[0]};
- renderRoute();renderUnitHead();renderBanner();renderSetsCard();
+ renderBanks();renderRoute();renderUnitHead();renderBanner();renderSetsCard();
  const w=$('work');
  if(view.kind==='set')w.innerHTML=renderSet(run);
  else if(view.kind==='report'){const r=runById(view.run);w.innerHTML=r?renderReport(r):'';}
@@ -176,16 +189,17 @@ function render(){
  syncTimer();
 }
 function go(next,focus=true){
+ if(next.kind==='set'){const o=openAny();if(o)useBank(o.bank);}
  view=next;if(next.kind==='problem')history.replaceState(null,'','#'+next.id);else history.replaceState(null,'',location.pathname+location.search);
  render();if(focus)($(next.kind==='set'?'set-banner':'work')).scrollIntoView({block:'start'});
 }
 function syncTimer(){
- const run=openRun();if(!run){clearInterval(tick);tick=null;return;}
- if(!tick)tick=setInterval(()=>{const r=openRun();if(!r){clearInterval(tick);tick=null;return;}if(K.remaining(r)<=0){finish(r,true);return;}const t=document.querySelector('.timer');if(t){const left=K.remaining(r);t.textContent=clock(left);t.classList.toggle('low',left<120);}},1000);
+ if(!openAny()){clearInterval(tick);tick=null;return;}
+ if(!tick)tick=setInterval(()=>{const o=openAny();if(!o){clearInterval(tick);tick=null;return;}const r=o.run;if(K.remaining(r)<=0){finish(r,true);return;}const t=document.querySelector('.timer');if(t){const left=K.remaining(r);t.textContent=clock(left);t.classList.toggle('low',left<120);}},1000);
 }
 function finish(run,timeUp=false){
  const end=timeUp?new Date(Math.min(Date.now(),Date.parse(run.startedAt)+run.limit*1000)).toISOString():new Date().toISOString();
- K.finishSet(run,end);setDrafts={};changed();if($('modal').open)$('modal').close();go({kind:'report',run:run.id});
+ K.finishSet(run,end);setDrafts={};changed();if($('modal').open)$('modal').close();useBank(bankOfRun(run));go({kind:'report',run:run.id});
  const msg=timeUp?'Time is up. Here is your report.':'Set finished. Here is your report.';toast(msg);announce(msg);
 }
 
@@ -195,17 +209,21 @@ function showAbout(){
  showModal('About these problems',`<p>These problems are for students preparing for contests such as the AMC 10. AMC is a trademark of the Mathematical Association of America (MAA); Quidence is not affiliated with, sponsored by or endorsed by the MAA.</p>
 <h3>Scoring and the 1/4 rule</h3><p>The AMC 10 has used this scoring since 2007: 6 points for a right answer, 1.5 for a blank and 0 for a wrong answer. If you think your answer is right with chance p, answering is worth 6p points on average and a blank is worth 1.5, so answering pays on average exactly when p is more than 1/4. A blind guess among five choices is worth 6 × 1/5 = 1.2, less than a blank. Rule out one choice and it is worth 1.5, the same as a blank; rule out two and it is worth 2. Rules can change, so check the current contest rules with the MAA.</p>
 <p>The sureness levels treat the choices you have not ruled out as equally likely. That is a model: a choice you merely dislike is not ruled out.</p>
-<h3>Where the problems come from</h3><p>The problems are written for Quidence, one unit for each of eight problem-solving methods. Before a problem was added, it was compared with a large public collection of contest and textbook problems, so that it shares only a method with the problems found there. The methods themselves are common to many contest problems.</p>
+<h3>Where the problems come from</h3><p>The problems are written for Quidence. Each bank has one unit for each of eight methods: problem-solving methods for the thinking problems, and geometry methods for the geometry problems. Before a problem was added, it was compared with a large public collection of contest and textbook problems, so that it shares only a method with the problems found there. The methods themselves are common to many contest problems. The comparison searched the problems' words; it could not compare figures.</p>
 <p>Two problems borrow their method from a particular contest problem but ask a different question about a different setting. That contest problem is named below, for credit and for more practice with the same method; it is © MAA, and the Art of Problem Solving wiki has its statement and community solutions.</p>
-<ul>${ORDER.filter(id=>BANK.problems[id].idea).map(id=>{const p=BANK.problems[id];return`<li>${p.n}. ${esc(p.title)}: the method also appears in <a href="https://artofproblemsolving.com/wiki/index.php/${esc(p.idea.page)}" target="_blank" rel="noopener">${esc(p.idea.source)}</a></li>`;}).join('')}</ul>
-<h3>How the answers were checked</h3><p>Every answer is recomputed by a program from the problem itself, by trying every case where possible, and each problem is checked to have exactly one correct choice. The problems have not yet been tried with learners, so the tiers are a first estimate of difficulty.</p>`);
+<ul>${BANK_IDS.flatMap(b=>Object.values(B.BANKS[b].problems).filter(p=>p.idea).map(p=>({p,b}))).map(({p,b})=>`<li>${BANK_IDS.length>1?esc(B.BANKS[b].title)+', ':''}${p.n}. ${esc(p.title)}: the method also appears in <a href="https://artofproblemsolving.com/wiki/index.php/${esc(p.idea.page)}" target="_blank" rel="noopener">${esc(p.idea.source)}</a></li>`).join('')}</ul>
+<h3>How the answers were checked</h3><p>Every answer is recomputed by a program from the problem itself, and each problem is checked to have exactly one correct choice. The thinking problems are checked by trying every case where possible; the geometry problems by placing the figure on coordinates and computing the answer there. The problems have not yet been tried with learners, so the tiers are a first estimate of difficulty.</p>`);
+}
+function bankSummary(bank){
+ const b=rec.banks[bank.id]||{practice:{},examples:{},sets:[]},order=bank.units.flatMap(u=>u.problems),practice=order.filter(id=>bank.problems[id].kind==='practice');
+ const firsts=practice.map(id=>b.practice[id]?.[0]).filter(Boolean),right=firsts.filter(a=>a.verdict==='right').length,points=firsts.reduce((s,a)=>s+a.points,0);
+ const read=order.filter(id=>bank.problems[id].kind==='example'&&(b.examples[id]?.shown||0)>=bank.problems[id].steps.length).length,examples=order.length-practice.length,sets=b.sets.filter(r=>r.finishedAt).length,c=K.overall(rec,bank);
+ return`${BANK_IDS.length>1?`<h3>${esc(bank.title)}</h3>`:''}<div class="stats"><div><span>${firsts.length}</span>of ${practice.length} practice problems tried</div><div><span>${right}</span>right on the first try · ${fmt(points)} of ${firsts.length*6} points</div><div><span>${sets}</span>timed sets finished · ${read} of ${examples} examples read</div></div>
+${c.count?`<${BANK_IDS.length>1?'h4':'h3'}>How sure, and how often right</${BANK_IDS.length>1?'h4':'h3'}><ul>${c.levels.map(l=>`<li>${esc(l.label)}: ${l.right} of ${l.count} right</li>`).join('')}</ul><p>Brier score ${c.brier} over ${c.count} first attempts and set answers (0 is perfect).</p>`:''}`;
 }
 function showSession(){
- const b=bankRec(),firsts=PRACTICE.map(id=>b.practice[id]?.[0]).filter(Boolean),right=firsts.filter(a=>a.verdict==='right').length,points=firsts.reduce((s,a)=>s+a.points,0);
- const read=ORDER.filter(id=>BANK.problems[id].kind==='example'&&(b.examples[id]?.shown||0)>=BANK.problems[id].steps.length).length,examples=ORDER.length-PRACTICE.length,sets=b.sets.filter(r=>r.finishedAt).length,c=K.overall(rec,BANK);
  showModal('Your contest practice',`<p>A record of the answers you gave. Points show how a contest would have scored them; they do not measure readiness for a contest, and these problems have not yet been tried with learners.</p>
-<div class="stats"><div><span>${firsts.length}</span>of ${PRACTICE.length} practice problems tried</div><div><span>${right}</span>right on the first try · ${fmt(points)} of ${firsts.length*6} points</div><div><span>${sets}</span>timed sets finished · ${read} of ${examples} examples read</div></div>
-${c.count?`<h3>How sure, and how often right</h3><ul>${c.levels.map(l=>`<li>${esc(l.label)}: ${l.right} of ${l.count} right</li>`).join('')}</ul><p>Brier score ${c.brier} over ${c.count} first attempts and set answers (0 is perfect).</p>`:''}
+${BANK_IDS.map(id=>bankSummary(B.BANKS[id])).join('')}
 ${saveBlocked?`<p>${esc(blockedMessage())}</p>`:''}
 <div class="modal-actions"><button class="primary" id="export">Export my work (Markdown)</button><button id="export-json">Export the record (JSON)</button>${blockedOriginal!==null?'<button id="export-original">Export the saved original separately</button>':''}<button id="reset-open">Reset Contest Problem Solving</button></div>`);
 }
@@ -232,12 +250,13 @@ document.addEventListener('change',e=>{
 });
 document.addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b||b.disabled)return;const id=view.kind==='problem'?view.id:null,p=id&&BANK.problems[id];
+ if(b.dataset.bank){if(b.dataset.bank!==BANK.id&&B.BANKS[b.dataset.bank]){useBank(b.dataset.bank);go({kind:'problem',id:ORDER[0]},false);announce(BANK.title+': '+ORDER.length+' problems.');}return;}
  if(b.dataset.problem){go({kind:'problem',id:b.dataset.problem});return;}
  if(b.dataset.go){b.dataset.go==='set'?go({kind:'set'}):go({kind:'problem',id:ORDER[0]});return;}
  if(b.dataset.report){go({kind:'report',run:b.dataset.report});return;}
  if(b.dataset.guess&&p){K.example(rec,BANK,id,{guess:b.dataset.guess});changed();render();return;}
- if(b.dataset.start){const s=BANK.sets.find(x=>x.id===b.dataset.start);showModal('Start '+s.title+'?',`<p>${s.problems.length} problems in ${s.minutes} minutes. The clock keeps running if you close the page, and the solutions to these problems stay hidden until you finish.</p><div class="modal-actions"><button class="primary" data-confirm-start="${s.id}">Start the clock</button><button id="close-dialog">Not now</button></div>`);return;}
- if(b.dataset.confirmStart){const run=K.startSet(rec,BANK,b.dataset.confirmStart);$('modal').close();if(run){changed();go({kind:'set'});announce('The clock has started.');}return;}
+ if(b.dataset.start){if(openAny()){toast('Finish your open set first.');return;}const s=BANK.sets.find(x=>x.id===b.dataset.start);showModal('Start '+s.title+'?',`<p>${s.problems.length} problems in ${s.minutes} minutes. The clock keeps running if you close the page, and the solutions to these problems stay hidden until you finish.</p><div class="modal-actions"><button class="primary" data-confirm-start="${s.id}">Start the clock</button><button id="close-dialog">Not now</button></div>`);return;}
+ if(b.dataset.confirmStart){const run=openAny()?null:K.startSet(rec,BANK,b.dataset.confirmStart);$('modal').close();if(run){changed();go({kind:'set'});announce('The clock has started.');}return;}
  if(b.dataset.clear){const run=openRun();delete setDrafts[b.dataset.clear];if(run&&run.answers[b.dataset.clear]){K.clearAnswer(run,b.dataset.clear);changed();}render();return;}
  switch(b.id){
   case'next-step':{const e=bankRec().examples[id]||{shown:0};K.example(rec,BANK,id,{shown:e.shown+1});changed();render();document.querySelectorAll('.step')[e.shown]?.setAttribute('tabindex','-1');document.querySelectorAll('.step')[e.shown]?.focus();break;}
@@ -247,8 +266,8 @@ document.addEventListener('click',e=>{
    const a=K.practise(rec,BANK,id,input,!!hintOpen[id]);if(!a)return;delete drafts[id];retry[id]=false;changed();render();$('result')?.focus();announce(a.verdict==='right'?'Right: 6 points.':a.verdict==='wrong'?'Wrong: 0 points.':'Left blank: 1.5 points.');break;}
   case'retry':retry[id]=true;render();break;
   case'cancel-retry':retry[id]=false;delete drafts[id];render();break;
-  case'finish':case'finish-bottom':{const run=openRun();if(!run)return;const left=run.problems.length-Object.keys(run.answers).length;if(left)showModal('Finish the set?',`<p>${left} problem${left>1?'s are':' is'} not answered and will count as blank${left>1?'s':''}, 1.5 points each.</p><div class="modal-actions"><button class="primary" id="confirm-finish">Finish now</button><button id="close-dialog">Keep working</button></div>`);else finish(run);break;}
-  case'confirm-finish':{const run=openRun();if(run)finish(run);break;}
+  case'finish':case'finish-bottom':{const run=openAny()?.run;if(!run)return;const left=run.problems.length-Object.keys(run.answers).length;if(left)showModal('Finish the set?',`<p>${left} problem${left>1?'s are':' is'} not answered and will count as blank${left>1?'s':''}, 1.5 points each.</p><div class="modal-actions"><button class="primary" id="confirm-finish">Finish now</button><button id="close-dialog">Keep working</button></div>`);else finish(run);break;}
+  case'confirm-finish':{const run=openAny()?.run;if(run)finish(run);break;}
   case'about':showAbout();break;
   case'session':case'review-session':showSession();break;
   case'close-modal':case'close-dialog':$('modal').close();break;
@@ -265,9 +284,11 @@ $('modal').addEventListener('click',e=>{if(e.target===$('modal')){const r=$('mod
 
 function boot(){
  restore();
- const run=openRun();
- if(run&&K.remaining(run)<=0){finish(run,true);}
- else{const hash=location.hash.slice(1);view=run?{kind:'set'}:BANK.problems[hash]?{kind:'problem',id:hash}:{kind:'problem',id:ORDER[0]};render();}
+ const hash=location.hash.slice(1),hashBank=bankOf(hash);if(hashBank)useBank(hashBank);
+ // A set whose time ran out while the page was closed is finished now, in whichever bank it is.
+ let expired=false;
+ for(const id of BANK_IDS){const run=K.openSet(rec,B.BANKS[id]);if(run&&K.remaining(run)<=0){finish(run,true);expired=true;}}
+ if(!expired){const o=openAny();if(o)useBank(o.bank);view=o?{kind:'set'}:BANK.problems[hash]?{kind:'problem',id:hash}:{kind:'problem',id:ORDER[0]};render();}
  $('loading').hidden=true;$('app').hidden=false;
 }
 boot();

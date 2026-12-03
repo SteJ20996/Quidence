@@ -564,6 +564,702 @@
       }
     },
     {
+      "id": "contest-problem:contest-problems:g01",
+      "family": "contest-problem",
+      "module": "contest-problems",
+      "taskId": "g01",
+      "title": "Sixty degrees either way",
+      "bankVersion": "contest-geometry-1",
+      "availability": "active",
+      "fingerprint": "2929ab56f635c397b4b442279aad4d71e95359a4146d30943784e0aa61e779f2",
+      "fingerprintScope": "task definition excluding provenance label",
+      "sourceFiles": [
+        {
+          "path": "courses/contest-problems/geometry.js",
+          "sha256": "8c80297d7559e945d56634fb00c701c977d48ffa0272c1caffa7cda65013e9de"
+        }
+      ],
+      "sourceReview": {
+        "status": "not-cleared",
+        "reviewer": null,
+        "evidence": [],
+        "next": "Compare wording, scene, data, solution and every diagram against known inspirations; document human edits and permissions where needed."
+      },
+      "mathematicsReview": {
+        "status": "not-human-certified",
+        "automatedReference": "tests/contest-problems.test.cjs"
+      },
+      "automatedReference": "tests/contest-problems.test.cjs",
+      "sourceConcern": "Written for Quidence from a geometry method, with a figure drawn from its own numbers. Preliminary AI-assisted screening against a public problem collection in review/source-decisions/2026-12-03-contest-geometry-problems.json found no problem with the same setup and question; the search could not compare figures, so a human reviewer must still check the statement and the figure against known sources and record a decision."
+    },
+    {
+      "id": "contest-problem:contest-problems:g02",
+      "family": "contest-problem",
+      "module": "contest-problems",
+      "taskId": "g02",
+      "title": "Left 50, right 20",
+      "bankVersion": "contest-geometry-1",
+      "availability": "active",
+      "fingerprint": "4b193bd6d9886988cd73e6c813f25bd96750a9285e6dcc9ed2b7f2fd34bc9a28",
+      "fingerprintScope": "task definition excluding provenance label",
+      "sourceFiles": [
+        {
+          "path": "courses/contest-problems/geometry.js",
+          "sha256": "8c80297d7559e945d56634fb00c701c977d48ffa0272c1caffa7cda65013e9de"
+        }
+      ],
+      "sourceReview": {
+        "status": "not-cleared",
+        "reviewer": null,
+        "evidence": [],
+        "next": "Compare wording, scene, data, solution and every diagram against known inspirations; document human edits and permissions where needed."
+      },
+      "mathematicsReview": {
+        "status": "not-human-certified",
+        "automatedReference": "tests/contest-problems.test.cjs"
+      },
+      "automatedReference": "tests/contest-problems.test.cjs",
+      "sourceConcern": "Written for Quidence from a geometry method, with a figure drawn from its own numbers. Preliminary AI-assisted screening against a public problem collection in review/source-decisions/2026-12-03-contest-geometry-problems.json found no problem with the same setup and question; the search could not compare figures, so a human reviewer must still check the statement and the figure against known sources and record a decision."
+    },
+    {
+      "id": "contest-problem:contest-problems:g03",
+      "family": "contest-problem",
+      "module": "contest-problems",
+      "taskId": "g03",
+      "title": "Five sticks, one bend",
+      "bankVersion": "contest-geometry-1",
+      "availability": "active",
+      "fingerprint": "f55104db7705f4a4dc60dacd26b595e85232a3f2efd67fe9bce431acf8f355bf",
+      "fingerprintScope": "task definition excluding provenance label",
+      "sourceFiles": [
+        {
+          "path": "courses/contest-problems/geometry.js",
+          "sha256": "8c80297d7559e945d56634fb00c701c977d48ffa0272c1caffa7cda65013e9de"
+        }
+      ],
+      "sourceReview": {
+        "status": "not-cleared",
+        "reviewer": null,
+        "evidence": [],
+        "next": "Compare wording, scene, data, solution and every diagram against known inspirations; document human edits and permissions where needed."
+      },
+      "mathematicsReview": {
+        "status": "not-human-certified",
+        "automatedReference": "tests/contest-problems.test.cjs"
+      },
+      "automatedReference": "tests/contest-problems.test.cjs",
+      "sourceConcern": "Written for Quidence from a geometry method, with a figure drawn from its own numbers. Preliminary AI-assisted screening against a public problem collection in review/source-decisions/2026-12-03-contest-geometry-problems.json found no problem with the same setup and question; the search could not compare figures, so a human reviewer must still check the statement and the figure against known sources and record a decision."
+    },
+    {
+      "id": "contest-problem:contest-problems:g04",
+      "family": "contest-problem",
+      "module": "contest-problems",
+      "taskId": "g04",
+      "title": "A point on a segment from a corner",
+      "bankVersion": "contest-geometry-1",
+      "availability": "active",
+      "fingerprint": "109eb5c10406a9be930afc7a0df0937ff08e4611d9dc03fbf0baf7c212d13ab8",
+      "fingerprintScope": "task definition excluding provenance label",
+      "sourceFiles": [
+        {
+          "path": "courses/contest-problems/geometry.js",
+          "sha256": "8c80297d7559e945d56634fb00c701c977d48ffa0272c1caffa7cda65013e9de"
+        }
+      ],
+      "sourceReview": {
+        "status": "not-cleared",
+        "reviewer": null,
+        "evidence": [],
+        "next": "Compare wording, scene, data, solution and every diagram against known inspirations; document human edits and permissions where needed."
+      },
+      "mathematicsReview": {
+        "status": "not-human-certified",
+        "automatedReference": "tests/contest-problems.test.cjs"
+      },
+      "automatedReference": "tests/contest-problems.test.cjs",
+      "sourceConcern": "Written for Quidence from a geometry method, with a figure drawn from its own numbers. Preliminary AI-assisted screening against a public problem collection in review/source-decisions/2026-12-03-contest-geometry-problems.json found no problem with the same setup and question; the search could not compare figures, so a human reviewer must still check the statement and the figure against known sources and record a decision."
+    },
+    {
+      "id": "contest-problem:contest-problems:g05",
+      "family": "contest-problem",
+      "module": "contest-problems",
+      "taskId": "g05",
+      "title": "Four points on a line",
+      "bankVersion": "contest-geometry-1",
+      "availability": "active",
+      "fingerprint": "7225d096a05b2e16581b4a447777a450dc5b5a172881c25f5da4b4db7eaea458",
+      "fingerprintScope": "task definition excluding provenance label",
+      "sourceFiles": [
+        {
+          "path": "courses/contest-problems/geometry.js",
+          "sha256": "8c80297d7559e945d56634fb00c701c977d48ffa0272c1caffa7cda65013e9de"
+        }
+      ],
+      "sourceReview": {
+        "status": "not-cleared",
+        "reviewer": null,
+        "evidence": [],
+        "next": "Compare wording, scene, data, solution and every diagram against known inspirations; document human edits and permissions where needed."
+      },
+      "mathematicsReview": {
+        "status": "not-human-certified",
+        "automatedReference": "tests/contest-problems.test.cjs"
+      },
+      "automatedReference": "tests/contest-problems.test.cjs",
+      "sourceConcern": "Written for Quidence from a geometry method, with a figure drawn from its own numbers. Preliminary AI-assisted screening against a public problem collection in review/source-decisions/2026-12-03-contest-geometry-problems.json found no problem with the same setup and question; the search could not compare figures, so a human reviewer must still check the statement and the figure against known sources and record a decision."
+    },
+    {
+      "id": "contest-problem:contest-problems:g06",
+      "family": "contest-problem",
+      "module": "contest-problems",
+      "taskId": "g06",
+      "title": "A point on a side of a hexagon",
+      "bankVersion": "contest-geometry-1",
+      "availability": "active",
+      "fingerprint": "7bc43fb062adb5662d00f1daf3b378818aab306035402b01e37e552310b2ccd5",
+      "fingerprintScope": "task definition excluding provenance label",
+      "sourceFiles": [
+        {
+          "path": "courses/contest-problems/geometry.js",
+          "sha256": "8c80297d7559e945d56634fb00c701c977d48ffa0272c1caffa7cda65013e9de"
+        }
+      ],
+      "sourceReview": {
+        "status": "not-cleared",
+        "reviewer": null,
+        "evidence": [],
+        "next": "Compare wording, scene, data, solution and every diagram against known inspirations; document human edits and permissions where needed."
+      },
+      "mathematicsReview": {
+        "status": "not-human-certified",
+        "automatedReference": "tests/contest-problems.test.cjs"
+      },
+      "automatedReference": "tests/contest-problems.test.cjs",
+      "sourceConcern": "Written for Quidence from a geometry method, with a figure drawn from its own numbers. Preliminary AI-assisted screening against a public problem collection in review/source-decisions/2026-12-03-contest-geometry-problems.json found no problem with the same setup and question; the search could not compare figures, so a human reviewer must still check the statement and the figure against known sources and record a decision."
+    },
+    {
+      "id": "contest-problem:contest-problems:g07",
+      "family": "contest-problem",
+      "module": "contest-problems",
+      "taskId": "g07",
+      "title": "Distances to three sides",
+      "bankVersion": "contest-geometry-1",
+      "availability": "active",
+      "fingerprint": "01d55a34b142adbd25fede93459ae2b38f740e8561a718b2bc598574d9d5ad65",
+      "fingerprintScope": "task definition excluding provenance label",
+      "sourceFiles": [
+        {
+          "path": "courses/contest-problems/geometry.js",
+          "sha256": "8c80297d7559e945d56634fb00c701c977d48ffa0272c1caffa7cda65013e9de"
+        }
+      ],
+      "sourceReview": {
+        "status": "not-cleared",
+        "reviewer": null,
+        "evidence": [],
+        "next": "Compare wording, scene, data, solution and every diagram against known inspirations; document human edits and permissions where needed."
+      },
+      "mathematicsReview": {
+        "status": "not-human-certified",
+        "automatedReference": "tests/contest-problems.test.cjs"
+      },
+      "automatedReference": "tests/contest-problems.test.cjs",
+      "sourceConcern": "Written for Quidence from a geometry method, with a figure drawn from its own numbers. Preliminary AI-assisted screening against a public problem collection in review/source-decisions/2026-12-03-contest-geometry-problems.json found no problem with the same setup and question; the search could not compare figures, so a human reviewer must still check the statement and the figure against known sources and record a decision."
+    },
+    {
+      "id": "contest-problem:contest-problems:g08",
+      "family": "contest-problem",
+      "module": "contest-problems",
+      "taskId": "g08",
+      "title": "A frame with mitred corners",
+      "bankVersion": "contest-geometry-1",
+      "availability": "active",
+      "fingerprint": "ef7375c3657305bff77201ccd6c8e8609e2c5304545373d2cee4c0ae91517992",
+      "fingerprintScope": "task definition excluding provenance label",
+      "sourceFiles": [
+        {
+          "path": "courses/contest-problems/geometry.js",
+          "sha256": "8c80297d7559e945d56634fb00c701c977d48ffa0272c1caffa7cda65013e9de"
+        }
+      ],
+      "sourceReview": {
+        "status": "not-cleared",
+        "reviewer": null,
+        "evidence": [],
+        "next": "Compare wording, scene, data, solution and every diagram against known inspirations; document human edits and permissions where needed."
+      },
+      "mathematicsReview": {
+        "status": "not-human-certified",
+        "automatedReference": "tests/contest-problems.test.cjs"
+      },
+      "automatedReference": "tests/contest-problems.test.cjs",
+      "sourceConcern": "Written for Quidence from a geometry method, with a figure drawn from its own numbers. Preliminary AI-assisted screening against a public problem collection in review/source-decisions/2026-12-03-contest-geometry-problems.json found no problem with the same setup and question; the search could not compare figures, so a human reviewer must still check the statement and the figure against known sources and record a decision."
+    },
+    {
+      "id": "contest-problem:contest-problems:g09",
+      "family": "contest-problem",
+      "module": "contest-problems",
+      "taskId": "g09",
+      "title": "Inside a parallelogram",
+      "bankVersion": "contest-geometry-1",
+      "availability": "active",
+      "fingerprint": "6e8b06e1f7fc49e04490664d1c78b55c8f2aeb5c15c12f7aed44c1de6d0cf053",
+      "fingerprintScope": "task definition excluding provenance label",
+      "sourceFiles": [
+        {
+          "path": "courses/contest-problems/geometry.js",
+          "sha256": "8c80297d7559e945d56634fb00c701c977d48ffa0272c1caffa7cda65013e9de"
+        }
+      ],
+      "sourceReview": {
+        "status": "not-cleared",
+        "reviewer": null,
+        "evidence": [],
+        "next": "Compare wording, scene, data, solution and every diagram against known inspirations; document human edits and permissions where needed."
+      },
+      "mathematicsReview": {
+        "status": "not-human-certified",
+        "automatedReference": "tests/contest-problems.test.cjs"
+      },
+      "automatedReference": "tests/contest-problems.test.cjs",
+      "sourceConcern": "Written for Quidence from a geometry method, with a figure drawn from its own numbers. Preliminary AI-assisted screening against a public problem collection in review/source-decisions/2026-12-03-contest-geometry-problems.json found no problem with the same setup and question; the search could not compare figures, so a human reviewer must still check the statement and the figure against known sources and record a decision."
+    },
+    {
+      "id": "contest-problem:contest-problems:g10",
+      "family": "contest-problem",
+      "module": "contest-problems",
+      "taskId": "g10",
+      "title": "A diagonal and a slant",
+      "bankVersion": "contest-geometry-1",
+      "availability": "active",
+      "fingerprint": "9d34291ca6eb05e8853f253c6b62e2620fea3fb7d8f63dec44e067c6ac998e2a",
+      "fingerprintScope": "task definition excluding provenance label",
+      "sourceFiles": [
+        {
+          "path": "courses/contest-problems/geometry.js",
+          "sha256": "8c80297d7559e945d56634fb00c701c977d48ffa0272c1caffa7cda65013e9de"
+        }
+      ],
+      "sourceReview": {
+        "status": "not-cleared",
+        "reviewer": null,
+        "evidence": [],
+        "next": "Compare wording, scene, data, solution and every diagram against known inspirations; document human edits and permissions where needed."
+      },
+      "mathematicsReview": {
+        "status": "not-human-certified",
+        "automatedReference": "tests/contest-problems.test.cjs"
+      },
+      "automatedReference": "tests/contest-problems.test.cjs",
+      "sourceConcern": "Written for Quidence from a geometry method, with a figure drawn from its own numbers. Preliminary AI-assisted screening against a public problem collection in review/source-decisions/2026-12-03-contest-geometry-problems.json found no problem with the same setup and question; the search could not compare figures, so a human reviewer must still check the statement and the figure against known sources and record a decision."
+    },
+    {
+      "id": "contest-problem:contest-problems:g11",
+      "family": "contest-problem",
+      "module": "contest-problems",
+      "taskId": "g11",
+      "title": "A board over two crates",
+      "bankVersion": "contest-geometry-1",
+      "availability": "active",
+      "fingerprint": "5901a30b5bb1db7dfb935776a7075995a79abcafdd2cc8adef52f5c0324c4789",
+      "fingerprintScope": "task definition excluding provenance label",
+      "sourceFiles": [
+        {
+          "path": "courses/contest-problems/geometry.js",
+          "sha256": "8c80297d7559e945d56634fb00c701c977d48ffa0272c1caffa7cda65013e9de"
+        }
+      ],
+      "sourceReview": {
+        "status": "not-cleared",
+        "reviewer": null,
+        "evidence": [],
+        "next": "Compare wording, scene, data, solution and every diagram against known inspirations; document human edits and permissions where needed."
+      },
+      "mathematicsReview": {
+        "status": "not-human-certified",
+        "automatedReference": "tests/contest-problems.test.cjs"
+      },
+      "automatedReference": "tests/contest-problems.test.cjs",
+      "sourceConcern": "Written for Quidence from a geometry method, with a figure drawn from its own numbers. Preliminary AI-assisted screening against a public problem collection in review/source-decisions/2026-12-03-contest-geometry-problems.json found no problem with the same setup and question; the search could not compare figures, so a human reviewer must still check the statement and the figure against known sources and record a decision."
+    },
+    {
+      "id": "contest-problem:contest-problems:g12",
+      "family": "contest-problem",
+      "module": "contest-problems",
+      "taskId": "g12",
+      "title": "Two lamps, two shadows",
+      "bankVersion": "contest-geometry-1",
+      "availability": "active",
+      "fingerprint": "283a1ed1e396201e0bd0fc001786fcd7a3c575220ebe864de47e02b24695aca6",
+      "fingerprintScope": "task definition excluding provenance label",
+      "sourceFiles": [
+        {
+          "path": "courses/contest-problems/geometry.js",
+          "sha256": "8c80297d7559e945d56634fb00c701c977d48ffa0272c1caffa7cda65013e9de"
+        }
+      ],
+      "sourceReview": {
+        "status": "not-cleared",
+        "reviewer": null,
+        "evidence": [],
+        "next": "Compare wording, scene, data, solution and every diagram against known inspirations; document human edits and permissions where needed."
+      },
+      "mathematicsReview": {
+        "status": "not-human-certified",
+        "automatedReference": "tests/contest-problems.test.cjs"
+      },
+      "automatedReference": "tests/contest-problems.test.cjs",
+      "sourceConcern": "Written for Quidence from a geometry method, with a figure drawn from its own numbers. Preliminary AI-assisted screening against a public problem collection in review/source-decisions/2026-12-03-contest-geometry-problems.json found no problem with the same setup and question; the search could not compare figures, so a human reviewer must still check the statement and the figure against known sources and record a decision."
+    },
+    {
+      "id": "contest-problem:contest-problems:g13",
+      "family": "contest-problem",
+      "module": "contest-problems",
+      "taskId": "g13",
+      "title": "A line across a hexagon",
+      "bankVersion": "contest-geometry-1",
+      "availability": "active",
+      "fingerprint": "cadbdd2a8d4c7f32a012cd1833873b85714b59146293f1a7362c2fd873f6429a",
+      "fingerprintScope": "task definition excluding provenance label",
+      "sourceFiles": [
+        {
+          "path": "courses/contest-problems/geometry.js",
+          "sha256": "8c80297d7559e945d56634fb00c701c977d48ffa0272c1caffa7cda65013e9de"
+        }
+      ],
+      "sourceReview": {
+        "status": "not-cleared",
+        "reviewer": null,
+        "evidence": [],
+        "next": "Compare wording, scene, data, solution and every diagram against known inspirations; document human edits and permissions where needed."
+      },
+      "mathematicsReview": {
+        "status": "not-human-certified",
+        "automatedReference": "tests/contest-problems.test.cjs"
+      },
+      "automatedReference": "tests/contest-problems.test.cjs",
+      "sourceConcern": "Written for Quidence from a geometry method, with a figure drawn from its own numbers. Preliminary AI-assisted screening against a public problem collection in review/source-decisions/2026-12-03-contest-geometry-problems.json found no problem with the same setup and question; the search could not compare figures, so a human reviewer must still check the statement and the figure against known sources and record a decision."
+    },
+    {
+      "id": "contest-problem:contest-problems:g14",
+      "family": "contest-problem",
+      "module": "contest-problems",
+      "taskId": "g14",
+      "title": "A strip across a square",
+      "bankVersion": "contest-geometry-1",
+      "availability": "active",
+      "fingerprint": "d9bd19b1c66a25fa5c86b156a04c22d13cd4dd5043de5c1a5c4f5857d2b6570d",
+      "fingerprintScope": "task definition excluding provenance label",
+      "sourceFiles": [
+        {
+          "path": "courses/contest-problems/geometry.js",
+          "sha256": "8c80297d7559e945d56634fb00c701c977d48ffa0272c1caffa7cda65013e9de"
+        }
+      ],
+      "sourceReview": {
+        "status": "not-cleared",
+        "reviewer": null,
+        "evidence": [],
+        "next": "Compare wording, scene, data, solution and every diagram against known inspirations; document human edits and permissions where needed."
+      },
+      "mathematicsReview": {
+        "status": "not-human-certified",
+        "automatedReference": "tests/contest-problems.test.cjs"
+      },
+      "automatedReference": "tests/contest-problems.test.cjs",
+      "sourceConcern": "Written for Quidence from a geometry method, with a figure drawn from its own numbers. Preliminary AI-assisted screening against a public problem collection in review/source-decisions/2026-12-03-contest-geometry-problems.json found no problem with the same setup and question; the search could not compare figures, so a human reviewer must still check the statement and the figure against known sources and record a decision."
+    },
+    {
+      "id": "contest-problem:contest-problems:g15",
+      "family": "contest-problem",
+      "module": "contest-problems",
+      "taskId": "g15",
+      "title": "How many points?",
+      "bankVersion": "contest-geometry-1",
+      "availability": "active",
+      "fingerprint": "d1b2ec2333da4c63b22841fadc057700d71394850d17644825b281a39f28a272",
+      "fingerprintScope": "task definition excluding provenance label",
+      "sourceFiles": [
+        {
+          "path": "courses/contest-problems/geometry.js",
+          "sha256": "8c80297d7559e945d56634fb00c701c977d48ffa0272c1caffa7cda65013e9de"
+        }
+      ],
+      "sourceReview": {
+        "status": "not-cleared",
+        "reviewer": null,
+        "evidence": [],
+        "next": "Compare wording, scene, data, solution and every diagram against known inspirations; document human edits and permissions where needed."
+      },
+      "mathematicsReview": {
+        "status": "not-human-certified",
+        "automatedReference": "tests/contest-problems.test.cjs"
+      },
+      "automatedReference": "tests/contest-problems.test.cjs",
+      "sourceConcern": "Written for Quidence from a geometry method, with a figure drawn from its own numbers. Preliminary AI-assisted screening against a public problem collection in review/source-decisions/2026-12-03-contest-geometry-problems.json found no problem with the same setup and question; the search could not compare figures, so a human reviewer must still check the statement and the figure against known sources and record a decision."
+    },
+    {
+      "id": "contest-problem:contest-problems:g16",
+      "family": "contest-problem",
+      "module": "contest-problems",
+      "taskId": "g16",
+      "title": "A kite with two right angles",
+      "bankVersion": "contest-geometry-1",
+      "availability": "active",
+      "fingerprint": "dc4ce9766d4eea1eafc398858a8c2324fc8c883c396a516d08d903aa966305c0",
+      "fingerprintScope": "task definition excluding provenance label",
+      "sourceFiles": [
+        {
+          "path": "courses/contest-problems/geometry.js",
+          "sha256": "8c80297d7559e945d56634fb00c701c977d48ffa0272c1caffa7cda65013e9de"
+        }
+      ],
+      "sourceReview": {
+        "status": "not-cleared",
+        "reviewer": null,
+        "evidence": [],
+        "next": "Compare wording, scene, data, solution and every diagram against known inspirations; document human edits and permissions where needed."
+      },
+      "mathematicsReview": {
+        "status": "not-human-certified",
+        "automatedReference": "tests/contest-problems.test.cjs"
+      },
+      "automatedReference": "tests/contest-problems.test.cjs",
+      "sourceConcern": "Written for Quidence from a geometry method, with a figure drawn from its own numbers. Preliminary AI-assisted screening against a public problem collection in review/source-decisions/2026-12-03-contest-geometry-problems.json found no problem with the same setup and question; the search could not compare figures, so a human reviewer must still check the statement and the figure against known sources and record a decision."
+    },
+    {
+      "id": "contest-problem:contest-problems:g17",
+      "family": "contest-problem",
+      "module": "contest-problems",
+      "taskId": "g17",
+      "title": "A rope with 60 knots",
+      "bankVersion": "contest-geometry-1",
+      "availability": "active",
+      "fingerprint": "70f4cf537101d898677f009c03c2d4b8a96ff67642ddff62d11ec39bf21e6780",
+      "fingerprintScope": "task definition excluding provenance label",
+      "sourceFiles": [
+        {
+          "path": "courses/contest-problems/geometry.js",
+          "sha256": "8c80297d7559e945d56634fb00c701c977d48ffa0272c1caffa7cda65013e9de"
+        }
+      ],
+      "sourceReview": {
+        "status": "not-cleared",
+        "reviewer": null,
+        "evidence": [],
+        "next": "Compare wording, scene, data, solution and every diagram against known inspirations; document human edits and permissions where needed."
+      },
+      "mathematicsReview": {
+        "status": "not-human-certified",
+        "automatedReference": "tests/contest-problems.test.cjs"
+      },
+      "automatedReference": "tests/contest-problems.test.cjs",
+      "sourceConcern": "Written for Quidence from a geometry method, with a figure drawn from its own numbers. Preliminary AI-assisted screening against a public problem collection in review/source-decisions/2026-12-03-contest-geometry-problems.json found no problem with the same setup and question; the search could not compare figures, so a human reviewer must still check the statement and the figure against known sources and record a decision."
+    },
+    {
+      "id": "contest-problem:contest-problems:g18",
+      "family": "contest-problem",
+      "module": "contest-problems",
+      "taskId": "g18",
+      "title": "Two right triangles on one side",
+      "bankVersion": "contest-geometry-1",
+      "availability": "active",
+      "fingerprint": "dd69c5bd4becb990c11ea1267c72eb0fa6e1e8144f6cec6b27230a8d8430ca4a",
+      "fingerprintScope": "task definition excluding provenance label",
+      "sourceFiles": [
+        {
+          "path": "courses/contest-problems/geometry.js",
+          "sha256": "8c80297d7559e945d56634fb00c701c977d48ffa0272c1caffa7cda65013e9de"
+        }
+      ],
+      "sourceReview": {
+        "status": "not-cleared",
+        "reviewer": null,
+        "evidence": [],
+        "next": "Compare wording, scene, data, solution and every diagram against known inspirations; document human edits and permissions where needed."
+      },
+      "mathematicsReview": {
+        "status": "not-human-certified",
+        "automatedReference": "tests/contest-problems.test.cjs"
+      },
+      "automatedReference": "tests/contest-problems.test.cjs",
+      "sourceConcern": "Written for Quidence from a geometry method, with a figure drawn from its own numbers. Preliminary AI-assisted screening against a public problem collection in review/source-decisions/2026-12-03-contest-geometry-problems.json found no problem with the same setup and question; the search could not compare figures, so a human reviewer must still check the statement and the figure against known sources and record a decision."
+    },
+    {
+      "id": "contest-problem:contest-problems:g19",
+      "family": "contest-problem",
+      "module": "contest-problems",
+      "taskId": "g19",
+      "title": "Two segments on a clock",
+      "bankVersion": "contest-geometry-1",
+      "availability": "active",
+      "fingerprint": "8b016e1f4584d22fff194b9eecf2c8ecb5e3de5330b36ed366b557a741e181a0",
+      "fingerprintScope": "task definition excluding provenance label",
+      "sourceFiles": [
+        {
+          "path": "courses/contest-problems/geometry.js",
+          "sha256": "8c80297d7559e945d56634fb00c701c977d48ffa0272c1caffa7cda65013e9de"
+        }
+      ],
+      "sourceReview": {
+        "status": "not-cleared",
+        "reviewer": null,
+        "evidence": [],
+        "next": "Compare wording, scene, data, solution and every diagram against known inspirations; document human edits and permissions where needed."
+      },
+      "mathematicsReview": {
+        "status": "not-human-certified",
+        "automatedReference": "tests/contest-problems.test.cjs"
+      },
+      "automatedReference": "tests/contest-problems.test.cjs",
+      "sourceConcern": "Written for Quidence from a geometry method, with a figure drawn from its own numbers. Preliminary AI-assisted screening against a public problem collection in review/source-decisions/2026-12-03-contest-geometry-problems.json found no problem with the same setup and question; the search could not compare figures, so a human reviewer must still check the statement and the figure against known sources and record a decision."
+    },
+    {
+      "id": "contest-problem:contest-problems:g20",
+      "family": "contest-problem",
+      "module": "contest-problems",
+      "taskId": "g20",
+      "title": "Tangents from the common line",
+      "bankVersion": "contest-geometry-1",
+      "availability": "active",
+      "fingerprint": "eb4fb82ba8f63fdb1e367c52898d8c36f63fdb065f344f055b552cf1f6264de8",
+      "fingerprintScope": "task definition excluding provenance label",
+      "sourceFiles": [
+        {
+          "path": "courses/contest-problems/geometry.js",
+          "sha256": "8c80297d7559e945d56634fb00c701c977d48ffa0272c1caffa7cda65013e9de"
+        }
+      ],
+      "sourceReview": {
+        "status": "not-cleared",
+        "reviewer": null,
+        "evidence": [],
+        "next": "Compare wording, scene, data, solution and every diagram against known inspirations; document human edits and permissions where needed."
+      },
+      "mathematicsReview": {
+        "status": "not-human-certified",
+        "automatedReference": "tests/contest-problems.test.cjs"
+      },
+      "automatedReference": "tests/contest-problems.test.cjs",
+      "sourceConcern": "Written for Quidence from a geometry method, with a figure drawn from its own numbers. Preliminary AI-assisted screening against a public problem collection in review/source-decisions/2026-12-03-contest-geometry-problems.json found no problem with the same setup and question; the search could not compare figures, so a human reviewer must still check the statement and the figure against known sources and record a decision."
+    },
+    {
+      "id": "contest-problem:contest-problems:g21",
+      "family": "contest-problem",
+      "module": "contest-problems",
+      "taskId": "g21",
+      "title": "Cut off by a tangent",
+      "bankVersion": "contest-geometry-1",
+      "availability": "active",
+      "fingerprint": "a92ae5ddf96fff056e32f72501e62c7550728c15e9ee44c0d60460fc3b49a75d",
+      "fingerprintScope": "task definition excluding provenance label",
+      "sourceFiles": [
+        {
+          "path": "courses/contest-problems/geometry.js",
+          "sha256": "8c80297d7559e945d56634fb00c701c977d48ffa0272c1caffa7cda65013e9de"
+        }
+      ],
+      "sourceReview": {
+        "status": "not-cleared",
+        "reviewer": null,
+        "evidence": [],
+        "next": "Compare wording, scene, data, solution and every diagram against known inspirations; document human edits and permissions where needed."
+      },
+      "mathematicsReview": {
+        "status": "not-human-certified",
+        "automatedReference": "tests/contest-problems.test.cjs"
+      },
+      "automatedReference": "tests/contest-problems.test.cjs",
+      "sourceConcern": "Written for Quidence from a geometry method, with a figure drawn from its own numbers. Preliminary AI-assisted screening against a public problem collection in review/source-decisions/2026-12-03-contest-geometry-problems.json found no problem with the same setup and question; the search could not compare figures, so a human reviewer must still check the statement and the figure against known sources and record a decision."
+    },
+    {
+      "id": "contest-problem:contest-problems:g22",
+      "family": "contest-problem",
+      "module": "contest-problems",
+      "taskId": "g22",
+      "title": "Two bounces in a corridor",
+      "bankVersion": "contest-geometry-1",
+      "availability": "active",
+      "fingerprint": "3b223a6e472d81c79a7977fc83f289f5ae6b8b40f86fce4467bf453589134fd9",
+      "fingerprintScope": "task definition excluding provenance label",
+      "sourceFiles": [
+        {
+          "path": "courses/contest-problems/geometry.js",
+          "sha256": "8c80297d7559e945d56634fb00c701c977d48ffa0272c1caffa7cda65013e9de"
+        }
+      ],
+      "sourceReview": {
+        "status": "not-cleared",
+        "reviewer": null,
+        "evidence": [],
+        "next": "Compare wording, scene, data, solution and every diagram against known inspirations; document human edits and permissions where needed."
+      },
+      "mathematicsReview": {
+        "status": "not-human-certified",
+        "automatedReference": "tests/contest-problems.test.cjs"
+      },
+      "automatedReference": "tests/contest-problems.test.cjs",
+      "sourceConcern": "Written for Quidence from a geometry method, with a figure drawn from its own numbers. Preliminary AI-assisted screening against a public problem collection in review/source-decisions/2026-12-03-contest-geometry-problems.json found no problem with the same setup and question; the search could not compare figures, so a human reviewer must still check the statement and the figure against known sources and record a decision."
+    },
+    {
+      "id": "contest-problem:contest-problems:g23",
+      "family": "contest-problem",
+      "module": "contest-problems",
+      "taskId": "g23",
+      "title": "A corner of two mirrors",
+      "bankVersion": "contest-geometry-1",
+      "availability": "active",
+      "fingerprint": "29bef12f9940ac48d448425a3220c49a671cc80d4b97df0a0351d8a0ddf820ec",
+      "fingerprintScope": "task definition excluding provenance label",
+      "sourceFiles": [
+        {
+          "path": "courses/contest-problems/geometry.js",
+          "sha256": "8c80297d7559e945d56634fb00c701c977d48ffa0272c1caffa7cda65013e9de"
+        }
+      ],
+      "sourceReview": {
+        "status": "not-cleared",
+        "reviewer": null,
+        "evidence": [],
+        "next": "Compare wording, scene, data, solution and every diagram against known inspirations; document human edits and permissions where needed."
+      },
+      "mathematicsReview": {
+        "status": "not-human-certified",
+        "automatedReference": "tests/contest-problems.test.cjs"
+      },
+      "automatedReference": "tests/contest-problems.test.cjs",
+      "sourceConcern": "Written for Quidence from a geometry method, with a figure drawn from its own numbers. Preliminary AI-assisted screening against a public problem collection in review/source-decisions/2026-12-03-contest-geometry-problems.json found no problem with the same setup and question; the search could not compare figures, so a human reviewer must still check the statement and the figure against known sources and record a decision."
+    },
+    {
+      "id": "contest-problem:contest-problems:g24",
+      "family": "contest-problem",
+      "module": "contest-problems",
+      "taskId": "g24",
+      "title": "Ten bounces to the far corner",
+      "bankVersion": "contest-geometry-1",
+      "availability": "active",
+      "fingerprint": "7480aaba4fff86bbdcb54aed55a22a27e9bfa6c723e3aa98c3c55679afaf2f81",
+      "fingerprintScope": "task definition excluding provenance label",
+      "sourceFiles": [
+        {
+          "path": "courses/contest-problems/geometry.js",
+          "sha256": "8c80297d7559e945d56634fb00c701c977d48ffa0272c1caffa7cda65013e9de"
+        }
+      ],
+      "sourceReview": {
+        "status": "not-cleared",
+        "reviewer": null,
+        "evidence": [],
+        "next": "Compare wording, scene, data, solution and every diagram against known inspirations; document human edits and permissions where needed."
+      },
+      "mathematicsReview": {
+        "status": "not-human-certified",
+        "automatedReference": "tests/contest-problems.test.cjs"
+      },
+      "automatedReference": "tests/contest-problems.test.cjs",
+      "sourceConcern": "Written for Quidence from a geometry method, with a figure drawn from its own numbers. Preliminary AI-assisted screening against a public problem collection in review/source-decisions/2026-12-03-contest-geometry-problems.json found no problem with the same setup and question; the search could not compare figures, so a human reviewer must still check the statement and the figure against known sources and record a decision."
+    },
+    {
       "id": "contest-problem:contest-problems:t01",
       "family": "contest-problem",
       "module": "contest-problems",
@@ -576,7 +1272,7 @@
       "sourceFiles": [
         {
           "path": "courses/contest-problems/bank.js",
-          "sha256": "320b15c2b7a8646e060041a8ca15e5dbf374d748b47881e06d2da3b8c07d93ca"
+          "sha256": "6f198348144617e84d0b01b9705a7a3e8cc269f5eb8656c3afc6991bea4cc464"
         }
       ],
       "sourceReview": {
@@ -605,7 +1301,7 @@
       "sourceFiles": [
         {
           "path": "courses/contest-problems/bank.js",
-          "sha256": "320b15c2b7a8646e060041a8ca15e5dbf374d748b47881e06d2da3b8c07d93ca"
+          "sha256": "6f198348144617e84d0b01b9705a7a3e8cc269f5eb8656c3afc6991bea4cc464"
         }
       ],
       "sourceReview": {
@@ -634,7 +1330,7 @@
       "sourceFiles": [
         {
           "path": "courses/contest-problems/bank.js",
-          "sha256": "320b15c2b7a8646e060041a8ca15e5dbf374d748b47881e06d2da3b8c07d93ca"
+          "sha256": "6f198348144617e84d0b01b9705a7a3e8cc269f5eb8656c3afc6991bea4cc464"
         }
       ],
       "sourceReview": {
@@ -663,7 +1359,7 @@
       "sourceFiles": [
         {
           "path": "courses/contest-problems/bank.js",
-          "sha256": "320b15c2b7a8646e060041a8ca15e5dbf374d748b47881e06d2da3b8c07d93ca"
+          "sha256": "6f198348144617e84d0b01b9705a7a3e8cc269f5eb8656c3afc6991bea4cc464"
         }
       ],
       "sourceReview": {
@@ -692,7 +1388,7 @@
       "sourceFiles": [
         {
           "path": "courses/contest-problems/bank.js",
-          "sha256": "320b15c2b7a8646e060041a8ca15e5dbf374d748b47881e06d2da3b8c07d93ca"
+          "sha256": "6f198348144617e84d0b01b9705a7a3e8cc269f5eb8656c3afc6991bea4cc464"
         }
       ],
       "sourceReview": {
@@ -721,7 +1417,7 @@
       "sourceFiles": [
         {
           "path": "courses/contest-problems/bank.js",
-          "sha256": "320b15c2b7a8646e060041a8ca15e5dbf374d748b47881e06d2da3b8c07d93ca"
+          "sha256": "6f198348144617e84d0b01b9705a7a3e8cc269f5eb8656c3afc6991bea4cc464"
         }
       ],
       "sourceReview": {
@@ -750,7 +1446,7 @@
       "sourceFiles": [
         {
           "path": "courses/contest-problems/bank.js",
-          "sha256": "320b15c2b7a8646e060041a8ca15e5dbf374d748b47881e06d2da3b8c07d93ca"
+          "sha256": "6f198348144617e84d0b01b9705a7a3e8cc269f5eb8656c3afc6991bea4cc464"
         }
       ],
       "sourceReview": {
@@ -779,7 +1475,7 @@
       "sourceFiles": [
         {
           "path": "courses/contest-problems/bank.js",
-          "sha256": "320b15c2b7a8646e060041a8ca15e5dbf374d748b47881e06d2da3b8c07d93ca"
+          "sha256": "6f198348144617e84d0b01b9705a7a3e8cc269f5eb8656c3afc6991bea4cc464"
         }
       ],
       "sourceReview": {
@@ -808,7 +1504,7 @@
       "sourceFiles": [
         {
           "path": "courses/contest-problems/bank.js",
-          "sha256": "320b15c2b7a8646e060041a8ca15e5dbf374d748b47881e06d2da3b8c07d93ca"
+          "sha256": "6f198348144617e84d0b01b9705a7a3e8cc269f5eb8656c3afc6991bea4cc464"
         }
       ],
       "sourceReview": {
@@ -837,7 +1533,7 @@
       "sourceFiles": [
         {
           "path": "courses/contest-problems/bank.js",
-          "sha256": "320b15c2b7a8646e060041a8ca15e5dbf374d748b47881e06d2da3b8c07d93ca"
+          "sha256": "6f198348144617e84d0b01b9705a7a3e8cc269f5eb8656c3afc6991bea4cc464"
         }
       ],
       "sourceReview": {
@@ -866,7 +1562,7 @@
       "sourceFiles": [
         {
           "path": "courses/contest-problems/bank.js",
-          "sha256": "320b15c2b7a8646e060041a8ca15e5dbf374d748b47881e06d2da3b8c07d93ca"
+          "sha256": "6f198348144617e84d0b01b9705a7a3e8cc269f5eb8656c3afc6991bea4cc464"
         }
       ],
       "sourceReview": {
@@ -895,7 +1591,7 @@
       "sourceFiles": [
         {
           "path": "courses/contest-problems/bank.js",
-          "sha256": "320b15c2b7a8646e060041a8ca15e5dbf374d748b47881e06d2da3b8c07d93ca"
+          "sha256": "6f198348144617e84d0b01b9705a7a3e8cc269f5eb8656c3afc6991bea4cc464"
         }
       ],
       "sourceReview": {
@@ -924,7 +1620,7 @@
       "sourceFiles": [
         {
           "path": "courses/contest-problems/bank.js",
-          "sha256": "320b15c2b7a8646e060041a8ca15e5dbf374d748b47881e06d2da3b8c07d93ca"
+          "sha256": "6f198348144617e84d0b01b9705a7a3e8cc269f5eb8656c3afc6991bea4cc464"
         }
       ],
       "sourceReview": {
@@ -953,7 +1649,7 @@
       "sourceFiles": [
         {
           "path": "courses/contest-problems/bank.js",
-          "sha256": "320b15c2b7a8646e060041a8ca15e5dbf374d748b47881e06d2da3b8c07d93ca"
+          "sha256": "6f198348144617e84d0b01b9705a7a3e8cc269f5eb8656c3afc6991bea4cc464"
         }
       ],
       "sourceReview": {
@@ -982,7 +1678,7 @@
       "sourceFiles": [
         {
           "path": "courses/contest-problems/bank.js",
-          "sha256": "320b15c2b7a8646e060041a8ca15e5dbf374d748b47881e06d2da3b8c07d93ca"
+          "sha256": "6f198348144617e84d0b01b9705a7a3e8cc269f5eb8656c3afc6991bea4cc464"
         }
       ],
       "sourceReview": {
@@ -1011,7 +1707,7 @@
       "sourceFiles": [
         {
           "path": "courses/contest-problems/bank.js",
-          "sha256": "320b15c2b7a8646e060041a8ca15e5dbf374d748b47881e06d2da3b8c07d93ca"
+          "sha256": "6f198348144617e84d0b01b9705a7a3e8cc269f5eb8656c3afc6991bea4cc464"
         }
       ],
       "sourceReview": {
@@ -1040,7 +1736,7 @@
       "sourceFiles": [
         {
           "path": "courses/contest-problems/bank.js",
-          "sha256": "320b15c2b7a8646e060041a8ca15e5dbf374d748b47881e06d2da3b8c07d93ca"
+          "sha256": "6f198348144617e84d0b01b9705a7a3e8cc269f5eb8656c3afc6991bea4cc464"
         }
       ],
       "sourceReview": {
@@ -1069,7 +1765,7 @@
       "sourceFiles": [
         {
           "path": "courses/contest-problems/bank.js",
-          "sha256": "320b15c2b7a8646e060041a8ca15e5dbf374d748b47881e06d2da3b8c07d93ca"
+          "sha256": "6f198348144617e84d0b01b9705a7a3e8cc269f5eb8656c3afc6991bea4cc464"
         }
       ],
       "sourceReview": {
@@ -1098,7 +1794,7 @@
       "sourceFiles": [
         {
           "path": "courses/contest-problems/bank.js",
-          "sha256": "320b15c2b7a8646e060041a8ca15e5dbf374d748b47881e06d2da3b8c07d93ca"
+          "sha256": "6f198348144617e84d0b01b9705a7a3e8cc269f5eb8656c3afc6991bea4cc464"
         }
       ],
       "sourceReview": {
@@ -1127,7 +1823,7 @@
       "sourceFiles": [
         {
           "path": "courses/contest-problems/bank.js",
-          "sha256": "320b15c2b7a8646e060041a8ca15e5dbf374d748b47881e06d2da3b8c07d93ca"
+          "sha256": "6f198348144617e84d0b01b9705a7a3e8cc269f5eb8656c3afc6991bea4cc464"
         }
       ],
       "sourceReview": {
@@ -1156,7 +1852,7 @@
       "sourceFiles": [
         {
           "path": "courses/contest-problems/bank.js",
-          "sha256": "320b15c2b7a8646e060041a8ca15e5dbf374d748b47881e06d2da3b8c07d93ca"
+          "sha256": "6f198348144617e84d0b01b9705a7a3e8cc269f5eb8656c3afc6991bea4cc464"
         }
       ],
       "sourceReview": {
@@ -1185,7 +1881,7 @@
       "sourceFiles": [
         {
           "path": "courses/contest-problems/bank.js",
-          "sha256": "320b15c2b7a8646e060041a8ca15e5dbf374d748b47881e06d2da3b8c07d93ca"
+          "sha256": "6f198348144617e84d0b01b9705a7a3e8cc269f5eb8656c3afc6991bea4cc464"
         }
       ],
       "sourceReview": {
@@ -1214,7 +1910,7 @@
       "sourceFiles": [
         {
           "path": "courses/contest-problems/bank.js",
-          "sha256": "320b15c2b7a8646e060041a8ca15e5dbf374d748b47881e06d2da3b8c07d93ca"
+          "sha256": "6f198348144617e84d0b01b9705a7a3e8cc269f5eb8656c3afc6991bea4cc464"
         }
       ],
       "sourceReview": {
@@ -1243,7 +1939,7 @@
       "sourceFiles": [
         {
           "path": "courses/contest-problems/bank.js",
-          "sha256": "320b15c2b7a8646e060041a8ca15e5dbf374d748b47881e06d2da3b8c07d93ca"
+          "sha256": "6f198348144617e84d0b01b9705a7a3e8cc269f5eb8656c3afc6991bea4cc464"
         }
       ],
       "sourceReview": {

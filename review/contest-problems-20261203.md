@@ -1,4 +1,4 @@
-# Contest Problem Solving: a pilot with the thinking problems · 2026-12-03
+# Contest Problem Solving: thinking and geometry problems · 2026-12-03
 
 ## Why
 
@@ -7,7 +7,7 @@ The plan was an AMC 10 preparation section, modelled on three practice banks wri
 - AMC 10 Geometry (30 problems and an 85-item theorem toolkit);
 - AMC 10 Thinking Problems (25 problems).
 
-The pilot started with the thinking problems, rewritten for the page `courses/contest-problems/`, titled **Contest Problem Solving**. A rights review then withdrew 23 of the 25 rewrites (below). So 22 new problems were written from the eight methods the Thinking bank teaches, and each was searched for in a large public collection before it was added (below). The page now has **24 problems**: the 2 that passed the review and the 22 new ones. The engine (practice, the 1/4 rule, timed sets, reports, records) is also tested on a stand-in bank, so its tests do not depend on the real problems.
+The pilot started with the thinking problems, rewritten for the page `courses/contest-problems/`, titled **Contest Problem Solving**. A rights review then withdrew 23 of the 25 rewrites (below). So 22 new problems were written from the eight methods the Thinking bank teaches, and each was searched for in a large public collection before it was added (below). The page then had **24 thinking problems**: the 2 that passed the review and the 22 new ones. A second bank of **24 geometry problems** followed, written from eight geometry methods and screened the same way (below), so the page now has 48 problems in two banks. The engine (practice, the 1/4 rule, timed sets, reports, records) is also tested on a stand-in bank, so its tests do not depend on the real problems.
 
 ## Rights
 
@@ -87,6 +87,39 @@ The user then asked for new problems written from the eight methods. Each method
 
 **What the code enforces.** Every new problem must match an entry of the screening record by fingerprint, and a problem names a contest problem exactly when it comes from the rights review. The record must list each replaced draft with its nearest problem and the criterion. All 24 problems stay `not-cleared` in `review/source-ledger.json`.
 
+## The geometry bank (2026-12-03)
+
+After the thinking problems, the user accepted a proposal for a geometry bank: eight units, one per method, three problems each, every problem with a figure, screened as the new thinking problems were. None of it is taken from the Geometry PDF; its 30 problems are rewrites of contest problems and would fail the rights review for the same reason as the thinking rewrites.
+
+| Tier | Unit (method) | Problems |
+| --- | --- | --- |
+| A | Turning: add up the turns | 1 Sixty degrees either way (example) · 2 Left 50, right 20 · 3 Five sticks, one bend |
+| A | Same height: compare areas by their bases | 4 A point on a segment from a corner (example) · 5 Four points on a line · 6 A point on a side of a hexagon |
+| A | Area two ways: write one area twice | 7 Distances to three sides (example) · 8 A frame with mitred corners · 9 Inside a parallelogram |
+| B | Similar triangles: match the angles, then scale | 10 A diagonal and a slant (example) · 11 A board over two crates · 12 Two lamps, two shadows |
+| B | Coordinates: put the figure on a grid | 13 A line across a hexagon (example) · 14 A strip across a square · 15 How many points? |
+| B | Right triangles: find the right angle, then use Pythagoras | 16 A kite with two right angles (example) · 17 A rope with 60 knots · 18 Two right triangles on one side |
+| C | Circles: equal arcs, equal angles, equal products | 19 Two segments on a clock (example) · 20 Tangents from the common line · 21 Cut off by a tangent |
+| C | Reflect and unfold: make a bent path straight | 22 Two bounces in a corridor (example) · 23 A corner of two mirrors · 24 Ten bounces to the far corner |
+
+**The figures.** Each problem has one figure, drawn in SVG from the problem's own numbers (`courses/contest-problems/geometry.js`): a figure that should be to scale is computed from coordinates, and the few that cannot be (a rope of 60 knots, a clock face) say what they show. Every figure has a text description for screen readers. The figures were checked by eye on contact sheets and on the page at five widths; a test checks only that each one is well formed and fits the screen, not that its labels agree with the statement.
+
+**How the answers were checked.** Each answer is recomputed from the statement with coordinates, in floating point, and compared with the choices to within 10⁻⁹; the five choices of each problem are at least 0.05 apart, so the tolerance cannot pick the wrong one (`tests/contest-geometry.solve.cjs`). Where possible the check does not follow the written solution: the robot walk is simulated step by step (2), every equal turn is tried (3), the shadows are found by bisection (12), the region is cut out of the square polygon by polygon (14), the bounced path is found by minimising its length rather than by reflecting (22), the laser is traced mirror by mirror (23), and the billiard ball is followed bounce by bounce, in exact fractions, for every direction that could reach the far pocket (24). For 1 the check builds a path with 4 right turns and 10 left turns and confirms that it closes, goes counterclockwise and does not cross itself; that shows 14 corners are possible, but only the 360° rule, which the solution uses, shows that no other number is. Others (5, 8, 15) set up the same relation the solution uses, so a misreading of the statement would be repeated in both.
+
+**How they were screened.** The record is `review/source-decisions/2026-12-03-contest-geometry-problems.json`, status `preliminary-not-cleared`, with the same standard and collection as the new thinking problems: 1 to 3 queries per draft, the top 8 rows of each read.
+- **37 drafts; 13 replaced and 24 kept.** Replaced under W1: a circle centred on a right triangle's hypotenuse, a point moving halfway to two points in turn, a right triangle from its hypotenuse and inradius, a closed billiard path touching all four sides, two bounces off perpendicular walls between two given points, a laser from the midpoint of a square's side, and a ball fired at 45° from a corner. Replaced as standard exercises: a trapezoid's area from its sides, an ant on a cube, an ant on a prism-shaped tent, and images between two parallel mirrors; and, on the user's decision after the bank was built, problems 1 and 24 as first added (below).
+- **Kept: 24.** For each, the record names the nearest problem found and how it differs. For 11 (a board over two crates) and 18 (two right triangles on one side) nothing close turned up.
+- **One problem changed after screening.** Problem 9 was screened with distances 2 and 3; with those numbers the perpendiculars to the short sides fell outside the parallelogram, so the numbers became 3 and 4. The setup and question did not change; the record says so.
+
+**Why this screening is weaker than the last one.** The lower replacement rate (11 of 35 before the user's decision, against 26 of 48 for the thinking drafts) should not be read as more originality.
+- **Geometry lives in figures, and the search reads words.** Many geometry rows in the collection say "as shown in the figure" and give their numbers only in a picture. A problem with the same figure and other words would not be found. The record lists this as a limit.
+- **Standard uses of a method passed the screening.** Problems 1 and 24 as first added, an angle sum given as the turns of a walk and a pump on either of two river banks, were among the most common exercises of their methods. The screening kept them because each changed one detail, and W1 as written catches a found problem, not a familiar type. The user replaced them (next section). A reviewer should still look first at 24 as it is now, with 20 (tangents from a point on the common chord) and 17 (Pythagorean triples with a given perimeter).
+- **The writer screened its own work** again, so the same blind spots apply.
+
+**Problems 1 and 24 replaced (2026-12-03).** On the user's decision, the two problems flagged as close to standard exercises were replaced before the pull request. The record keeps both under `replaced`, criterion `standard`.
+- **1, Sixty degrees either way.** A loop that does not cross itself turns by 60° at every corner, left or right, with 4 right turns; how many corners? The method is the same (the turns add up to 360°), but a right turn now has to be paid for by an extra left turn, so the answer is not one subtraction. Nothing close was found: the nearest were regular polygons from their outside angle and a robot that always turns left. The figure shows only part of the path, so the corners cannot be counted from it.
+- **24, Ten bounces to the far corner.** A ball from corner A of a 2 m by 1 m table with corner pockets bounces exactly 10 times and drops into the opposite pocket; how many directions? After unfolding, it is the number of whole numbers below 12 with no factor in common with 12, so it needs the shots that reach a pocket early to be left out. Three searches found many problems from a corner of such a table, but each fixes the direction and asks where the ball goes, or asks about the regions a path cuts. None fixes the bounces and the pocket. This is still the weaker of the two: the billiard table is the most common setting for reflection problems, and a problem with this question may exist outside the collection.
+
 ## The three PDFs, checked
 
 Three independent checks recomputed every answer in exact arithmetic, by brute force wherever possible. All 95 keyed answers are right, and every problem has exactly one correct choice.
@@ -127,9 +160,11 @@ The scripts and reports are in this session's scratchpad. They are not part of t
 
 ## What the page does
 
-**Route.** 8 units of 3 problems in three tiers (like contest problems 1–10, 11–20 and 21–25), one unit per method. Each unit opens with three "think first" ideas.
+**Two banks.** Thinking problems and geometry problems, chosen with two buttons above the route (on a phone, above the problem picker). A link to a problem (`#g13`) opens its bank. Each bank keeps its own answers and sets in the one record.
 
-**Worked examples.** Each unit opens with a worked example, 8 in all. The learner may make a first guess, which is not scored and locks when the first step opens. Then the steps open one at a time, each after the question "What would you do next?".
+**Route.** In each bank, 8 units of 3 problems in three tiers (like contest problems 1–10, 11–20 and 21–25), one unit per method. Each unit opens with three "think first" ideas.
+
+**Worked examples.** Each unit opens with a worked example, 8 in each bank. The learner may make a first guess, which is not scored and locks when the first step opens. Then the steps open one at a time, each after the question "What would you do next?".
 
 **Practice problem.**
 - The learner picks a choice and says how sure they are, on six levels: a blind guess, one ruled out, two ruled out, down to two, worked out but unsure, worked out and checked.
@@ -142,10 +177,11 @@ The scripts and reports are in this session's scratchpad. They are not part of t
 - After a wrong answer or a blank, the solution waits behind a summary, so the learner can try again first.
 
 **Timed sets.**
-- **Three sets**, all of practice problems:
+- **Three sets in each bank**, all of practice problems:
   - "Tier A warm-up": the 6 Tier A problems in 15 minutes, 2½ minutes each;
   - "Contest pace": the 12 Tier A and B problems in 36 minutes, 3 minutes each, the pace of 25 problems in 75 minutes;
   - "Tier C": the 4 Tier C problems in 16 minutes.
+- **One clock.** Only one set can be open at a time, in either bank. The banner follows the learner to the other bank, and a reload returns to the open set.
 - **The clock keeps running while the page is closed.** A set whose time ran out is finished on the next visit, at the moment the time ran out.
 - **Solutions to the set's problems stay hidden** until the set is finished.
 
@@ -172,15 +208,16 @@ The scripts and reports are in this session's scratchpad. They are not part of t
 
 ## Gaps
 
-- **24 problems are a pilot, not a course.** Each method gets one example and two practice problems: enough to meet it, not to practise it. More problems need the same screening, and the test refuses a problem until a record has an entry for it.
+- **48 problems are a pilot, not a course.** Each method gets one example and two practice problems: enough to meet it, not to practise it. More problems need the same screening, and the test refuses a problem until a record has an entry for it.
 - **Not on the homepage or the knowledge map yet.** The page is reachable by its address and the sitemap, and it links to the Probability and Discrete Mathematics pages, but nothing links to it.
   - The homepage has five visual styles. Its Subjects view, the knowledge map and several tests are built from the course catalogue.
   - A course in the catalogue is also expected to have foundation and diagnostic checks, which this section does not have.
   - It needs a decision on where it belongs, for example a "Contest preparation" group.
-- **Difficulty is not calibrated.** The tiers are the writer's estimate, and no learner has tried the problems. Some Tier C problems (20, 21) may be easier than their tier.
-- **The Bridge (40) and Geometry (30) banks.** Rewriting them the same way would fail the same review. They would need new problems that share only methods. Geometry also needs figures, and its toolkit needs the corrections above.
+- **Difficulty is not calibrated.** The tiers are the writer's estimate, and no learner has tried the problems. Some Tier C problems may be easier than their tier: thinking 20 and 21, and geometry 19 and 21, which are one step once the method is known.
+- **The Bridge bank (40).** Rewriting it the same way would fail the same review; it would need new problems that share only methods. The Geometry PDF's 30 problems are replaced by the new geometry bank, and its toolkit, with the corrections above, is not used.
 - **Answers already seen.** The answer key is in the page's JavaScript. That is acceptable for practice, not for assessment. A timed set reuses practice problems, so a learner who practised them already knows the answers, and the report does not flag this.
-- **Rights.** Both records are preliminary, AI-assisted screenings. No human reviewer or lawyer has looked at any of the 24 problems; see "What the screening cannot settle" above.
+- **Rights.** All three records are preliminary, AI-assisted screenings. No human reviewer or lawyer has looked at any of the 48 problems; see "What the screening cannot settle" and "Why this screening is weaker than the last one" above.
+- **Figures and screen readers.** Each figure has a text description, but a description cannot carry every length a figure shows; the statement gives all the numbers needed. No screen-reader session has been run.
 - **Accessibility.** Keyboard focus moves to the result and to each new step, and there is a live region. No screen-reader session has been run.
 
 ## Checks
@@ -199,11 +236,12 @@ The scripts and reports are in this session's scratchpad. They are not part of t
   - The screening record lists every new problem with its queries, the nearest problem found and the reasons, and every replaced draft with its criterion.
   - The checks fail when they should: editing a kept problem's takeaway, or marking it "adapted", made the test fail, and so did editing one hint of a new problem.
 - **The engine, on the stand-in bank `tests/fixtures/contest-bank.js`** (8 arithmetic problems, 2 worked examples, a figure, 2 sets). Scoring, the 1/4 rule, examples, saving and reloading are checked, and 17 kinds of damaged or edited record are each refused.
-- **The engine, on the real bank:** every practice problem answered, every example read, each of the three sets started, answered, finished and reported, and a saved record reloaded. Records from versions 1 and 2 are refused.
+- **The geometry problems.** Each answer is recomputed with coordinates (above), exactly one choice matches, the choices are at least 0.05 apart, and each trap line names a wrong choice exactly as it is printed ("2 + √73 (D)"). Every problem has its own figure, matches an entry of the geometry screening record by fingerprint, and names no contest problem. Changing one answer letter, or one word of a hint, made the test fail.
+- **The engine, on the real banks:** in both banks every practice problem answered, every example read, each set started, answered, finished and reported, and a saved record with both banks reloaded and exported. Records from versions 1 and 2 are refused, and so is a geometry answer filed under the thinking bank.
 
 **`scripts/test-contest-browser.cjs` (`npm run test:contest-problems:browser`, in CI).**
 - **The engine, on the stand-in bank** (served in place of `bank.js`): both worked examples, practice with hint, blank and retry, a timed set with its report, reload, Markdown and JSON exports, a set that ran out of time while closed, another tab's change, an unreadable record, a browser that refuses to save, reset, and 5 layouts.
-- **The real page:** all 8 worked examples read to the end and all 16 practice problems answered; the source line only under the 2 credited problems, and the About dialog's links to those 2 only; a set at contest pace, and no sideways scrolling at 1440, 1024, 768, 375 and 320 px. The screenshots are of the real page.
+- **The real page:** in each bank, all 8 worked examples read to the end and all 16 practice problems answered, and every geometry figure on screen; the source line only under the 2 credited problems, and the About dialog's links to those 2 only; a set at contest pace; one clock across the banks (no set starts while a geometry set is open, the banner follows, a reload returns to the set, and a set that ran out while closed is finished even when the link points to the other bank); a link that opens the geometry bank; and no sideways scrolling in either bank at 1440, 1024, 768, 375 and 320 px. The screenshots are of the real page, one per bank at 1440 and 375 px.
 - **No page errors and no failed requests.**
 - **Results** are in `review/contest-problems-browser-20261203.json`.
 

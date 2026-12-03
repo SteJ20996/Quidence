@@ -299,7 +299,10 @@ const THINKING={
  history:{}
 };
 
-const BANKS={thinking:THINKING};
+// The geometry bank and its figures live in geometry.js, which the page loads first.
+const G=root.QuidenceContestGeometry||(typeof require==='function'?require('./geometry.js'):null);
+const BANKS=G?{thinking:THINKING,geometry:G.BANK}:{thinking:THINKING};
+if(G)Object.assign(FIGURES,G.FIGURES);
 for(const bank of Object.values(BANKS))for(const[id,p]of Object.entries(bank.problems))p.id=id;
 const api={BANKS,FIGURES};
 root.QuidenceContestBank=api;if(typeof module==='object'&&module.exports)module.exports=api;

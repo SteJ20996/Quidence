@@ -1,3 +1,18 @@
+## 2026-12-03 · Contest Problem Solving: a geometry bank
+
+- **What:** a second bank on `courses/contest-problems/`, 24 geometry problems in 8 units, one per method: turning, same height, area two ways, similar triangles, coordinates, right triangles, circles, reflect and unfold. Each unit is a worked example and two practice problems, and every problem has a figure drawn from its own numbers.
+- **The page:** two buttons switch between the thinking and geometry banks; a link such as `#g13` opens its bank. Each bank has three timed sets, but only one set can be open at a time, so there is one clock.
+- **Screening:** each draft was searched for in the same collection of about 900,000 problems. 13 of 37 drafts were replaced: 7 kept a found problem's setup and question, 6 were standard exercises. Two of the 6 are problems 1 and 24 as first added, replaced on the user's decision.
+  - The record is `review/source-decisions/2026-12-03-contest-geometry-problems.json`, with the nearest problem found for each kept one.
+  - **Weaker than the thinking screening:** the search reads words, and geometry problems often give their numbers only in a figure. The lower replacement rate is not evidence of more originality. The first problems 1 and 24 passed it although they were close to standard exercises. Their replacements were screened the same way; the new 24 is still set on a billiard table, the most common setting for reflection.
+  - All 24 stay not-cleared until a human reviewer records a decision.
+- **Checked:**
+  - every answer recomputed with coordinates (`tests/contest-geometry.solve.cjs`), several by a route that does not follow the solution (simulation, search, bisection, minimising a path);
+  - each problem matches its screening entry by fingerprint;
+  - a browser test runs both banks, the shared clock and the figures at 5 widths.
+- **Left:** a human reviewer for all 48 problems; difficulty is not calibrated; the figures' labels are checked by eye only; not yet on the homepage or the knowledge map.
+- **Details:** `review/contest-problems-20261203.md`, "The geometry bank".
+
 ## 2026-12-03 · Contest Problem Solving: 24 problems from eight methods
 
 - **Where:** `courses/contest-problems/`, for students preparing for contests such as the AMC 10. It carries a notice that Quidence is not affiliated with the MAA. Not yet on the homepage or the knowledge map.
