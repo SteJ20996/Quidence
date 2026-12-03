@@ -14,6 +14,7 @@ for(const file of ['app.js','core.js','style.css'])reportAssets.add('courses/num
 for(const file of ['app.js','core.js','style.css'])reportAssets.add('courses/discrete-math/'+file);
 for(const file of ['app.js','core.js','style.css'])reportAssets.add('courses/probability/'+file);
 for(const file of ['app.js','core.js','style.css'])reportAssets.add('courses/algorithms/'+file);
+for(const file of ['app.js','core.js','bank.js','style.css'])reportAssets.add('courses/contest-problems/'+file);
 for(const file of ['app.js','core.js','style.css'])reportAssets.add('cross-disciplinary/'+file);
 for(const file of ['app.js','content.js','engine.js','style.css'])reportAssets.add('modules/ac01/dist/'+file);
 for(const file of ['app.js','matrix-guide.js','style.css'])reportAssets.add('modules/ab01/dist/'+file);

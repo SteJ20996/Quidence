@@ -15,6 +15,7 @@ const KEYS={
  'quidence:probability:v1':{label:'Probability projects'},
  'quidence:algorithms:v1':{label:'Algorithms work'},
  'quidence:cross-disciplinary:v1':{label:'Cross-disciplinary projects'},
+ 'quidence_contest_problems_v1':{label:'Contest Problem Solving',schema:'quidence_contest_problems_v1'},
  cluevera_project_portfolio_v1:{label:"Field projects",schema:"cluevera_project_portfolio_v1"},
  cluevera_challenge_portfolio_v1:{label:'Diagnostic challenges',schema:'cluevera_challenge_portfolio_v1'},
  cluevera_algebra_progress_v06:{label:'Visual algebra activities',schema:'cluevera_algebra_progress_v06'},

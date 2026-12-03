@@ -1,3 +1,22 @@
+## 2026-12-03 · Contest Problem Solving: a pilot with 25 thinking problems
+
+- **Where:** `courses/contest-problems/`, for students preparing for contests such as the AMC 10. It carries a notice that Quidence is not affiliated with the MAA. Not yet on the homepage or the knowledge map.
+- **Content:** 25 problems in 8 units and three tiers, from the thinking-problems bank written in Duet.
+  - Every statement is written again with a new story, names and wording. Problem 24 is new.
+  - Each problem names the contest problem it comes from.
+- **What the learner does:**
+  - opens worked examples one step at a time;
+  - on practice problems, picks a choice, says how sure they are, and sees what the 1/4 rule says, then answers or leaves it blank;
+  - sits timed sets scored 6 / 1.5 / 0, then reads a report on points, the 1/4 rule and calibration.
+- **Records:** one strict record. An unreadable record, or one changed in another tab, is never overwritten. Exports are Markdown and JSON.
+- **Checked:** a test recomputes every answer in exact arithmetic and confirms exactly one correct choice; a browser test covers 5 widths.
+- **The three PDFs:** all 95 answers are right. They contain a wrong pace claim and gaps in the geometry toolkit's proofs, and their originality claim does not hold.
+- **Left:**
+  - rights are not cleared, and no rewrite was compared with its original;
+  - difficulty is not calibrated;
+  - the Bridge and Geometry banks are not done yet.
+- **Details:** `review/contest-problems-20261203.md`.
+
 ## 2026-12-03 · Learners check their own explanations
 
 - **Where:** in the report of every foundation check, understanding check and field project. Each answered problem has a "Check your explanation" section after the reference mathematics.

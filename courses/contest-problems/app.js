@@ -1,0 +1,273 @@
+'use strict';
+// Contest Problem Solving. Worked examples are revealed one step at a time; practice problems take a choice, how
+// sure the learner is, and an answer-or-blank decision; timed sets are scored with the 6 / 1.5 / 0 rule.
+// The saved record follows the course pattern: a record that cannot be read, or that another tab changed, is never
+// overwritten. New work is then kept on screen and can be exported, and the saved original can be exported as it is.
+const K=QuidenceContest,B=QuidenceContestBank,BANK=B.BANKS.thinking,KEY='quidence_contest_problems_v1';
+const storage={getItem:k=>(window.QuidenceStorage||window.localStorage).getItem(k),setItem:(k,v)=>(window.QuidenceStorage||window.localStorage).setItem(k,v),removeItem:k=>(window.QuidenceStorage||window.localStorage).removeItem(k)};
+const $=id=>document.getElementById(id),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ORDER=BANK.units.flatMap(u=>u.problems),PRACTICE=ORDER.filter(id=>BANK.problems[id].kind==='practice');
+let rec=K.fresh(),view={kind:'problem',id:ORDER[0]},drafts={},setDrafts={},hintOpen={},retry={},toastTimer,tick=null;
+let storeAvailable=true,blockedOriginal=null,lastStored=null,saveBlocked=false,blockedReason='unreadable',unsaved=false;
+
+const unitOf=id=>BANK.units.find(u=>u.problems.includes(id));
+const tierOf=u=>BANK.tiers.find(t=>t.id===u.tier);
+const bankRec=()=>rec.banks[BANK.id]||{practice:{},examples:{},sets:[]};
+const openRun=()=>K.openSet(rec,BANK);
+const runById=id=>bankRec().sets.find(r=>r.id===id)||null;
+const fmt=x=>Number.isInteger(x)?String(x):String(x);
+const chance=s=>`${s.n} in ${s.d}`;
+const clock=sec=>`${Math.floor(sec/60)}:${String(sec%60).padStart(2,'0')}`;
+function toast(text){$('toast').textContent=text;$('toast').hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').hidden=true,3500);}
+function announce(text){$('announce').textContent='';setTimeout(()=>$('announce').textContent=text,30);}
+function status(text){$('save-status').textContent=text;}
+
+// ---- Saving ----
+function blockedMessage(){return blockedReason==='conflict'?'Saved work changed in another tab. Export your current work before reloading; new answers are not saved.':'The saved record could not be read. Export your current work and the saved original before resetting; new answers are not saved.';}
+// Another tab may write the same content in a different key order; only a change in content is a conflict.
+function canonical(v){return Array.isArray(v)?'['+v.map(canonical).join(',')+']':v&&typeof v==='object'?'{'+Object.keys(v).sort().map(k=>JSON.stringify(k)+':'+canonical(v[k])).join(',')+'}':JSON.stringify(v);}
+function sameRecord(a,b){if(a===b)return true;if(a===null||b===null)return false;try{return canonical(JSON.parse(a))===canonical(JSON.parse(b));}catch{return false;}}
+function persist(){
+ if(saveBlocked){status(blockedMessage());return;}
+ try{const live=storage.getItem(KEY);if(!sameRecord(live,lastStored)){blockedOriginal=live;lastStored=live;saveBlocked=true;blockedReason='conflict';status(blockedMessage());return;}
+  const text=JSON.stringify(rec);storage.setItem(KEY,text);lastStored=text;storeAvailable=true;unsaved=false;status('Saved on this device.');}
+ catch{storeAvailable=false;status('This browser could not save your work. Export it to keep a copy.');}
+}
+function changed(){unsaved=true;persist();}
+function restore(){
+ let raw;try{raw=storage.getItem(KEY);}catch{storeAvailable=false;status('This browser does not allow saving here. Export your work to keep a copy.');return;}
+ lastStored=raw;if(raw===null)return;let data=null;try{data=JSON.parse(raw);}catch{}
+ const ok=K.hydrate(data,B.BANKS);if(!ok){blockedOriginal=raw;saveBlocked=true;blockedReason='unreadable';status(blockedMessage());return;}
+ rec=ok;
+}
+
+// ---- Route ----
+function problemState(id){
+ const p=BANK.problems[id],b=bankRec();
+ if(p.kind==='example'){const e=b.examples[id];return e&&e.shown>=p.steps.length?['Worked example · read','right']:e&&e.shown?[`Worked example · ${e.shown} of ${p.steps.length} steps`,'']:['Worked example',''];}
+ const a=b.practice[id]?.[0];if(!a)return['Practice',''];
+ return a.verdict==='right'?['Right · 6 points','right']:a.verdict==='wrong'?['Wrong · 0 points','wrong']:['Blank · 1.5 points',''];
+}
+function renderRoute(){
+ const cur=view.kind==='problem'?view.id:null,tried=PRACTICE.filter(id=>bankRec().practice[id]).length;
+ $('route').innerHTML=`<p class="route-tier">${tried} of ${PRACTICE.length} practice problems tried</p>`+BANK.tiers.map(t=>`<p class="route-tier">${esc(t.title.toUpperCase())} · ${esc(t.like)}</p>`+BANK.units.filter(u=>u.tier===t.id).map(u=>`<div class="route-unit"><p class="route-unit-name">${esc(u.title)}</p>`+u.problems.map(id=>{const p=BANK.problems[id],[sub,cls]=problemState(id);return`<button class="route-item" data-problem="${id}" aria-current="${id===cur}"><span class="route-number">${p.n}</span><span><span class="route-name">${esc(p.title)}</span><span class="route-sub ${cls}">${esc(sub)}</span></span></button>`;}).join('')+'</div>').join('')).join('');
+ $('problem-select').innerHTML=BANK.units.map((u,i)=>`<optgroup label="Unit ${i+1}: ${esc(u.title)}">`+u.problems.map(id=>{const p=BANK.problems[id];return`<option value="${id}"${id===cur?' selected':''}>${p.n}. ${esc(p.title)} (${esc(problemState(id)[0])})</option>`;}).join('')+'</optgroup>').join('')+`<option value="sets"${cur?'':' selected'}>Timed sets</option>`;
+}
+
+// ---- Shared pieces ----
+function figure(p){return p.figure&&B.FIGURES[p.figure]?`<div class="figure">${B.FIGURES[p.figure]()}</div>`:'';}
+function statement(p){return`<p class="statement">${esc(p.text)}</p>`+figure(p);}
+function choiceList(p,{name=null,picked=null,mark=false,disabled=false}={}){
+ return`<fieldset class="choices"><legend>${name?'Choose an answer':'Answer choices'}</legend>`+p.choices.map((c,i)=>{const L=K.LETTERS[i],cls=mark&&L===p.answer?' answer':mark&&L===picked?' mine-wrong':'';
+  return name?`<label class="choice${cls}"><input type="radio" name="${name}" value="${L}"${picked===L?' checked':''}${disabled?' disabled':''}><b>(${L})</b><span>${esc(c)}</span></label>`:`<div class="choice static${cls}"><b>(${L})</b><span>${esc(c)}</span></div>`;}).join('')+'</fieldset>';
+}
+function sureList(name,picked){
+ return`<fieldset class="sure"><legend>How sure are you?</legend>`+K.SURE.map(s=>`<label class="choice"><input type="radio" name="${name}" value="${s.value}"${picked===s.value?' checked':''}><span>${esc(s.label)}</span><small>about ${chance(s)}</small></label>`).join('')+'</fieldset>';
+}
+function ruleText(v){
+ const s=K.sureOf(v),d=K.decision(v);
+ return`At this level (about ${chance(s)}), an answer is worth 6 × ${s.n}/${s.d} = ${fmt(K.expected(v))} points on average, and a blank is worth 1.5. `+(d==='answer'?'The 1/4 rule says: answer.':d==='blank'?'The 1/4 rule says: leave it blank.':'Both are worth 1.5 on average, so either choice is fine.');
+}
+function solution(p){
+ return`<div class="steps">${p.steps.map(([label,text])=>`<div class="step"><p class="step-label">${esc(label)}</p><p>${esc(text)}</p></div>`).join('')}</div>`+answerLine(p)+tail(p);
+}
+function answerLine(p){return`<p class="takeaway"><b>Answer</b>(${p.answer}) ${esc(p.choices[K.LETTERS.indexOf(p.answer)])}</p>`;}
+function tail(p){
+ const how=p.idea.how==='idea'?'Idea borrowed from':'Adapted from';
+ return`<p class="trap"><b>Trap</b>${esc(p.trap)}</p><p class="takeaway"><b>Takeaway</b>${esc(p.takeaway)}</p><p class="source">${how} ${esc(p.idea.source)}. This version has a new story and new wording; see “About these problems” for the original.</p>`;
+}
+
+// ---- Unit head ----
+function renderUnitHead(){
+ if(view.kind!=='problem'){$('unit-head').hidden=true;return;}
+ const u=unitOf(view.id),t=tierOf(u),i=BANK.units.indexOf(u),first=u.problems[0]===view.id;
+ $('unit-head').hidden=false;
+ $('unit-head').innerHTML=`<div class="unit-meta"><span class="badge">${esc(t.title)}</span><span class="badge gray">${esc(t.like)}</span><span class="badge gray">Unit ${i+1} of ${BANK.units.length}</span></div><h2>${esc(u.title)}</h2><p>${esc(t.lead)}</p><details class="think"${first?' open':''}><summary>Think first: three ideas for this unit</summary><ul>${u.think.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></details>`;
+}
+
+// ---- Worked example ----
+function renderExample(p){
+ const e=bankRec().examples[p.id]||{shown:0,guess:null},shown=e.shown,done=shown>=p.steps.length;
+ const guess=`<div class="actions" role="group" aria-label="Your first guess">${K.LETTERS.map(L=>`<button data-guess="${L}" aria-pressed="${e.guess===L}"${shown?' disabled':''}>(${L})</button>`).join('')}</div>`;
+ let html=`<div class="kicker"><span>WORKED EXAMPLE · PROBLEM ${p.n}</span><span>${shown} of ${p.steps.length} steps shown</span></div><h3>${esc(p.title)}</h3>${statement(p)}${choiceList(p,{mark:done})}`;
+ html+=`<p class="next-prompt">${shown?'Your first guess, before any step: '+(e.guess?`(${e.guess}).`:'none.'):'Before you read the solution, pick a first guess if you like. It is not scored; it locks when the first step opens.'}</p>${shown?'':guess}`;
+ html+=`<div class="steps">${p.steps.slice(0,shown).map(([label,text])=>`<div class="step"><p class="step-label">${esc(label)}</p><p>${esc(text)}</p></div>`).join('')}</div>`;
+ if(!done)html+=`<p class="next-prompt">${shown?'What would you do next? Think it through, then open the next step.':'How would you start? Think for a minute, then open the first step.'}</p><div class="actions"><button class="primary" id="next-step">Show step ${shown+1} of ${p.steps.length}: ${esc(p.steps[shown][0])}</button>${shown<p.steps.length-1?'<button id="all-steps">Show all the steps</button>':''}</div>`;
+ else html+=answerLine(p)+(e.guess?`<p class="next-prompt">Your first guess was (${e.guess}): ${e.guess===p.answer?'right.':'not this one.'}</p>`:'')+tail(p);
+ return html;
+}
+
+// ---- Practice ----
+function renderPractice(p){
+ const atts=bankRec().practice[p.id]||[],last=atts.at(-1),run=openRun();
+ let html=`<div class="kicker"><span>PRACTICE · PROBLEM ${p.n}</span><span>${atts.length?`${atts.length} attempt${atts.length>1?'s':''} · the first one counts`:'Not tried yet'}</span></div><h3>${esc(p.title)}</h3>${statement(p)}`;
+ if(run&&run.problems.includes(p.id))return html+`<p class="rule">This problem is in your timed set. Answer it there; its solution opens when the set is finished.</p><div class="actions"><button class="primary" data-go="set">Back to the timed set</button></div>`;
+ if(last&&!retry[p.id])return html+choiceList(p,{mark:true,picked:last.choice})+result(p,last)+attemptList(atts)+`<div class="actions"><button id="retry">Try it again</button></div>`+(last.verdict==='right'?`<h4 class="next-prompt">Solution</h4>${solution(p)}`:`<details class="report-solution" id="sol"><summary>See the solution</summary><div>${solution(p)}</div></details>`);
+ const d=drafts[p.id]||{choice:null,sure:null};
+ html+=choiceList(p,{name:'choice',picked:d.choice});
+ if(d.choice)html+=sureList('sure',d.sure);
+ if(d.sure)html+=`<p class="rule">${esc(ruleText(d.sure))}</p>`;
+ if(hintOpen[p.id])html+=`<p class="hint"><b>Ask yourself:</b> ${esc(p.hint)}</p>`;
+ html+=`<div class="actions"><button class="primary" id="submit"${d.choice&&d.sure?'':' disabled'}>Check my answer${d.choice?` (${d.choice})`:''}</button><button id="blank">Leave it blank</button>${hintOpen[p.id]?'':'<button id="hint">Show a hint</button>'}${retry[p.id]?'<button id="cancel-retry">Keep my last attempt</button>':''}</div>`;
+ html+=`<p class="note">${d.choice&&d.sure?'If you leave it blank, your choice is kept as a private guess, so you can see whether answering would have paid.':'Pick a choice and say how sure you are to check it. You can also leave it blank for 1.5 points.'}${hintOpen[p.id]?'':' Using the hint is noted in your record.'}</p>`;
+ return html;
+}
+function result(p,a){
+ const s=a.choice===null?null:K.sureOf(a.sure),d=s?K.decision(a.sure):null;
+ let head,body=[];
+ if(a.verdict==='right'){head='Right: 6 points.';}
+ else if(a.verdict==='wrong'){head=`Not this time: 0 points. The answer is (${p.answer}).`;body.push('A blank would have given 1.5 points.');}
+ else{head='Left blank: 1.5 points.';if(a.choice)body.push(`Your private guess (${a.choice}) was ${a.choice===p.answer?'right: answering would have given 6 points.':'wrong: answering would have given 0 points.'}`);}
+ if(s){const said=`You said “${s.label}” (about ${chance(s)}).`;const answered=!a.blank;
+  body.push(said+' '+(d==='either'?'At that level an answer and a blank are worth the same on average.':(d==='answer')===answered?`Following the 1/4 rule, you ${answered?'answered':'left it blank'}.`:`The 1/4 rule says ${d==='answer'?'answer':'leave it blank'} at that level; you ${answered?'answered':'left it blank'}.`));}
+ if(a.hint)body.push('You used the hint.');
+ return`<div class="result ${a.verdict}" id="result" tabindex="-1"><strong>${esc(head)}</strong>${body.map(t=>`<p>${esc(t)}</p>`).join('')}</div>`;
+}
+function attemptList(atts){
+ if(atts.length<2)return'';
+ return`<ol class="history">${atts.map(a=>`<li>${a.choice===null?'Blank':a.blank?`Blank, private guess (${a.choice})`:`(${a.choice})`}${a.sure?`, “${esc(K.sureOf(a.sure).label)}”`:''}: ${a.verdict}, ${a.points} points${a.hint?', with the hint':''}</li>`).join('')}</ol>`;
+}
+
+// ---- Timed sets ----
+function renderSetsCard(){
+ const run=openRun(),done=bankRec().sets.filter(r=>r.finishedAt).slice().reverse();
+ let html=`<span class="eyebrow">PRACTICE LIKE THE CONTEST</span><h2 id="sets-title">Timed sets</h2><p>A clock, an answer sheet and the 6 / 1.5 / 0 scoring. Say how sure you are for every answer: the report compares your choices with the 1/4 rule and shows how often each level of sureness was right. The clock keeps running if you close the page.</p>`;
+ html+=`<div class="set-list">${BANK.sets.map(s=>`<div class="set-item"><h3>${esc(s.title)}</h3><p>${esc(s.lead)}</p><p>${s.problems.length} problems · ${s.minutes} minutes</p><div class="actions">${run?run.set===s.id?'<button class="primary" data-go="set">Back to this set</button>':'<button disabled>Finish your open set first</button>':`<button class="primary" data-start="${s.id}">Start</button>`}</div></div>`).join('')}</div>`;
+ if(done.length)html+=`<div class="past"><p class="next-prompt">Finished sets</p><ul>${done.map(r=>{const def=K.setsOf(BANK,r.version).find(x=>x.id===r.set),rep=K.setReport(BANK,r);return`<li>${esc(def.title)}, ${esc(r.finishedAt.slice(0,16).replace('T',' '))} UTC: ${rep.points} of ${rep.max} points · <button class="text-button" data-report="${esc(r.id)}">See the report</button></li>`;}).join('')}</ul></div>`;
+ $('sets').innerHTML=html;$('sets').hidden=view.kind==='set';
+}
+function renderBanner(){
+ const run=openRun();if(!run){$('set-banner').innerHTML='';return;}
+ const def=K.setsOf(BANK,run.version).find(x=>x.id===run.set),left=K.remaining(run),n=Object.keys(run.answers).length;
+ $('set-banner').innerHTML=`<div class="set-banner"><span><b>${esc(def.title)}</b> · ${n} of ${run.problems.length} answered</span><span class="timer${left<120?' low':''}" role="timer" aria-label="Time left">${clock(left)}</span><span>${view.kind==='set'?'<button id="finish">Finish now</button>':'<button data-go="set">Back to the set</button>'}</span></div>`;
+}
+function renderSet(run){
+ const def=K.setsOf(BANK,run.version).find(x=>x.id===run.set);
+ let html=`<div class="kicker"><span>TIMED SET</span><span>${run.problems.length} problems · ${def.minutes} minutes</span></div><h3>${esc(def.title)}</h3><p class="next-prompt">An answer is saved once you pick a choice and say how sure you are. Tick “leave it blank” to score 1.5 instead; your choice is then kept as a private guess.</p>`;
+ run.problems.forEach((id,i)=>{const p=K.problem(BANK,run.version,id),a=run.answers[id],d=setDrafts[id]||{},choice=a?a.choice:d.choice??null,sure=a?a.sure:null;
+  html+=`<section class="set-problem" data-set-problem="${id}" aria-label="Question ${i+1}"><div class="kicker"><span>QUESTION ${i+1} OF ${run.problems.length}</span><span>${a?a.blank?'Blank':'Answered':choice?'Choose how sure you are':'Not answered'}</span></div>${statement(p)}${choiceList(p,{name:'set-'+id,picked:choice})}`;
+  if(choice)html+=sureList('setsure-'+id,sure);
+  if(a&&a.choice)html+=`<label class="blank-box"><input type="checkbox" data-blank="${id}"${a.blank?' checked':''}> Leave it blank on the answer sheet (1.5 points)</label>`;
+  if(choice)html+=`<div class="actions"><button data-clear="${id}">Clear my answer</button></div>`;
+  html+='</section>';});
+ html+=`<div class="pager"><span class="note">Unanswered problems count as blanks.</span><button class="primary" id="finish-bottom">Finish the set</button></div>`;
+ return html;
+}
+function renderReport(run){
+ const def=K.setsOf(BANK,run.version).find(x=>x.id===run.set),r=K.setReport(BANK,run),c=r.calibration,ruleWord={answer:'answer',blank:'blank',either:'either'};
+ let html=`<div class="kicker"><span>REPORT</span><span>Finished ${esc(run.finishedAt.slice(0,16).replace('T',' '))} UTC</span></div><h3>${esc(def.title)}</h3>`;
+ html+=`<div class="stats"><div><span>${fmt(r.points)}</span>of ${r.max} points</div><div><span>${r.right}</span>right · ${r.wrong} wrong · ${r.blank} blank</div><div><span>${fmt(r.rulePoints)}</span>points with the 1/4 rule</div></div>`;
+ html+=`<p class="note">“With the 1/4 rule” keeps your choices and your own sureness, but answers exactly when the sureness is above 1/4 and leaves a blank when it is below. It tests your answer-or-blank decisions against your own judgement, not against hindsight.</p>`;
+ html+=`<table class="report-table"><thead><tr><th>Problem</th><th>Your answer</th><th>How sure</th><th>Result</th><th>1/4 rule</th></tr></thead><tbody>${r.rows.map(x=>`<tr><td>${x.n}. ${esc(x.title)}</td><td>${x.choice===null?'—':x.blank?`blank (${x.choice})`:`(${x.choice})`}</td><td>${x.sure?esc(K.sureOf(x.sure).label):'—'}</td><td class="v-${x.verdict}">${x.verdict}, ${fmt(x.points)}</td><td>${ruleWord[x.rule]}, ${fmt(x.rulePoints)}</td></tr>`).join('')}</tbody></table>`;
+ if(c.count)html+=`<p class="next-prompt">How sure, and how often right</p><ul class="calib">${c.levels.map(l=>`<li>${esc(l.label)} (about ${chance(K.sureOf(l.value))}): ${l.right} of ${l.count} right</li>`).join('')}</ul><p class="note">Brier score ${c.brier} over ${c.count} answers. It is the average of (sureness − result)², where the result is 1 for right and 0 for wrong: 0 is perfect, and saying “a blind guess” every time scores about 0.16. A handful of answers says little; look for a pattern over several sets.</p>`;
+ html+=r.rows.map(x=>{const p=K.problem(BANK,run.version,x.id);return`<details class="report-solution"><summary>Solution: ${x.n}. ${esc(x.title)}</summary><div>${statement(p)}${solution(p)}</div></details>`;}).join('');
+ html+=`<div class="pager"><button data-go="problems">Back to the problems</button></div>`;
+ return html;
+}
+
+// ---- Rendering ----
+function render(){
+ const run=openRun();if(view.kind==='set'&&!run)view={kind:'problem',id:ORDER[0]};
+ renderRoute();renderUnitHead();renderBanner();renderSetsCard();
+ const w=$('work');
+ if(view.kind==='set')w.innerHTML=renderSet(run);
+ else if(view.kind==='report'){const r=runById(view.run);w.innerHTML=r?renderReport(r):'';}
+ else{const p=BANK.problems[view.id],i=ORDER.indexOf(view.id);
+  w.innerHTML=(p.kind==='example'?renderExample(p):renderPractice(p))+`<div class="pager"><button data-problem="${ORDER[i-1]||''}"${i?'':' disabled'}>← Previous</button><button data-problem="${ORDER[i+1]||''}"${i<ORDER.length-1?'':' disabled'}>Next →</button></div>`;}
+ syncTimer();
+}
+function go(next,focus=true){
+ view=next;if(next.kind==='problem')history.replaceState(null,'','#'+next.id);else history.replaceState(null,'',location.pathname+location.search);
+ render();if(focus)($(next.kind==='set'?'set-banner':'work')).scrollIntoView({block:'start'});
+}
+function syncTimer(){
+ const run=openRun();if(!run){clearInterval(tick);tick=null;return;}
+ if(!tick)tick=setInterval(()=>{const r=openRun();if(!r){clearInterval(tick);tick=null;return;}if(K.remaining(r)<=0){finish(r,true);return;}const t=document.querySelector('.timer');if(t){const left=K.remaining(r);t.textContent=clock(left);t.classList.toggle('low',left<120);}},1000);
+}
+function finish(run,timeUp=false){
+ const end=timeUp?new Date(Math.min(Date.now(),Date.parse(run.startedAt)+run.limit*1000)).toISOString():new Date().toISOString();
+ K.finishSet(run,end);setDrafts={};changed();if($('modal').open)$('modal').close();go({kind:'report',run:run.id});
+ const msg=timeUp?'Time is up. Here is your report.':'Set finished. Here is your report.';toast(msg);announce(msg);
+}
+
+// ---- Dialogs ----
+function showModal(title,body){$('modal-title').textContent=title;$('modal-body').innerHTML=body;if(!$('modal').open)$('modal').showModal();}
+function showAbout(){
+ showModal('About these problems',`<p>These problems are for students preparing for contests such as the AMC 10. AMC is a trademark of the Mathematical Association of America (MAA); Quidence is not affiliated with, sponsored by or endorsed by the MAA.</p>
+<h3>Scoring and the 1/4 rule</h3><p>The AMC 10 has used this scoring since 2007: 6 points for a right answer, 1.5 for a blank and 0 for a wrong answer. If you think your answer is right with chance p, answering is worth 6p points on average and a blank is worth 1.5, so answering pays on average exactly when p is more than 1/4. A blind guess among five choices is worth 6 × 1/5 = 1.2, less than a blank. Rule out one choice and it is worth 1.5, the same as a blank; rule out two and it is worth 2. Rules can change, so check the current contest rules with the MAA.</p>
+<p>The sureness levels treat the choices you have not ruled out as equally likely. That is a model: a choice you merely dislike is not ruled out.</p>
+<h3>Where the problems come from</h3><p>Each problem keeps the idea of a published contest problem and is written again with a new story and new wording. The original problems are © MAA; the Art of Problem Solving wiki has their statements and community solutions. Solve the version here first: the numbers and answers may differ. Problem 24 is new; problems 3, 22, 24 and 25 borrow the method of the same contest problem.</p>
+<ul>${ORDER.map(id=>{const p=BANK.problems[id];return`<li>${p.n}. ${esc(p.title)}: ${p.idea.how==='idea'?'idea from':'adapted from'} <a href="https://artofproblemsolving.com/wiki/index.php/${esc(p.idea.page)}" target="_blank" rel="noopener">${esc(p.idea.source)}</a></li>`;}).join('')}</ul>
+<h3>How the answers were checked</h3><p>Every answer is recomputed by a program from the problem itself, by trying every case where possible, and each problem is checked to have exactly one correct choice. The problems have not yet been tried with learners, so the tiers are a first estimate of difficulty.</p>`);
+}
+function showSession(){
+ const b=bankRec(),firsts=PRACTICE.map(id=>b.practice[id]?.[0]).filter(Boolean),right=firsts.filter(a=>a.verdict==='right').length,points=firsts.reduce((s,a)=>s+a.points,0);
+ const read=ORDER.filter(id=>BANK.problems[id].kind==='example'&&(b.examples[id]?.shown||0)>=BANK.problems[id].steps.length).length,examples=ORDER.length-PRACTICE.length,sets=b.sets.filter(r=>r.finishedAt).length,c=K.overall(rec,BANK);
+ showModal('Your contest practice',`<p>A record of the answers you gave. Points show how a contest would have scored them; they do not measure readiness for a contest, and these problems have not yet been tried with learners.</p>
+<div class="stats"><div><span>${firsts.length}</span>of ${PRACTICE.length} practice problems tried</div><div><span>${right}</span>right on the first try · ${fmt(points)} of ${firsts.length*6} points</div><div><span>${sets}</span>timed sets finished · ${read} of ${examples} examples read</div></div>
+${c.count?`<h3>How sure, and how often right</h3><ul>${c.levels.map(l=>`<li>${esc(l.label)}: ${l.right} of ${l.count} right</li>`).join('')}</ul><p>Brier score ${c.brier} over ${c.count} first attempts and set answers (0 is perfect).</p>`:''}
+${saveBlocked?`<p>${esc(blockedMessage())}</p>`:''}
+<div class="modal-actions"><button class="primary" id="export">Export my work (Markdown)</button><button id="export-json">Export the record (JSON)</button>${blockedOriginal!==null?'<button id="export-original">Export the saved original separately</button>':''}<button id="reset-open">Reset Contest Problem Solving</button></div>`);
+}
+function download(text,name,type){try{const a=document.createElement('a'),url=URL.createObjectURL(new Blob([text],{type}));a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);return true;}catch{toast('The download could not start. Your work is still on screen.');return false;}}
+function exportNotes(){const head=saveBlocked||!storeAvailable?'> This export includes work that could not be saved in this browser. The previously saved record is kept separately.\n\n':'';if(download(head+K.markdown(rec,B.BANKS),'Quidence-contest-problems.md','text/markdown;charset=utf-8'))toast('Your work has been exported.');}
+function exportJSON(){if(download(JSON.stringify(rec,null,1),'Quidence-contest-problems.json','application/json'))toast('The record has been exported.');}
+function exportOriginal(){if(blockedOriginal===null)return;let json=true;try{JSON.parse(blockedOriginal);}catch{json=false;}if(download(blockedOriginal,'Quidence-contest-problems-saved-original.'+(json?'json':'txt'),json?'application/json':'text/plain;charset=utf-8'))toast('The saved original has been exported as it was.');}
+function reset(){
+ try{const live=storage.getItem(KEY);if(!sameRecord(live,lastStored)){toast('Saved work changed in another tab. Reload before resetting.');return;}storage.removeItem(KEY);}catch{toast('The saved record could not be cleared. Your work is kept.');return;}
+ rec=K.fresh();lastStored=null;saveBlocked=false;blockedOriginal=null;unsaved=false;drafts={};setDrafts={};hintOpen={};retry={};$('modal').close();go({kind:'problem',id:ORDER[0]});status('Your work stays on this device.');toast('Contest Problem Solving has been reset.');
+}
+
+// ---- Events ----
+document.addEventListener('change',e=>{
+ const t=e.target;if(t.id==='problem-select'){t.value==='sets'?($('sets').hidden=false,$('sets').scrollIntoView({block:'start'})):go({kind:'problem',id:t.value});return;}
+ if(view.kind==='problem'&&(t.name==='choice'||t.name==='sure')){const d=drafts[view.id]||(drafts[view.id]={choice:null,sure:null});if(t.name==='choice')d.choice=t.value;else d.sure=Number(t.value);render();document.querySelector(`input[name="${t.name}"][value="${t.value}"]`)?.focus();return;}
+ const run=openRun();if(!run||view.kind!=='set')return;
+ const m=t.name?.match(/^(set|setsure)-(t\d+)$/);
+ if(m){const id=m[2],a=run.answers[id];
+  if(m[1]==='set'){if(a){K.answerSet(run,id,{choice:t.value,sure:a.sure,blank:a.blank});changed();}else setDrafts[id]={choice:t.value};}
+  else{const choice=a?a.choice:setDrafts[id]?.choice;if(choice){K.answerSet(run,id,{choice,sure:Number(t.value),blank:a?a.blank:false});delete setDrafts[id];changed();}}
+  render();document.querySelector(`input[name="${t.name}"][value="${t.value}"]`)?.focus();return;}
+ if(t.dataset.blank){const a=run.answers[t.dataset.blank];if(a){K.answerSet(run,t.dataset.blank,{...a,blank:t.checked});changed();render();document.querySelector(`[data-blank="${t.dataset.blank}"]`)?.focus();}}
+});
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b||b.disabled)return;const id=view.kind==='problem'?view.id:null,p=id&&BANK.problems[id];
+ if(b.dataset.problem){go({kind:'problem',id:b.dataset.problem});return;}
+ if(b.dataset.go){b.dataset.go==='set'?go({kind:'set'}):go({kind:'problem',id:ORDER[0]});return;}
+ if(b.dataset.report){go({kind:'report',run:b.dataset.report});return;}
+ if(b.dataset.guess&&p){K.example(rec,BANK,id,{guess:b.dataset.guess});changed();render();return;}
+ if(b.dataset.start){const s=BANK.sets.find(x=>x.id===b.dataset.start);showModal('Start '+s.title+'?',`<p>${s.problems.length} problems in ${s.minutes} minutes. The clock keeps running if you close the page, and the solutions to these problems stay hidden until you finish.</p><div class="modal-actions"><button class="primary" data-confirm-start="${s.id}">Start the clock</button><button id="close-dialog">Not now</button></div>`);return;}
+ if(b.dataset.confirmStart){const run=K.startSet(rec,BANK,b.dataset.confirmStart);$('modal').close();if(run){changed();go({kind:'set'});announce('The clock has started.');}return;}
+ if(b.dataset.clear){const run=openRun();delete setDrafts[b.dataset.clear];if(run&&run.answers[b.dataset.clear]){K.clearAnswer(run,b.dataset.clear);changed();}render();return;}
+ switch(b.id){
+  case'next-step':{const e=bankRec().examples[id]||{shown:0};K.example(rec,BANK,id,{shown:e.shown+1});changed();render();document.querySelectorAll('.step')[e.shown]?.setAttribute('tabindex','-1');document.querySelectorAll('.step')[e.shown]?.focus();break;}
+  case'all-steps':K.example(rec,BANK,id,{shown:p.steps.length});changed();render();break;
+  case'hint':hintOpen[id]=true;render();document.querySelector('.hint')?.setAttribute('tabindex','-1');document.querySelector('.hint')?.focus();break;
+  case'submit':case'blank':{const d=drafts[id]||{},input=b.id==='submit'?{choice:d.choice,sure:d.sure,blank:false}:d.choice&&d.sure?{choice:d.choice,sure:d.sure,blank:true}:{choice:null};
+   const a=K.practise(rec,BANK,id,input,!!hintOpen[id]);if(!a)return;delete drafts[id];retry[id]=false;changed();render();$('result')?.focus();announce(a.verdict==='right'?'Right: 6 points.':a.verdict==='wrong'?'Wrong: 0 points.':'Left blank: 1.5 points.');break;}
+  case'retry':retry[id]=true;render();break;
+  case'cancel-retry':retry[id]=false;delete drafts[id];render();break;
+  case'finish':case'finish-bottom':{const run=openRun();if(!run)return;const left=run.problems.length-Object.keys(run.answers).length;if(left)showModal('Finish the set?',`<p>${left} problem${left>1?'s are':' is'} not answered and will count as blank${left>1?'s':''}, 1.5 points each.</p><div class="modal-actions"><button class="primary" id="confirm-finish">Finish now</button><button id="close-dialog">Keep working</button></div>`);else finish(run);break;}
+  case'confirm-finish':{const run=openRun();if(run)finish(run);break;}
+  case'about':showAbout();break;
+  case'session':case'review-session':showSession();break;
+  case'close-modal':case'close-dialog':$('modal').close();break;
+  case'export':exportNotes();break;
+  case'export-json':exportJSON();break;
+  case'export-original':exportOriginal();break;
+  case'reset-open':showModal('Reset Contest Problem Solving?',`<p>This clears only your Contest Problem Solving answers and timed sets. You can export your work${blockedOriginal!==null?' and the saved original':''} first.</p><div class="modal-actions"><button id="export">Export my work</button>${blockedOriginal!==null?'<button id="export-original">Export the saved original separately</button>':''}<button class="primary" id="reset-confirm">Clear my answers</button><button id="session">Keep my work</button></div>`);break;
+  case'reset-confirm':reset();break;
+ }
+});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&unsaved)persist();});
+window.addEventListener('beforeunload',event=>{if(unsaved&&(saveBlocked||!storeAvailable)){event.preventDefault();event.returnValue='';}});
+$('modal').addEventListener('click',e=>{if(e.target===$('modal')){const r=$('modal').getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)$('modal').close();}});
+
+function boot(){
+ restore();
+ const run=openRun();
+ if(run&&K.remaining(run)<=0){finish(run,true);}
+ else{const hash=location.hash.slice(1);view=run?{kind:'set'}:BANK.problems[hash]?{kind:'problem',id:hash}:{kind:'problem',id:ORDER[0]};render();}
+ $('loading').hidden=true;$('app').hidden=false;
+}
+boot();
