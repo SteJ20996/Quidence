@@ -77,7 +77,9 @@ h1{font-size:clamp(27px,2.5vw,36px);letter-spacing:-1.1px;font-weight:600;margin
 .kicker{display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap}
 .kicker span:first-child{font-size:10px;letter-spacing:1px;color:var(--green);font-weight:600}
 .kicker span:last-child{font-size:11px;color:var(--muted)}
-.step-card h3{font-size:21px;font-weight:550;letter-spacing:-.4px;line-height:1.3;margin:8px 0 14px}
+.step-card h3,.step-card .work-title{font-size:21px;font-weight:550;letter-spacing:-.4px;line-height:1.3;margin:8px 0 14px}
+.step-card :is(h2,h3):focus:not(:focus-visible){outline:none}
+.step-card :is(h2,h3):focus-visible{outline:3px solid #c58b35;outline-offset:3px}
 .statement{font-size:15px;line-height:1.75;margin-bottom:18px;max-width:760px}
 .figure{margin:0 0 18px;max-width:330px}
 .figure svg{width:100%;height:auto;display:block;background:#f8fbfa;border:1px solid #e7eeeb;border-radius:10px}
@@ -109,6 +111,9 @@ h1{font-size:clamp(27px,2.5vw,36px);letter-spacing:-1.1px;font-weight:600;margin
 .sure .choice{font-size:13px;min-height:44px}
 .sure small{margin-left:auto;color:var(--muted);font-size:11px;white-space:nowrap}
 .rule{font-size:13px;line-height:1.65;padding:11px 14px;border-radius:9px;background:var(--blue-bg);color:#24566f;margin:0 0 14px}
+/* Problems met before a timed set: practice and earlier reports show their answers, so their points are kept apart. */
+.met-note{font-size:13px;line-height:1.65;padding:11px 14px;border-radius:9px;background:var(--amber-bg);color:#6f4512;margin:0 0 14px}
+.met-tag{display:block;width:fit-content;max-width:100%;margin-top:4px;padding:1px 7px;border-radius:8px;background:var(--amber-bg);color:#6f4512;font-size:11px;font-weight:600}
 .actions{display:flex;gap:9px;flex-wrap:wrap;align-items:center;margin:4px 0 16px}
 .primary{background:var(--green);border-color:var(--green);color:#fff;padding:10px 19px}
 .primary:hover:not(:disabled){background:var(--green-dark);border-color:var(--green-dark)}
@@ -201,7 +206,7 @@ h1{font-size:29px;letter-spacing:-.8px}
 .mobile-picker label{display:block;font-size:11px;color:var(--muted);margin-bottom:6px}
 .mobile-picker select{width:100%;background:transparent;color:var(--ink);border:0;min-height:44px;font-size:16px}
 .step-card{padding:20px 16px}
-.step-card h3{font-size:19px}
+.step-card h3,.step-card .work-title{font-size:19px}
 .statement{font-size:15px}
 .figure{max-width:100%}
 .choice{font-size:15px}

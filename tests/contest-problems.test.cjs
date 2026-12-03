@@ -252,6 +252,33 @@ test('practice, examples and timed sets are saved, reloaded and reported',()=>{
  const o=K.overall(rec,BANK);assert.equal(o.count,6,'two first attempts and four set answers');
 });
 
+// Sets reuse practice problems, so a learner may already know an answer. The report keeps those points apart.
+test('a set report marks the problems met before the set',()=>{
+ const rec=K.fresh(),BANKS=FIX.BANKS,BANK=FB,at=t=>'2026-12-03T'+t+':00.000Z';
+ K.practise(rec,BANK,'f02',{choice:'C',sure:95});rec.banks.thinking.practice.f02[0].at=at('09:00');
+ const first=K.startSet(rec,BANK,'two',at('09:10'));K.answerSet(first,'f07',{choice:'B',sure:95});K.finishSet(first,at('09:20'));
+ // Practice after the set has started does not count, even for a problem of the set.
+ const run=K.startSet(rec,BANK,'six',at('10:00'));K.practise(rec,BANK,'f04',{choice:'C',sure:95});rec.banks.thinking.practice.f04[0].at=at('10:05');
+ const seen=K.seenBefore(rec,BANK,run);assert.deepEqual(seen,{f02:'practice',f07:'set',f08:'set'});
+ K.answerSet(run,'f02',{choice:'C',sure:95});K.answerSet(run,'f03',{choice:'C',sure:95});K.answerSet(run,'f07',{choice:BANK.problems.f07.answer,sure:95});K.finishSet(run,at('10:12'));
+ const r=K.setReport(BANK,run,seen);
+ assert.deepEqual(r.rows.map(x=>x.seen),['practice',null,null,null,'set','set']);
+ assert.deepEqual(r.fresh,{count:3,points:r.rows.filter(x=>!x.seen).reduce((t,x)=>t+x.points,0),max:18});
+ assert.equal(K.metText(r),`You had met 3 of these 6 problems before this set (1 in practice and 2 in an earlier set). On the other 3: ${r.fresh.points} of 18 points.`);
+ assert.deepEqual(K.setReport(BANK,run).rows.map(x=>x.seen),[null,null,null,null,null,null],'without seen, no row is marked');
+ const md=K.markdown(rec,BANKS);assert.match(md,/You had met 3 of these 6 problems before this set/);assert.match(md,/Answer: \([A-E]\)\. Met before in practice\./);
+ // The first set met nothing before it.
+ assert.equal(K.metText(K.setReport(BANK,first,K.seenBefore(rec,BANK,first))),'');
+ // Every problem met: the points are practice, not a fresh test.
+ const all=K.startSet(rec,BANK,'two',at('11:00'));K.finishSet(all,at('11:01'));
+ assert.match(K.metText(K.setReport(BANK,all,K.seenBefore(rec,BANK,all))),/^You had met all 2 problems before this set \(2 in an earlier set\), so these points are practice, not a fresh test\.$/);
+ // A problem rewritten in a later bank version is new; one kept word for word is not.
+ const next={...BANK,version:'fixture-2',problems:{...BANK.problems,f02:{...BANK.problems.f02,text:BANK.problems.f02.text+' (rewritten)'}},history:{'fixture-1':{problems:BANK.problems,sets:BANK.sets}}};
+ const later={id:'six:x',set:'six',version:'fixture-2',problems:BANK.sets[0].problems,startedAt:at('12:00')};
+ assert.equal(K.metBefore(rec,next,later.problems,'fixture-2',Date.parse(later.startedAt)).f02,undefined);
+ assert.equal(K.metBefore(rec,next,later.problems,'fixture-2',Date.parse(later.startedAt)).f04,'practice');
+});
+
 test('a damaged or edited record is refused as a whole',()=>{
  const rec=K.fresh(),BANKS=FIX.BANKS,BANK=FB;K.practise(rec,BANK,'f02',{choice:'B',sure:50});K.example(rec,BANK,'f05',{shown:2});const run=K.startSet(rec,BANK,'two');K.answerSet(run,'f07',{choice:'B',sure:95});
  const good=JSON.stringify(rec),bad=[
@@ -260,9 +287,34 @@ test('a damaged or edited record is refused as a whole',()=>{
   d=>{d.banks.thinking.practice.f02[0].note='extra';},d=>{d.banks.thinking.practice.f02[0].version='fixture-0';},
   d=>{d.banks.thinking.practice.f01=d.banks.thinking.practice.f02;},d=>{d.banks.thinking.practice.f02=[];},
   d=>{d.banks.thinking.practice.f02[0].sure=40;},d=>{d.banks.thinking.examples.f05.shown=99;},d=>{d.banks.thinking.examples.f02={...d.banks.thinking.examples.f05};},
-  d=>{d.banks.thinking.sets[0].problems.pop();},d=>{d.banks.thinking.sets[0].limit=60;},d=>{d.banks.thinking.sets[0].answers.f02={choice:'A',sure:50,blank:false};},
+  d=>{d.banks.thinking.sets[0].problems.pop();},d=>{d.banks.thinking.sets[0].limit=60;},d=>{d.banks.thinking.sets[0].limit=1125;},d=>{d.banks.thinking.sets[0].limit='900';},d=>{d.banks.thinking.sets[0].answers.f02={choice:'A',sure:50,blank:false};},
   d=>{d.banks.thinking.sets.push({...d.banks.thinking.sets[0],id:'second'});},d=>{d.banks.thinking.sets[0].finishedAt='soon';}];
  assert.ok(K.hydrate(JSON.parse(good),BANKS));
  bad.forEach((change,i)=>{const d=JSON.parse(good);change(d);assert.equal(K.hydrate(d,BANKS),null,'change '+i);});
  for(const v of[null,[],'text',42])assert.equal(K.hydrate(v,BANKS),null);
+});
+
+test('a set can be taken with extra time or no time limit, and the report says which',()=>{
+ // The stand-in bank's 15-minute set.
+ const def=FB.sets.find(s=>s.id==='six'),at='2026-12-03T10:00:00.000Z';
+ assert.deepEqual(K.TIMES,[1,1.5,2,0]);
+ const limits=K.TIMES.map(t=>K.startSet(K.fresh(),FB,'six',at,t).limit);assert.deepEqual(limits,[900,1350,1800,null]);
+ for(const t of[1.25,3,-1,'1.5',null,NaN])assert.equal(K.startSet(K.fresh(),FB,'six',at,t),null,'time '+t);
+ assert.equal(K.minutesText(22.5),'22½');assert.equal(K.minutesText(15),'15');
+ const report=(time,end)=>{const rec=K.fresh(),run=K.startSet(rec,FB,'six',at,time);assert.equal(K.timeOf(run,def),time);K.finishSet(run,end);
+  assert.ok(K.hydrate(JSON.parse(JSON.stringify(rec)),FIX.BANKS),'time '+time+' is a valid record');return{rec,run,r:K.setReport(FB,run)};};
+ const half=report(1.5,'2026-12-03T10:20:00.000Z');
+ assert.equal(half.r.time,1.5);assert.equal(half.r.minutes,22.5);assert.equal(half.r.took,20);
+ assert.equal(K.timeText(half.r),'Taken with time and a half: 22½ minutes instead of 15.');
+ assert.match(K.markdown(half.rec,FIX.BANKS),/\nTaken with time and a half: 22½ minutes instead of 15\.\n/);
+ assert.equal(K.timeText(report(2,'2026-12-03T10:29:00.000Z').r),'Taken with double time: 30 minutes instead of 15.');
+ assert.equal(K.timeText(report(1,'2026-12-03T10:15:00.000Z').r),'','standard time needs no note');
+ assert.doesNotMatch(K.markdown(report(1,'2026-12-03T10:15:00.000Z').rec,FIX.BANKS),/Taken with/);
+ // Without a limit the clock never runs out; the report gives the time taken.
+ const none=report(0,'2026-12-03T10:41:20.000Z');
+ assert.equal(none.r.time,0);assert.equal(none.r.minutes,null);assert.equal(K.remaining(none.run,Date.parse('2026-12-04T10:00:00.000Z')),Infinity);
+ assert.equal(K.elapsed(none.run,Date.parse('2026-12-03T10:02:05.000Z')),125);
+ assert.equal(K.timeText(none.r),'Taken with no time limit, in 41 minutes. The standard time is 15 minutes.');
+ assert.match(K.markdown(none.rec,FIX.BANKS),/\nTaken with no time limit, in 41 minutes\. The standard time is 15 minutes\.\n/);
+ const open=K.startSet(K.fresh(),FB,'six',at,0);assert.equal(K.timeText(K.setReport(FB,open)),'Taken with no time limit. The standard time is 15 minutes.');
 });

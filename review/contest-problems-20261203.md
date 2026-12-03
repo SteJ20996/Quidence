@@ -184,17 +184,32 @@ The scripts and reports are in this session's scratchpad. They are not part of t
 - **One clock.** Only one set can be open at a time, in either bank. The banner follows the learner to the other bank, and a reload returns to the open set.
 - **The clock keeps running while the page is closed.** A set whose time ran out is finished on the next visit, at the moment the time ran out.
 - **Solutions to the set's problems stay hidden** until the set is finished.
+- **Extra time.** The window that starts a set offers standard time, time and a half, double time or no time limit. Contests give some students extra time, often time and a half or double time, and practice should match it; without a limit the clock counts up. The record keeps only the limit in seconds (none for no limit), and a limit that matches none of the four is refused on reload. The set, the report, the list of finished sets and the Markdown notes say which time was used.
+- **Warnings.** Five minutes and one minute before the end, a screen reader hears "5 minutes left." and "1 minute left.", and the same words appear on screen. A set shorter than a warning skips it.
 
 **The report.**
 - **Points and the result of each problem.**
 - **"With the 1/4 rule".** The same choices and the learner's own sureness, but answering exactly when the sureness is above 1/4. This tests the learner's answer-or-blank decisions against their own judgement, not against hindsight.
 - **Calibration.** How often each sureness level was right, and the Brier score (the mean of (sureness − result)²).
+- **Problems met before the set.** A problem answered in practice, or in an earlier finished set, before the set began, with the same statement and choices, is marked, and the points on the other problems are given on their own. If every problem was met, the report says the points are practice, not a fresh test. The window that starts a set says how many have been met.
 
 **Records.**
 - **Format.** One record, `quidence_contest_problems_v1`, registered in `assets/sync-policy.js` with its schema.
 - **Strict checking.** A saved record is used only if every attempt matches the bank version it names: choice, sureness, verdict, points, set definition and time limit.
 - **No overwriting.** A record that cannot be read, or that another tab changed, is never overwritten; the original can be exported as it is.
 - **Exports:** Markdown notes and the JSON record.
+
+## Human review
+
+The three screenings are AI-assisted and clear nothing. A person has to read each problem and decide.
+
+**The review page.** `scripts/build-contest-review-packet.cjs <folder>` writes a page and `packet.json`, published as a private artifact (not committed). One entry per problem: statement, figure, choices with the answer, the solution behind a summary, and beside them the screening entry that kept it, the searches run (as links, to repeat on the web) and, for thinking 2 and 14, a link to the contest problem each names. The reviewer records keep, revise or withdraw, a difficulty judgement against the tier, and a note, which revise and withdraw require. A board at the top shows all 48 by bank and unit, coloured by decision.
+
+**Order.** The seven the screenings single out come first: geometry 24, thinking 2, 14, 5, 17, 6 and 18, each with its reason on the page. Then the other geometry problems, because their screening could not compare figures, then the other thinking problems.
+
+**From the page to the record.** The page saves each decision with the fingerprint it was made on and the reviewer's account id; it stores no names. `scripts/import-contest-review.cjs <file or folder> --reviewer "Name"` reads the page's download (or its saved documents), refuses decisions made on an earlier version, appends the rest to `review/source-decisions/contest-human-review.json` with the reviewer's name, and rebuilds the source ledger. The latest decision on a problem's current fingerprint replaces its `not-cleared` status with `human-review-keep`, `human-review-revise` or `human-review-withdraw`; an edited problem goes back to `not-cleared`. `tests/contest-review.test.cjs` fails while a problem still in a bank has a withdraw decision.
+
+**What a decision is not.** A keep records that one person read the problem against the screening and knows of no published problem with the same setup and question. It is not legal advice or a clearance. Nothing records a human contribution to problems that an AI wrote, or any permission. The page frames each problem with the screening's own summary, so a reviewer who reads only that inherits its blind spots; the searches and the original contest problems are linked so the reviewer can look independently.
 
 ## Judgement calls and their limits
 
@@ -214,10 +229,15 @@ The scripts and reports are in this session's scratchpad. They are not part of t
   - The catalogue expects foundation and diagnostic checks, and an Intuition Lab activity. This course has none, and the card lists them as not available yet.
 - **Difficulty is not calibrated.** The tiers are the writer's estimate, and no learner has tried the problems. Some Tier C problems may be easier than their tier: thinking 20 and 21, and geometry 19 and 21, which are one step once the method is known.
 - **The Bridge bank (40).** Rewriting it the same way would fail the same review; it would need new problems that share only methods. The Geometry PDF's 30 problems are replaced by the new geometry bank, and its toolkit, with the corrections above, is not used.
-- **Answers already seen.** The answer key is in the page's JavaScript. That is acceptable for practice, not for assessment. A timed set reuses practice problems, so a learner who practised them already knows the answers, and the report does not flag this.
-- **Rights.** All three records are preliminary, AI-assisted screenings. No human reviewer or lawyer has looked at any of the 48 problems; see "What the screening cannot settle" and "Why this screening is weaker than the last one" above.
+- **Answers already seen.** The answer key is in the page's JavaScript. That is acceptable for practice, not for assessment. A timed set reuses practice problems; the report now marks the problems met in practice or an earlier set and scores the rest on their own, but it cannot see a problem met elsewhere, and a learner who has met every problem gets no fresh test.
+- **Rights.** All three records are preliminary, AI-assisted screenings. No human reviewer or lawyer has looked at any of the 48 problems yet; the review page and the decisions record are ready, and the record is empty. See "What the screening cannot settle", "Why this screening is weaker than the last one" and "Human review" above.
 - **Figures and screen readers.** Each figure has a text description, but a description cannot carry every length a figure shows; the statement gives all the numbers needed. No screen-reader session has been run.
-- **Accessibility.** Keyboard focus moves to the result and to each new step, and there is a live region. No screen-reader session has been run.
+- **Accessibility.** Checked on 2026-12-03 with axe-core 4.10 (WCAG 2.0–2.2 A and AA rules and best practices) in every state of the page at 1,440 and 375 px, and by walking the keyboard focus. What it found, and what changed:
+  - Focus fell back to the top of the page after picking a problem, starting a set or finishing one, because the button pressed was gone after the page redrew. Focus now goes to the new heading. The phone problem list keeps its focus, since arrow keys change it.
+  - Nothing warned before time ran out, and there was no way to get more time (WCAG 2.2.1). See "Extra time" and "Warnings" above.
+  - In a set and its report at phone width the headings jumped from level 1 to level 3. The set's title is now a level-2 heading.
+  - Still open: axe flags the site-wide theme picker as outside any landmark. That is a best practice rather than a WCAG failure, and it is the same on every page, so it was left for a site-wide change.
+  - Automated checks catch only the problems a rule can see, such as missing names, contrast and heading order; they cannot judge whether a page makes sense read aloud. No session with a screen reader or with a disabled learner has been run, and nobody has checked how the figures' descriptions, the answer sheet or the report table read aloud.
 
 ## Checks
 
@@ -234,15 +254,21 @@ The scripts and reports are in this session's scratchpad. They are not part of t
   - No withdrawn title or fingerprint is in the bank, and the record covers all 25 reviewed problems with an outcome and reasons.
   - The screening record lists every new problem with its queries, the nearest problem found and the reasons, and every replaced draft with its criterion.
   - The checks fail when they should: editing a kept problem's takeaway, or marking it "adapted", made the test fail, and so did editing one hint of a new problem.
-- **The engine, on the stand-in bank `tests/fixtures/contest-bank.js`** (8 arithmetic problems, 2 worked examples, a figure, 2 sets). Scoring, the 1/4 rule, examples, saving and reloading are checked, and 17 kinds of damaged or edited record are each refused.
+- **The engine, on the stand-in bank `tests/fixtures/contest-bank.js`** (8 arithmetic problems, 2 worked examples, a figure, 2 sets). Scoring, the 1/4 rule, examples, saving and reloading are checked, and 19 kinds of damaged or edited record are each refused, among them a time limit that matches none of the four times. Each time (standard, time and a half, double, none) gives its limit, a saved record, and its line in the report and the Markdown notes; any other time is refused, and a set without a limit never runs out.
 - **The geometry problems.** Each answer is recomputed with coordinates (above), exactly one choice matches, the choices are at least 0.05 apart, and each trap line names a wrong choice exactly as it is printed ("2 + √73 (D)"). Every problem has its own figure, matches an entry of the geometry screening record by fingerprint, and names no contest problem. Changing one answer letter, or one word of a hint, made the test fail.
+- **Problems met before a set:** a problem answered in practice before the set, one from an earlier finished set, practice after the set started (not counted), a set where every problem was met, and a problem whose wording changed in a later bank version (counted as new); the report line and the Markdown notes are compared word for word.
 - **The engine, on the real banks:** in both banks every practice problem answered, every example read, each set started, answered, finished and reported, and a saved record with both banks reloaded and exported. Records from versions 1 and 2 are refused, and so is a geometry answer filed under the thinking bank.
 
 **`scripts/test-contest-browser.cjs` (`npm run test:contest-problems:browser`, in CI).**
-- **The engine, on the stand-in bank** (served in place of `bank.js`): both worked examples, practice with hint, blank and retry, a timed set with its report, reload, Markdown and JSON exports, a set that ran out of time while closed, another tab's change, an unreadable record, a browser that refuses to save, reset, and 5 layouts.
+- **The engine, on the stand-in bank** (served in place of `bank.js`): both worked examples, practice with hint, blank and retry, a timed set with its report (the window that starts it counts the problems met in practice and offers the four times, and the report marks the problems met and scores the rest on their own), a set with time and a half (both warnings, spoken and shown, and the report's line) and one without a limit (the clock counts up and the set is still open after three hours), focus on the new heading after picking a problem, starting a set and finishing it, and the phone list keeping its focus, reload, Markdown and JSON exports, a set that ran out of time while closed, another tab's change, an unreadable record, a browser that refuses to save, reset, and 5 layouts.
 - **The real page:** in each bank, all 8 worked examples read to the end and all 16 practice problems answered, and every geometry figure on screen; the source line only under the 2 credited problems, and the About dialog's links to those 2 only; a set at contest pace; one clock across the banks (no set starts while a geometry set is open, the banner follows, a reload returns to the set, and a set that ran out while closed is finished even when the link points to the other bank); a link that opens the geometry bank; and no sideways scrolling in either bank at 1440, 1024, 768, 375 and 320 px. The screenshots are of the real page, one per bank at 1440 and 375 px.
 - **No page errors and no failed requests.**
 - **Results** are in `review/contest-problems-browser-20261203.json`.
+
+**`tests/contest-review.test.cjs` (run by `npm test`).**
+- **The review packet:** all 48 problems once, the seven to read first in order with their reasons, then geometry and thinking by number; each with its ledger fingerprint and the screening entry that kept it, a figure for every geometry problem, and an AoPS link only for thinking 2 and 14. The built page has one template per figure, the contest page's figure rules without its phone rule, and a script that parses and writes no HTML from data.
+- **The decisions record and the import:** every recorded decision is valid and none withdraws a problem still in a bank; an import keeps decisions on current problems and refuses unknown problems, earlier versions, unknown decisions and a revise or withdraw without a note; a second import of the same decisions adds nothing; no account id reaches the record; both input shapes are read.
+- **The ledger:** a decision applies only to the fingerprint it was made on, the latest one wins, and the committed ledger agrees with the record.
 
 **Site-wide browser suites.**
 - `test:themes:browser` checks every public page in four themes. It caught a header tag with a 1.36:1 contrast in the Paper theme; the tag is removed, as on the other course pages.

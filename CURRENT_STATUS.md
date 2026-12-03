@@ -1,3 +1,31 @@
+## 2026-12-03 · Contest Problem Solving: extra time, time warnings and keyboard focus
+
+- **What:** fixes from an accessibility check of `courses/contest-problems/` (axe-core 4.10 in every state at 1,440 and 375 px, and a walk of the keyboard focus).
+  - **Extra time.** The window that starts a timed set offers standard time, time and a half, double time or no time limit, so a learner who gets extra time in contests can practise with it. Without a limit the clock counts up. The set, the report, the list of finished sets and the Markdown notes say which time was used. Records stay in the same format: the time is read back from the stored limit, and a limit that matches none of the four is refused.
+  - **Warnings.** Five minutes and one minute before the end, a screen reader hears it and the same words appear on screen.
+  - **Focus.** After picking a problem, starting a set or finishing one, focus goes to the new heading instead of falling back to the top of the page. The phone problem list keeps its focus.
+  - **Headings.** A set and its report no longer jump from a level-1 to a level-3 heading.
+- **Checked:** `npm test`, and the contest browser test with and without the Inter font (CI has none), both now covering the time choice, the warnings and focus. axe-core finds nothing new; it still flags the site-wide theme picker as outside a landmark (a best practice, the same on every page).
+- **Not done:** no session with a screen reader or a disabled learner. Automated checks find only part of what such a session would.
+
+## 2026-12-03 · Contest Problem Solving: problems met before a set, and a human review page
+
+- **Problems met before a timed set.** The sets reuse the practice problems, so a learner may already have seen an answer when a set begins.
+  - The report now marks each problem met before the set began: answered in practice, or in an earlier finished set, in the same wording and choices. It gives the points on the other problems on their own, for example "You had met 3 of these 6 problems before this set (3 in practice). On the other 3: 4.5 of 18 points." When every problem was met, it says the points are practice, not a fresh test.
+  - The window that starts a set says how many of its problems have been met. The Markdown notes carry the same line and marks.
+  - Practice after the set started does not count, and a problem whose wording changed in a later bank version counts as new. The saved record is unchanged.
+- **A human review page for the 48 problems.**
+  - `scripts/build-contest-review-packet.cjs <folder>` builds a page and its data. Each problem is shown with its statement, figure, choices, answer and solution; beside it is the screening that kept it (the nearest problems found and how this one differs, or, for thinking 2 and 14, the contest problem each names, linked), the searches that were run as web-search links, and a form: keep, revise or withdraw, difficulty against its tier, and a note. Revise and withdraw need a note.
+  - Seven come first, each with the reason the screenings give: geometry 24 (a billiard table, the most common setting for reflection problems), thinking 2 and 14 (they name AMC problems), and thinking 5, 17, 6 and 18 (standard uses of their method). Then geometry, whose screening could not compare figures, then the other thinking problems.
+  - The page is published as a private artifact. It saves each decision with the fingerprint it was made on and the reviewer's account id only; a decision on an earlier version of a problem shows as such and counts as undecided. The generated page is not committed.
+  - `scripts/import-contest-review.cjs <file or folder> --reviewer "Name"` copies the decisions into the new `review/source-decisions/contest-human-review.json`, refuses any made on an earlier version, and rebuilds the source ledger. A problem with a decision on its current fingerprint then shows `human-review-keep`, `human-review-revise` or `human-review-withdraw` instead of `not-cleared`. A withdraw on a problem still in the bank fails `tests/contest-review.test.cjs`.
+- **Checked:** `npm test` (with the new `tests/contest-review.test.cjs`), the contest browser test, and the review page in a browser with a stand-in database at 1,440, 720 and 400 px and in the dark theme: saving, refusing a revise without a note, replacing a decision while keeping the earlier one in its history, the filters, and the download that the import reads.
+- **Left:**
+  - No decision has been recorded yet; the record is empty.
+  - A keep is one person's judgement after reading, not a legal clearance. No human-contribution or permission record is made for these problems.
+  - The page shows the problems through the screening's own summary. A reviewer who reads only that inherits its blind spots, so the page links each search for the reviewer to repeat, and the original of each named contest problem.
+  - A learner can still meet a problem outside the page (the answer key is in its JavaScript), and the report cannot see that.
+
 ## 2026-12-03 · Contest Problem Solving on the homepage
 
 - **What:** the course is now in the course catalogue, in a new fifth group, **Contest Preparation**, after Computer Science. It appears wherever the catalogue does:
