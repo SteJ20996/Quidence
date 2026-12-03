@@ -47,3 +47,24 @@ test('foundation bank 2 revises only bl-f10, and a check saved with bank 1 keeps
  // A new check uses bank 2 and the revised question.
  const n=E.createSession(restored,'basic-logic');assert.equal(n.bankVersion,'cluevera-foundations-2');assert.equal(E.tasks(n).find(t=>t.id==='bl-f10').prompt,t1.prompt);
 });
+test('a learner checks an explanation against four questions; the answer and explanation are never changed',()=>{
+ const p=E.fresh(),s=E.createSession(p,'aa01'),t=E.task(s),all={answers:'yes',steps:'partly',why:'notyet',enough:'yes'};
+ assert.equal(E.selfCheck(s,t,all),false,'nothing to check before an answer is saved');
+ E.edit(s,t,answer(t,'Because −3 is further left on the number line.'));assert.equal(E.submit(s,t).ok,true);
+ const before=JSON.stringify(E.record(s,t).submissions);
+ assert.equal(E.selfCheck(s,t,{answers:'yes',steps:'partly',why:'notyet'}),false,'all four questions need an answer');
+ assert.equal(E.selfCheck(s,t,{...all,why:'maybe'}),false,'only yes, partly or not yet');
+ assert.equal(E.selfCheck(s,t,all,'x'.repeat(2001)),false,'a note has a length limit');
+ assert.equal(E.selfCheck(s,t,all,'  I did not say why the number line order works.  '),true);
+ assert.deepEqual(E.latestSelfCheck(s,t).marks,all);assert.equal(E.latestSelfCheck(s,t).note,'I did not say why the number line order works.');assert.equal(E.latestSelfCheck(s,t).submission,1);
+ assert.equal(E.selfCheck(s,t,{...all,why:'yes'}),true,'a later check is added, the earlier one kept');assert.equal(E.record(s,t).selfChecks.length,2);assert.equal(E.latestSelfCheck(s,t).marks.why,'yes');
+ assert.equal(JSON.stringify(E.record(s,t).submissions),before,'the saved answer and explanation are unchanged');
+ // Records with and without self-checks both restore; a malformed check is refused like any malformed record.
+ const saved=JSON.parse(JSON.stringify(p));assert.deepEqual(E.hydrate(saved),saved);
+ const plain=JSON.parse(JSON.stringify(p));delete plain.modules.aa01.sessions[0].records[t.id].selfChecks;assert.ok(E.hydrate(plain),'a record from before self-checks restores');
+ const bad=JSON.parse(JSON.stringify(p));bad.modules.aa01.sessions[0].records[t.id].selfChecks[0].marks.why='great';assert.equal(E.hydrate(bad),null);
+ const late=JSON.parse(JSON.stringify(p));late.modules.aa01.sessions[0].records[t.id].selfChecks[0].submission=2;assert.equal(E.hydrate(late),null,'a check names an attempt that exists');
+ // The export lists the checks, with the learner's note quoted as written.
+ const md=E.exportBundle?E.exportBundle(s).markdown:E.markdown?E.markdown(s):null;
+ if(md!==null){assert.match(md,/Self-check of attempt 1: It answers what the question asks: yes; Each step holds under the given conditions: partly; It says why: the rule, idea or relationship behind each step: not yet; The steps are enough to reach the answer: yes/);assert.match(md,/I did not say why the number line order works\./);}
+});

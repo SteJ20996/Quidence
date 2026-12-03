@@ -40,3 +40,4 @@
 @media print{.f-site-header,.f-activity-nav,.f-page-footer{display:none}}
 
 .f-number-format{margin:20px 0;padding:18px;border:1px solid #b78325;border-radius:12px;background:#fff7e7;overflow-wrap:anywhere}.f-number-format h2{font-size:1.1rem}.f-answer-values{padding:12px;background:#f3f6fc;white-space:pre-wrap;overflow-wrap:anywhere}
+.f-self{border:1px solid var(--f-border);border-radius:10px;padding:12px 14px;margin:14px 0}.f-self h3{margin:0 0 4px}.f-self-item{border:0;margin:10px 0;padding:0}.f-self-item legend{font-weight:600;padding:0;margin-bottom:4px}.f-self-item label{display:inline-flex;align-items:center;gap:6px;margin:0 16px 4px 0;min-height:32px}.f-self-saved{margin:6px 0 8px;padding:8px 12px;border-radius:8px;background:rgba(8,127,118,.06)}.f-self-saved p{margin:2px 0}.f-self-saved ul{margin:4px 0;padding-left:18px}

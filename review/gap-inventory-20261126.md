@@ -73,7 +73,7 @@ The notes record 57 open items; the main ones follow. The source notes give the 
 - outlined labels that cannot be clicked look like buttons.
 
 **Checks and records.**
-- **No review.** Explanations and proofs are saved "pending review", and there is no reviewer.
+- **No review.** Explanations and proofs are saved "pending review", and there is no reviewer. *Update 2026-12-03: learners can now check their own explanations against four questions in check and project reports; no one else reviews them yet (self-check-20261203.md).*
 - **Exact matching** counts a right number from a wrong method as a match, and a sensible different rounding as a mismatch.
 - **Storage.** Records live only in one browser's storage. Accounts and sync are paused.
 

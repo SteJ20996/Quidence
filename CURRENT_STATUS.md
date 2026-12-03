@@ -1,3 +1,17 @@
+## 2026-12-03 · Learners check their own explanations
+
+- **Where:** in the report of every foundation check, understanding check and field project. Each answered problem has a "Check your explanation" section after the reference mathematics.
+- **What the learner does:** answers four questions with Yes, Partly or Not yet, and may add a note:
+  - it answers the question;
+  - each step holds;
+  - it says why;
+  - the steps are enough.
+  The questions follow the dimensions in `EXPLANATION_REVIEW_PLAN.md`.
+- **How it is saved:** beside the attempt. It never changes the answer, the explanation or any score, and later checks are added, not overwritten.
+- **Exports and records:** it is in the exports, and older records restore unchanged.
+- **Not scored:** self-assessment is a structured second look, not assessment. Lessons and proof projects are not covered yet.
+- **Details:** `review/self-check-20261203.md`.
+
 ## 2026-12-03 · Algorithms on phones: the route map as a list, the flowchart follows the step
 
 - **Route map:** on phones it is a list by level, in number order. Each algorithm is a button that opens it, with the algorithms it leads to named underneath. It used to scroll about three screens sideways.
