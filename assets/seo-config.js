@@ -31,7 +31,7 @@ const COURSES={
 const PAGES={
   '/checks/':{en:['Test your understanding','Choose an interactive model and explanation activity or continue with the original subject check.']},
   '/explain/':{en:['Math Voice Lab','Explore six mathematics models, explain your reasoning, and keep original responses with local recording and scripted follow-ups. This activity is English only.'],fixedLocale:'en'},
-  '/courses/contest-problems/':{en:['Contest Problem Solving','Practise multiple-choice contest problems for students preparing for contests such as the AMC 10: hints, step-by-step solutions, timed sets, and when to answer or leave a question blank.'],sitemap:true},
+  '/courses/contest-problems/':{en:['Contest Problem Solving','Practise multiple-choice contest problems for students preparing for contests such as the AMC 10: worked examples, hints, timed sets, and when to answer or leave a question blank.'],sitemap:true},
   '/cross-disciplinary/':{en:['Cross-disciplinary Projects','Work through problems that need several subjects at once, with animated models, checked answers and step-by-step reference proofs.'],sitemap:true},
   '/intuition/':{en:['Intuition Lab','Test a mathematical hunch with interactive models, calculations and reflection across sixteen subjects.'],sitemap:true},
   '/modules/ad01/dist/checks/':{en:['Calculus · Test your understanding','Choose a graph-based reasoning activity or the original four-problem Calculus check.']},

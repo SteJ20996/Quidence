@@ -1,23 +1,27 @@
-## 2026-12-03 · Contest Problem Solving: a pilot, cut to 2 problems by a rights review
+## 2026-12-03 · Contest Problem Solving: 24 problems from eight methods
 
-- **Where:** `courses/contest-problems/`, for students preparing for contests such as the AMC 10. It carries a notice that Quidence is not affiliated with the MAA. Not yet on the homepage or the knowledge map, and **not ready to publish**: 2 problems do not make a section.
+- **Where:** `courses/contest-problems/`, for students preparing for contests such as the AMC 10. It carries a notice that Quidence is not affiliated with the MAA. Not yet on the homepage or the knowledge map.
 - **Rights review:** the 25 rewritten thinking problems were compared with the original contest problems (22 of 23 originals found, from a dataset that copies the AoPS wiki).
-  - **23 withdrawn.** Each kept the original's setup and question with new names, story or numbers; six also shared answer choices, four even used the original's answer as a wrong choice.
-  - **2 kept** (now problems 1 and 2). Each shares only a method with a contest problem and asks a different question.
-  - The record is `review/source-decisions/2026-12-03-contest-problems.json`. It is an AI-assisted screening, not legal advice; the 2 problems stay not-cleared.
+  - **23 withdrawn.** Each kept the original's setup and question with new names, story or numbers.
+  - **2 kept.** Each shares only a method with a contest problem and asks a different question; the page names that problem.
+  - The record is `review/source-decisions/2026-12-03-contest-problems.json`.
+- **22 new problems**, one unit per method: symmetry, count the opposite, add everything up, parity, expected value, states and equations, reframe, fix one point. Each unit is a worked example and two practice problems.
+  - Each draft was searched for in a public collection of about 900,000 problems before it was added. 26 of 48 drafts were replaced: 24 kept a found problem's setup and question (most from textbooks), 2 were standard exercises.
+  - The record is `review/source-decisions/2026-12-03-contest-new-problems.json`. It names, for each problem, the nearest problem found and how it differs.
+  - Both records are AI-assisted screenings, not legal advice. All 24 problems stay not-cleared until a human reviewer records a decision.
 - **What the learner does:**
+  - reads a worked example one step at a time, guessing the next step first;
   - on practice problems, picks a choice, says how sure they are, and sees what the 1/4 rule says, then answers or leaves it blank;
-  - sits a timed set scored 6 / 1.5 / 0, then reads a report on points, the 1/4 rule and calibration;
-  - worked examples, one step at a time, are in the engine but no current problem uses one.
+  - sits one of three timed sets (Tier A, contest pace, Tier C) scored 6 / 1.5 / 0, then reads a report on points, the 1/4 rule and calibration.
 - **Records:** one strict record. An unreadable record, or one changed in another tab, is never overwritten. Exports are Markdown and JSON.
 - **Checked:**
-  - the answers are recomputed in exact arithmetic;
-  - a test refuses a problem marked "adapted" or edited since the review;
-  - the engine is tested on a stand-in bank of arithmetic problems;
-  - a browser test covers the engine and the real page at 5 widths.
+  - every answer is recomputed in exact arithmetic by trying every case;
+  - a test refuses a problem marked "adapted", edited since it was reviewed or screened, or crediting a contest problem without a review entry;
+  - the engine is tested on a stand-in bank and on the real bank;
+  - a browser test reads all 8 examples, answers all 16 practice problems and checks 5 widths.
 - **The three PDFs:** all 95 answers are right. They contain a wrong pace claim and gaps in the geometry toolkit's proofs, and their originality claim does not hold.
 - **Left:**
-  - new problems that share only methods, each compared before it is added;
+  - a human reviewer for the 24 problems; the screening was done by the same AI that wrote them;
   - difficulty is not calibrated;
   - the Bridge and Geometry banks would need new problems too.
 - **Details:** `review/contest-problems-20261203.md`.

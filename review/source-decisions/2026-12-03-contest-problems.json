@@ -107,10 +107,10 @@
     "None of W1–W4 applies: the problem shares a method with the contest problem (P(A > B) = (1 − P(tie)) ÷ 2), not its setting, question, answer choices or wording; the one shared choice, 1/2, is natural for any question of this kind."
    ],
    "current": {
-    "taskId": "t01",
-    "bankVersion": "contest-thinking-2",
-    "fingerprint": "4f5d8360cd07c005eaed2c8139b39bfe20cf98d3627ddb60336b044bb15a4079",
-    "changesAfterReview": "Renumbered from 3 to 1. The takeaway no longer points to a later unit on solids, which was withdrawn; it now says the rule works for any game in which both sides play by the same rules."
+    "taskId": "t02",
+    "bankVersion": "contest-thinking-3",
+    "fingerprint": "7c6938db987ae9abc9dedb17a91841b906704756cd847d3890041085348d24c3",
+    "changesAfterReview": "Renumbered from 3 to 1 in contest-thinking-2 and to 2 in contest-thinking-3. The takeaway no longer points to a later unit on solids, which was withdrawn; it now says the rule works for any game in which both sides play by the same rules."
    }
   },
   {
@@ -399,10 +399,10 @@
     "None of W1–W4 applies: the question and the numbers differ, and no answer choices or wording are shared. The kind of setting (two people each picking a random subset of one list) is shared; it is the standard setting for this probability question, so it was not counted under W1. This is the nearest case among the kept problems."
    ],
    "current": {
-    "taskId": "t02",
-    "bankVersion": "contest-thinking-2",
-    "fingerprint": "dd97dcaf2c69160f5598133f6c55f1e6caebddecb1ec9de18e3764451a9b3fd9",
-    "changesAfterReview": "Renumbered from 14 to 2. No change to the text."
+    "taskId": "t14",
+    "bankVersion": "contest-thinking-3",
+    "fingerprint": "06e916115ba7b9f58e5083501bab3ac064b01906e879d33b029aa0d3af316fd8",
+    "changesAfterReview": "Numbered 2 in contest-thinking-2. Back at 14 in contest-thinking-3, exactly as reviewed: the fingerprint is the reviewed one."
    }
   },
   {

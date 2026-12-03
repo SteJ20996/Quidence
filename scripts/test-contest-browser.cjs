@@ -12,7 +12,7 @@ const useFixture=ctx=>ctx.route(u=>u.pathname==='/courses/contest-problems/bank.
 async function main(){
  const server=createServer();await new Promise(r=>server.listen(0,'127.0.0.1',r));let browser;
  const origin='http://127.0.0.1:'+server.address().port,errors=[],failed=[];
- const result={fixtureProblems:8,realProblems:Object.keys(REAL.BANKS.thinking.problems).length,examplesRead:0,layouts:0,realLayouts:0,errors,failedRequests:failed};
+ const result={fixtureProblems:8,realProblems:Object.keys(REAL.BANKS.thinking.problems).length,examplesRead:0,realExamplesRead:0,layouts:0,realLayouts:0,errors,failedRequests:failed};
  const watch=page=>{page.on('pageerror',e=>errors.push(e.message));page.on('response',r=>{if(r.status()>=400)failed.push([r.status(),r.url()]);});};
  const open=async(page,hash='')=>{await page.goto(origin+'/courses/contest-problems/'+hash);await page.locator('#app').waitFor({state:'visible'});};
  const stored=page=>page.evaluate(k=>localStorage.getItem(k),KEY);
@@ -136,13 +136,20 @@ async function main(){
   // The real page: its problems, their sources, a set at contest pace, and layouts with screenshots.
   const RB=REAL.BANKS.thinking,RO=RB.units.flatMap(u=>u.problems),real=await browser.newContext({viewport:{width:1440,height:900},reducedMotion:'reduce'}),rp=await real.newPage();watch(rp);await open(rp);
   assert.equal(await rp.locator('.route-item').count(),RO.length);assert.match(await rp.locator('.intro-note small').textContent(),new RegExp(`^${RO.length} problems · ${RB.units.length} units · ${RB.sets.length} timed sets?$`));
+  // Each worked example is read to the end; each practice problem is answered. Only a problem that borrows a method
+  // from a contest problem names it under the solution.
   for(const id of RO){const p=RB.problems[id];await rp.locator(`.route-item[data-problem="${id}"]`).click();assert.equal(await rp.locator('#work .statement').textContent(),p.text);
-   await rp.locator('input[name="choice"][value="'+p.answer+'"]').check();await rp.locator('input[name="sure"][value="95"]').check();await rp.locator('#submit').click();
-   assert.match(await rp.locator('#result').textContent(),/Right: 6 points\./);assert.equal(await rp.locator('#work .source').textContent(),`The method is also used in ${p.idea.source}, a different problem; see “About these problems”.`);}
+   if(p.kind==='example'){await rp.locator('#all-steps').click();assert.equal(await rp.locator('#work .step').count(),p.steps.length,id);result.realExamplesRead++;}
+   else{await rp.locator('input[name="choice"][value="'+p.answer+'"]').check();await rp.locator('input[name="sure"][value="95"]').check();await rp.locator('#submit').click();
+    assert.match(await rp.locator('#result').textContent(),/Right: 6 points\./,id);}
+   if(p.idea)assert.equal(await rp.locator('#work .source').textContent(),`The method is also used in ${p.idea.source}, a different problem; see “About these problems”.`);
+   else assert.equal(await rp.locator('#work .source').count(),0,id+' names no contest problem');}
   await rp.locator('#about').click();const links=await rp.locator('#modal-body a[href^="https://artofproblemsolving.com/wiki/index.php/"]').evaluateAll(a=>a.map(x=>x.getAttribute('href')));
-  assert.deepEqual(links,RO.map(id=>'https://artofproblemsolving.com/wiki/index.php/'+RB.problems[id].idea.page));assert.doesNotMatch(await rp.locator('#modal-body').textContent(),/adapted|new story/i);await rp.locator('#close-modal').click();
-  await rp.locator('[data-start="pace"]').click();await rp.locator('[data-confirm-start="pace"]').click();assert.equal(await rp.locator('.set-problem').count(),RB.sets[0].problems.length);
-  await rp.locator('#finish-bottom').click();await rp.locator('#confirm-finish').click();assert.match(await rp.locator('#work .stats').textContent(),new RegExp(`of ${6*RB.sets[0].problems.length} points`));
+  const credited=RO.filter(id=>RB.problems[id].idea);assert.ok(credited.length>=1);
+  assert.deepEqual(links,credited.map(id=>'https://artofproblemsolving.com/wiki/index.php/'+RB.problems[id].idea.page));assert.doesNotMatch(await rp.locator('#modal-body').textContent(),/adapted|new story/i);await rp.locator('#close-modal').click();
+  const pace=RB.sets.find(s=>s.id==='pace');
+  await rp.locator('[data-start="pace"]').click();await rp.locator('[data-confirm-start="pace"]').click();assert.equal(await rp.locator('.set-problem').count(),pace.problems.length);
+  await rp.locator('#finish-bottom').click();await rp.locator('#confirm-finish').click();assert.match(await rp.locator('#work .stats').textContent(),new RegExp(`of ${6*pace.problems.length} points`));
   for(const width of[1440,1024,768,375,320]){
    await rp.setViewportSize({width,height:900});await rp.reload();await rp.locator('#app').waitFor({state:'visible'});const phone=width<=720;
    for(const id of RO){if(phone)await rp.locator('#problem-select').selectOption(id);else await rp.locator(`.route-item[data-problem="${id}"]`).click();assert.equal(await rp.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false,`real overflow ${id} at ${width}`);}
