@@ -1,0 +1,11 @@
+{
+  "fixtureProblems": 8,
+  "realProblems": 24,
+  "examplesRead": 2,
+  "realExamplesRead": 8,
+  "layouts": 5,
+  "realLayouts": 5,
+  "errors": [],
+  "failedRequests": [],
+  "result": "passed"
+}

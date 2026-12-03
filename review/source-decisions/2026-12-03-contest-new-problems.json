@@ -1,0 +1,616 @@
+{
+ "schema": "quidence-source-preliminary-1",
+ "date": "2026-12-03",
+ "status": "preliminary-not-cleared",
+ "scope": "The 22 problems written for Contest Problem Solving on 2026-12-03 (bank contest-thinking-3, pull request 122, not published), and the drafts replaced before any of them was added.",
+ "request": "The user asked for new problems written from the eight methods of the section, after the rights review withdrew 23 problems. A draft open to an objection is not used.",
+ "preparedBy": "AI-assisted screening (Claude Code). Not legal advice, and not a human reviewer's decision.",
+ "humanReviewer": null,
+ "criteria": {
+  "principle": "The same standard as review/source-decisions/2026-12-03-contest-problems.json: methods are free to use, and a problem is not used if it keeps a published problem's setup and question (W1), shares 3 or more of its answer choices or uses its answer as a choice (W2), or shares distinctive wording (W3). Here W1 applies to any problem found, from a contest or a textbook.",
+  "standard": "A draft that is a standard exercise with many close versions was also replaced, even when no single version was found."
+ },
+ "sourcesUsed": {
+  "collection": "project-numina/NuminaMath-1.5 on Hugging Face, about 900,000 problems from contests, olympiads, textbooks and synthetic sets, searched with the datasets-server full-text search on 2026-12-03.",
+  "checks": "Two or three keyword queries per draft, listed with each problem; the top 8 rows of each query were read. Contest problems recalled by the author were checked as well. Statements are described here in our own words; no text from the collection is copied into the site."
+ },
+ "limits": [
+  "Full-text search finds problems with similar words; a problem told in very different words can be missed.",
+  "The collection is large but not complete, so finding no match does not prove that none exists.",
+  "Several problems are standard uses of their method, such as counting strings with no two equal neighbors or a repeated game between two players. Many versions of these exist, and none with the same setup and question was found; a human reviewer should still look at them.",
+  "W1 is a judgement made by reading."
+ ],
+ "interpretation": "The 22 problems remain not-cleared in review/source-ledger.json until a human reviewer records a decision. Any change to a problem changes its fingerprint and needs a new entry here; tests/contest-problems.test.cjs checks this.",
+ "items": [
+  {
+   "taskId": "t01",
+   "title": "Three wheels",
+   "unit": "symmetry",
+   "bankVersion": "contest-thinking-3",
+   "fingerprint": "78d7299636c3eb0ddc5a6cbfe3ed5a84a6996ffbead83f0c10df68ad5f445ec1",
+   "queries": [
+    "three digits sum at least 14 probability",
+    "combination lock three wheels digits sum",
+    "sum of three random digits greater than 13 probability"
+   ],
+   "nearest": {
+    "found": "A three-wheel lock whose digits add up to 10, asking how many codes must be tried (olympiads).",
+    "differs": "It counts the codes with one sum; ours asks a probability for a range of sums and is answered by the mirror d → 9 − d. No shared choices."
+   },
+   "outcome": "kept",
+   "reasons": [
+    "None of W1–W3 applies: no problem found keeps its setup and question, and it shares no answer choices or distinctive wording with the problems found."
+   ]
+  },
+  {
+   "taskId": "t03",
+   "title": "Subsets above the middle",
+   "unit": "symmetry",
+   "bankVersion": "contest-thinking-3",
+   "fingerprint": "f6b5ab600134676bd76f22b597a4c9237fe0fbcf68a0b6a09d7af2b07229e4ae",
+   "queries": [
+    "subset of {1,2,3,4,5,6,7} sum greater than 14",
+    "random subset 1 2 3 4 5 6 7 sum of elements more than half"
+   ],
+   "nearest": {
+    "found": "The expected sum of a random subset of {1, …, 2020} (aops_forum).",
+    "differs": "It asks an expected value; ours asks the chance that the sum passes the middle, with the complement as a mirror and the 8 ties counted."
+   },
+   "outcome": "kept",
+   "reasons": [
+    "None of W1–W3 applies: no problem found keeps its setup and question, and it shares no answer choices or distinctive wording with the problems found."
+   ]
+  },
+  {
+   "taskId": "t04",
+   "title": "Lights in a grid",
+   "unit": "opposite",
+   "bankVersion": "contest-thinking-3",
+   "fingerprint": "8162cc077116fd7e37b31a69371617a72e625350374bdf557974070bde053baa",
+   "queries": [
+    "3 by 3 grid of lights each on or off probability at least one row all on",
+    "3x3 grid squares colored randomly probability some row is all the same color"
+   ],
+   "nearest": {
+    "found": "Grids of lights changed by row and column switches (aops_forum, olympiads).",
+    "differs": "They ask about switching; none asks the chance that some row is fully on. Ours is a complement over independent rows."
+   },
+   "outcome": "kept",
+   "reasons": [
+    "None of W1–W3 applies: no problem found keeps its setup and question, and it shares no answer choices or distinctive wording with the problems found."
+   ]
+  },
+  {
+   "taskId": "t05",
+   "title": "Weak PINs",
+   "unit": "opposite",
+   "bankVersion": "contest-thinking-3",
+   "fingerprint": "8f5d7a0c9aa4d3f0362e3c63d7ae9d57bf82f449db75696f6aa2ef0fd92520bb",
+   "queries": [
+    "four digit PIN two adjacent digits equal",
+    "4-digit code two consecutive digits are the same how many",
+    "no two adjacent digits are equal 0000 to 9999",
+    "four-digit code no two adjacent digits are the same how many",
+    "how many 4 digit strings have two consecutive equal digits"
+   ],
+   "nearest": {
+    "found": "The New York Public Library PIN problem: 4-digit PINs without a digit repeated 3 times in a row or a repeated pair (aops_forum).",
+    "differs": "Different forbidden patterns and a different count. Ours counts the PINs with two equal neighbors through those with none, 10 × 9³."
+   },
+   "outcome": "kept",
+   "reasons": [
+    "None of W1–W3 applies: no problem found keeps its setup and question, and it shares no answer choices or distinctive wording with the problems found."
+   ]
+  },
+  {
+   "taskId": "t06",
+   "title": "Lucky tickets",
+   "unit": "opposite",
+   "bankVersion": "contest-thinking-3",
+   "fingerprint": "e5b45c3881ecdb1dab63fa136643c6234ee32d86fd499bab5880bf74bdf36168",
+   "queries": [
+    "integers from 1 to 600 relatively prime to 30",
+    "numbers up to 600 not divisible by 2 3 or 5",
+    "how many positive integers not exceeding 600 are relatively prime to 30",
+    "integers from 1 to 600 divisible by none of 2 3 5"
+   ],
+   "nearest": {
+    "found": "None close. Counting the numbers free of 2, 3 and 5 is a standard exercise with many versions; none with this range and question was found.",
+    "differs": "Not applicable."
+   },
+   "outcome": "kept",
+   "reasons": [
+    "None of W1–W3 applies: no problem found keeps its setup and question, and it shares no answer choices or distinctive wording with the problems found."
+   ]
+  },
+  {
+   "taskId": "t07",
+   "title": "Rows and columns",
+   "unit": "whole",
+   "bankVersion": "contest-thinking-3",
+   "fingerprint": "6cc0e233f2e0c619898a25c2727b97c7f4bd5d3ac6cf81470f4cc7f8771ca42d",
+   "queries": [
+    "table 3 rows 4 columns row sums column sums find the missing column sum",
+    "row totals 20 25 30 column totals 10 15 22"
+   ],
+   "nearest": {
+    "found": "Tables to be filled so that rows and columns have given sums, such as 2 × 6 tables of 1 to 12, and magic squares (olympiads).",
+    "differs": "They ask for a filling; ours gives five totals and asks for the sixth by counting the grand total two ways."
+   },
+   "outcome": "kept",
+   "reasons": [
+    "None of W1–W3 applies: no problem found keeps its setup and question, and it shares no answer choices or distinctive wording with the problems found."
+   ]
+  },
+  {
+   "taskId": "t08",
+   "title": "Taller classmates",
+   "unit": "whole",
+   "bankVersion": "contest-thinking-3",
+   "fingerprint": "556dcdaab519a9ffaf9ecc1647f622c1d623446d9a4b599b3cad421ff2fb1d14",
+   "queries": [
+    "each student writes the number of classmates taller than them sum of all numbers",
+    "20 students different heights each counts how many are taller total",
+    "each person counts how many people in the room are taller sum of the counts",
+    "students line up each writes how many classmates are older than them total of all numbers"
+   ],
+   "nearest": {
+    "found": "A row of 50 people of different heights, 15 taller than their left neighbor (olympiads).",
+    "differs": "A different question; none adds up the numbers of taller classmates. Ours counts pairs."
+   },
+   "outcome": "kept",
+   "reasons": [
+    "None of W1–W3 applies: no problem found keeps its setup and question, and it shares no answer choices or distinctive wording with the problems found."
+   ]
+  },
+  {
+   "taskId": "t09",
+   "title": "What did Ava roll?",
+   "unit": "whole",
+   "bankVersion": "contest-thinking-3",
+   "fingerprint": "5d5b93dd683bf299ffa84a19e56c5b52fe2b1285be16040d8f469838f1424b6c",
+   "queries": [
+    "six friends each roll a die and announce the total of the other five dice",
+    "each person announces the sum of the numbers of the other five sum of announced totals"
+   ],
+   "nearest": {
+    "found": "None close in the searches. A known kind of problem gives every sum of four numbers out of five and asks for the numbers.",
+    "differs": "Ours gives only the total of the six announcements and one announcement, and asks for one die."
+   },
+   "outcome": "kept",
+   "reasons": [
+    "None of W1–W3 applies: no problem found keeps its setup and question, and it shares no answer choices or distinctive wording with the problems found."
+   ]
+  },
+  {
+   "taskId": "t10",
+   "title": "The night guard",
+   "unit": "parity",
+   "bankVersion": "contest-thinking-3",
+   "fingerprint": "8bb4ef188178142c0b259dc7474c71df52c8851a70ea8759943fce2c9ab47f5e",
+   "queries": [
+    "6 by 6 grid exactly 7 moves how many squares could it end",
+    "start in corner of 6x6 board move to adjacent square 7 moves possible final squares",
+    "rooms doors 6 by 6 grid guard walks through exactly 7 doors"
+   ],
+   "nearest": {
+    "found": "A museum guard walking along 7 rooms in a row (olympiads); tokens moving between neighboring cells of a 2018 × 2018 grid (olympiads).",
+    "differs": "Different questions; ours counts the rooms of a 6 × 6 grid where a walk through exactly 7 doors can end."
+   },
+   "outcome": "kept",
+   "reasons": [
+    "None of W1–W3 applies: no problem found keeps its setup and question, and it shares no answer choices or distinctive wording with the problems found."
+   ]
+  },
+  {
+   "taskId": "t11",
+   "title": "Nine swaps",
+   "unit": "parity",
+   "bankVersion": "contest-thinking-3",
+   "fingerprint": "2b09f24d6f73e58b64669c02e73ca3f587d55223946d08e071ef2df9815e95da",
+   "queries": [
+    "exactly 9 swaps of adjacent cards 1 to 6 which order is possible",
+    "cards 1 2 3 4 5 6 swap two neighboring cards nine times"
+   ],
+   "nearest": {
+    "found": "Cards numbered 1 to 200 in a row with some neighbor swaps allowed (aops_forum).",
+    "differs": "A different rule and question; ours uses the parity of the pairs out of order after exactly 9 swaps, with one odd choice that is too far."
+   },
+   "outcome": "kept",
+   "reasons": [
+    "None of W1–W3 applies: no problem found keeps its setup and question, and it shares no answer choices or distinctive wording with the problems found."
+   ]
+  },
+  {
+   "taskId": "t12",
+   "title": "Jumping clock hand",
+   "unit": "parity",
+   "bankVersion": "contest-thinking-3",
+   "fingerprint": "65c13b153e8651fb83a88462dd59d95966747407e1f12defbe5b60ffba0f6b8f",
+   "queries": [
+    "clock hand jumps 3 hours or 5 hours after 11 jumps which numbers",
+    "hand on a 12 hour clock moves 3 or 5 hours each time possible positions"
+   ],
+   "nearest": {
+    "found": "Clock problems about hands meeting (olympiads, aops_forum).",
+    "differs": "None has a hand that jumps 3 or 5 hours; ours finds the reachable marks by parity."
+   },
+   "outcome": "kept",
+   "reasons": [
+    "None of W1–W3 applies: no problem found keeps its setup and question, and it shares no answer choices or distinctive wording with the problems found."
+   ]
+  },
+  {
+   "taskId": "t13",
+   "title": "Taller than the neighbors",
+   "unit": "expected",
+   "bankVersion": "contest-thinking-3",
+   "fingerprint": "5459abdaa83ba30242231ea863f53418a6174389b2b87e059f5a42c4484ffd2b",
+   "queries": [
+    "random permutation expected number of elements larger than both neighbors",
+    "10 people of different heights in a row random order expected number taller than their neighbors"
+   ],
+   "nearest": {
+    "found": "Numbers 1 to 10 in a circle and the expected count of numbers at least 2 larger than a neighbor (olympiads).",
+    "differs": "A different event and arrangement; ours counts people taller than every neighbor in a row, with other chances at the ends."
+   },
+   "outcome": "kept",
+   "reasons": [
+    "None of W1–W3 applies: no problem found keeps its setup and question, and it shares no answer choices or distinctive wording with the problems found."
+   ]
+  },
+  {
+   "taskId": "t15",
+   "title": "Hats and prizes",
+   "unit": "expected",
+   "bankVersion": "contest-thinking-3",
+   "fingerprint": "73e8c5eb85b6e5b0f42e6058ef69e0e0a2ad79249b6b399c4a7e83c16ff722bf",
+   "queries": [
+    "hats returned at random expected number of pairs who got each other hats",
+    "random permutation expected number of 2-cycles swapped pairs"
+   ],
+   "nearest": {
+    "found": "Six people shuffle their hats; the chance that exactly one gets their own back (aops_forum). A Secret Santa count with no two people swapping (aops_forum).",
+    "differs": "Ours asks the expected number of people with their own hat plus swapped pairs, by linearity."
+   },
+   "outcome": "kept",
+   "reasons": [
+    "None of W1–W3 applies: no problem found keeps its setup and question, and it shares no answer choices or distinctive wording with the problems found."
+   ]
+  },
+  {
+   "taskId": "t16",
+   "title": "The climber",
+   "unit": "games",
+   "bankVersion": "contest-thinking-3",
+   "fingerprint": "9156583aeb901484d090e4c9842bded636c983f58ea00928a0e46f315c632d76",
+   "queries": [
+    "climber up one camp probability 1/2 stays 1/4 slips down 1/4 expected days",
+    "random walk up with probability 1/2 stay 1/4 down 1/4 expected time to reach"
+   ],
+   "nearest": {
+    "found": "None close: no problem with up, stay and slip chances turned up.",
+    "differs": "Not applicable."
+   },
+   "outcome": "kept",
+   "reasons": [
+    "None of W1–W3 applies: no problem found keeps its setup and question, and it shares no answer choices or distinctive wording with the problems found."
+   ]
+  },
+  {
+   "taskId": "t17",
+   "title": "All four tokens",
+   "unit": "games",
+   "bankVersion": "contest-thinking-3",
+   "fingerprint": "5fc3d6489a1fcb010fc6f96e426a4422d42419638662720e911f2911df3927b4",
+   "queries": [
+    "has 1 token has 3 tokens probability 2/3 wins all four tokens",
+    "gambler ruin one coin three coins probability 2/3",
+    "gambler ruin probability 2/3 starts with 1 of 4 coins",
+    "player wins each round with probability 2/3 starts with 1 dollar opponent 3 dollars probability wins all"
+   ],
+   "nearest": {
+    "found": "The problem of points of Pascal and Fermat (cn_k12); a game won by leading by two points (olympiads).",
+    "differs": "Ours is a walk between 0 and 4 tokens with chance 2/3 per round, solved by halving differences."
+   },
+   "outcome": "kept",
+   "reasons": [
+    "None of W1–W3 applies: no problem found keeps its setup and question, and it shares no answer choices or distinctive wording with the problems found."
+   ]
+  },
+  {
+   "taskId": "t18",
+   "title": "Landing on 6",
+   "unit": "games",
+   "bankVersion": "contest-thinking-3",
+   "fingerprint": "727fa758fd204f673730d0824ba2ab0ce06fb9e5254a53479d647081f0f5cbb5",
+   "queries": [
+    "heads add 1 tails add 2 probability total ever equals exactly 6",
+    "frog jumps 1 or 2 equally likely probability lands on 6",
+    "coin flip move 1 or 2 steps probability reach exactly 6",
+    "moves 1 step on heads 2 steps on tails probability lands on 6",
+    "probability that the running total of coin flips 1 or 2 is ever exactly 6"
+   ],
+   "nearest": {
+    "found": "Processes driven by coin flips, such as a point moved by a coin with a reflection rule (aops_forum).",
+    "differs": "None asks the chance of landing exactly on a number with steps of 1 or 2. That chance is a known result in several forms; no version with this setup was found."
+   },
+   "outcome": "kept",
+   "reasons": [
+    "None of W1–W3 applies: no problem found keeps its setup and question, and it shares no answer choices or distinctive wording with the problems found."
+   ]
+  },
+  {
+   "taskId": "t19",
+   "title": "Bring some, read some",
+   "unit": "reframe",
+   "bankVersion": "contest-thinking-3",
+   "fingerprint": "eea8556c8dd4fe09cb36db2450f5390b093ecf49c5807c9cb2973bbda9b81b21",
+   "queries": [
+    "number of pairs of subsets A contained in B of a 5 element set",
+    "choose some books then choose some of those to read 5 books number of ways"
+   ],
+   "nearest": {
+    "found": "Problems about families of subsets (olympiads, aops_forum).",
+    "differs": "None counts nested choices; ours gives each book one of three states."
+   },
+   "outcome": "kept",
+   "reasons": [
+    "None of W1–W3 applies: no problem found keeps its setup and question, and it shares no answer choices or distinctive wording with the problems found."
+   ]
+  },
+  {
+   "taskId": "t20",
+   "title": "A frog at +2",
+   "unit": "reframe",
+   "bankVersion": "contest-thinking-3",
+   "fingerprint": "7c46e57bd337ca922fd5034cd608feeee225f124a01978ee67b86ef46ff228dc",
+   "queries": [
+    "6 steps of plus 1 or minus 1 end at 0 reach 2 at some point how many",
+    "random walk 6 steps returns to origin and reaches height 2 number of paths"
+   ],
+   "nearest": {
+    "found": "Ants and flies walking on grids (olympiads); balls drawn until blue leads red (aops_forum).",
+    "differs": "Ours counts 6-jump paths that reach +2 and return to 0, by reflection. The ball problem asks whether one color ever leads, with other numbers."
+   },
+   "outcome": "kept",
+   "reasons": [
+    "None of W1–W3 applies: no problem found keeps its setup and question, and it shares no answer choices or distinctive wording with the problems found."
+   ]
+  },
+  {
+   "taskId": "t21",
+   "title": "More than Bo",
+   "unit": "reframe",
+   "bankVersion": "contest-thinking-3",
+   "fingerprint": "88aa145229e66b558520c5852156d2044408d48f12852cd7066b4036468c9d41",
+   "queries": [
+    "12 identical marbles among three people Ann gets more than Bo",
+    "distribute 12 identical objects to 3 people first gets more than second"
+   ],
+   "nearest": {
+    "found": "Sharing 7 identical balls among 3 people, at least 1 each (cn_k12).",
+    "differs": "Ours asks in how many shares one person gets more than another, by stars and bars and a swap."
+   },
+   "outcome": "kept",
+   "reasons": [
+    "None of W1–W3 applies: no problem found keeps its setup and question, and it shares no answer choices or distinctive wording with the problems found."
+   ]
+  },
+  {
+   "taskId": "t22",
+   "title": "Two stretches of a bus line",
+   "unit": "fixed",
+   "bankVersion": "contest-thinking-3",
+   "fingerprint": "3d1c9598aa673c4a5663ebd09af91efff04cc2c03633c8a3ef41c5913e7f94e9",
+   "queries": [
+    "circular track 12 stations two random blocks of 3 consecutive stations share a station probability",
+    "two random arcs on a circle overlap probability"
+   ],
+   "nearest": {
+    "found": "A fixed point and a random point on a circle of circumference 3, and the chance that the shorter arc is under 1 (cn_k12).",
+    "differs": "Ours places two random stretches of 3 stops on a 12-stop circle and asks whether they overlap."
+   },
+   "outcome": "kept",
+   "reasons": [
+    "None of W1–W3 applies: no problem found keeps its setup and question, and it shares no answer choices or distinctive wording with the problems found."
+   ]
+  },
+  {
+   "taskId": "t23",
+   "title": "Opposite corners make 7",
+   "unit": "fixed",
+   "bankVersion": "contest-thinking-3",
+   "fingerprint": "b40b9659d537b5425dd1382ae95feae599dea3ca6a42ac666d80de3d3b16e279",
+   "queries": [
+    "numbers 1 to 6 written at random on vertices of a regular hexagon opposite vertices sum to 7 probability",
+    "faces of a cube numbered 1 to 6 at random probability opposite faces sum to 7"
+   ],
+   "nearest": {
+    "found": "None close: hexagon and dice-face problems turned up with other questions.",
+    "differs": "Not applicable."
+   },
+   "outcome": "kept",
+   "reasons": [
+    "None of W1–W3 applies: no problem found keeps its setup and question, and it shares no answer choices or distinctive wording with the problems found."
+   ]
+  },
+  {
+   "taskId": "t24",
+   "title": "Odd and even corners",
+   "unit": "fixed",
+   "bankVersion": "contest-thinking-3",
+   "fingerprint": "bd38d7f022246ed7646c90d873ccefff8d6eb33698ef630c0c7d170fe2662444",
+   "queries": [
+    "numbers 1 to 8 placed at random on the vertices of a cube every edge joins an odd and an even number probability",
+    "vertices of a cube labeled 1 through 8 randomly probability that the sum at the ends of every edge is odd"
+   ],
+   "nearest": {
+    "found": "Two random vertices of a cube are the ends of an edge (synthetic_math); vertices colored at random and the expected number of two-colored edges (aops_forum).",
+    "differs": "Ours writes 1 to 8 on the corners and asks that every edge join an odd and an even number."
+   },
+   "outcome": "kept",
+   "reasons": [
+    "None of W1–W3 applies: no problem found keeps its setup and question, and it shares no answer choices or distinctive wording with the problems found."
+   ]
+  }
+ ],
+ "replaced": [
+  {
+   "draft": "A random committee of 4 from 5 teachers and 6 students includes at least one of each.",
+   "nearest": "A 4-person committee from a council of 8 boys and 10 girls includes at least one of each (synthetic_math), and committees that must include a teacher (olympiads).",
+   "criterion": "W1",
+   "reason": "Same setup and question with other numbers."
+  },
+  {
+   "draft": "The sum of all the subset sums of {1, …, 6}.",
+   "nearest": "The same question for {1, …, 10} (cn_k12, three copies).",
+   "criterion": "W1",
+   "reason": "Same setup and question with other numbers."
+  },
+  {
+   "draft": "A class average with the highest and the lowest score left out; find the lowest score.",
+   "nearest": "A batsman's average over 46 innings, the average without the highest and lowest innings, and the highest score; find the difference (orca_math, several copies).",
+   "criterion": "W1",
+   "reason": "Same givens and question with another story."
+  },
+  {
+   "draft": "The sum of the digits written on cards 10 to 99.",
+   "nearest": "Not found in the searches, but the digit sum of all numbers from 1 to 99 or 1 to 100 is a widely used exercise.",
+   "criterion": "W1",
+   "reason": "Same question with another range, judged from known versions."
+  },
+  {
+   "draft": "The expected number of empty swings when 6 children each pick one of 4 swings.",
+   "nearest": "The expected number of empty urns when balls are thrown into urns (olympiads, several versions).",
+   "criterion": "W1",
+   "reason": "Same setup and question with another story."
+  },
+  {
+   "draft": "15 club members; which friendship pattern is impossible (one choice: each has exactly 3 friends).",
+   "nearest": "Not found in the searches; 15 telephones each joined to exactly 5 others is a well-known problem.",
+   "criterion": "W1",
+   "reason": "The key choice is that problem with other numbers."
+  },
+  {
+   "draft": "The expected number of k followed directly by k + 1 in a shuffled row of 1 to 10.",
+   "nearest": "Not found in the searches, but it is a standard textbook example with many versions.",
+   "criterion": "standard",
+   "reason": "Replaced by a less common event (peaks)."
+  },
+  {
+   "draft": "The expected number of shots until two makes in a row, each made with chance 2/3.",
+   "nearest": "The expected number of fair-coin flips until two heads in a row is a well-known problem.",
+   "criterion": "W1",
+   "reason": "Same setup and question with another chance."
+  },
+  {
+   "draft": "Three friends at a round table of 9 seats; the chance that no two sit next to each other.",
+   "nearest": "9 chairs around a round table, 4 people, no two next to each other (olympiads, inequalities).",
+   "criterion": "W1",
+   "reason": "Same setup and question with another number of people."
+  },
+  {
+   "draft": "The chance that 3 random vertices of a regular 12-gon form an obtuse triangle.",
+   "nearest": "Obtuse triangles from a regular 17-gon, with answer choices (aops_forum); a regular n-gon with obtuse chance 93/125 (aops_forum, olympiads).",
+   "criterion": "W1",
+   "reason": "Same setup and question with another polygon."
+  },
+  {
+   "draft": "Two random small cubes of a 3 × 3 × 3 cube share a face.",
+   "nearest": "Not found in the searches; two random squares of a chessboard sharing a side is a well-known problem.",
+   "criterion": "W1",
+   "reason": "Same question with another object."
+  },
+  {
+   "draft": "Choose 4 of 12 books on a shelf with no two next to each other.",
+   "nearest": "Choose 3 of the numbers 1 to 8 with no two consecutive (olympiads, three copies).",
+   "criterion": "W1",
+   "reason": "Same setup and question with other numbers and a story."
+  },
+  {
+   "draft": "6 red and 6 blue balls drawn one at a time; blue is never more than one ahead.",
+   "nearest": "2,010 red and 1,957 blue balls drawn; win if blue ever leads (aops_forum).",
+   "criterion": "W1",
+   "reason": "Same setup and question with another threshold and numbers."
+  },
+  {
+   "draft": "15 stickers shared among 3 people, 2 to 7 each.",
+   "nearest": "7 identical balls shared among 3 people, at least 1 each (cn_k12).",
+   "criterion": "W1",
+   "reason": "Same setup and question with other bounds."
+  },
+  {
+   "draft": "The average digit sum on a 24-hour clock, minute by minute.",
+   "nearest": "The average digit sum on a clock that shows hours, minutes and seconds (olympiads).",
+   "criterion": "W1",
+   "reason": "Same setup and question with minutes for seconds."
+  },
+  {
+   "draft": "A round robin of 6 teams, 3 points for a win and 1 for a draw: the number of draws from the total points.",
+   "nearest": "Round robins with 3 and 1 points and other questions (cn_k12, olympiads); total-points questions of this kind are common.",
+   "criterion": "standard",
+   "reason": "Too close to common versions; replaced."
+  },
+  {
+   "draft": "Three dice; the chance that the product is a multiple of 4.",
+   "nearest": "Two dice; the chance that the product is a multiple of 5 (amc_aime), and eight rolls with a multiple of 5 (synthetic_math).",
+   "criterion": "W1",
+   "reason": "Same setup and question with other numbers."
+  },
+  {
+   "draft": "Two random edges of a cube are skew.",
+   "nearest": "The same question (cn_k12, two copies).",
+   "criterion": "W1",
+   "reason": "Same setup and question."
+  },
+  {
+   "draft": "Two random face diagonals of a cube meet.",
+   "nearest": "Two of the 12 face diagonals and 4 space diagonals of a cube are skew (olympiads, with choices).",
+   "criterion": "W1",
+   "reason": "Same setup with the opposite event."
+  },
+  {
+   "draft": "Two random squares of a 3 × 3 board lie on a common row, column or diagonal.",
+   "nearest": "Two random squares of an 8 × 8 board on which two queens attack each other (aops_forum).",
+   "criterion": "W1",
+   "reason": "Same question with another board."
+  },
+  {
+   "draft": "3 of the 7 points of a regular hexagon and its center form an equilateral triangle.",
+   "nearest": "How many equilateral triangles have their vertices in this 7-point lattice (synthetic_math).",
+   "criterion": "W1",
+   "reason": "Same setup; a count turned into a chance."
+  },
+  {
+   "draft": "3 random vertices of a cube lie on one face.",
+   "nearest": "3 random vertices of a cube whose plane passes inside the cube (amc_aime).",
+   "criterion": "W1",
+   "reason": "Same setup with the opposite event."
+  },
+  {
+   "draft": "Three friends on a 10-car Ferris wheel; two of them are directly opposite.",
+   "nearest": "Five girls and five boys in 10 seats around a circle; some diameter has two girls (aops_forum).",
+   "criterion": "W1",
+   "reason": "Same setup and question with other numbers."
+  },
+  {
+   "draft": "Six friends draw names; the giving forms one single loop.",
+   "nearest": "The same question, Polish Mathematical Olympiad XXIV, first round, problem 12 (olympiads).",
+   "criterion": "W1",
+   "reason": "Same setup and question."
+  },
+  {
+   "draft": "Eight friends draw names; the giving splits into two loops of 4.",
+   "nearest": "The same Polish problem, and an AIME problem on shoe pairs and loop lengths (aops_forum).",
+   "criterion": "W1",
+   "reason": "Judged too close: same setup, a question about loop lengths."
+  },
+  {
+   "draft": "3 random points on a circle; some two are within 1/6 of the circle of each other.",
+   "nearest": "3 random points on a circle with every distance less than the radius (amc_aime).",
+   "criterion": "W1",
+   "reason": "Same setup with a closely related event."
+  }
+ ]
+}

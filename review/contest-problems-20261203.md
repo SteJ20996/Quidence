@@ -1,0 +1,212 @@
+# Contest Problem Solving: a pilot with the thinking problems · 2026-12-03
+
+## Why
+
+The plan was an AMC 10 preparation section, modelled on three practice banks written earlier in Duet:
+- AMC 8 → AMC 10 Bridge (40 problems);
+- AMC 10 Geometry (30 problems and an 85-item theorem toolkit);
+- AMC 10 Thinking Problems (25 problems).
+
+The pilot started with the thinking problems, rewritten for the page `courses/contest-problems/`, titled **Contest Problem Solving**. A rights review then withdrew 23 of the 25 rewrites (below). So 22 new problems were written from the eight methods the Thinking bank teaches, and each was searched for in a large public collection before it was added (below). The page now has **24 problems**: the 2 that passed the review and the 22 new ones. The engine (practice, the 1/4 rule, timed sets, reports, records) is also tested on a stand-in bank, so its tests do not depend on the real problems.
+
+## Rights
+
+**Who owns what.** The Mathematical Association of America (MAA) holds the copyright in the contest problems and the AMC trademark. So the section's title carries no trademark. The page says it is for students preparing for contests "such as the AMC 10", with a non-affiliation notice:
+
+> AMC is a trademark of the Mathematical Association of America (MAA). Quidence is not affiliated with, sponsored by or endorsed by the MAA.
+
+**The PDFs' claim does not hold.** The Thinking bank's sources page says that, apart from problem 24, every problem "is a new problem written for this bank" that "changes the story, the numbers or the question". Problem 24 is the 2023 AMC 10A Problem 25 itself, with its original answer choices, and many others keep the original's characters and structure (Chloé and Laurent, Amelia and Blaine, Chris and Silva, the frog at (1, 2)). **The PDFs should not be published as they are.**
+
+**The first version of the pilot (25 problems).** Every statement was written again, with a new story, names and wording, and some new numbers. The review below shows that this was not enough.
+
+### The rights review (2026-12-03)
+
+The user asked for a rights review and for every problem open to an objection to be dropped. The record is `review/source-decisions/2026-12-03-contest-problems.json`, one entry per problem. It is an AI-assisted screening, **not legal advice and not a human reviewer's decision**.
+
+**The originals.** The MAA and Art of Problem Solving (AoPS) sites refused automated access. The statements and answer choices of 22 of the 23 contest problems came from the `project-numina/NuminaMath-1.5` dataset on Hugging Face, whose contest rows copy the AoPS wiki. 2018 AMC 10B Problem 5 was not found.
+
+**The standard.** Ideas and methods are not protected; a particular statement, its setting and arrangement, its choices and its wording may be (17 U.S.C. § 102(b); Copyright Office Circular 33). `IP_REVIEW_2026-10-07.md` adds that changing numbers or using synonyms does not replace a check against known sources. So a problem may borrow a method, and is withdrawn if any of these holds:
+- **W1, setup and question kept:** the givens and the question correspond one-to-one with the original, and only names, story, numbers or the object (one solid for another) changed;
+- **W2, answer choices:** 3 or more of the original's five choices, or the original's answer used as a choice;
+- **W3, wording:** a distinctive run of words in common, beyond stock phrases such as "what is the probability that";
+- **W4, not compared:** the original could not be found.
+
+**Results.**
+
+| Outcome | Problems | Reasons |
+| --- | --- | --- |
+| Withdrawn (23) | 1, 2, 4–13, 15–25 | W1 for all 23. Also W2 for 2, 11, 12, 17, 18 and 19 (problems 11, 17, 18 and 19 even used the original's answer as a wrong choice), W3 for 12 and 18, and W4 for 4. |
+| Kept (2) | 3 "Who rolls higher?" (now 2) and 14 "Dishes in common" (14 again) | A method in common, but a different setting and a different question; no shared choices except 1/2, and no shared wording. |
+
+Problems 22, 24 and 25 were marked as borrowing only a method from 2023 AMC 10A Problem 25. The comparison showed that they ask that problem's question on another solid or graph, and 24 and 25 keep its letters Q, R and S. So W1 applies to them too.
+
+**What the checks found besides the reading.** Shared word runs were almost all stock phrases. The steps written here share no 5-word run with the AoPS solutions beyond lists of numbers. So the problem was never copied wording: it was the setup, the question and the choices.
+
+**The two kept problems.**
+- **"Who rolls higher?" (now problem 2).** It shares only the tie-and-halve method (P(A > B) = (1 − P(tie)) ÷ 2) with 2023 AMC 10A Problem 25. Its takeaway pointed to the withdrawn unit on solids; that sentence was replaced.
+- **"Dishes in common" (problem 14).** It is the nearest case. Like 2020 AMC 10B Problem 11, two people each pick a random subset of one list, but it asks for the expected overlap (by linearity), not the chance of exactly 2 in common, and the sizes differ (12 items, 4 and 5 picks; not 10 items, 5 each). Two people picking from a list is a standard setting for this probability question; if even that is too close, removing the problem is a one-line change.
+
+**What the review cannot settle.**
+- **How far the law goes.** The cases that found test questions infringed, such as *Educational Testing Service v. Katzman*, 793 F.2d 533 (3d Cir. 1986), concerned copies of stolen secure tests. The Copyright Office's summary describes copying and distribution of the tests themselves, not rewritten problems. How far a court would protect the setup of a short published mathematics problem is not settled. The criteria above are deliberately stricter than the law is known to require, as the user asked.
+- **The sources.** The originals are second-hand copies, not the MAA booklets, and only the first 1,200 characters of each AoPS solution were compared.
+- **W1 is a reading.** The line between a method and a setting is not sharp.
+- **History.** The withdrawn texts remain in the history of the pull-request branch. A squash merge keeps them out of the main branch's history.
+
+**What the code now enforces.** `tests/contest-problems.test.cjs` fails if a problem is marked "adapted", if a problem's fingerprint does not match a kept entry in the review record or the screening record below (so any edit needs a new entry), or if a withdrawn title or fingerprint comes back. The source ledger lists every problem as `not-cleared` until a human reviewer records a decision.
+
+**Version.** The bank is now `contest-thinking-3`. Versions 1 (25 rewrites) and 2 (the 2 kept problems) were only ever on the pull request's preview, so they are not kept in `history`: a saved record that names either is refused and left untouched in storage, and the page offers to export it.
+
+### New problems from the eight methods (2026-12-03)
+
+The user then asked for new problems written from the eight methods. Each method became one unit of three problems, a worked example and two practice problems; the 2 kept problems fill a practice place in the symmetry and expected-value units.
+
+| Tier | Unit (method) | Problems |
+| --- | --- | --- |
+| A | Symmetry: pair each outcome with its mirror | 1 Three wheels (example) · 2 Who rolls higher? (kept) · 3 Subsets above the middle |
+| A | Count the opposite | 4 Lights in a grid (example) · 5 Weak PINs · 6 Lucky tickets |
+| A | Look at the whole: add everything up | 7 Rows and columns (example) · 8 Taller classmates · 9 What did Ava roll? |
+| B | Odd and even: what every move keeps | 10 The night guard (example, figure) · 11 Nine swaps · 12 Jumping clock hand |
+| B | Expected value: one piece at a time | 13 Taller than the neighbors (example) · 14 Dishes in common (kept) · 15 Hats and prizes |
+| B | States and equations | 16 The climber (example) · 17 All four tokens · 18 Landing on 6 |
+| C | Reframe: count something easier | 19 Bring some, read some (example) · 20 A frog at +2 · 21 More than Bo |
+| C | Fix one point and sort the rest | 22 Two stretches of a bus line (example, figure) · 23 Opposite corners make 7 · 24 Odd and even corners |
+
+**How they were written.** Each problem starts from its method: a setting chosen so that the method is the short way in, numbers small enough for contest pace, and wrong choices that come from named mistakes (each trap line says which). None was written from a contest problem; only the 2 kept problems name one.
+
+**How they were screened.** The record is `review/source-decisions/2026-12-03-contest-new-problems.json`, status `preliminary-not-cleared`. Before a draft was added, its setup and question were searched for in `project-numina/NuminaMath-1.5` (about 900,000 problems from contests, olympiads, textbooks and synthetic sets) with the Hugging Face full-text search: 2 or 3 keyword queries per draft, the top 8 rows of each read. Contest problems the writer recalled were checked too. The standard is the rights review's, made stricter in two ways: W1 applies to any problem found, contest or textbook, and a draft that is a standard exercise with many versions was replaced even when no single version turned up.
+
+**Results.** 48 drafts were screened; 26 were replaced and 22 kept.
+- **Replaced: 24 under W1, 2 as standard exercises.** Among them: a random committee with at least one of each kind, the sum of all subset sums, the expected number of empty swings, obtuse triangles from a regular 12-gon, 3 random vertices of a cube on one face, a name draw that forms one single loop, and 3 random points on a circle with two of them close. Most were textbook exercises rather than contest problems. The first drafts reached for the settings in which each method is usually taught, which is exactly where W1 bites.
+- **Kept: 22.** For each, the record names the nearest problem found and how it differs. For 4 (6, 9, 16, 23) nothing close turned up; for the rest the nearest problem shares a setting (a lock, a row of people by height, a clock, a circle of stops) but asks a different question.
+
+**What the screening cannot settle.** The limits are worth more attention than the results.
+- **A search finds words, not structures.** The 26 replacements show that the search does find close problems, but it found them because they use the stock words of their setting. A problem with the same structure told in other words would be missed, and the replacements are evidence that such structures are common.
+- **One collection.** It is large, but its contest rows are second-hand copies, and it is not known to include recent textbook series or commercial preparation books. Finding no match is not proof that none exists.
+- **Standard uses of a method.** Several kept problems are the usual way to practise their method: strings with no two equal neighbors (5), numbers free of 2, 3 and 5 (6), landing exactly on a number with steps of 1 or 2 (18), a gambler's-ruin walk (17). The method is free to use, and no version with the same setup and question was found, but these are where a human reviewer should look first.
+- **The writer screened its own work.** The same AI that wrote the problems searched for them and judged W1. Its recall of contest problems, used as a check, is the same memory a draft could have drawn on without noticing. An independent reader is the missing piece.
+
+**What the code enforces.** Every new problem must match an entry of the screening record by fingerprint, and a problem names a contest problem exactly when it comes from the rights review. The record must list each replaced draft with its nearest problem and the criterion. All 24 problems stay `not-cleared` in `review/source-ledger.json`.
+
+## The three PDFs, checked
+
+Three independent checks recomputed every answer in exact arithmetic, by brute force wherever possible. All 95 keyed answers are right, and every problem has exactly one correct choice.
+
+These errors remain in the PDFs and matter if they are used directly.
+
+**Wrong pace (Thinking p. 38, Bridge p. 53).** Both pages say "10 Tier A and B questions in 25 minutes, the same pace as the contest". The contest is 75 minutes for 25 problems, which is 3 minutes each, so 10 problems take 30 minutes.
+
+**Ambiguous trap (Thinking Q10).** The trap line says "1/3 (A) is the chance of one odd roll". With three rolls this reads as "exactly one odd", which is 4/9. The 1/3 is the chance that a single roll is odd.
+
+**Unverified claims.** These are true of the banks or mathematically right, but were not compared with the originals:
+- Thinking p. 38 says that each letter being the answer 5 times is "as on a real contest". The 5 times is true of the bank; the comparison with real contests is unverified.
+- Thinking Q12 says the original corner sum was 18. The mathematics is right.
+- Thinking Q18 says the original was a 4 × 4 square with answer 5/8. The mathematics is right.
+- Geometry #02 and #24 quote the original answers, 50° and 113°.
+
+**Geometry toolkit (the problems themselves are clean).**
+- **A false claim on p. 17.** It says each proof uses only earlier facts, but:
+  - the proofs of 4.3, 4.5 and 4.7 cite 9.4;
+  - the proof of 6.9 cites 8.4 and 8.5;
+  - the proof of 6.8 uses the distance formula (11.1) without citing it, and uses the coordinates (b cos C, b sin C) for an obtuse C, which 6.6 does not define.
+
+  None of these makes an argument circular.
+- **8.8(a) misses a case.** It does not cover the chord being a diameter. That case is trivially true.
+- **A gap in the converse of 8.5 (Step 5).** It assumes, without proof, that points inside the circle see BD at a larger angle. It also assumes which side of BD the point C lies on.
+- **Smaller gaps:**
+  - 6.1/6.5: why the foot D lies between A and B;
+  - 8.3, case 3: a single line;
+  - 8.9(c): the tangent cases are only sketched;
+  - 12.5: the point E is not shown to exist.
+- **"Used in" links.** About 60 were sampled.
+  - **Wrong:** 7.4 → #24. The solution uses only facts from 7.2.
+  - **Missing:** #25 under 6.1 and 11.1.
+
+**Bridge Q30.** The line "the smallest choice works, so it is the answer" relies on the problem being multiple choice. It is not a proof that the value is the least.
+
+The scripts and reports are in this session's scratchpad. They are not part of the repository, because the PDFs are not.
+
+## What the page does
+
+**Route.** 8 units of 3 problems in three tiers (like contest problems 1–10, 11–20 and 21–25), one unit per method. Each unit opens with three "think first" ideas.
+
+**Worked examples.** Each unit opens with a worked example, 8 in all. The learner may make a first guess, which is not scored and locks when the first step opens. Then the steps open one at a time, each after the question "What would you do next?".
+
+**Practice problem.**
+- The learner picks a choice and says how sure they are, on six levels: a blind guess, one ruled out, two ruled out, down to two, worked out but unsure, worked out and checked.
+- The page then shows what the 1/4 rule says:
+  - answering is worth 6p points on average, against 1.5 for a blank;
+  - so answering pays when p > 1/4.
+- The learner submits or leaves it blank. A choice kept with a blank stays as a private guess, so the result can say whether answering would have paid.
+- The hint is optional, and using it is recorded.
+- Every attempt is kept, and the first one counts.
+- After a wrong answer or a blank, the solution waits behind a summary, so the learner can try again first.
+
+**Timed sets.**
+- **Three sets**, all of practice problems:
+  - "Tier A warm-up": the 6 Tier A problems in 15 minutes, 2½ minutes each;
+  - "Contest pace": the 12 Tier A and B problems in 36 minutes, 3 minutes each, the pace of 25 problems in 75 minutes;
+  - "Tier C": the 4 Tier C problems in 16 minutes.
+- **The clock keeps running while the page is closed.** A set whose time ran out is finished on the next visit, at the moment the time ran out.
+- **Solutions to the set's problems stay hidden** until the set is finished.
+
+**The report.**
+- **Points and the result of each problem.**
+- **"With the 1/4 rule".** The same choices and the learner's own sureness, but answering exactly when the sureness is above 1/4. This tests the learner's answer-or-blank decisions against their own judgement, not against hindsight.
+- **Calibration.** How often each sureness level was right, and the Brier score (the mean of (sureness − result)²).
+
+**Records.**
+- **Format.** One record, `quidence_contest_problems_v1`, registered in `assets/sync-policy.js` with its schema.
+- **Strict checking.** A saved record is used only if every attempt matches the bank version it names: choice, sureness, verdict, points, set definition and time limit.
+- **No overwriting.** A record that cannot be read, or that another tab changed, is never overwritten; the original can be exported as it is.
+- **Exports:** Markdown notes and the JSON record.
+
+## Judgement calls and their limits
+
+**The sureness levels are a model.** "I ruled out two choices" is scored as 1/3, which treats the remaining choices as equally likely. A learner who wrongly rules out the right answer is less sure than the level says, so the 1/4 rule can tell them to answer when a blank is better. The About dialog says this.
+
+**The 1/4 rule maximises expected points.** It ignores spread. A learner aiming at a cutoff score may reasonably take more or less risk than expected points suggest. The page does not cover this.
+
+**The Brier score is noisy over a few answers.** The Brier score is the mean squared difference between the stated chance and the 0-or-1 result (Brier 1950, *Monthly Weather Review* 78:1–3). Six answers say little; the report says so and suggests looking across several sets. No claim is made that the sureness question improves calibration or contest scores. That would need learners and a comparison.
+
+**The rule comparison is not hindsight.** "With the 1/4 rule" keeps the learner's own sureness, so it only shows where their decisions disagreed with their own judgement.
+
+## Gaps
+
+- **24 problems are a pilot, not a course.** Each method gets one example and two practice problems: enough to meet it, not to practise it. More problems need the same screening, and the test refuses a problem until a record has an entry for it.
+- **Not on the homepage or the knowledge map yet.** The page is reachable by its address and the sitemap, and it links to the Probability and Discrete Mathematics pages, but nothing links to it.
+  - The homepage has five visual styles. Its Subjects view, the knowledge map and several tests are built from the course catalogue.
+  - A course in the catalogue is also expected to have foundation and diagnostic checks, which this section does not have.
+  - It needs a decision on where it belongs, for example a "Contest preparation" group.
+- **Difficulty is not calibrated.** The tiers are the writer's estimate, and no learner has tried the problems. Some Tier C problems (20, 21) may be easier than their tier.
+- **The Bridge (40) and Geometry (30) banks.** Rewriting them the same way would fail the same review. They would need new problems that share only methods. Geometry also needs figures, and its toolkit needs the corrections above.
+- **Answers already seen.** The answer key is in the page's JavaScript. That is acceptable for practice, not for assessment. A timed set reuses practice problems, so a learner who practised them already knows the answers, and the report does not flag this.
+- **Rights.** Both records are preliminary, AI-assisted screenings. No human reviewer or lawyer has looked at any of the 24 problems; see "What the screening cannot settle" above.
+- **Accessibility.** Keyboard focus moves to the result and to each new step, and there is a live region. No screen-reader session has been run.
+
+## Checks
+
+**`tests/contest-problems.test.cjs` (run by `npm test`).**
+- **The real problems.**
+  - Each answer is recomputed from its statement in exact arithmetic, by trying every case: for example all 10! rows of ten heights (13), all 8! ways to number a cube's corners (24), all 6⁶ rolls of six dice (9), and every pair of picks of 4 and 5 dishes from 12 (14). The states-and-equations problems (16, 17) solve their equations exactly over fractions, and the table in 7 is shown to exist.
+  - A problem whose answer is a statement (11) checks the choice against every order that 9 swaps can reach.
+  - Exactly one choice matches each answer, and each value a trap line names matches its letter.
+  - No letter is the answer much more often than another.
+  - The contest-pace set keeps 3 minutes per problem.
+- **The rights review.**
+  - Every problem is marked as borrowing a method only; "adapted" fails.
+  - Every problem matches, by fingerprint, exactly one entry: a kept problem of the review record or a new problem of the screening record, so an edit needs a new entry. Only the problems from the review name a contest problem.
+  - No withdrawn title or fingerprint is in the bank, and the record covers all 25 reviewed problems with an outcome and reasons.
+  - The screening record lists every new problem with its queries, the nearest problem found and the reasons, and every replaced draft with its criterion.
+  - The checks fail when they should: editing a kept problem's takeaway, or marking it "adapted", made the test fail, and so did editing one hint of a new problem.
+- **The engine, on the stand-in bank `tests/fixtures/contest-bank.js`** (8 arithmetic problems, 2 worked examples, a figure, 2 sets). Scoring, the 1/4 rule, examples, saving and reloading are checked, and 17 kinds of damaged or edited record are each refused.
+- **The engine, on the real bank:** every practice problem answered, every example read, each of the three sets started, answered, finished and reported, and a saved record reloaded. Records from versions 1 and 2 are refused.
+
+**`scripts/test-contest-browser.cjs` (`npm run test:contest-problems:browser`, in CI).**
+- **The engine, on the stand-in bank** (served in place of `bank.js`): both worked examples, practice with hint, blank and retry, a timed set with its report, reload, Markdown and JSON exports, a set that ran out of time while closed, another tab's change, an unreadable record, a browser that refuses to save, reset, and 5 layouts.
+- **The real page:** all 8 worked examples read to the end and all 16 practice problems answered; the source line only under the 2 credited problems, and the About dialog's links to those 2 only; a set at contest pace, and no sideways scrolling at 1440, 1024, 768, 375 and 320 px. The screenshots are of the real page.
+- **No page errors and no failed requests.**
+- **Results** are in `review/contest-problems-browser-20261203.json`.
+
+**Site-wide browser suites.**
+- `test:themes:browser` checks every public page in four themes. It caught a header tag with a 1.36:1 contrast in the Paper theme; the tag is removed, as on the other course pages.
+- `test:english:browser` and `test:brand:browser` also pass.

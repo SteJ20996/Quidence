@@ -1,0 +1,693 @@
+{
+ "schema": "quidence-source-preliminary-1",
+ "date": "2026-12-03",
+ "status": "preliminary-not-cleared",
+ "scope": "The 25 problems of Contest Problem Solving, bank contest-thinking-1, added in pull request 122 and not published.",
+ "request": "The user asked for a rights review and for every problem open to an objection to be dropped.",
+ "preparedBy": "AI-assisted review (Claude Code). Not legal advice, and not a human reviewer's decision.",
+ "humanReviewer": null,
+ "criteria": {
+  "principle": "Ideas and methods are not protected; a particular statement, its setting and arrangement, its answer choices and its wording may be (17 U.S.C. § 102(b); U.S. Copyright Office, Circular 33). IP_REVIEW_2026-10-07.md adds that changing numbers or using synonyms does not replace a check against known sources. A problem may therefore borrow a method; it is withdrawn if it keeps more than that.",
+  "W1": "Setup and question kept: the givens and the question correspond one-to-one with the original, and only names, story, numbers or the object (one solid for another) changed.",
+  "W2": "Answer choices: 3 or more of the original five choices, or the original answer used as a choice.",
+  "W3": "Wording: a distinctive run of words in common beyond stock phrases such as \"what is the probability that\".",
+  "W4": "Not compared: the original statement could not be found, so the problem cannot be shown to be different.",
+  "keep": "Kept only if none of W1–W4 applies."
+ },
+ "sourcesUsed": {
+  "originals": "Statements and answer choices of 22 of the 23 contest problems, from the project-numina/NuminaMath-1.5 dataset on Hugging Face (rows marked amc_aime or aops_forum, which copy the Art of Problem Solving wiki), searched on 2026-12-03. The MAA and AoPS sites refused automated access. 2018 AMC 10B Problem 5 was not found.",
+  "checks": "For each pair: the shared answer choices, runs of 4 to 6 words in common between the statements, and runs of 5 words in common between the solution steps and the original statement plus the first 1,200 characters of its AoPS solution. The setting and the question were compared by reading."
+ },
+ "limits": [
+  "The originals are second-hand copies made from the AoPS wiki, not the MAA booklets; small differences in wording are possible.",
+  "Only the first 1,200 characters of each AoPS solution were compared with the steps here.",
+  "W1 is a judgement made by reading; the line between a method and a setting is not sharp, and t14 is the nearest case among the kept problems.",
+  "The test-question cases that found infringement, such as Educational Testing Service v. Katzman, 793 F.2d 533 (3d Cir. 1986), concerned copies of secure tests, not rewritten published problems; how far a court would protect the setup of a short mathematics problem is not settled. The criteria are deliberately stricter than the law is known to require, as the user asked.",
+  "The withdrawn texts remain in the history of the pull-request branch."
+ ],
+ "interpretation": "Withdrawing a problem needs no clearance. The 2 kept problems remain not-cleared in review/source-ledger.json until a human reviewer records a decision. Any change to a kept problem changes its fingerprint and needs a new entry here; tests/contest-problems.test.cjs checks this.",
+ "items": [
+  {
+   "reviewed": {
+    "taskId": "t01",
+    "title": "Eight dice and a mirror",
+    "ledgerId": "contest-problem:contest-problems:t01",
+    "bankVersion": "contest-thinking-1",
+    "fingerprint": "a52c18df99fa5381058ed2ab269a1d7872475be7281df15b2f209d6a3899ff85"
+   },
+   "source": {
+    "name": "2018 AMC 10B Problem 9",
+    "page": "https://artofproblemsolving.com/wiki/index.php/2018_AMC_10B_Problems/Problem_9",
+    "copyright": "MAA",
+    "originalCompared": true
+   },
+   "comparison": {
+    "same": "n dice are rolled; one low total is given; the question asks for the other total with the same probability.",
+    "changed": "8 dice and a total of 12 instead of 7 and 10; a board-game story.",
+    "sharedChoices": []
+   },
+   "outcome": "withdrawn",
+   "reasons": [
+    "W1 setup and question kept: the givens and the question correspond one-to-one with the original; only names, story, numbers or the object changed."
+   ]
+  },
+  {
+   "reviewed": {
+    "taskId": "t02",
+    "title": "Two random arrival times",
+    "ledgerId": "contest-problem:contest-problems:t02",
+    "bankVersion": "contest-thinking-1",
+    "fingerprint": "6f214950815ddebd0dfd1406a55dbbc051f734b2643c31d58e8ad2e36d60f682"
+   },
+   "source": {
+    "name": "2017 AMC 10A Problem 15",
+    "page": "https://artofproblemsolving.com/wiki/index.php/2017_AMC_10A_Problems/Problem_15",
+    "copyright": "MAA",
+    "originalCompared": true
+   },
+   "comparison": {
+    "same": "Two independent uniform choices from intervals that start together, one interval a whole multiple of the other; the chance that the second is larger.",
+    "changed": "A bus and an arrival time; the longer interval is 3 times the shorter instead of 2.",
+    "sharedChoices": [
+     "2/3",
+     "3/4",
+     "5/6",
+     "7/8"
+    ]
+   },
+   "outcome": "withdrawn",
+   "reasons": [
+    "W1 setup and question kept: the givens and the question correspond one-to-one with the original; only names, story, numbers or the object changed.",
+    "W2 answer choices: 4 of the original five choices (2/3, 3/4, 5/6, 7/8)."
+   ]
+  },
+  {
+   "reviewed": {
+    "taskId": "t03",
+    "title": "Who rolls higher?",
+    "ledgerId": "contest-problem:contest-problems:t03",
+    "bankVersion": "contest-thinking-1",
+    "fingerprint": "62f8283cbf5ed6eb349e70d3e1fb63e02fa734b5c24fd674517702a3aedab9fe"
+   },
+   "source": {
+    "name": "2023 AMC 10A Problem 25",
+    "page": "https://artofproblemsolving.com/wiki/index.php/2023_AMC_10A_Problems/Problem_25",
+    "copyright": "MAA",
+    "originalCompared": true
+   },
+   "comparison": {
+    "same": "The method only: two sides in the same position, so P(A > B) = (1 − P(tie)) ÷ 2.",
+    "changed": "A different setting (each player's total on two dice, not distances between vertices of a solid) and a different question.",
+    "sharedChoices": [
+     "1/2"
+    ]
+   },
+   "outcome": "kept",
+   "reasons": [
+    "None of W1–W4 applies: the problem shares a method with the contest problem (P(A > B) = (1 − P(tie)) ÷ 2), not its setting, question, answer choices or wording; the one shared choice, 1/2, is natural for any question of this kind."
+   ],
+   "current": {
+    "taskId": "t02",
+    "bankVersion": "contest-thinking-3",
+    "fingerprint": "7c6938db987ae9abc9dedb17a91841b906704756cd847d3890041085348d24c3",
+    "changesAfterReview": "Renumbered from 3 to 1 in contest-thinking-2 and to 2 in contest-thinking-3. The takeaway no longer points to a later unit on solids, which was withdrawn; it now says the rule works for any game in which both sides play by the same rules."
+   }
+  },
+  {
+   "reviewed": {
+    "taskId": "t04",
+    "title": "Lucky subsets",
+    "ledgerId": "contest-problem:contest-problems:t04",
+    "bankVersion": "contest-thinking-1",
+    "fingerprint": "7ce2d5d863b0ecee22bb60e86e07c9d69a6eac3e386fa06dc1285900f34eb991"
+   },
+   "source": {
+    "name": "2018 AMC 10B Problem 5",
+    "page": "https://artofproblemsolving.com/wiki/index.php/2018_AMC_10B_Problems/Problem_5",
+    "copyright": "MAA",
+    "originalCompared": false
+   },
+   "comparison": {
+    "same": "The bank recorded it as adapted from this problem: subsets that contain at least one prime, counted through the complement.",
+    "changed": "Subsets of {1, …, 10}.",
+    "sharedChoices": null
+   },
+   "outcome": "withdrawn",
+   "reasons": [
+    "W4 original not compared: the statement of 2018 AMC 10B Problem 5 was not found in the dataset, so the comparison could not be made.",
+    "W1 setup and question kept: by the bank's own record (\"adapted\")."
+   ]
+  },
+  {
+   "reviewed": {
+    "taskId": "t05",
+    "title": "Cards between strangers",
+    "ledgerId": "contest-problem:contest-problems:t05",
+    "bankVersion": "contest-thinking-1",
+    "fingerprint": "65c4847a2359c51225c4440be3fe1ff137d45d2295e5d0a25ab0276e229eee95"
+   },
+   "source": {
+    "name": "2017 AMC 10A Problem 8",
+    "page": "https://artofproblemsolving.com/wiki/index.php/2017_AMC_10A_Problems/Problem_8",
+    "copyright": "MAA",
+    "originalCompared": true
+   },
+   "comparison": {
+    "same": "A group in which one part all know each other and the rest know nobody; count the pairs who have not met.",
+    "changed": "40, 25 and 15 people instead of 30, 20 and 10; exchanging cards instead of shaking hands. The choices include 480, one of the original choices.",
+    "sharedChoices": [
+     "480"
+    ]
+   },
+   "outcome": "withdrawn",
+   "reasons": [
+    "W1 setup and question kept: the givens and the question correspond one-to-one with the original; only names, story, numbers or the object changed."
+   ]
+  },
+  {
+   "reviewed": {
+    "taskId": "t06",
+    "title": "A product divisible by 4",
+    "ledgerId": "contest-problem:contest-problems:t06",
+    "bankVersion": "contest-thinking-1",
+    "fingerprint": "f6a68f2be62f6402dcda88e06166fa05f7aee50bfd388558a1b290fd5da0be0a"
+   },
+   "source": {
+    "name": "2021 Fall AMC 10B Problem 14",
+    "page": "https://artofproblemsolving.com/wiki/index.php/2021_Fall_AMC_10B_Problems/Problem_14",
+    "copyright": "MAA",
+    "originalCompared": true
+   },
+   "comparison": {
+    "same": "Several dice are rolled; the chance that the product is divisible by 4.",
+    "changed": "5 dice instead of 6. The choices include 3/4, one of the original choices.",
+    "sharedChoices": [
+     "3/4"
+    ]
+   },
+   "outcome": "withdrawn",
+   "reasons": [
+    "W1 setup and question kept: the givens and the question correspond one-to-one with the original; only names, story, numbers or the object changed."
+   ]
+  },
+  {
+   "reviewed": {
+    "taskId": "t07",
+    "title": "Corners, edges and faces",
+    "ledgerId": "contest-problem:contest-problems:t07",
+    "bankVersion": "contest-thinking-1",
+    "fingerprint": "afc028a75d432d6eb0f4b3ab0e4315eff9b544b4dacf1817523082bd96568ec9"
+   },
+   "source": {
+    "name": "2023 AMC 10A Problem 6",
+    "page": "https://artofproblemsolving.com/wiki/index.php/2023_AMC_10A_Problems/Problem_6",
+    "copyright": "MAA",
+    "originalCompared": true
+   },
+   "comparison": {
+    "same": "The same chain of definitions: a number at each corner of a cube, each edge gets the sum of its ends, each face the sum of its edges; the total over the faces.",
+    "changed": "The corner numbers add to 25 instead of 21.",
+    "sharedChoices": []
+   },
+   "outcome": "withdrawn",
+   "reasons": [
+    "W1 setup and question kept: the givens and the question correspond one-to-one with the original; only names, story, numbers or the object changed."
+   ]
+  },
+  {
+   "reviewed": {
+    "taskId": "t08",
+    "title": "A 5 × 5 magic square",
+    "ledgerId": "contest-problem:contest-problems:t08",
+    "bankVersion": "contest-thinking-1",
+    "fingerprint": "2bb5050695b65fdb0fc1bcc4565cb643911416137317217de79ddf477ac978c1"
+   },
+   "source": {
+    "name": "2020 AMC 10A Problem 7",
+    "page": "https://artofproblemsolving.com/wiki/index.php/2020_AMC_10A_Problems/Problem_7",
+    "copyright": "MAA",
+    "originalCompared": true
+   },
+   "comparison": {
+    "same": "25 consecutive integers in a 5 × 5 magic square; the common sum.",
+    "changed": "−4 to 20 instead of −10 to 14. The choices include 50, one of the original choices.",
+    "sharedChoices": [
+     "50"
+    ]
+   },
+   "outcome": "withdrawn",
+   "reasons": [
+    "W1 setup and question kept: the givens and the question correspond one-to-one with the original; only names, story, numbers or the object changed."
+   ]
+  },
+  {
+   "reviewed": {
+    "taskId": "t09",
+    "title": "Products at the corners",
+    "ledgerId": "contest-problem:contest-problems:t09",
+    "bankVersion": "contest-thinking-1",
+    "fingerprint": "7b82f75c110160fe710c3afac18e2d1f7c17d008320c9b056f4949987ad00c23"
+   },
+   "source": {
+    "name": "2016 AMC 10B Problem 17",
+    "page": "https://artofproblemsolving.com/wiki/index.php/2016_AMC_10B_Problems/Problem_17",
+    "copyright": "MAA",
+    "originalCompared": true
+   },
+   "comparison": {
+    "same": "Six consecutive integers on the faces of a cube; the product at each corner; the greatest sum of the eight products.",
+    "changed": "3 to 8 instead of 2 to 7.",
+    "sharedChoices": []
+   },
+   "outcome": "withdrawn",
+   "reasons": [
+    "W1 setup and question kept: the givens and the question correspond one-to-one with the original; only names, story, numbers or the object changed."
+   ]
+  },
+  {
+   "reviewed": {
+    "taskId": "t10",
+    "title": "A weighted spinner and an even sum",
+    "ledgerId": "contest-problem:contest-problems:t10",
+    "bankVersion": "contest-thinking-1",
+    "fingerprint": "6cdc224f7100295db654e6cec638e753a36d419026a05e6cde607e0f87c77b88"
+   },
+   "source": {
+    "name": "2021 Fall AMC 10A Problem 9",
+    "page": "https://artofproblemsolving.com/wiki/index.php/2021_Fall_AMC_10A_Problems/Problem_9",
+    "copyright": "MAA",
+    "originalCompared": true
+   },
+   "comparison": {
+    "same": "A die (here a spinner) weighted so that each even number is k times as likely as each odd number; the chance that the sum of the rolls is even.",
+    "changed": "k = 2 instead of 3, and three spins instead of two. The choices include 4/9, one of the original choices.",
+    "sharedChoices": [
+     "4/9"
+    ]
+   },
+   "outcome": "withdrawn",
+   "reasons": [
+    "W1 setup and question kept: the givens and the question correspond one-to-one with the original; only names, story, numbers or the object changed."
+   ]
+  },
+  {
+   "reviewed": {
+    "taskId": "t11",
+    "title": "An odd cross difference",
+    "ledgerId": "contest-problem:contest-problems:t11",
+    "bankVersion": "contest-thinking-1",
+    "fingerprint": "c4ba6eb28ecebe37fe30307884c6d0203588cbe08a6dd731e04ff39f74e6bf87"
+   },
+   "source": {
+    "name": "2020 AMC 10A Problem 18",
+    "page": "https://artofproblemsolving.com/wiki/index.php/2020_AMC_10A_Problems/Problem_18",
+    "copyright": "MAA",
+    "originalCompared": true
+   },
+   "comparison": {
+    "same": "Four entries a, b, c, d chosen from {0, …, n} with repetition; count the cases with ad − bc odd.",
+    "changed": "A 2 × 2 table and entries 0 to 4 instead of a quadruple from 0 to 3.",
+    "sharedChoices": [
+     "96"
+    ]
+   },
+   "outcome": "withdrawn",
+   "reasons": [
+    "W1 setup and question kept: the givens and the question correspond one-to-one with the original; only names, story, numbers or the object changed.",
+    "W2 answer choices: the choices include 96, the answer of the original."
+   ]
+  },
+  {
+   "reviewed": {
+    "taskId": "t12",
+    "title": "A snake through the grid",
+    "ledgerId": "contest-problem:contest-problems:t12",
+    "bankVersion": "contest-thinking-1",
+    "fingerprint": "f49efc20dbc5365f4357827b9b787d98b0a013de8f13274a6bb65117b1c54ed7"
+   },
+   "source": {
+    "name": "2016 AMC 10B Problem 15",
+    "page": "https://artofproblemsolving.com/wiki/index.php/2016_AMC_10B_Problems/Problem_15",
+    "copyright": "MAA",
+    "originalCompared": true
+   },
+   "comparison": {
+    "same": "1 to 9 in a 3 × 3 grid with consecutive numbers in squares that share a side; the corner sum is given; the center is asked.",
+    "changed": "Corner sum 20 instead of 18.",
+    "sharedChoices": [
+     "5",
+     "6",
+     "7",
+     "8",
+     "9"
+    ]
+   },
+   "outcome": "withdrawn",
+   "reasons": [
+    "W1 setup and question kept: the givens and the question correspond one-to-one with the original; only names, story, numbers or the object changed.",
+    "W2 answer choices: the same five choices, 5 to 9.",
+    "W3 wording: \"are written in a 3 × 3\" and \"corners add up to\"."
+   ]
+  },
+  {
+   "reviewed": {
+    "taskId": "t13",
+    "title": "Average bus load: who is asking?",
+    "ledgerId": "contest-problem:contest-problems:t13",
+    "bankVersion": "contest-thinking-1",
+    "fingerprint": "f5b866c22a60d88dc73838d7c96ff20b600059ed539361f568b9febb3d612e90"
+   },
+   "source": {
+    "name": "2021 Fall AMC 10A Problem 10",
+    "page": "https://artofproblemsolving.com/wiki/index.php/2021_Fall_AMC_10A_Problems/Problem_10",
+    "copyright": "MAA",
+    "originalCompared": true
+   },
+   "comparison": {
+    "same": "One-to-one with the original: teachers and students become drivers and riders; the difference between the average seen by a random teacher (driver) and by a random student (rider).",
+    "changed": "4 buses with 60, 40, 10 and 10 riders instead of 5 classes of 50, 20, 20, 5 and 5; the choices follow the original's pattern (−a, −b, 0, b, a).",
+    "sharedChoices": [
+     "0"
+    ]
+   },
+   "outcome": "withdrawn",
+   "reasons": [
+    "W1 setup and question kept: the givens and the question correspond one-to-one with the original; only names, story, numbers or the object changed."
+   ]
+  },
+  {
+   "reviewed": {
+    "taskId": "t14",
+    "title": "Dishes in common",
+    "ledgerId": "contest-problem:contest-problems:t14",
+    "bankVersion": "contest-thinking-1",
+    "fingerprint": "06e916115ba7b9f58e5083501bab3ac064b01906e879d33b029aa0d3af316fd8"
+   },
+   "source": {
+    "name": "2020 AMC 10B Problem 11",
+    "page": "https://artofproblemsolving.com/wiki/index.php/2020_AMC_10B_Problems/Problem_11",
+    "copyright": "MAA",
+    "originalCompared": true
+   },
+   "comparison": {
+    "same": "The kind of setting: two people each pick a random subset of one list.",
+    "changed": "A different question (the expected number of shared items, by linearity, not the chance of exactly 2 shared) and different sizes (12 items, picks of 4 and 5, not 10 items and 5 each). No shared choices or wording.",
+    "sharedChoices": []
+   },
+   "outcome": "kept",
+   "reasons": [
+    "None of W1–W4 applies: the question and the numbers differ, and no answer choices or wording are shared. The kind of setting (two people each picking a random subset of one list) is shared; it is the standard setting for this probability question, so it was not counted under W1. This is the nearest case among the kept problems."
+   ],
+   "current": {
+    "taskId": "t14",
+    "bankVersion": "contest-thinking-3",
+    "fingerprint": "06e916115ba7b9f58e5083501bab3ac064b01906e879d33b029aa0d3af316fd8",
+    "changesAfterReview": "Numbered 2 in contest-thinking-2. Back at 14 in contest-thinking-3, exactly as reviewed: the fingerprint is the reviewed one."
+   }
+  },
+  {
+   "reviewed": {
+    "taskId": "t15",
+    "title": "Two swaps at a round table",
+    "ledgerId": "contest-problem:contest-problems:t15",
+    "bankVersion": "contest-thinking-1",
+    "fingerprint": "b8ed4620868c5dc9f4f27fa64621e0244637ec67b31bc0b4bcf8d0b5b13369fc"
+   },
+   "source": {
+    "name": "2021 Fall AMC 10B Problem 16",
+    "page": "https://artofproblemsolving.com/wiki/index.php/2021_Fall_AMC_10B_Problems/Problem_16",
+    "copyright": "MAA",
+    "originalCompared": true
+   },
+   "comparison": {
+    "same": "Objects around a circle; two independent random swaps of neighbours; the expected number back in place.",
+    "changed": "8 seats instead of 5 balls.",
+    "sharedChoices": []
+   },
+   "outcome": "withdrawn",
+   "reasons": [
+    "W1 setup and question kept: the givens and the question correspond one-to-one with the original; only names, story, numbers or the object changed."
+   ]
+  },
+  {
+   "reviewed": {
+    "taskId": "t16",
+    "title": "Archers taking turns",
+    "ledgerId": "contest-problem:contest-problems:t16",
+    "bankVersion": "contest-thinking-1",
+    "fingerprint": "6cd1801e6ef562680d525d334bf89f8c6441e860aeb497c81a5cf26fe9635c5e"
+   },
+   "source": {
+    "name": "2017 AMC 10A Problem 18",
+    "page": "https://artofproblemsolving.com/wiki/index.php/2017_AMC_10A_Problems/Problem_18",
+    "copyright": "MAA",
+    "originalCompared": true
+   },
+   "comparison": {
+    "same": "Two players take turns, each with a fixed chance of success, and the first success wins; the chance that the first player wins.",
+    "changed": "1/4 instead of 1/3 for the first player; the second keeps 2/5; archers instead of coins.",
+    "sharedChoices": []
+   },
+   "outcome": "withdrawn",
+   "reasons": [
+    "W1 setup and question kept: the givens and the question correspond one-to-one with the original; only names, story, numbers or the object changed."
+   ]
+  },
+  {
+   "reviewed": {
+    "taskId": "t17",
+    "title": "Stop at the first repeat",
+    "ledgerId": "contest-problem:contest-problems:t17",
+    "bankVersion": "contest-thinking-1",
+    "fingerprint": "888bd3f468b95756f53d662d1c52bb121870e9e4da00fdf3467f9e014cd3c60f"
+   },
+   "source": {
+    "name": "2019 AMC 10B Problem 21",
+    "page": "https://artofproblemsolving.com/wiki/index.php/2019_AMC_10B_Problems/Problem_21",
+    "copyright": "MAA",
+    "originalCompared": true
+   },
+   "comparison": {
+    "same": "Fair two-way flips until two in a row match; a condition on the run that ends with the second outcome twice.",
+    "changed": "The condition is \"at least 3 reds\" instead of \"a second tail before a second head\".",
+    "sharedChoices": [
+     "1/24"
+    ]
+   },
+   "outcome": "withdrawn",
+   "reasons": [
+    "W1 setup and question kept: the givens and the question correspond one-to-one with the original; only names, story, numbers or the object changed.",
+    "W2 answer choices: the choices include 1/24, the answer of the original."
+   ]
+  },
+  {
+   "reviewed": {
+    "taskId": "t18",
+    "title": "A robot in a square room",
+    "ledgerId": "contest-problem:contest-problems:t18",
+    "bankVersion": "contest-thinking-1",
+    "fingerprint": "cb1ba52e8ece688c1db48dc73e344dea63ca0a17e90112f55aca129153188a42"
+   },
+   "source": {
+    "name": "2020 AMC 10A Problem 13",
+    "page": "https://artofproblemsolving.com/wiki/index.php/2020_AMC_10A_Problems/Problem_13",
+    "copyright": "MAA",
+    "originalCompared": true
+   },
+   "comparison": {
+    "same": "A walker inside a square starts at a given point, takes unit steps in the four directions at random, and stops at a side; the chance that it stops on a vertical side.",
+    "changed": "A 5 × 5 square from (1, 3) instead of a 4 × 4 square from (1, 2); a robot instead of a frog.",
+    "sharedChoices": [
+     "1/2",
+     "5/8",
+     "2/3"
+    ]
+   },
+   "outcome": "withdrawn",
+   "reasons": [
+    "W1 setup and question kept: the givens and the question correspond one-to-one with the original; only names, story, numbers or the object changed.",
+    "W2 answer choices: 3 of the original five choices, including its answer 5/8.",
+    "W3 wording: \"reaches a side of the square\"."
+   ]
+  },
+  {
+   "reviewed": {
+    "taskId": "t19",
+    "title": "Flags with one left over",
+    "ledgerId": "contest-problem:contest-problems:t19",
+    "bankVersion": "contest-thinking-1",
+    "fingerprint": "dfdfb0d2dc780e4b4457af8bd48e49d15f8d034d8376a5cc012a3bc7c29a2f8d"
+   },
+   "source": {
+    "name": "2019 AMC 10A Problem 17",
+    "page": "https://artofproblemsolving.com/wiki/index.php/2019_AMC_10A_Problems/Problem_17",
+    "copyright": "MAA",
+    "originalCompared": true
+   },
+   "comparison": {
+    "same": "A collection of coloured objects in three colours, one left out; the number of different rows.",
+    "changed": "Flags 2, 3 and 5 instead of cubes 2, 3 and 4.",
+    "sharedChoices": [
+     "1260"
+    ]
+   },
+   "outcome": "withdrawn",
+   "reasons": [
+    "W1 setup and question kept: the givens and the question correspond one-to-one with the original; only names, story, numbers or the object changed.",
+    "W2 answer choices: the choices include 1260, the answer of the original."
+   ]
+  },
+  {
+   "reviewed": {
+    "taskId": "t20",
+    "title": "Cycles in a chess round robin",
+    "ledgerId": "contest-problem:contest-problems:t20",
+    "bankVersion": "contest-thinking-1",
+    "fingerprint": "fa5e4371f8098092c94c1cafcec251fbf9f13394b18718f994c3e740b61fcb49"
+   },
+   "source": {
+    "name": "2016 AMC 10B Problem 22",
+    "page": "https://artofproblemsolving.com/wiki/index.php/2016_AMC_10B_Problems/Problem_22",
+    "copyright": "MAA",
+    "originalCompared": true
+   },
+   "comparison": {
+    "same": "A round robin in which every player wins as many games as they lose; the number of cyclic triples.",
+    "changed": "15 players instead of 21 teams.",
+    "sharedChoices": []
+   },
+   "outcome": "withdrawn",
+   "reasons": [
+    "W1 setup and question kept: the givens and the question correspond one-to-one with the original; only names, story, numbers or the object changed."
+   ]
+  },
+  {
+   "reviewed": {
+    "taskId": "t21",
+    "title": "Paved and gravel roads",
+    "ledgerId": "contest-problem:contest-problems:t21",
+    "bankVersion": "contest-thinking-1",
+    "fingerprint": "788e8c96f6456ea035a695706c3a72748c53727ab038863400772ea8d6d87e44"
+   },
+   "source": {
+    "name": "2021 Fall AMC 10B Problem 23",
+    "page": "https://artofproblemsolving.com/wiki/index.php/2021_Fall_AMC_10B_Problems/Problem_23",
+    "copyright": "MAA",
+    "originalCompared": true
+   },
+   "comparison": {
+    "same": "The 10 pairs among 5 points are each coloured one of two ways at random; triangles of one colour.",
+    "changed": "Towns and roads; asks for the number of colourings with no such triangle instead of the chance of one.",
+    "sharedChoices": []
+   },
+   "outcome": "withdrawn",
+   "reasons": [
+    "W1 setup and question kept: the givens and the question correspond one-to-one with the original; only names, story, numbers or the object changed."
+   ]
+  },
+  {
+   "reviewed": {
+    "taskId": "t22",
+    "title": "Three corners of a cube",
+    "ledgerId": "contest-problem:contest-problems:t22",
+    "bankVersion": "contest-thinking-1",
+    "fingerprint": "cd47880c51c7a06590519711ae7a3e0b20d5d9bd1f0b5141e63accb214dff3b4"
+   },
+   "source": {
+    "name": "2023 AMC 10A Problem 25",
+    "page": "https://artofproblemsolving.com/wiki/index.php/2023_AMC_10A_Problems/Problem_25",
+    "copyright": "MAA",
+    "originalCompared": true
+   },
+   "comparison": {
+    "same": "The original's question: three random distinct vertices of a solid, and the chance that one distance is greater than another.",
+    "changed": "A cube and straight-line distance instead of the icosahedron and edge distance. The bank recorded it as an idea only; the comparison shows the question is the original's.",
+    "sharedChoices": [
+     "1/3",
+     "1/2"
+    ]
+   },
+   "outcome": "withdrawn",
+   "reasons": [
+    "W1 setup and question kept: the givens and the question correspond one-to-one with the original; only names, story, numbers or the object changed."
+   ]
+  },
+  {
+   "reviewed": {
+    "taskId": "t23",
+    "title": "A 2 × 2 × 2 puzzle cube",
+    "ledgerId": "contest-problem:contest-problems:t23",
+    "bankVersion": "contest-thinking-1",
+    "fingerprint": "905b9c80a42b9b188e21244a4205a7eb246ba3c0f18dbced054aa372a558bd90"
+   },
+   "source": {
+    "name": "2021 Fall AMC 10B Problem 24",
+    "page": "https://artofproblemsolving.com/wiki/index.php/2021_Fall_AMC_10B_Problems/Problem_24",
+    "copyright": "MAA",
+    "originalCompared": true
+   },
+   "comparison": {
+    "same": "A 2 × 2 × 2 cube built from coloured unit cubes, counted up to rotation.",
+    "changed": "1 gold, 3 silver and 4 black instead of 4 white and 4 blue.",
+    "sharedChoices": []
+   },
+   "outcome": "withdrawn",
+   "reasons": [
+    "W1 setup and question kept: the givens and the question correspond one-to-one with the original; only names, story, numbers or the object changed."
+   ]
+  },
+  {
+   "reviewed": {
+    "taskId": "t24",
+    "title": "Codes that differ",
+    "ledgerId": "contest-problem:contest-problems:t24",
+    "bankVersion": "contest-thinking-1",
+    "fingerprint": "230e785f21e3d80481f68b3ef984538410dcb2a721b1f608b28f53ec31bf8bdd"
+   },
+   "source": {
+    "name": "2023 AMC 10A Problem 25",
+    "page": "https://artofproblemsolving.com/wiki/index.php/2023_AMC_10A_Problems/Problem_25",
+    "copyright": "MAA",
+    "originalCompared": true
+   },
+   "comparison": {
+    "same": "The original's question with its letters Q, R and S.",
+    "changed": "Four-bit codes and the number of differing places instead of the icosahedron. The bank recorded it as an idea only.",
+    "sharedChoices": [
+     "1/2"
+    ]
+   },
+   "outcome": "withdrawn",
+   "reasons": [
+    "W1 setup and question kept: the givens and the question correspond one-to-one with the original; only names, story, numbers or the object changed."
+   ]
+  },
+  {
+   "reviewed": {
+    "taskId": "t25",
+    "title": "Bonus: the dodecahedron",
+    "ledgerId": "contest-problem:contest-problems:t25",
+    "bankVersion": "contest-thinking-1",
+    "fingerprint": "d9b3e61172cebf7e3280b75c0e670538b74ae662161fc6100c9e4565362cca63"
+   },
+   "source": {
+    "name": "2023 AMC 10A Problem 25",
+    "page": "https://artofproblemsolving.com/wiki/index.php/2023_AMC_10A_Problems/Problem_25",
+    "copyright": "MAA",
+    "originalCompared": true
+   },
+   "comparison": {
+    "same": "The original's question, its definition of distance (the least number of edges) and its letters Q, R and S.",
+    "changed": "The dodecahedron instead of the icosahedron. The bank recorded it as an idea only.",
+    "sharedChoices": [
+     "1/3",
+     "1/2"
+    ]
+   },
+   "outcome": "withdrawn",
+   "reasons": [
+    "W1 setup and question kept: the givens and the question correspond one-to-one with the original; only names, story, numbers or the object changed."
+   ]
+  }
+ ]
+}

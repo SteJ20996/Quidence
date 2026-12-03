@@ -1,0 +1,165 @@
+'use strict';
+// Contest Problem Solving in a browser. The engine runs on the stand-in bank in tests/fixtures/contest-bank.js, served
+// in place of bank.js: worked examples step by step, practice with sureness and blanks, a timed set and its report,
+// saved work after a reload, exports, a set whose time ran out while the page was closed, records that cannot be read
+// or that another tab changed, and layouts from desktop to a narrow phone. Then the real page and its problems.
+const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
+const {chromium}=require('playwright'),{createServer}=require('../backend/server.cjs');
+const K=require('../courses/contest-problems/core.js'),REAL=require('../courses/contest-problems/bank.js'),FIX=require('../tests/fixtures/contest-bank.js');
+const {BANKS}=FIX,BANK=BANKS.thinking,KEY='quidence_contest_problems_v1',LOCALE='quidence_ui_locale_v1';
+const FIXTURE=fs.readFileSync(path.join(__dirname,'../tests/fixtures/contest-bank.js'),'utf8');
+const useFixture=ctx=>ctx.route(u=>u.pathname==='/courses/contest-problems/bank.js',r=>r.fulfill({status:200,contentType:'text/javascript; charset=utf-8',body:FIXTURE}));
+async function main(){
+ const server=createServer();await new Promise(r=>server.listen(0,'127.0.0.1',r));let browser;
+ const origin='http://127.0.0.1:'+server.address().port,errors=[],failed=[];
+ const result={fixtureProblems:8,realProblems:Object.keys(REAL.BANKS.thinking.problems).length,examplesRead:0,realExamplesRead:0,layouts:0,realLayouts:0,errors,failedRequests:failed};
+ const watch=page=>{page.on('pageerror',e=>errors.push(e.message));page.on('response',r=>{if(r.status()>=400)failed.push([r.status(),r.url()]);});};
+ const open=async(page,hash='')=>{await page.goto(origin+'/courses/contest-problems/'+hash);await page.locator('#app').waitFor({state:'visible'});};
+ const stored=page=>page.evaluate(k=>localStorage.getItem(k),KEY);
+ try{
+  browser=await chromium.launch({executablePath:process.env.QUIDENCE_BROWSER_EXECUTABLE,args:['--no-sandbox']});
+  const context=await browser.newContext({viewport:{width:1440,height:900},reducedMotion:'reduce',acceptDownloads:true});await useFixture(context);const page=await context.newPage();watch(page);
+  await context.addInitScript(k=>{if(!sessionStorage.getItem('seeded')){localStorage.setItem(k,'es');sessionStorage.setItem('seeded','1');}},LOCALE);
+  await open(page);
+  assert.equal(await page.locator('.route-item').count(),8);
+  assert.equal(await page.locator('#quidence-language,#language,[data-language-host]').count(),0,'no language control');
+  assert.match(await page.locator('.notice').textContent(),/AMC is a trademark of the Mathematical Association of America \(MAA\)\. Quidence is not affiliated/);
+  assert.equal(await stored(page),null,'opening the page writes nothing');
+
+  // A worked example: a first guess, then one step at a time; the guess locks when the first step opens.
+  await page.locator('[data-guess="C"]').click();assert.equal(await page.locator('[data-guess="C"]').getAttribute('aria-pressed'),'true');
+  const steps=BANK.problems.f01.steps.length;
+  for(let i=0;i<steps;i++){assert.equal(await page.locator('.step').count(),i);await page.locator('#next-step').click();}
+  assert.equal(await page.locator('[data-guess]').count(),0);assert.match(await page.locator('#work').textContent(),/Your first guess was \(C\): not this one\./);
+  assert.match(await page.locator('#work .trap').textContent(),/6 \(C\)/);result.examplesRead++;
+  // Every example opens fully with "Show all the steps".
+  for(const u of BANK.units.slice(1)){const id=u.problems[0];await page.locator(`.route-item[data-problem="${id}"]`).click();await page.locator('#all-steps').click();assert.equal(await page.locator('.step').count(),BANK.problems[id].steps.length,id);result.examplesRead++;}
+
+  // Practice: a choice, how sure, the 1/4 rule, then the check.
+  await page.locator('.route-item[data-problem="f02"]').click();
+  assert.equal(await page.locator('#submit').isDisabled(),true);
+  await page.locator('input[name="choice"][value="C"]').check();await page.locator('input[name="sure"][value="75"]').check();
+  assert.match(await page.locator('.rule').textContent(),/6 × 3\/4 = 4\.5 points on average.*The 1\/4 rule says: answer\./);
+  await page.locator('#submit').click();
+  assert.match(await page.locator('#result').textContent(),/Right: 6 points\..*Following the 1\/4 rule, you answered\./);
+  assert.equal(await page.locator('#result').evaluate(e=>e===document.activeElement),true,'the result takes focus');
+  assert.match(await page.locator('.route-item[data-problem="f02"] .route-sub').textContent(),/Right · 6 points/);
+  assert.equal(await page.locator('#work .step').count(),BANK.problems.f02.steps.length,'a right answer shows the solution');
+  // A hint, a blind guess and a blank: the private guess is kept, and the solution waits behind a summary.
+  await page.locator('.route-item[data-problem="f03"]').click();await page.locator('#hint').click();assert.match(await page.locator('.hint').textContent(),/Count back three steps/);
+  await page.locator('input[name="choice"][value="A"]').check();await page.locator('input[name="sure"][value="20"]').check();
+  assert.match(await page.locator('.rule').textContent(),/The 1\/4 rule says: leave it blank\./);
+  await page.locator('#blank').click();
+  assert.match(await page.locator('#result').textContent(),/Left blank: 1\.5 points\..*private guess \(A\) was wrong.*Following the 1\/4 rule, you left it blank\..*You used the hint\./);
+  assert.equal(await page.locator('#sol').evaluate(e=>e.open),false);
+  await page.locator('#retry').click();await page.locator('input[name="choice"][value="B"]').check();await page.locator('input[name="sure"][value="95"]').check();await page.locator('#submit').click();
+  assert.equal(await page.locator('.history li').count(),2);assert.match(await page.locator('.route-item[data-problem="f03"] .route-sub').textContent(),/Blank · 1\.5 points/,'the first attempt counts');
+  // A wrong answer at "down to two" says what a blank would have given.
+  await page.locator('.route-item[data-problem="f04"]').click();await page.locator('input[name="choice"][value="B"]').check();await page.locator('input[name="sure"][value="50"]').check();await page.locator('#submit').click();
+  assert.match(await page.locator('#result').textContent(),/Not this time: 0 points\. The answer is \(C\)\..*A blank would have given 1\.5 points\./);
+  // The page remembers the problem in its address.
+  await page.locator('.route-item[data-problem="f05"]').click();assert.equal(new URL(page.url()).hash,'#f05');assert.equal(await page.locator('#work .figure svg[data-fit-labels]').count(),1);
+
+  // A timed set: start, answer, leave one blank on purpose, finish with blanks, read the report.
+  await page.locator('[data-start="six"]').click();await page.locator('[data-confirm-start="six"]').click();
+  assert.match(await page.locator('.timer').textContent(),/^1[45]:\d\d$/);assert.equal(await page.locator('.set-problem').count(),6);
+  await page.locator('.route-item[data-problem="f07"]').click();assert.match(await page.locator('#work').textContent(),/in your timed set/);assert.equal(await page.locator('#work .step').count(),0,'no solution during the set');
+  await page.locator('#set-banner [data-go="set"]').click();
+  await page.locator('input[name="set-f02"][value="C"]').check();await page.locator('input[name="setsure-f02"][value="95"]').check();
+  await page.locator('input[name="set-f03"][value="B"]').check();await page.locator('input[name="setsure-f03"][value="33"]').check();await page.locator('[data-blank="f03"]').check();
+  await page.locator('input[name="set-f04"][value="A"]').check();await page.locator('input[name="setsure-f04"][value="75"]').check();
+  await page.locator('input[name="set-f06"][value="D"]').check();// no sureness: not saved
+  assert.match(await page.locator('.set-banner').textContent(),/3 of 6 answered/);
+  await page.locator('#finish-bottom').click();assert.match(await page.locator('#modal-body').textContent(),/3 problems are not answered/);await page.locator('#confirm-finish').click();
+  assert.match(await page.locator('#work .stats').textContent(),/12of 36 points.*1right · 1 wrong · 4 blank.*16\.5points with the 1\/4 rule/);
+  assert.equal(await page.locator('.report-table tbody tr').count(),6);assert.equal(await page.locator('.report-solution').count(),6);
+  assert.match(await page.locator('#work').textContent(),/Brier score/);
+
+  // Everything is back after a reload, and the record is exactly what the core would accept.
+  await page.reload();await page.locator('#app').waitFor({state:'visible'});
+  const saved=JSON.parse(await stored(page));assert.ok(K.hydrate(saved,BANKS));assert.equal(saved.banks.thinking.sets.length,1);assert.equal(saved.banks.thinking.practice.f03.length,2);
+  assert.equal(await page.locator('#work h3').textContent(),BANK.problems.f01.title,'a report is not kept in the address, so the first problem opens');
+  assert.match(await page.locator('#sets').textContent(),/Six problems, .* UTC: 12 of 36 points/);
+  // Exports: notes in Markdown and the record in JSON.
+  await page.locator('#session').click();assert.match(await page.locator('#modal-body .stats').textContent(),/3of 6 practice problems tried/);
+  const [md]=await Promise.all([page.waitForEvent('download'),page.locator('#export').click()]);const notes=fs.readFileSync(await md.path(),'utf8');
+  assert.match(notes,/^# Contest Problem Solving: saved work/);assert.match(notes,/Problem 3, Ten take away three, attempt 1: left blank, private guess \(A\)/);assert.match(notes,/12 of 36 points/);
+  const [js]=await Promise.all([page.waitForEvent('download'),page.locator('#export-json').click()]);assert.deepEqual(JSON.parse(fs.readFileSync(await js.path(),'utf8')),saved);
+  await page.locator('#close-modal').click();
+
+  // A set whose time ran out while the page was closed is finished on the next visit.
+  await page.locator('[data-start="two"]').click();await page.locator('[data-confirm-start="two"]').click();
+  await page.locator('input[name="set-f07"][value="B"]').check();await page.locator('input[name="setsure-f07"][value="95"]').check();
+  await page.evaluate(k=>{const d=JSON.parse(localStorage.getItem(k)),run=d.banks.thinking.sets.at(-1);run.startedAt=new Date(Date.now()-7*60000).toISOString();localStorage.setItem(k,JSON.stringify(d));},KEY);
+  await page.reload();await page.locator('#app').waitFor({state:'visible'});
+  assert.match(await page.locator('#work .kicker').first().textContent(),/REPORT/);assert.match(await page.locator('#work h3').textContent(),/Two problems/);
+  const late=JSON.parse(await stored(page)).banks.thinking.sets.at(-1);assert.equal(Date.parse(late.finishedAt)-Date.parse(late.startedAt),late.limit*1000,'finished when the time ran out');
+
+  // Another tab changes the saved record: this tab stops saving and never overwrites it.
+  const other=JSON.parse(await stored(page));other.banks.thinking.practice.f06=[{choice:'D',sure:95,blank:false,hint:false,verdict:'right',points:6,version:BANK.version,at:new Date().toISOString()}];
+  const otherText=JSON.stringify(other);await page.evaluate(([k,v])=>localStorage.setItem(k,v),[KEY,otherText]);
+  await page.locator('.route-item[data-problem="f08"]').click();await page.locator('input[name="choice"][value="D"]').check();await page.locator('input[name="sure"][value="95"]').check();await page.locator('#submit').click();
+  assert.match(await page.locator('#save-status').textContent(),/changed in another tab/);assert.equal(await stored(page),otherText);
+  await page.locator('#session').click();assert.equal(await page.locator('#export-original').count(),1);
+  const [orig]=await Promise.all([page.waitForEvent('download'),page.locator('#export-original').click()]);assert.equal(fs.readFileSync(await orig.path(),'utf8'),otherText);
+  await page.locator('#close-modal').click();
+
+  // Layouts: no sideways scrolling; phones use the picker; figures stay inside the page.
+  for(const width of[1440,1024,768,375,320]){
+   await page.setViewportSize({width,height:900});await page.reload();await page.locator('#app').waitFor({state:'visible'});
+   const phone=width<=720;assert.equal(await page.locator('.route-card').isVisible(),!phone,'route at '+width);assert.equal(await page.locator('#problem-select').isVisible(),phone,'picker at '+width);
+   for(const id of['f01','f05','f08']){
+    if(phone)await page.locator('#problem-select').selectOption(id);else await page.locator(`.route-item[data-problem="${id}"]`).click();
+    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false,`overflow ${id} at ${width}`);
+    if(BANK.problems[id].figure)assert.ok(await page.locator('#work .figure svg').evaluate(s=>{const r=s.getBoundingClientRect();return r.width>100&&r.right<=innerWidth;}),'figure '+id);
+   }
+   await page.locator('[data-report]').first().click();assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false,'report overflow at '+width);
+   result.layouts++;
+  }
+  assert.equal(await page.evaluate(k=>localStorage.getItem(k),LOCALE),'es','an old language preference stays in storage');
+  await context.close();
+
+  // A record that cannot be read is kept exactly as it is, and can be exported separately.
+  const corrupt=await browser.newContext({acceptDownloads:true});await useFixture(corrupt);const cp=await corrupt.newPage();watch(cp);await open(cp);
+  await cp.evaluate(k=>localStorage.setItem(k,'unreadable original'),KEY);await cp.reload();await cp.locator('#app').waitFor({state:'visible'});
+  assert.match(await cp.locator('#save-status').textContent(),/could not be read/);
+  await cp.locator('.route-item[data-problem="f02"]').click();await cp.locator('input[name="choice"][value="C"]').check();await cp.locator('input[name="sure"][value="95"]').check();await cp.locator('#submit').click();
+  assert.equal(await stored(cp),'unreadable original');
+  await cp.locator('#session').click();const [raw]=await Promise.all([cp.waitForEvent('download'),cp.locator('#export-original').click()]);assert.equal(fs.readFileSync(await raw.path(),'utf8'),'unreadable original');
+  await cp.locator('#reset-open').click();await cp.locator('#reset-confirm').click();assert.equal(await stored(cp),null);assert.match(await cp.locator('#toast').textContent(),/has been reset/);
+  // A browser that refuses to save says so and claims nothing.
+  await cp.evaluate(()=>{localStorage.setItem=()=>{throw Error('quota');};if(window.QuidenceStorage)QuidenceStorage.setItem=()=>{throw Error('quota');};});
+  await cp.locator('.route-item[data-problem="f04"]').click();await cp.locator('input[name="choice"][value="C"]').check();await cp.locator('input[name="sure"][value="95"]').check();await cp.locator('#submit').click();
+  assert.match(await cp.locator('#save-status').textContent(),/could not save/);
+  await corrupt.close();
+
+  // The real page: its problems, their sources, a set at contest pace, and layouts with screenshots.
+  const RB=REAL.BANKS.thinking,RO=RB.units.flatMap(u=>u.problems),real=await browser.newContext({viewport:{width:1440,height:900},reducedMotion:'reduce'}),rp=await real.newPage();watch(rp);await open(rp);
+  assert.equal(await rp.locator('.route-item').count(),RO.length);assert.match(await rp.locator('.intro-note small').textContent(),new RegExp(`^${RO.length} problems · ${RB.units.length} units · ${RB.sets.length} timed sets?$`));
+  // Each worked example is read to the end; each practice problem is answered. Only a problem that borrows a method
+  // from a contest problem names it under the solution.
+  for(const id of RO){const p=RB.problems[id];await rp.locator(`.route-item[data-problem="${id}"]`).click();assert.equal(await rp.locator('#work .statement').textContent(),p.text);
+   if(p.kind==='example'){await rp.locator('#all-steps').click();assert.equal(await rp.locator('#work .step').count(),p.steps.length,id);result.realExamplesRead++;}
+   else{await rp.locator('input[name="choice"][value="'+p.answer+'"]').check();await rp.locator('input[name="sure"][value="95"]').check();await rp.locator('#submit').click();
+    assert.match(await rp.locator('#result').textContent(),/Right: 6 points\./,id);}
+   if(p.idea)assert.equal(await rp.locator('#work .source').textContent(),`The method is also used in ${p.idea.source}, a different problem; see “About these problems”.`);
+   else assert.equal(await rp.locator('#work .source').count(),0,id+' names no contest problem');}
+  await rp.locator('#about').click();const links=await rp.locator('#modal-body a[href^="https://artofproblemsolving.com/wiki/index.php/"]').evaluateAll(a=>a.map(x=>x.getAttribute('href')));
+  const credited=RO.filter(id=>RB.problems[id].idea);assert.ok(credited.length>=1);
+  assert.deepEqual(links,credited.map(id=>'https://artofproblemsolving.com/wiki/index.php/'+RB.problems[id].idea.page));assert.doesNotMatch(await rp.locator('#modal-body').textContent(),/adapted|new story/i);await rp.locator('#close-modal').click();
+  const pace=RB.sets.find(s=>s.id==='pace');
+  await rp.locator('[data-start="pace"]').click();await rp.locator('[data-confirm-start="pace"]').click();assert.equal(await rp.locator('.set-problem').count(),pace.problems.length);
+  await rp.locator('#finish-bottom').click();await rp.locator('#confirm-finish').click();assert.match(await rp.locator('#work .stats').textContent(),new RegExp(`of ${6*pace.problems.length} points`));
+  for(const width of[1440,1024,768,375,320]){
+   await rp.setViewportSize({width,height:900});await rp.reload();await rp.locator('#app').waitFor({state:'visible'});const phone=width<=720;
+   for(const id of RO){if(phone)await rp.locator('#problem-select').selectOption(id);else await rp.locator(`.route-item[data-problem="${id}"]`).click();assert.equal(await rp.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false,`real overflow ${id} at ${width}`);}
+   await rp.locator('[data-report]').first().click();assert.equal(await rp.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false,'real report overflow at '+width);
+   if([1440,375].includes(width)){if(phone)await rp.locator('#problem-select').selectOption(RO[0]);else await rp.locator(`.route-item[data-problem="${RO[0]}"]`).click();await rp.screenshot({path:path.join(__dirname,'../review/screenshots/contest-problems-'+width+'-20261203.webp'),type:'webp',fullPage:true});}
+   result.realLayouts++;
+  }
+  await real.close();
+  assert.deepEqual(errors,[]);assert.deepEqual(failed,[]);result.result='passed';
+  fs.writeFileSync(path.join(__dirname,'../review/contest-problems-browser-20261203.json'),JSON.stringify(result,null,2)+'\n');console.log(JSON.stringify(result));
+ }finally{await browser?.close();await new Promise(r=>server.close(r));}
+}
+main().catch(e=>{console.error(e);process.exitCode=1});

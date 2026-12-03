@@ -91,6 +91,8 @@ jobs:
         run: npm run test:probability:browser
       - name: Check Algorithms traces, predictions, challenges, exports and phone layouts
         run: npm run test:algorithms:browser
+      - name: Check Contest Problem Solving examples, practice, timed sets, saved work, exports and phone layouts
+        run: npm run test:contest-problems:browser
       - name: Check cross-disciplinary steps, animated labs, proofs, exports and phone layouts
         run: npm run test:cross-disciplinary:browser
       - name: Check real-motion, map criteria and current-note recovery regressions
