@@ -1,0 +1,379 @@
+<title>Contest Problem Review</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Libre+Caslon+Text:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: an examiner's moderation sheet, one problem per entry, decided in a few minutes
+   IDEA the moderation sheet a setter hands a reviewer: the item, what it was checked against, a box to sign
+   PICTURE the tally board of all 48 problems by bank and method, each cell coloured by its decision
+   COLOUR white, ink #14161a, deep teal #0b5d63; green, amber and red only for keep, revise, withdraw
+   TYPE Libre Caslon Text for titles, Inter for everything read and filled in
+   LAYOUT title and counts across the top, the board full width beneath; each entry is problem left, screening and decision right; one column on phones */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0d1416);--ink:light-dark(#14161a,#e6ebeb);--muted:light-dark(#596069,#9aa7a9);--rule:light-dark(#d8dcdf,#29373a);--panel:light-dark(#f4f6f6,#132022);--teal:light-dark(#0b5d63,#6cc0c5);--keep:light-dark(#1d7449,#58c48c);--keep-bg:light-dark(#e2f1e8,#15301f);--revise:light-dark(#9a5d12,#e3a650);--revise-bg:light-dark(#fbf0dc,#33270f);--withdraw:light-dark(#ab2a22,#f0766d);--withdraw-bg:light-dark(#f9e3e1,#3a1a18)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;margin:0;overflow-x:clip}
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:6}
+.band{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin-inline:auto}
+a{color:var(--teal)}
+h1,h2{font-family:"Libre Caslon Text",Georgia,serif;font-weight:400;letter-spacing:-.02em;line-height:1.08;margin:0}
+h1{font-size:clamp(32px,4.4vw,48px)}
+h2{font-size:clamp(22px,2.4vw,27px);margin:6px 0 14px}
+h3{font-size:14px;font-weight:600;margin:16px 0 4px}
+.top{padding-block:clamp(24px,3.4vw,44px) 20px}
+.head{display:flex;flex-wrap:wrap;gap:18px 40px;align-items:flex-end;justify-content:space-between}
+.lead{max-width:60ch;margin:10px 0 0;color:var(--muted)}
+.counts{display:flex;flex-wrap:wrap;gap:6px 26px;margin:0}
+.counts div{display:grid;gap:0}
+.counts dt{font-size:13px;color:var(--muted);display:flex;align-items:center;gap:6px}
+.counts dd{margin:0;font:400 34px/1.1 "Libre Caslon Text",Georgia,serif;font-variant-numeric:tabular-nums}
+.sw{width:11px;height:11px;border-radius:2px;border:1px solid var(--rule);display:inline-block}
+.sw.keep{background:var(--keep);border-color:var(--keep)}
+.sw.revise{background:var(--revise);border-color:var(--revise)}
+.sw.withdraw{background:var(--withdraw);border-color:var(--withdraw)}
+.board{margin-top:26px;display:grid;gap:18px;border-top:2px solid var(--ink);padding-top:16px}
+.bank{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:12px;align-items:start}
+.bank>b{font:400 19px/1.2 "Libre Caslon Text",Georgia,serif;padding-top:6px}
+.units{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:14px 10px}
+.unit{display:grid;gap:5px;align-content:start}
+.unit .tier{font-size:13px;color:var(--muted);border-bottom:1px solid var(--rule);padding-bottom:2px}
+.cells{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+.cell{position:relative;aspect-ratio:1;max-height:56px;border:1px solid var(--rule);border-radius:4px;background:var(--bg);color:var(--ink);font:600 14px/1 Inter,system-ui,sans-serif;font-variant-numeric:tabular-nums;cursor:pointer;padding:0}
+.cell:hover{border-color:var(--ink)}
+.cell:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.cell.first::after{content:"";position:absolute;top:3px;right:3px;width:7px;height:7px;border-radius:50%;background:var(--ink)}
+.cell.keep{background:var(--keep);border-color:var(--keep);color:#fff}
+.cell.revise{background:var(--revise);border-color:var(--revise);color:#fff}
+.cell.withdraw{background:var(--withdraw);border-color:var(--withdraw);color:#fff}
+.cell.stale{background:repeating-linear-gradient(135deg,var(--panel) 0 4px,var(--bg) 4px 8px)}
+:root[data-theme=dark] .cell.keep,:root[data-theme=dark] .cell.revise,:root[data-theme=dark] .cell.withdraw{color:#0d1416}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .cell.keep,:root:not([data-theme=light]) .cell.revise,:root:not([data-theme=light]) .cell.withdraw{color:#0d1416}}
+.unit .name{font-size:13px;line-height:1.3;color:var(--muted)}
+.key{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:var(--muted);margin:2px 0 0}
+.key span{display:flex;align-items:center;gap:6px}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--ink);display:inline-block}
+.how{background:var(--panel);padding-block:clamp(24px,3vw,36px);margin-top:28px}
+.how .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.how h3{margin-top:0;font-size:15px}
+.how p,.how li{font-size:15px;margin:0 0 6px}
+.how ul{padding-left:18px;margin:0}
+.means{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:22px;border-top:1px solid var(--rule);padding-top:16px}
+.means p{margin:0;font-size:15px}
+.means b{display:block}
+.note{font-size:13px;color:var(--muted);margin:16px 0 0}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--rule)}
+.bar .wrap{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;padding-block:10px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font:500 14px Inter,system-ui,sans-serif;border:1px solid var(--rule);background:var(--bg);color:var(--ink);border-radius:999px;padding:7px 13px;min-height:36px;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.side{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;font-size:13px;color:var(--muted)}
+.btn{font:600 14px Inter,system-ui,sans-serif;border-radius:8px;padding:9px 15px;min-height:40px;cursor:pointer;border:1px solid var(--teal);background:var(--teal);color:#fff}
+.btn.ghost{background:var(--bg);color:var(--teal)}
+.btn:disabled{opacity:.5;cursor:default}
+.card{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(20px,3vw,44px);border-bottom:1px solid var(--rule);padding-block:30px;scroll-margin-top:72px}
+.where{font-size:14px;color:var(--muted);margin:0}
+.where b{color:var(--ink);font-weight:600;margin-right:8px}
+.statement{margin:0 0 16px;max-width:68ch}
+.choices{list-style:none;padding:0;margin:0 0 14px;display:grid;gap:4px;max-width:520px}
+.choices li{display:flex;gap:12px;align-items:baseline;padding:6px 10px;border-radius:6px}
+.choices li span:first-child{font-weight:600;width:1.2em}
+.choices li.ans{background:var(--keep-bg)}
+.choices li.ans span:last-child{margin-left:auto;font-size:13px;font-weight:600;color:var(--keep)}
+details{margin-top:8px}
+summary{cursor:pointer;color:var(--teal);font-weight:500;font-size:15px}
+.sol dt{font-weight:600;font-size:14px;margin-top:10px}
+.sol dd{margin:2px 0 0;font-size:15px}
+.screen{border-left:2px solid var(--ink);padding-left:clamp(14px,2vw,24px)}
+.screen p{margin:0;font-size:15px}
+.firstnote{background:var(--panel);border-radius:6px;padding:10px 12px;margin-bottom:6px!important}
+.queries{margin:6px 0 0;padding-left:18px;font-size:14px}
+.queries li{margin-bottom:3px;overflow-wrap:anywhere}
+.fp{font-size:13px;color:var(--muted);margin-top:14px!important;overflow-wrap:anywhere}
+form.decide{margin-top:20px;border-top:1px solid var(--rule);padding-top:14px;display:grid;gap:12px}
+.seg{border:0;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.seg legend{font-size:14px;font-weight:600;padding:0;margin-bottom:6px}
+.seg label{display:flex;align-items:center;justify-content:center;gap:6px;min-height:44px;border:1px solid var(--rule);border-radius:8px;cursor:pointer;font-weight:500;font-size:15px}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg input:focus-visible+span{outline:2px solid var(--teal);outline-offset:3px}
+.seg label:has(input[value=keep]:checked){background:var(--keep);border-color:var(--keep);color:#fff}
+.seg label:has(input[value=revise]:checked){background:var(--revise);border-color:var(--revise);color:#fff}
+.seg label:has(input[value=withdraw]:checked){background:var(--withdraw);border-color:var(--withdraw);color:#fff}
+.field{display:grid;gap:4px;font-size:14px;font-weight:600}
+select,textarea{font:16px/1.4 Inter,system-ui,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--rule);border-radius:8px;padding:8px 10px;width:100%;font-weight:400}
+textarea{min-height:76px;resize:vertical}
+.row{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
+.msg{font-size:14px;color:var(--muted)}
+.saved{font-size:14px;margin:0;padding:8px 10px;border-radius:6px;background:var(--panel)}
+.saved:empty{display:none}
+.card.keep .saved{background:var(--keep-bg)}
+.card.revise .saved{background:var(--revise-bg)}
+.card.withdraw .saved{background:var(--withdraw-bg)}
+.loading{padding-block:40px;color:var(--muted)}
+.end{padding-block:28px 48px;font-size:14px;color:var(--muted)}
+/*FIGURE_CSS*/
+.figure{margin:0 0 16px}
+@media(max-width:980px){.card{grid-template-columns:minmax(0,1fr)}.screen{border-left:0;border-top:2px solid var(--ink);padding:14px 0 0}}
+@media(max-width:860px){.how .grid,.means{grid-template-columns:minmax(0,1fr);gap:16px}.units{grid-template-columns:repeat(4,minmax(0,1fr))}.bank{grid-template-columns:minmax(0,1fr);gap:6px}.bank>b{padding-top:0}}
+@media(max-width:700px){.bar{position:static}.card{scroll-margin-top:12px}}
+@media(max-width:420px){.seg label{font-size:14px}.counts dd{font-size:28px}}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+</style>
+
+<header class="band top">
+ <div class="wrap">
+  <div class="head">
+   <div>
+    <h1>Contest Problem Review</h1>
+    <p class="lead">The 48 problems written for Quidence's Contest Problem Solving, each beside the screening that kept it. Read one, compare it with what the screening found, and record keep, revise or withdraw. The seven marked with a dot come first.</p>
+   </div>
+   <dl class="counts" aria-live="polite">
+    <div><dt>Decided</dt><dd id="n-done">0 of 48</dd></div>
+    <div><dt><span class="sw keep"></span>Keep</dt><dd id="n-keep">0</dd></div>
+    <div><dt><span class="sw revise"></span>Revise</dt><dd id="n-revise">0</dd></div>
+    <div><dt><span class="sw withdraw"></span>Withdraw</dt><dd id="n-withdraw">0</dd></div>
+   </dl>
+  </div>
+  <div class="board" id="board" aria-label="All 48 problems by bank and method"></div>
+  <p class="key"><span><span class="dot"></span>Read first</span><span><span class="sw"></span>Not decided</span><span><span class="sw stale-sw" style="background:repeating-linear-gradient(135deg,var(--rule) 0 3px,transparent 3px 6px)"></span>Decided on an earlier version</span><span>Select a cell to go to its problem.</span></p>
+ </div>
+</header>
+
+<section class="band how" aria-labelledby="how-h">
+ <div class="wrap">
+  <h2 id="how-h" style="font-size:24px;margin-bottom:16px">How to decide</h2>
+  <div class="grid">
+   <div>
+    <h3>Revise or withdraw when a published problem has</h3>
+    <ul>
+     <li>the same setup and question, with only names, story, numbers or the object changed (W1);</li>
+     <li>3 or more of the same answer choices, or its answer among ours (W2);</li>
+     <li>a distinctive run of the same words (W3).</li>
+    </ul>
+    <p style="margin-top:8px">Sharing a method is fine: methods and ideas are not protected.</p>
+   </div>
+   <div>
+    <h3>What the screening did</h3>
+    <p>It searched NuminaMath-1.5, a public collection of about 900,000 contest, olympiad and textbook problems, with the keyword searches listed on each problem, and read the top 8 results of each. Thinking problems 2 and 14 were compared directly with the contest problem each names.</p>
+   </div>
+   <div>
+    <h3>What it could not do</h3>
+    <p>Find a problem told in very different words, or one whose numbers are only in a picture: figures were not compared. Show that no match exists anywhere. Be independent: the same AI wrote the problems and screened them. It is not legal advice.</p>
+   </div>
+  </div>
+  <div class="means">
+   <p><b style="color:var(--keep)">Keep</b>You know of no published problem with the same setup and question, and the screening holds up.</p>
+   <p><b style="color:var(--revise)">Revise</b>It is close to a published problem, or something in it is wrong. The note says what to change.</p>
+   <p><b style="color:var(--withdraw)">Withdraw</b>It should leave the bank. The note says why.</p>
+  </div>
+  <p class="note">Each decision is saved against the problem as it is now (its fingerprint). If the problem is edited, it goes back to undecided. Saved decisions are copied into <code>review/source-decisions/contest-human-review.json</code> in the Quidence repository; the page keeps only reviewers' account ids, and names are added when they are copied.</p>
+ </div>
+</section>
+
+<nav class="band bar" aria-label="Filter the problems">
+ <div class="wrap">
+  <div class="chips" id="chips"></div>
+  <div class="side"><span id="who" aria-live="polite">Connecting…</span><button class="btn ghost" id="dl" type="button" hidden>Download decisions</button></div>
+ </div>
+</nav>
+
+<main class="band">
+ <div class="wrap" id="cards"><p class="loading" id="loading">Loading the 48 problems…</p></div>
+ <p class="wrap end">Prepared from the screening records of 3 December 2026 in <code>review/source-decisions/</code>. Problem texts are Quidence's own; the originals they were compared with are linked, not copied.</p>
+</main>
+
+<div hidden><!--FIGURES--></div>
+
+<script>
+{
+const use=n=>window.claude&&window.claude.use?window.claude.use(n).catch(()=>null):Promise.resolve(null);
+const DECISIONS=['keep','revise','withdraw'],LABEL={keep:'Keep',revise:'Revise',withdraw:'Withdraw'},DONE={keep:'Kept',revise:'Marked for revision',withdraw:'Withdrawn'};
+const DIFF={'as-labelled':'As labelled','easier':'Easier than labelled','harder':'Harder than labelled','not-judged':'Not judged'};
+const FILTERS=[['all','All'],['todo','To decide'],['first','Read first'],['keep','Kept'],['revise','Revise'],['withdraw','Withdrawn']];
+const st={items:[],byId:new Map(),dec:{},names:{},db:null,user:null,me:null,dl:null,readOnly:true,filter:'all',dirty:new Set(),cards:{},cells:{}};
+const $=id=>document.getElementById(id);
+
+function el(tag,attrs,...kids){
+ const n=document.createElement(tag);
+ for(const[k,v]of Object.entries(attrs||{}))if(v!=null&&v!==false)n.setAttribute(k,v===true?'':v);
+ for(const k of kids.flat())if(k!=null&&k!==false)n.append(k instanceof Node?k:String(k));
+ return n;
+}
+const short=t=>t.split(':')[0];
+const bankName=p=>p.bank==='geometry'?'Geometry':'Thinking';
+const localDay=d=>{const z=n=>String(n).padStart(2,'0');return d.getFullYear()+'-'+z(d.getMonth()+1)+'-'+z(d.getDate());};
+const when=iso=>{const d=new Date(iso);return isNaN(d)?'':d.toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'});};
+
+// A saved decision is other people's input: check its shape before using it, and only ever show it as text.
+function valid(d){return!!d&&DECISIONS.includes(d.decision)&&typeof d.fingerprint==='string'&&(d.note==null||typeof d.note==='string')&&(d.difficulty==null||d.difficulty in DIFF);}
+function state(id){const d=st.dec[id],p=st.byId.get(id);if(!valid(d))return null;return d.fingerprint===p.fingerprint?d.decision:'stale';}
+
+function buildBoard(){
+ const board=$('board');
+ for(const bank of ['geometry','thinking']){
+  const units=[];
+  for(const p of st.items.filter(p=>p.bank===bank))if(!units.find(u=>u.id===p.unit.id))units.push({...p.unit});
+  units.sort((a,b)=>Math.min(...st.items.filter(p=>p.unit.id===a.id).map(p=>p.n))-Math.min(...st.items.filter(p=>p.unit.id===b.id).map(p=>p.n)));
+  const row=el('div',{class:'units'});
+  for(const u of units){
+   const ps=st.items.filter(p=>p.unit.id===u.id).sort((a,b)=>a.n-b.n);
+   const cells=el('div',{class:'cells'},ps.map(p=>{const c=el('button',{type:'button',class:'cell'+(p.lookFirst?' first':''),'data-id':p.id},p.n);st.cells[p.id]=c;c.addEventListener('click',()=>go(p.id));return c;}));
+   row.append(el('div',{class:'unit'},el('span',{class:'tier'},'Tier '+u.tier),cells,el('span',{class:'name'},short(u.title))));
+  }
+  board.append(el('div',{class:'bank'},el('b',null,bank==='geometry'?'Geometry':'Thinking'),row));
+ }
+}
+
+function figure(key){const t=key&&document.getElementById('fig-'+key);return t?el('div',{class:'figure'},t.content.cloneNode(true)):null;}
+
+function card(p){
+ const s=p.screening||{},letters='ABCDE';
+ const left=el('div',null,
+  el('p',{class:'where'},el('b',null,bankName(p)+' '+p.n),short(p.unit.title)+', tier '+p.unit.tier+', '+(p.kind==='example'?'worked example':'practice')),
+  el('h2',{id:'h-'+p.id,tabindex:'-1'},p.title),
+  el('p',{class:'statement'},p.text),
+  figure(p.figure),
+  p.choices.length?el('ol',{class:'choices'},p.choices.map((c,i)=>el('li',{class:letters[i]===p.answer?'ans':null},el('span',null,letters[i]),el('span',null,c),letters[i]===p.answer?el('span',null,'Answer'):null))):null,
+  el('details',null,el('summary',null,'Solution, hint and trap'),el('dl',{class:'sol'},
+   p.steps.flatMap(([k,v])=>[el('dt',null,k),el('dd',null,v)]),
+   p.hint?[el('dt',null,'Hint'),el('dd',null,p.hint)]:null,
+   p.trap?[el('dt',null,'Trap'),el('dd',null,p.trap)]:null,
+   p.takeaway?[el('dt',null,'Takeaway'),el('dd',null,p.takeaway)]:null)));
+ const scr=[];
+ if(p.lookFirst)scr.push(el('p',{class:'firstnote'},el('b',null,'Read first. '),p.lookFirst));
+ if(s.credited){
+  const c=s.credited;
+  scr.push(el('h3',null,'Names '+c.name+' as the source of its method'),
+   el('p',null,'© '+c.copyright+'. ',/^https:\/\//.test(c.page)?el('a',{href:c.page,target:'_blank',rel:'noopener'},'Open the original on the AoPS wiki'):null),
+   el('h3',null,'What is the same'),el('p',null,c.same),
+   el('h3',null,'What changed'),el('p',null,c.changed),
+   el('h3',null,'Shared answer choices'),el('p',null,c.sharedChoices.length?c.sharedChoices.join(', '):'None'));
+ }else if(s.nearest){
+  scr.push(el('h3',null,'Nearest problems found'),el('p',null,s.nearest.found),el('h3',null,'How this one differs'),el('p',null,s.nearest.differs));
+ }else scr.push(el('p',null,'No screening entry was found for this version of the problem. Withdraw it or have it screened.'));
+ if(s.reasons&&s.reasons.length)scr.push(el('h3',null,'Screening verdict'),el('p',null,s.reasons.join(' ')));
+ if(s.changesAfterReview)scr.push(el('h3',null,'Changed since that comparison'),el('p',null,s.changesAfterReview));
+ if(s.queries&&s.queries.length)scr.push(el('details',null,el('summary',null,'The '+s.queries.length+' searches run, to repeat on the web'),el('ul',{class:'queries'},s.queries.map(q=>el('li',null,el('a',{href:'https://www.google.com/search?q='+encodeURIComponent(q),target:'_blank',rel:'noopener'},q))))));
+ scr.push(el('p',{class:'fp'},'Record: '+(s.record||'none')+'. Fingerprint '+p.fingerprint.slice(0,12)+'…'));
+ const name='dec-'+p.id;
+ const form=el('form',{class:'decide',id:'form-'+p.id},
+  el('fieldset',{class:'seg'},el('legend',null,'Your decision'),DECISIONS.map(d=>el('label',{for:name+'-'+d},el('input',{type:'radio',name,id:name+'-'+d,value:d}),el('span',null,LABEL[d])))),
+  el('label',{class:'field',for:'diff-'+p.id},'Difficulty against tier '+p.unit.tier,el('select',{id:'diff-'+p.id},Object.entries(DIFF).map(([v,t])=>el('option',{value:v},t)))),
+  el('label',{class:'field',for:'note-'+p.id},'Note',el('textarea',{id:'note-'+p.id,maxlength:'1000',placeholder:'What you compared it with, or what to change'})),
+  el('div',{class:'row'},el('button',{class:'btn',type:'submit'},'Save decision'),el('span',{class:'msg',id:'msg-'+p.id,'aria-live':'polite'})),
+  el('p',{class:'saved',id:'saved-'+p.id}));
+ form.addEventListener('input',()=>st.dirty.add(p.id));
+ form.addEventListener('submit',e=>{e.preventDefault();save(p.id,form);});
+ scr.push(form);
+ const art=el('article',{class:'card',id:p.id,'aria-labelledby':'h-'+p.id},left,el('aside',{class:'screen','aria-label':'Screening and decision'},scr));
+ st.cards[p.id]=art;return art;
+}
+
+function buildChips(){const box=$('chips');for(const[k,t]of FILTERS){const b=el('button',{type:'button',class:'chip','data-f':k,'aria-pressed':String(k===st.filter)},t);b.addEventListener('click',()=>{st.filter=k;paint();});box.append(b);}}
+
+function matches(p){const s=state(p.id);return st.filter==='all'||(st.filter==='todo'&&(!s||s==='stale'))||(st.filter==='first'&&!!p.lookFirst)||st.filter===s;}
+
+function paint(){
+ const n={keep:0,revise:0,withdraw:0,stale:0};
+ for(const p of st.items){
+  const s=state(p.id),d=st.dec[p.id],c=st.cells[p.id],a=st.cards[p.id];
+  if(s)n[s]++;
+  c.className='cell'+(p.lookFirst?' first':'')+(s?' '+s:'');
+  c.setAttribute('aria-label',bankName(p)+' '+p.n+', '+p.title+', '+(s==='stale'?'decided on an earlier version':s?DONE[s].toLowerCase():'not decided')+(p.lookFirst?', read first':''));
+  a.className='card'+(s&&s!=='stale'?' '+s:'');
+  a.hidden=!matches(p);
+  const saved=$('saved-'+p.id);
+  if(s==='stale')saved.textContent='A decision ('+LABEL[d.decision].toLowerCase()+') was saved on an earlier version of this problem. Read it again and decide.';
+  else if(s)saved.textContent=DONE[s]+' by '+(st.names[d.by]||'a reviewer')+(d.at?' on '+when(d.at):'')+'. Difficulty: '+(DIFF[d.difficulty]||'not judged').toLowerCase()+'.'+(d.note?' Note: '+d.note:'');
+  else saved.textContent='';
+  if(!st.dirty.has(p.id)){
+   const f=$('form-'+p.id);
+   for(const r of f.querySelectorAll('input[type=radio]'))r.checked=s===r.value;
+   $('diff-'+p.id).value=s&&s!=='stale'&&d.difficulty in DIFF?d.difficulty:'as-labelled';
+   $('note-'+p.id).value=s&&s!=='stale'?d.note||'':'';
+  }
+  for(const x of $('form-'+p.id).elements)x.disabled=st.readOnly;
+ }
+ const done=n.keep+n.revise+n.withdraw;
+ $('n-done').textContent=done+' of '+st.items.length;
+ for(const k of DECISIONS)$('n-'+k).textContent=n[k];
+ const count={all:st.items.length,todo:st.items.length-done,first:st.items.filter(p=>p.lookFirst).length,...n};
+ for(const b of $('chips').children){b.setAttribute('aria-pressed',String(b.dataset.f===st.filter));b.textContent=FILTERS.find(f=>f[0]===b.dataset.f)[1]+' '+count[b.dataset.f];}
+ $('dl').hidden=!st.dl||!Object.keys(st.dec).length;
+}
+
+function go(id){
+ const p=st.byId.get(id);if(!p)return;
+ if(!matches(p)){st.filter='all';paint();}
+ st.cards[id].scrollIntoView({block:'start'});$('h-'+id).focus({preventScroll:true});
+}
+
+async function save(id,form){
+ const msg=$('msg-'+id),btn=form.querySelector('button');
+ if(st.readOnly||!st.db){msg.textContent='Decisions can be saved only on the published page.';return;}
+ const decision=(form.querySelector('input[type=radio]:checked')||{}).value,note=$('note-'+id).value.trim();
+ if(!decision){msg.textContent='Choose keep, revise or withdraw.';return;}
+ if(decision!=='keep'&&!note){msg.textContent=decision==='revise'?'Say what to change.':'Say why it should go.';return;}
+ const p=st.byId.get(id),old=st.dec[id],now=new Date();
+ const body={decision,difficulty:$('diff-'+id).value,note,fingerprint:p.fingerprint,bankVersion:p.bankVersion,by:st.me&&st.me.id||null,at:now.toISOString(),day:localDay(now)};
+ if(valid(old))body.history=[...(Array.isArray(old.history)?old.history:[]).slice(-9),{decision:old.decision,difficulty:old.difficulty??null,note:old.note??'',fingerprint:old.fingerprint,by:old.by??null,at:old.at??null}];
+ btn.disabled=true;msg.textContent='Saving…';
+ const write=()=>st.db.doc('decisions/'+id).set(body);
+ try{
+  try{await write();}catch(e){if(e&&e.code==='unavailable'){await new Promise(r=>setTimeout(r,600+Math.random()*900));await write();}else throw e;}
+  st.dirty.delete(id);msg.textContent='Saved.';
+ }catch(e){
+  const code=e&&e.code;
+  if(code==='invalid_argument'){st.readOnly=true;$('who').textContent='Read-only: this page did not accept a decision from you.';msg.textContent='Not saved. You may have view-only access; the owner can make you a Contributor.';}
+  else if(code==='quota_exceeded')msg.textContent='Not saved: the page\'s storage is full.';
+  else msg.textContent='Not saved. Try again in a moment.';
+ }finally{btn.disabled=st.readOnly;paint();}
+}
+
+async function download(){
+ const out={schema:'quidence-review-export-1',page:'Contest Problem Review',exportedAt:new Date().toISOString(),decisions:st.items.filter(p=>valid(st.dec[p.id])).map(p=>{const d=st.dec[p.id];return{taskId:p.id,fingerprint:d.fingerprint,decision:d.decision,difficulty:d.difficulty??null,note:d.note??'',at:d.at??null,day:d.day??null};})};
+ try{await st.dl.save({filename:'contest-review-decisions-'+localDay(new Date())+'.json',data:JSON.stringify(out,null,2)+'\n'});}
+ catch(e){if(e&&e.code!=='declined')$('who').textContent='The download did not start here. Open the page in a browser to save the file.';}
+}
+
+async function names(){
+ const ids=[...new Set(Object.values(st.dec).flatMap(d=>[d&&d.by,...(d&&Array.isArray(d.history)?d.history.map(h=>h&&h.by):[])]).filter(x=>typeof x==='string'))];
+ if(!st.user||!ids.length)return;
+ const ps=await st.user.profiles(ids);for(const id of ids)st.names[id]=ps[id]&&ps[id].name||'';
+}
+
+async function connect(){
+ const [db,user,dl]=await Promise.all([use('db'),use('user'),use('downloads')]);
+ st.user=user;st.dl=dl;
+ if(!db){$('who').textContent='Read-only here: decisions are saved on the published page, signed in.';paint();return;}
+ st.db=db;
+ st.me=user?await user.me():null;
+ const can=user?await user.can('data.write'):null;
+ st.readOnly=can===false;
+ $('who').textContent=st.readOnly?'Read-only: you can see decisions but not record them.':'Recording as '+(st.me&&st.me.name||'you')+'.';
+ let timer=setTimeout(()=>{$('who').textContent='The saved decisions can\'t be reached yet; what you see may be out of date.';},10000);
+ db.collection('decisions').onSnapshot(async snap=>{
+  if(!snap.metadata.fromCache&&timer){clearTimeout(timer);timer=null;}
+  const next={};for(const d of snap.docs)if(d.exists&&st.byId.has(d.id))next[d.id]=d.data();
+  st.dec=next;paint();await names();paint();
+ },err=>{if(timer){clearTimeout(timer);timer=null;}st.readOnly=true;$('who').textContent='The saved decisions are unavailable on this view.';paint();});
+ paint();
+}
+
+async function start(){
+ try{
+  const r=await fetch('packet.json');if(!r.ok)throw new Error(r.status);
+  st.items=await r.json();
+ }catch(e){$('loading').textContent='The problems could not be loaded (packet.json).';return;}
+ for(const p of st.items)st.byId.set(p.id,p);
+ buildBoard();buildChips();
+ const box=$('cards');box.textContent='';for(const p of st.items)box.append(card(p));
+ $('dl').addEventListener('click',download);
+ paint();
+ const h=location.hash.slice(1);if(st.byId.has(h))go(h);
+ connect();
+}
+start();
+}
+</script>

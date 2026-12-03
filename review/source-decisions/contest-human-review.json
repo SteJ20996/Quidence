@@ -1,0 +1,11 @@
+{
+ "schema": "quidence-human-review-1",
+ "scope": "Decisions by a human reviewer on the problems of Contest Problem Solving (banks contest-thinking-3 and contest-geometry-1), each made after reading the problem beside its AI-assisted screening on the review page that scripts/build-contest-review-packet.cjs builds, and copied here by scripts/import-contest-review.cjs.",
+ "meaning": {
+  "keep": "The reviewer knows of no published problem with the same setup and question, and the screening holds up.",
+  "revise": "Close to a published problem, or something in it is wrong; the note says what to change.",
+  "withdraw": "The problem should leave the bank; the note says why."
+ },
+ "interpretation": "A decision is a person's judgement, not legal advice or a clearance, and no human-contribution or permission record has been made for these problems. It applies only to the fingerprint it names: an edited problem is undecided until it is reviewed again. While a problem's current fingerprint has a withdraw decision, tests/contest-review.test.cjs fails until the problem is removed. Decisions are only added; a later decision on the same fingerprint replaces an earlier one in the ledger.",
+ "decisions": []
+}

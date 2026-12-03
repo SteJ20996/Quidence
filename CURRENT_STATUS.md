@@ -1,3 +1,21 @@
+## 2026-12-03 · Contest Problem Solving: problems met before a set, and a human review page
+
+- **Problems met before a timed set.** The sets reuse the practice problems, so a learner may already have seen an answer when a set begins.
+  - The report now marks each problem met before the set began: answered in practice, or in an earlier finished set, in the same wording and choices. It gives the points on the other problems on their own, for example "You had met 3 of these 6 problems before this set (3 in practice). On the other 3: 4.5 of 18 points." When every problem was met, it says the points are practice, not a fresh test.
+  - The window that starts a set says how many of its problems have been met. The Markdown notes carry the same line and marks.
+  - Practice after the set started does not count, and a problem whose wording changed in a later bank version counts as new. The saved record is unchanged.
+- **A human review page for the 48 problems.**
+  - `scripts/build-contest-review-packet.cjs <folder>` builds a page and its data. Each problem is shown with its statement, figure, choices, answer and solution; beside it is the screening that kept it (the nearest problems found and how this one differs, or, for thinking 2 and 14, the contest problem each names, linked), the searches that were run as web-search links, and a form: keep, revise or withdraw, difficulty against its tier, and a note. Revise and withdraw need a note.
+  - Seven come first, each with the reason the screenings give: geometry 24 (a billiard table, the most common setting for reflection problems), thinking 2 and 14 (they name AMC problems), and thinking 5, 17, 6 and 18 (standard uses of their method). Then geometry, whose screening could not compare figures, then the other thinking problems.
+  - The page is published as a private artifact. It saves each decision with the fingerprint it was made on and the reviewer's account id only; a decision on an earlier version of a problem shows as such and counts as undecided. The generated page is not committed.
+  - `scripts/import-contest-review.cjs <file or folder> --reviewer "Name"` copies the decisions into the new `review/source-decisions/contest-human-review.json`, refuses any made on an earlier version, and rebuilds the source ledger. A problem with a decision on its current fingerprint then shows `human-review-keep`, `human-review-revise` or `human-review-withdraw` instead of `not-cleared`. A withdraw on a problem still in the bank fails `tests/contest-review.test.cjs`.
+- **Checked:** `npm test` (with the new `tests/contest-review.test.cjs`), the contest browser test, and the review page in a browser with a stand-in database at 1,440, 720 and 400 px and in the dark theme: saving, refusing a revise without a note, replacing a decision while keeping the earlier one in its history, the filters, and the download that the import reads.
+- **Left:**
+  - No decision has been recorded yet; the record is empty.
+  - A keep is one person's judgement after reading, not a legal clearance. No human-contribution or permission record is made for these problems.
+  - The page shows the problems through the screening's own summary. A reviewer who reads only that inherits its blind spots, so the page links each search for the reviewer to repeat, and the original of each named contest problem.
+  - A learner can still meet a problem outside the page (the answer key is in its JavaScript), and the report cannot see that.
+
 ## 2026-12-03 · Contest Problem Solving on the homepage
 
 - **What:** the course is now in the course catalogue, in a new fifth group, **Contest Preparation**, after Computer Science. It appears wherever the catalogue does:

@@ -109,6 +109,9 @@ h1{font-size:clamp(27px,2.5vw,36px);letter-spacing:-1.1px;font-weight:600;margin
 .sure .choice{font-size:13px;min-height:44px}
 .sure small{margin-left:auto;color:var(--muted);font-size:11px;white-space:nowrap}
 .rule{font-size:13px;line-height:1.65;padding:11px 14px;border-radius:9px;background:var(--blue-bg);color:#24566f;margin:0 0 14px}
+/* Problems met before a timed set: practice and earlier reports show their answers, so their points are kept apart. */
+.met-note{font-size:13px;line-height:1.65;padding:11px 14px;border-radius:9px;background:var(--amber-bg);color:#6f4512;margin:0 0 14px}
+.met-tag{display:block;width:max-content;max-width:100%;margin-top:4px;padding:1px 7px;border-radius:999px;background:var(--amber-bg);color:#6f4512;font-size:11px;font-weight:600}
 .actions{display:flex;gap:9px;flex-wrap:wrap;align-items:center;margin:4px 0 16px}
 .primary{background:var(--green);border-color:var(--green);color:#fff;padding:10px 19px}
 .primary:hover:not(:disabled){background:var(--green-dark);border-color:var(--green-dark)}

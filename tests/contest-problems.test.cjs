@@ -252,6 +252,33 @@ test('practice, examples and timed sets are saved, reloaded and reported',()=>{
  const o=K.overall(rec,BANK);assert.equal(o.count,6,'two first attempts and four set answers');
 });
 
+// Sets reuse practice problems, so a learner may already know an answer. The report keeps those points apart.
+test('a set report marks the problems met before the set',()=>{
+ const rec=K.fresh(),BANKS=FIX.BANKS,BANK=FB,at=t=>'2026-12-03T'+t+':00.000Z';
+ K.practise(rec,BANK,'f02',{choice:'C',sure:95});rec.banks.thinking.practice.f02[0].at=at('09:00');
+ const first=K.startSet(rec,BANK,'two',at('09:10'));K.answerSet(first,'f07',{choice:'B',sure:95});K.finishSet(first,at('09:20'));
+ // Practice after the set has started does not count, even for a problem of the set.
+ const run=K.startSet(rec,BANK,'six',at('10:00'));K.practise(rec,BANK,'f04',{choice:'C',sure:95});rec.banks.thinking.practice.f04[0].at=at('10:05');
+ const seen=K.seenBefore(rec,BANK,run);assert.deepEqual(seen,{f02:'practice',f07:'set',f08:'set'});
+ K.answerSet(run,'f02',{choice:'C',sure:95});K.answerSet(run,'f03',{choice:'C',sure:95});K.answerSet(run,'f07',{choice:BANK.problems.f07.answer,sure:95});K.finishSet(run,at('10:12'));
+ const r=K.setReport(BANK,run,seen);
+ assert.deepEqual(r.rows.map(x=>x.seen),['practice',null,null,null,'set','set']);
+ assert.deepEqual(r.fresh,{count:3,points:r.rows.filter(x=>!x.seen).reduce((t,x)=>t+x.points,0),max:18});
+ assert.equal(K.metText(r),`You had met 3 of these 6 problems before this set (1 in practice and 2 in an earlier set). On the other 3: ${r.fresh.points} of 18 points.`);
+ assert.deepEqual(K.setReport(BANK,run).rows.map(x=>x.seen),[null,null,null,null,null,null],'without seen, no row is marked');
+ const md=K.markdown(rec,BANKS);assert.match(md,/You had met 3 of these 6 problems before this set/);assert.match(md,/Answer: \([A-E]\)\. Met before in practice\./);
+ // The first set met nothing before it.
+ assert.equal(K.metText(K.setReport(BANK,first,K.seenBefore(rec,BANK,first))),'');
+ // Every problem met: the points are practice, not a fresh test.
+ const all=K.startSet(rec,BANK,'two',at('11:00'));K.finishSet(all,at('11:01'));
+ assert.match(K.metText(K.setReport(BANK,all,K.seenBefore(rec,BANK,all))),/^You had met all 2 problems before this set \(2 in an earlier set\), so these points are practice, not a fresh test\.$/);
+ // A problem rewritten in a later bank version is new; one kept word for word is not.
+ const next={...BANK,version:'fixture-2',problems:{...BANK.problems,f02:{...BANK.problems.f02,text:BANK.problems.f02.text+' (rewritten)'}},history:{'fixture-1':{problems:BANK.problems,sets:BANK.sets}}};
+ const later={id:'six:x',set:'six',version:'fixture-2',problems:BANK.sets[0].problems,startedAt:at('12:00')};
+ assert.equal(K.metBefore(rec,next,later.problems,'fixture-2',Date.parse(later.startedAt)).f02,undefined);
+ assert.equal(K.metBefore(rec,next,later.problems,'fixture-2',Date.parse(later.startedAt)).f04,'practice');
+});
+
 test('a damaged or edited record is refused as a whole',()=>{
  const rec=K.fresh(),BANKS=FIX.BANKS,BANK=FB;K.practise(rec,BANK,'f02',{choice:'B',sure:50});K.example(rec,BANK,'f05',{shown:2});const run=K.startSet(rec,BANK,'two');K.answerSet(run,'f07',{choice:'B',sure:95});
  const good=JSON.stringify(rec),bad=[

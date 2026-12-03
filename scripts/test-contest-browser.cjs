@@ -62,7 +62,9 @@ async function main(){
   await page.locator('.route-item[data-problem="f05"]').click();assert.equal(new URL(page.url()).hash,'#f05');assert.equal(await page.locator('#work .figure svg[data-fit-labels]').count(),1);
 
   // A timed set: start, answer, leave one blank on purpose, finish with blanks, read the report.
-  await page.locator('[data-start="six"]').click();await page.locator('[data-confirm-start="six"]').click();
+  // Three of its problems were practised above, so the dialog says so before the clock starts.
+  await page.locator('[data-start="six"]').click();assert.match(await page.locator('#modal-body .met-note').textContent(),/You have already met 3 of these 6 problems in practice or an earlier set\. The report shows your points on the others separately\./);
+  await page.locator('[data-confirm-start="six"]').click();
   assert.match(await page.locator('.timer').textContent(),/^1[45]:\d\d$/);assert.equal(await page.locator('.set-problem').count(),6);
   await page.locator('.route-item[data-problem="f07"]').click();assert.match(await page.locator('#work').textContent(),/in your timed set/);assert.equal(await page.locator('#work .step').count(),0,'no solution during the set');
   await page.locator('#set-banner [data-go="set"]').click();
@@ -75,6 +77,9 @@ async function main(){
   assert.match(await page.locator('#work .stats').textContent(),/12of 36 points.*1right · 1 wrong · 4 blank.*16\.5points with the 1\/4 rule/);
   assert.equal(await page.locator('.report-table tbody tr').count(),6);assert.equal(await page.locator('.report-solution').count(),6);
   assert.match(await page.locator('#work').textContent(),/Brier score/);
+  // The report keeps apart the points on the problems met in practice: f02 right, f03 blank and f04 blank were met; f06, f07 and f08 are blanks.
+  assert.equal(await page.locator('#met-note').textContent(),'You had met 3 of these 6 problems before this set (3 in practice). On the other 3: 4.5 of 18 points.');
+  assert.deepEqual(await page.locator('.report-table tr.met .met-tag').allTextContents(),['met in practice','met in practice','met in practice']);
 
   // Everything is back after a reload, and the record is exactly what the core would accept.
   await page.reload();await page.locator('#app').waitFor({state:'visible'});
@@ -84,7 +89,7 @@ async function main(){
   // Exports: notes in Markdown and the record in JSON.
   await page.locator('#session').click();assert.match(await page.locator('#modal-body .stats').textContent(),/3of 6 practice problems tried/);
   const [md]=await Promise.all([page.waitForEvent('download'),page.locator('#export').click()]);const notes=fs.readFileSync(await md.path(),'utf8');
-  assert.match(notes,/^# Contest Problem Solving: saved work/);assert.match(notes,/Problem 3, Ten take away three, attempt 1: left blank, private guess \(A\)/);assert.match(notes,/12 of 36 points/);
+  assert.match(notes,/^# Contest Problem Solving: saved work/);assert.match(notes,/Problem 3, Ten take away three, attempt 1: left blank, private guess \(A\)/);assert.match(notes,/12 of 36 points/);assert.match(notes,/You had met 3 of these 6 problems before this set \(3 in practice\)\. On the other 3: 4\.5 of 18 points\./);
   const [js]=await Promise.all([page.waitForEvent('download'),page.locator('#export-json').click()]);assert.deepEqual(JSON.parse(fs.readFileSync(await js.path(),'utf8')),saved);
   await page.locator('#close-modal').click();
 
