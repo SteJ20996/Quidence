@@ -18,25 +18,28 @@
   "Full-text search finds problems with similar words; a problem told in very different words can be missed.",
   "Geometry depends on figures, and the search could not compare figures: many problems in the collection say \"as shown in the figure\" and give the numbers only in a picture. A problem with the same figure and different words would be missed.",
   "The collection is large but not complete, so finding no match does not prove that none exists.",
-  "Several problems are standard uses of their method, such as the sum of the angles of a polygon (g01) or a shortest path found by reflection (g24). Many versions of these exist, and none with the same setup and question was found; a human reviewer should still look at them.",
+  "Problems 1 and 24 as first added (a sum of angles given as turns, and a pump on one of two river banks) were found close to standard exercises and replaced on the user's decision; their replacements were screened the same way. Problem 24 is still set on a billiard table with corner pockets, one of the most common settings for reflection problems. No problem found has its path and question, but a human reviewer should look at it first.",
   "The same AI wrote the problems and screened them. W1 is a judgement made by reading."
  ],
  "interpretation": "The 24 problems remain not-cleared in review/source-ledger.json until a human reviewer records a decision. Any change to a problem changes its fingerprint and needs a new entry here; tests/contest-problems.test.cjs checks this.",
  "items": [
   {
    "taskId": "g01",
-   "title": "Around the park",
+   "title": "Sixty degrees either way",
    "unit": "turning",
    "bankVersion": "contest-geometry-1",
-   "fingerprint": "89e8c9a6dc4871d8ba3f40390c92ad77787635be9bc09f08bc1d8b15ac6dc21c",
+   "fingerprint": "2929ab56f635c397b4b442279aad4d71e95359a4146d30943784e0aa61e779f2",
    "queries": [
-    "walking around a hexagon turns left at five corners find the interior angle at the sixth corner",
-    "sum of exterior angles turns polygon one turn is a right turn reflex interior angle",
-    "path turns left 80 75 90 85 70 degrees angle at the last corner"
+    "closed path turns 60 degrees left or right at every corner 4 right turns how many corners",
+    "polygon each exterior angle 60 degrees turning left or right number of vertices does not cross itself",
+    "walk around a closed loop turning left or right by 60 degrees at each corner how many left turns",
+    "polygon with interior angles 120 and 240 degrees only how many vertices",
+    "polygon whose angles are all 90 or 270 degrees number of reflex angles",
+    "hexagonal grid closed path turns left right 60 degrees count"
    ],
    "nearest": {
-    "found": "Hexagons and other polygons with five inside angles given, asking for the sixth (synthetic_math, several versions), and exercises on the sum of the outside angles.",
-    "differs": "Ours gives the turns of a walk, not the inside angles, and the sixth corner is a right turn, so its inside angle is over 180°. It is still close to a standard exercise; a human reviewer should look at it."
+    "found": "Exercises that find the number of sides of a regular polygon from its outside angle, and on the sum of the outside angles (cn_k12, synthetic_math, many versions); a robot that walks 1 m and turns left by 45° until it is back at its start (cn_k12); polygons classed by which of their angles are reflex (aops_forum).",
+    "differs": "Ours mixes left and right turns of the same size around a loop that is not convex, and the number of right turns decides the answer. No problem found does this; the rule it uses, that the turns add up to 360°, is standard."
    },
    "outcome": "kept",
    "reasons": [
@@ -475,18 +478,24 @@
   },
   {
    "taskId": "g24",
-   "title": "A pump at a river bend",
+   "title": "Ten bounces to the far corner",
    "unit": "reflect",
    "bankVersion": "contest-geometry-1",
-   "fingerprint": "8646ee1f2830c658f438074321bfd73790508f656a921507f8271a5f9116923b",
+   "fingerprint": "7480aaba4fff86bbdcb54aed55a22a27e9bfa6c723e3aa98c3c55679afaf2f81",
    "queries": [
-    "river bends at a right angle pumping station on either bank shortest pipe from A to river to B",
-    "point P on the positive x-axis or the positive y-axis minimize PA+PB reflection compare",
-    "village A and village B L-shaped river shortest path touching the river"
+    "billiard table pockets at the corners ball from a corner bounces exactly 10 times then falls into the opposite corner how many directions",
+    "ball shot from a corner of a rectangular billiard table reaches the opposite corner after n reflections number of directions",
+    "light ray from a corner of a rectangle with mirror sides reflects exactly n times and reaches the opposite corner",
+    "billiard ball corner pocket number of bounces before falling into a pocket rectangle m by n",
+    "ball from corner of rectangular table slope bounces gcd lattice unfolding corner",
+    "laser from corner of square room mirrors how many reflections before it reaches a corner",
+    "square with mirror sides light from a vertex reflects exactly times before reaching a vertex how many directions",
+    "ray from a corner of a square room bounces off the walls and ends at the opposite corner number of possible paths reflections",
+    "billiard ball from a corner of a square table returns to a corner after bounces relatively prime"
    ],
    "nearest": {
-    "found": "A point P on the y-axis that makes PA + PB least (cn_k12, many versions); a farmer who walks to a river and then to a barn (olympiads); the longest boat that turns a right-angle bend of a river (aops_forum).",
-    "differs": "Ours allows the pump on either of two perpendicular banks, so both reflections must be compared. The one-line version is a standard exercise; a human reviewer should look at this one."
+    "found": "A light pulse from a corner of a square with mirror sides that bounces n times and ends in another corner, asking for the least n for which its path cuts the square into 2021 regions (aops_forum); a ball hit along y = x from a corner of a 12 by 10 table with corner pockets, asking how many sides it bounces off (aops_forum, olympiads); a ball shot at 45° from a corner of a 1 by √2 table, asking whether it reaches a pocket (olympiads).",
+    "differs": "Ours fixes the number of bounces and the pocket and asks how many directions work, which needs the shots that reach a pocket early to be left out. No problem found does this. Unlike the replaced laser and 45° drafts, where the problem found had the same path and asked about another quantity of it, no problem found has the same path. The setting, a ball from a corner of a table with corner pockets, is one of the most common for reflection problems; a human reviewer should look at this one first."
    },
    "outcome": "kept",
    "reasons": [
@@ -560,6 +569,18 @@
    "nearest": "A standard physics exercise on images between parallel mirrors; not in the mathematics collection.",
    "criterion": "standard",
    "reason": "A standard exercise in physics textbooks."
+  },
+  {
+   "draft": "A walk around a six-sided park, with five left turns given; the inside angle at the sixth corner (problem 1 as first added).",
+   "nearest": "Hexagons and other polygons with five inside angles given, asking for the sixth (synthetic_math, several versions), and exercises on the sum of the outside angles.",
+   "criterion": "standard",
+   "reason": "Kept at first because it gives turns, not inside angles. Replaced on the user's decision on 2026-12-03 as too close to a standard exercise."
+  },
+  {
+   "draft": "Two farms on the same side of a river that bends at a right angle, and a pump on either bank; the least total length of pipe (problem 24 as first added).",
+   "nearest": "A point on a line that makes PA + PB least (cn_k12, many versions), and a farmer who walks to a river and then to a barn (olympiads).",
+   "criterion": "standard",
+   "reason": "Kept at first because the pump can be on either of two banks. Replaced on the user's decision on 2026-12-03 as too close to a standard exercise."
   }
  ]
 }

@@ -568,15 +568,15 @@
       "family": "contest-problem",
       "module": "contest-problems",
       "taskId": "g01",
-      "title": "Around the park",
+      "title": "Sixty degrees either way",
       "bankVersion": "contest-geometry-1",
       "availability": "active",
-      "fingerprint": "89e8c9a6dc4871d8ba3f40390c92ad77787635be9bc09f08bc1d8b15ac6dc21c",
+      "fingerprint": "2929ab56f635c397b4b442279aad4d71e95359a4146d30943784e0aa61e779f2",
       "fingerprintScope": "task definition excluding provenance label",
       "sourceFiles": [
         {
           "path": "courses/contest-problems/geometry.js",
-          "sha256": "ccc20b075f6b36f5fbd91241fb995cdac420e064a5647a1cf4c1f36741f9dc95"
+          "sha256": "8c80297d7559e945d56634fb00c701c977d48ffa0272c1caffa7cda65013e9de"
         }
       ],
       "sourceReview": {
@@ -605,7 +605,7 @@
       "sourceFiles": [
         {
           "path": "courses/contest-problems/geometry.js",
-          "sha256": "ccc20b075f6b36f5fbd91241fb995cdac420e064a5647a1cf4c1f36741f9dc95"
+          "sha256": "8c80297d7559e945d56634fb00c701c977d48ffa0272c1caffa7cda65013e9de"
         }
       ],
       "sourceReview": {
@@ -634,7 +634,7 @@
       "sourceFiles": [
         {
           "path": "courses/contest-problems/geometry.js",
-          "sha256": "ccc20b075f6b36f5fbd91241fb995cdac420e064a5647a1cf4c1f36741f9dc95"
+          "sha256": "8c80297d7559e945d56634fb00c701c977d48ffa0272c1caffa7cda65013e9de"
         }
       ],
       "sourceReview": {
@@ -663,7 +663,7 @@
       "sourceFiles": [
         {
           "path": "courses/contest-problems/geometry.js",
-          "sha256": "ccc20b075f6b36f5fbd91241fb995cdac420e064a5647a1cf4c1f36741f9dc95"
+          "sha256": "8c80297d7559e945d56634fb00c701c977d48ffa0272c1caffa7cda65013e9de"
         }
       ],
       "sourceReview": {
@@ -692,7 +692,7 @@
       "sourceFiles": [
         {
           "path": "courses/contest-problems/geometry.js",
-          "sha256": "ccc20b075f6b36f5fbd91241fb995cdac420e064a5647a1cf4c1f36741f9dc95"
+          "sha256": "8c80297d7559e945d56634fb00c701c977d48ffa0272c1caffa7cda65013e9de"
         }
       ],
       "sourceReview": {
@@ -721,7 +721,7 @@
       "sourceFiles": [
         {
           "path": "courses/contest-problems/geometry.js",
-          "sha256": "ccc20b075f6b36f5fbd91241fb995cdac420e064a5647a1cf4c1f36741f9dc95"
+          "sha256": "8c80297d7559e945d56634fb00c701c977d48ffa0272c1caffa7cda65013e9de"
         }
       ],
       "sourceReview": {
@@ -750,7 +750,7 @@
       "sourceFiles": [
         {
           "path": "courses/contest-problems/geometry.js",
-          "sha256": "ccc20b075f6b36f5fbd91241fb995cdac420e064a5647a1cf4c1f36741f9dc95"
+          "sha256": "8c80297d7559e945d56634fb00c701c977d48ffa0272c1caffa7cda65013e9de"
         }
       ],
       "sourceReview": {
@@ -779,7 +779,7 @@
       "sourceFiles": [
         {
           "path": "courses/contest-problems/geometry.js",
-          "sha256": "ccc20b075f6b36f5fbd91241fb995cdac420e064a5647a1cf4c1f36741f9dc95"
+          "sha256": "8c80297d7559e945d56634fb00c701c977d48ffa0272c1caffa7cda65013e9de"
         }
       ],
       "sourceReview": {
@@ -808,7 +808,7 @@
       "sourceFiles": [
         {
           "path": "courses/contest-problems/geometry.js",
-          "sha256": "ccc20b075f6b36f5fbd91241fb995cdac420e064a5647a1cf4c1f36741f9dc95"
+          "sha256": "8c80297d7559e945d56634fb00c701c977d48ffa0272c1caffa7cda65013e9de"
         }
       ],
       "sourceReview": {
@@ -837,7 +837,7 @@
       "sourceFiles": [
         {
           "path": "courses/contest-problems/geometry.js",
-          "sha256": "ccc20b075f6b36f5fbd91241fb995cdac420e064a5647a1cf4c1f36741f9dc95"
+          "sha256": "8c80297d7559e945d56634fb00c701c977d48ffa0272c1caffa7cda65013e9de"
         }
       ],
       "sourceReview": {
@@ -866,7 +866,7 @@
       "sourceFiles": [
         {
           "path": "courses/contest-problems/geometry.js",
-          "sha256": "ccc20b075f6b36f5fbd91241fb995cdac420e064a5647a1cf4c1f36741f9dc95"
+          "sha256": "8c80297d7559e945d56634fb00c701c977d48ffa0272c1caffa7cda65013e9de"
         }
       ],
       "sourceReview": {
@@ -895,7 +895,7 @@
       "sourceFiles": [
         {
           "path": "courses/contest-problems/geometry.js",
-          "sha256": "ccc20b075f6b36f5fbd91241fb995cdac420e064a5647a1cf4c1f36741f9dc95"
+          "sha256": "8c80297d7559e945d56634fb00c701c977d48ffa0272c1caffa7cda65013e9de"
         }
       ],
       "sourceReview": {
@@ -924,7 +924,7 @@
       "sourceFiles": [
         {
           "path": "courses/contest-problems/geometry.js",
-          "sha256": "ccc20b075f6b36f5fbd91241fb995cdac420e064a5647a1cf4c1f36741f9dc95"
+          "sha256": "8c80297d7559e945d56634fb00c701c977d48ffa0272c1caffa7cda65013e9de"
         }
       ],
       "sourceReview": {
@@ -953,7 +953,7 @@
       "sourceFiles": [
         {
           "path": "courses/contest-problems/geometry.js",
-          "sha256": "ccc20b075f6b36f5fbd91241fb995cdac420e064a5647a1cf4c1f36741f9dc95"
+          "sha256": "8c80297d7559e945d56634fb00c701c977d48ffa0272c1caffa7cda65013e9de"
         }
       ],
       "sourceReview": {
@@ -982,7 +982,7 @@
       "sourceFiles": [
         {
           "path": "courses/contest-problems/geometry.js",
-          "sha256": "ccc20b075f6b36f5fbd91241fb995cdac420e064a5647a1cf4c1f36741f9dc95"
+          "sha256": "8c80297d7559e945d56634fb00c701c977d48ffa0272c1caffa7cda65013e9de"
         }
       ],
       "sourceReview": {
@@ -1011,7 +1011,7 @@
       "sourceFiles": [
         {
           "path": "courses/contest-problems/geometry.js",
-          "sha256": "ccc20b075f6b36f5fbd91241fb995cdac420e064a5647a1cf4c1f36741f9dc95"
+          "sha256": "8c80297d7559e945d56634fb00c701c977d48ffa0272c1caffa7cda65013e9de"
         }
       ],
       "sourceReview": {
@@ -1040,7 +1040,7 @@
       "sourceFiles": [
         {
           "path": "courses/contest-problems/geometry.js",
-          "sha256": "ccc20b075f6b36f5fbd91241fb995cdac420e064a5647a1cf4c1f36741f9dc95"
+          "sha256": "8c80297d7559e945d56634fb00c701c977d48ffa0272c1caffa7cda65013e9de"
         }
       ],
       "sourceReview": {
@@ -1069,7 +1069,7 @@
       "sourceFiles": [
         {
           "path": "courses/contest-problems/geometry.js",
-          "sha256": "ccc20b075f6b36f5fbd91241fb995cdac420e064a5647a1cf4c1f36741f9dc95"
+          "sha256": "8c80297d7559e945d56634fb00c701c977d48ffa0272c1caffa7cda65013e9de"
         }
       ],
       "sourceReview": {
@@ -1098,7 +1098,7 @@
       "sourceFiles": [
         {
           "path": "courses/contest-problems/geometry.js",
-          "sha256": "ccc20b075f6b36f5fbd91241fb995cdac420e064a5647a1cf4c1f36741f9dc95"
+          "sha256": "8c80297d7559e945d56634fb00c701c977d48ffa0272c1caffa7cda65013e9de"
         }
       ],
       "sourceReview": {
@@ -1127,7 +1127,7 @@
       "sourceFiles": [
         {
           "path": "courses/contest-problems/geometry.js",
-          "sha256": "ccc20b075f6b36f5fbd91241fb995cdac420e064a5647a1cf4c1f36741f9dc95"
+          "sha256": "8c80297d7559e945d56634fb00c701c977d48ffa0272c1caffa7cda65013e9de"
         }
       ],
       "sourceReview": {
@@ -1156,7 +1156,7 @@
       "sourceFiles": [
         {
           "path": "courses/contest-problems/geometry.js",
-          "sha256": "ccc20b075f6b36f5fbd91241fb995cdac420e064a5647a1cf4c1f36741f9dc95"
+          "sha256": "8c80297d7559e945d56634fb00c701c977d48ffa0272c1caffa7cda65013e9de"
         }
       ],
       "sourceReview": {
@@ -1185,7 +1185,7 @@
       "sourceFiles": [
         {
           "path": "courses/contest-problems/geometry.js",
-          "sha256": "ccc20b075f6b36f5fbd91241fb995cdac420e064a5647a1cf4c1f36741f9dc95"
+          "sha256": "8c80297d7559e945d56634fb00c701c977d48ffa0272c1caffa7cda65013e9de"
         }
       ],
       "sourceReview": {
@@ -1214,7 +1214,7 @@
       "sourceFiles": [
         {
           "path": "courses/contest-problems/geometry.js",
-          "sha256": "ccc20b075f6b36f5fbd91241fb995cdac420e064a5647a1cf4c1f36741f9dc95"
+          "sha256": "8c80297d7559e945d56634fb00c701c977d48ffa0272c1caffa7cda65013e9de"
         }
       ],
       "sourceReview": {
@@ -1235,15 +1235,15 @@
       "family": "contest-problem",
       "module": "contest-problems",
       "taskId": "g24",
-      "title": "A pump at a river bend",
+      "title": "Ten bounces to the far corner",
       "bankVersion": "contest-geometry-1",
       "availability": "active",
-      "fingerprint": "8646ee1f2830c658f438074321bfd73790508f656a921507f8271a5f9116923b",
+      "fingerprint": "7480aaba4fff86bbdcb54aed55a22a27e9bfa6c723e3aa98c3c55679afaf2f81",
       "fingerprintScope": "task definition excluding provenance label",
       "sourceFiles": [
         {
           "path": "courses/contest-problems/geometry.js",
-          "sha256": "ccc20b075f6b36f5fbd91241fb995cdac420e064a5647a1cf4c1f36741f9dc95"
+          "sha256": "8c80297d7559e945d56634fb00c701c977d48ffa0272c1caffa7cda65013e9de"
         }
       ],
       "sourceReview": {

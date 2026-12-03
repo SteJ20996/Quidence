@@ -1,7 +1,7 @@
 'use strict';
 // Every geometry answer recomputed from the problem's own statement, with coordinates, independently of the written
-// solution where that is possible: a bouncing path by searching for the shortest route, a shadow by bisection, an
-// area by clipping polygons. Values are floating point and are compared with the choices to within 1e-9.
+// solution where that is possible: a bouncing path by searching for the shortest route, a billiard ball by following
+// it, a shadow by bisection, an area by clipping polygons. Values are floating point and are compared with the choices to within 1e-9.
 const dist=(p,q)=>Math.hypot(p[0]-q[0],p[1]-q[1]);
 const area=pts=>Math.abs(pts.reduce((s,[x,y],i)=>{const[u,v]=pts[(i+1)%pts.length];return s+x*v-u*y;},0))/2;
 const deg=d=>d*Math.PI/180;
@@ -21,8 +21,16 @@ function clip(poly,g){const out=[];for(let i=0;i<poly.length;i++){const p=poly[i
 const hexagon=s=>Array.from({length:6},(_,k)=>[s*Math.cos(deg(60*k)),s*Math.sin(deg(60*k))]);
 
 const SOLVE={
- // The inside angles at five corners are 180° minus each left turn; a hexagon's inside angles add up to 720°.
- g01(){const turns=[80,75,90,85,70];return 720-turns.reduce((s,t)=>s+180-t,0);},
+ // Build a path with 4 right turns of 60° and the rest left turns of 60°, from a hexagon with two notches cut in, and
+ // check that it closes, does not cross itself and goes counterclockwise; then count its corners.
+ g01(){const dirs=[0,60,0,-60,0,60,120,180,120,180,240,180,240,300],P=[[0,0]];
+  dirs.forEach((d,k)=>{const len=[2,0.5,1,0.5,2,5,5,2,0.5,1,0.5,2,5,5][k],[x,y]=P[P.length-1];P.push([x+len*Math.cos(deg(d)),y+len*Math.sin(deg(d))]);});
+  const end=P.pop();if(dist(end,P[0])>1e-9)return NaN;const n=P.length;
+  const turn=dirs.map((d,k)=>((dirs[(k+1)%n]-d+540)%360)-180);if(!turn.every(t=>Math.abs(Math.abs(t)-60)<1e-9)||turn.filter(t=>t<0).length!==4)return NaN;
+  const signed=P.reduce((s,[x,y],i)=>{const[u,v]=P[(i+1)%n];return s+x*v-u*y;},0);if(signed<=0)return NaN;
+  const meet=(a,b,c,d)=>{const o=(p,q,r)=>Math.sign((q[0]-p[0])*(r[1]-p[1])-(q[1]-p[1])*(r[0]-p[0]));return o(a,b,c)*o(a,b,d)<0&&o(c,d,a)*o(c,d,b)<0;};
+  for(let i=0;i<n;i++)for(let j=i+2;j<n;j++)if(!(i===0&&j===n-1)&&meet(P[i],P[(i+1)%n],P[j],P[(j+1)%n]))return NaN;
+  return n;},
  // Walk the robot until it is back at the start.
  g02(){let x=0,y=0,h=0;for(let n=1;n<=1000;n++){x+=Math.cos(deg(h));y+=Math.sin(deg(h));if(Math.hypot(x,y)<1e-9)return n;h+=n%2?50:-20;}return NaN;},
  // Try every equal turn; keep the closed loops of five equal sticks that are not the pentagon, and measure the angle
@@ -67,8 +75,16 @@ const SOLVE={
  // Follow the beam: reflect its direction at each mirror, then measure the distance between the two lines.
  g23(){const L=[6,4],H1=[3,0];let d=[H1[0]-L[0],H1[1]-L[1]];d=[d[0],-d[1]];const t=-H1[0]/d[0],H2=[H1[0]+t*d[0],H1[1]+t*d[1]];if(H2[1]<=0)return NaN;
   const out=[-d[0],d[1]];if(Math.abs(out[0]*(L[1]-H1[1])-out[1]*(L[0]-H1[0]))>1e-9)return NaN;return lineDist(L,H2,[H2[0]+out[0],H2[1]+out[1]]);},
- // The least total pipe for a pump anywhere on either bank.
- g24(){const A=[2,6],B=[8,3],f=P=>dist(P,A)+dist(P,B);return Math.min(least(x=>f([x,0]),0,100),least(y=>f([0,y]),0,100));}
+ // Follow the ball on the table itself, in exact fractions, for every direction (p, q) with p, q < 60 and no common
+ // factor, and count the directions that drop into C after exactly 10 bounces.
+ g24(){const W=2,H=1,gcd=(a,b)=>b?gcd(b,a%b):a;let n=0;
+  for(let p=1;p<60;p++)for(let q=1;q<60;q++){if(gcd(p,q)!==1)continue;
+   // Position as fractions over a common denominator: the ball moves (p, q) per step of 1/(p·q·2) of time.
+   const D=2*p*q;let x=0,y=0,dx=p,dy=q,bounces=0,end=null;
+   for(let step=0;step<100000&&!end;step++){x+=dx;y+=dy;const atX=x===0||x===W*D,atY=y===0||y===H*D;
+    if(atX&&atY)end=[x/D,y/D];else if(atX){dx=-dx;bounces++;}else if(atY){dy=-dy;bounces++;}}
+   if(end&&end[0]===W&&end[1]===H&&bounces===10)n++;}
+  return n;}
 };
 
 // A choice as a number: "40°", "24/5", "6√2", "2 + √73", "21/2", "Infinitely many".

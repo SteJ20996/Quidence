@@ -30,13 +30,15 @@ const map=(s,ox,oy)=>([x,y])=>[ox+s*x,oy-s*y];
 const deg=d=>d*Math.PI/180;
 
 // ---- Figures ----
-function park(){
- const m=map(22,126,145),V=[[0,0],[3,0],[3.521,2.954],[-1.917,5.49],[-4.453,0.052],[-1.778,-1.492]].map(m),c=m([-0.2,1.8]);
- const turns=['80°','75°','90°','85°','70°'];
- return svg(236,214,poly(V,'fig-soft')+poly(V)+V.slice(1).map((p,i)=>dot(p)+away(p,c,turns[i],16)).join('')+dot(V[0])+text([V[0][0],V[0][1]-12],'?')+
-  path([lerp(V[0],V[1],0.35),lerp(V[0],V[1],0.62)],'fig-path')+path([[lerp(V[0],V[1],0.62)[0]-6,V[0][1]-4],[lerp(V[0],V[1],0.62)[0],V[0][1]],[lerp(V[0],V[1],0.62)[0]-6,V[0][1]+4]],'fig-path')+
-  text([118,208],'left turns at five corners','middle','fig-note'),
-  'A six-sided walking path, walked counterclockwise. Mia turns left by 80°, 75°, 90°, 85° and 70° at five of the corners; the angle inside the park at the sixth corner is marked with a question mark.');
+function turns(){
+ // Part of the path along the bottom of the garden: a notch with two left and two right turns, then a left turn
+ // at a corner of the garden. The rest is not drawn, so the corners cannot be counted from the figure.
+ const h=Math.sqrt(3)/2,m=map(30,26,128),P=[[0,0],[2,0],[2.5,h],[3.5,h],[4,0],[6,0],[6.6,1.2*h]].map(m);
+ return svg(252,176,seg(m([-0.6,0]),P[0],'fig-soft-line')+path(P,'fig-edge')+seg(P[6],m([7,2*h]),'fig-soft-line')+P.slice(1,6).map(dot).join('')+
+  path([lerp(P[0],P[1],0.3),lerp(P[0],P[1],0.62)],'fig-path')+path([[lerp(P[0],P[1],0.62)[0]-6,P[0][1]-4],[lerp(P[0],P[1],0.62)[0],P[0][1]],[lerp(P[0],P[1],0.62)[0]-6,P[0][1]+4]],'fig-path')+
+  text([P[1][0]-4,P[1][1]+18],'left 60°','end')+text([P[2][0]-4,P[2][1]-9],'right 60°','end')+text([P[5][0],P[5][1]+18],'left 60°')+
+  text(m([3,2.4]),'garden','middle','fig-note')+text([126,170],'part of the path; every turn is 60°','middle','fig-note'),
+  'Part of the path, walked with the garden on the left: straight pieces with a left turn of 60°, then a right turn of 60°, two more turns, and a left turn of 60° at a corner. The rest of the path is not shown.');
 }
 function robot(){
  const m=map(38,34,182);let p=[0,0],h=0;const P=[p];
@@ -185,17 +187,18 @@ function corner(){
   text([m([7,0])[0],m([7,0])[1]+17],'mirror')+text([m([0,7.4])[0]+8,m([0,7.4])[1]],'mirror','start'),
   'Two mirrors along the positive x-axis and y-axis. A beam from (6, 4) hits the x-axis mirror at (3, 0), then the y-axis mirror at (0, 4), and leaves.');
 }
-function bend(){
- const m=map(18,30,172);let g='';
- for(let i=0;i<=10;i++)g+=seg(m([i,0]),m([i,8.5]),'fig-grid');for(let j=0;j<=8;j++)g+=seg(m([0,j]),m([10.5,j]),'fig-grid');
- return svg(232,204,g+seg(m([0,0]),m([10.8,0]),'fig-water')+seg(m([0,0]),m([0,8.8]),'fig-water')+dot(m([2,6]))+dot(m([8,3]))+
-  text([m([2,6])[0]+7,m([2,6])[1]-7],'A (2, 6)','start')+text([m([8,3])[0]+7,m([8,3])[1]-7],'B (8, 3)','end')+text([m([0,0])[0]-6,m([0,0])[1]+15],'0','end')+
-  text([m([5,0])[0],m([5,0])[1]+17],'river bank')+text([m([0,8])[0]+6,m([0,8])[1]-4],'river bank','start','fig-note'),
-  'A map with the river banks along the positive x-axis and y-axis, and farms at A (2, 6) and B (8, 3).');
+function table(){
+ // The 2 m by 1 m table, pockets at the corners, and one path from A that bounces twice and drops into C.
+ const m=map(90,24,124),A=m([0,0]),B=m([2,0]),C=m([2,1]),D=m([0,1]);
+ const pocket=p=>circle(p,6,'fig-thin');
+ return svg(248,172,poly([A,B,C,D],'fig-soft')+poly([A,B,C,D])+[A,B,C,D].map(pocket).join('')+path([A,m([2/3,1]),m([4/3,0]),C],'fig-path')+
+  text([A[0]-8,A[1]+16],'A','end')+text([B[0]+8,B[1]+16],'B','start')+text([C[0]+8,C[1]-4],'C','start')+text([D[0]-8,D[1]-4],'D','end')+
+  text([m([1,0])[0],A[1]+20],'2 m')+text([C[0]+10,m([0,0.5])[1]+4],'1 m','start')+text([124,166],'a path with 2 bounces','middle','fig-note'),
+  'A 2 m by 1 m billiard table with pockets at its corners A, B, C and D, with C opposite A. A path from A bounces off the top side, then the bottom side, and drops into C: an example with 2 bounces.');
 }
-const FIGURES={'geo-park':park,'geo-robot':robot,'geo-star':star,'geo-cevian':cevian,'geo-line4':line4,'geo-hexside':hexside,'geo-iso':iso,'geo-frame':frame,'geo-para':para,
+const FIGURES={'geo-turns':turns,'geo-robot':robot,'geo-star':star,'geo-cevian':cevian,'geo-line4':line4,'geo-hexside':hexside,'geo-iso':iso,'geo-frame':frame,'geo-para':para,
  'geo-rect':rect,'geo-crates':crates,'geo-lamps':lamps,'geo-hexline':hexline,'geo-diamond':diamond,'geo-twopts':twopts,'geo-kite':kite,'geo-rope':rope,'geo-semi':semi,
- 'geo-clock':clock,'geo-twocircles':twocircles,'geo-incircle':incircle,'geo-corridor':corridor,'geo-corner':corner,'geo-bend':bend};
+ 'geo-clock':clock,'geo-twocircles':twocircles,'geo-incircle':incircle,'geo-corridor':corridor,'geo-corner':corner,'geo-table':table};
 
 const GEOMETRY={
  id:'geometry',version:'contest-geometry-1',title:'Geometry problems',
@@ -235,18 +238,18 @@ const GEOMETRY={
    'From the vertices of a triangle, the tangent lengths to its inscribed circle are s − a, s − b and s − c, where s is half the perimeter.']},
   {id:'reflect',tier:'C',title:'Reflect and unfold: make a bent path straight',problems:['g22','g23','g24'],think:[
    'A ball or a ray of light leaves a wall at the angle it arrives. Reflect the rest of the picture in the wall, and the path goes straight on.',
-   'Reflect once for each bounce, in the order the walls are hit. The bent path is as long as one straight segment.',
+   'Reflect once for each bounce, in the order the walls are hit. The bent path is as long as one straight segment, and on a rectangular table the copies make a grid.',
    'Two reflections in lines that meet turn the picture through twice the angle between them; in perpendicular lines, a half turn.']}],
  problems:{
-  g01:{n:1,kind:'example',unit:'turning',title:'Around the park',figure:'geo-park',
-   text:'A walking path around a park has six straight sides. Mia walks once around it counterclockwise. At five of the corners she turns left, by 80°, 75°, 90°, 85° and 70°. At the sixth corner she turns once more and is back on her starting path, facing the same way. What is the angle inside the park at the sixth corner?',
-   choices:['40°','140°','180°','220°','320°'],answer:'D',
-   steps:[['Notice','Once around a loop that does not cross itself, the turns add up to one full turn, 360°. Count a left turn as positive and a right turn as negative.'],
-    ['Work it out','The five left turns add up to 80 + 75 + 90 + 85 + 70 = 400°. That is already 40° more than 360°, so the sixth turn is −40°: a right turn of 40°.'],
-    ['Finish','At a left turn of t the inside angle is 180° − t. A right turn of 40° is a corner that points into the park, and its inside angle is 180° + 40° = 220°.'],
-    ['Check','The inside angles are 100°, 105°, 90°, 95°, 110° and 220°. They add up to 720°, the angle sum of any hexagon, (6 − 2) × 180° ✓.']],
-   trap:'140° (B) treats the sixth turn as a left turn of 40°. 320° (E) takes the five turns, not the five inside angles, away from 720°.',
-   takeaway:'Add up the turns: once around a simple loop they make 360°. A turn the other way is a corner that points inward.'},
+  g01:{n:1,kind:'example',unit:'turning',title:'Sixty degrees either way',figure:'geo-turns',
+   text:'A path around a garden is made of straight pieces and never crosses itself. Leo walks once around it counterclockwise, with the garden on his left, and comes back to his starting point facing the way he started. At every corner he turns by exactly 60°, either left or right, and he turns right at exactly 4 of the corners. How many corners does the path have?',
+   choices:['6','10','12','14','20'],answer:'D',
+   steps:[['Notice','Once around a loop that does not cross itself, the turns add up to one full turn, 360°. Count each left turn as +60° and each right turn as −60°.'],
+    ['Work it out','With L left turns and 4 right turns, 60L − 60 × 4 = 360. So L − 4 = 6, and L = 10.'],
+    ['Finish','Every corner is a turn, so the path has 10 + 4 = 14 corners.'],
+    ['Check','At a left turn the inside angle is 180° − 60° = 120°, and at a right turn it is 180° + 60° = 240°. Then 10 × 120° + 4 × 240° = 2160°, the angle sum of a 14-sided polygon, (14 − 2) × 180° ✓.']],
+   trap:'10 (B) counts only the left turns. 6 (A) is the regular hexagon, which forgets that each right turn has to be made up by one more left turn. 20 (E) takes the turns to add up to 720°, as for a star, but a loop that does not cross itself turns once around.',
+   takeaway:'Signed turns add up to 360° once around a simple loop, whatever its shape. Every right turn costs one extra left turn.'},
   g02:{n:2,kind:'practice',unit:'turning',title:'Left 50, right 20',figure:'geo-robot',
    text:'A robot starts at a point, facing east. It walks 1 metre, turns left by 50°, walks 1 metre, turns right by 20°, and then repeats these four moves again and again. After how many 1-metre walks is it back at its starting point for the first time?',
    choices:['7','12','18','24','36'],answer:'D',
@@ -457,15 +460,16 @@ const GEOMETRY={
     ['Check','Trace the beam: from (3, 0) it heads up and to the left, reaches the y-axis at (0, 4), and leaves along the direction (3, 4), on the line 4x − 3y = −12 ✓.']],
    trap:'12/5 (A) is each line\'s distance from the corner, not the distance between the lines. 5 (C) is the distance from the laser to the first mirror. 2√13 (E) is the laser\'s distance from the corner.',
    takeaway:'Two reflections in perpendicular lines make a half turn. A corner of two mirrors sends a beam back parallel to itself.'},
-  g24:{n:24,kind:'practice',unit:'reflect',title:'A pump at a river bend',figure:'geo-bend',
-   text:'A river bends at a right angle. On a map with the corner of the bend at the origin, its banks run along the positive x-axis and the positive y-axis, and the land is the region x > 0, y > 0. Two farms are at A = (2, 6) and B = (8, 3), in kilometres. A pump will stand somewhere on the bank, with a straight pipe to each farm. What is the least possible total length of pipe, in kilometres?',
-   choices:['3√5','10','√109','2 + √73','√117'],answer:'C',
-   hint:'For a pump on one straight bank, reflect one farm in that bank. Do it for each bank, and compare.',
-   steps:[['Notice','For a pump P on the y-axis bank, PA + PB = PA′ + PB, where A′ = (−2, 6) is A reflected in the y-axis. A straight line is shortest, so the best total for that bank is A′B.'],
-    ['Work it out','A′B = √(10² + 3²) = √109 ≈ 10.44. For the x-axis bank, reflect B to B′ = (8, −3): AB′ = √(6² + 9²) = √117 ≈ 10.82.'],
-    ['Check','Each straight line must meet its own bank. A′B crosses the y-axis at (0, 5.4), and AB′ crosses the x-axis at (6, 0), both on the banks. The y-axis bank is better: √109.']],
-   trap:'√117 (E) uses the x-axis bank, which the two farms are nearer to in total (6 + 3 = 9, against 2 + 8 = 10). 2 + √73 (D) puts the pump right beside A. 3√5 (A) ignores the river.',
-   takeaway:'To touch a line on the way, reflect one end in the line. With two lines to choose from, reflect for each and compare.'}},
+  g24:{n:24,kind:'practice',unit:'reflect',title:'Ten bounces to the far corner',figure:'geo-table',
+   text:'A billiard table is a 2 m by 1 m rectangle with a pocket at each corner and nowhere else. A ball is hit from corner A. It rolls in straight lines, bounces off the sides as light does off a mirror, and drops into the first pocket it reaches. It bounces exactly 10 times and then drops into corner C, opposite A. In how many different directions could it have started?',
+   choices:['2','3','4','6','11'],answer:'C',
+   hint:'Instead of bouncing the ball, reflect the table in each side it hits. The path becomes a straight line through a grid of copies of the table. Which copies of C can the line reach after 10 crossings, and what must it miss on the way?',
+   steps:[['Notice','Reflect the table in each side the ball hits, instead of bouncing the ball. The ball then goes straight through a grid of copies of the table. With A at (0, 0), the corners of the copies are the points (2a, b) for whole numbers a and b, and the copies of C are those with a and b both odd.'],
+    ['Work it out','A straight shot to the corner (2i, j) crosses i − 1 vertical and j − 1 horizontal grid lines, one bounce each. So (i − 1) + (j − 1) = 10 and i + j = 12, with i and j odd: (1, 11), (3, 9), (5, 7), (7, 5), (9, 3) and (11, 1).'],
+    ['Finish','The shot for (3, 9), towards the point (6, 9), passes the corner (2, 3) first. That is a copy of C, so the ball drops in after only 2 bounces; the same goes for (9, 3). A shot meets no earlier corner exactly when i and j have no common factor, which leaves 4 directions.'],
+    ['Check','The four are (1, 11), (5, 7), (7, 5) and (11, 1): i runs over the numbers below 12 with no factor in common with 12. The size of the table does not change the count.']],
+   trap:'6 (D) counts every pair of odd numbers that add up to 12, but the shots for (3, 9) and (9, 3) reach a pocket after only 2 bounces. 11 (E) counts every way to share the 10 bounces between the two directions, including shots that end in another pocket.',
+   takeaway:'Unfold a bouncing path into a straight line through copies of the table. Bounces become grid lines crossed, and pockets become grid points.'}},
  sets:[
   {id:'tier-a',title:'Tier A warm-up',problems:['g02','g03','g05','g06','g08','g09'],minutes:15,lead:'The six Tier A practice problems in 15 minutes: 2½ minutes each, a little faster than contest pace, because early problems should take less time.'},
   {id:'pace',title:'Contest pace',problems:['g02','g03','g05','g06','g08','g09','g11','g12','g14','g15','g17','g18'],minutes:36,lead:'All twelve Tier A and B practice problems in 36 minutes: 3 minutes each, the pace of a 25-problem contest in 75 minutes.'},
