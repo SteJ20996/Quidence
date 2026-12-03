@@ -58,7 +58,7 @@ const U={
  errList:L('Enter 2 to 12 whole numbers between −999 and 999, separated by commas.'),
  errTarget:L('The target must be a whole number between −999 and 999.'),
  errPair:L('Enter two whole numbers from 1 to 999,999.'),
- chain:L('Logic chain'),chainNote:L('The flowchart and the steps move together.'),flowHint:L('The flowchart is wider than the screen: scroll it sideways to see all of it.'),mapHint:L('The route map is wider than the screen: scroll it sideways to see all of it.'),
+ chain:L('Logic chain'),chainNote:L('The flowchart and the steps move together.'),flowHint:L('The flowchart is wider than the screen: scroll it sideways to see all of it.'),mapHint:L('The route map is wider than the screen: scroll it sideways to see all of it.'),mapLeads:L('Leads to'),mapRecommended:L('suggested next'),
  flowLabel:L('Flowchart of {name}'),steps:L('Steps'),
  pickNote:L('Choose a box in the flowchart: the one you think runs the most times on this list.'),
  data:L('Data'),begin:L('Press <strong>Next step</strong> to begin.'),
@@ -183,7 +183,15 @@ function renderMap(recNum){const pos=Object.fromEntries(A.MAP.nodes.map(([n,name
   const cls=['mapnode',key?'live':'',key===cur.key?'on':'',n===recNum?'rec':''].filter(Boolean).join(' ');
   const text=parts.length>1?`<text x="${x-40}" y="${y-3}">${esc(parts[0])}</text><text x="${x-40}" y="${y+12}">${esc(parts[1])}</text>`:`<text x="${x-40}" y="${y+5}">${esc(label)}</text>`;
   s+=`<g class="${cls}"${key?` tabindex="0" role="button" data-open="${key}" aria-label="${esc(u('openAlg',{n,name:label}))}"${key===cur.key?' aria-current="true"':''}`:''}><title>#${n} ${esc(label)}${key?'':' ('+esc(u('planned'))+')'}</title><rect x="${x-70}" y="${y-22}" width="140" height="44" rx="8"/><text class="num" x="${x-60}" y="${y+5}">${n}</text>${text}</g>`;}
- $('map').innerHTML=s+labels+'</svg>';flowFit();}
+ $('map').innerHTML=s+labels+'</svg>';
+ // Phones get the same map as a list by level, in number order, so nothing has to be scrolled sideways
+ // (style.css switches them).
+ const level=y=>A.MAP.rows.reduce((b,r,i)=>Math.abs(r[1]-y)<Math.abs(A.MAP.rows[b][1]-y)?i:b,0),name=n=>tx(A.MAP.nodes.find(x=>x[0]===n)[1]).split('\n').join(' ');
+ const list=A.MAP.rows.map(([label],i)=>`<section><h3 class="maprow">${esc(tx(label))}</h3><ul>${A.MAP.nodes.filter(x=>level(x[3])===i).sort((p,q)=>p[0]-q[0]).map(([n])=>{const key=A.NUM[n],to=A.MAP.edges.filter(e=>e[0]===n);
+  const cls=['mapitem',key===cur.key?'on':'',n===recNum?'rec':''].filter(Boolean).join(' '),open=key?`<button type="button" data-open="${key}"${key===cur.key?' aria-current="true"':''}><span class="num">#${n}</span> ${esc(name(n))}${n===recNum?` <span class="badge">${esc(u('mapRecommended'))}</span>`:''}</button>`:`<span class="planned"><span class="num">#${n}</span> ${esc(name(n))} (${esc(u('planned'))})</span>`;
+  return `<li class="${cls}">${open}${to.length?`<p class="leads">${esc(u('mapLeads'))} ${to.map(([,b,l])=>`#${b} ${esc(name(b))}${l?` (${esc(tx(l))})`:''}`).join(' · ')}</p>`:''}</li>`;}).join('')}</ul></section>`).join('');
+ const box=$('map-list');if(box){box.setAttribute('aria-label',u('mapTitle'));box.innerHTML=list;}
+ flowFit();}
 function renderTabs(){$('tabs').setAttribute('aria-label',u('tabs'));$('tabs').innerHTML=A.ORDER.map(k=>`<button type="button" id="tab-${k}" aria-pressed="${k===cur.key}" data-alg="${k}"><span class="n">#${A.ALGS[k].num}</span>${esc(tx(A.ALGS[k].name))}</button>`).join('');}
 
 /* ---------------- Logic chain ---------------- */
@@ -268,7 +276,15 @@ function inputsHtml(){const a=alg(),i=cur.input,btn=(id,k,x='')=>`<button type="
  const fields=a.kind==='pair'?`<label for="in-a">a <input type="text" inputmode="numeric" class="small" id="in-a" value="${esc(i.a)}"></label><label for="in-b">b <input type="text" inputmode="numeric" class="small" id="in-b" value="${esc(i.b)}"></label>`
   :`<label for="in-list">${esc(u('list'))} <input type="text" id="in-list" value="${esc(i.list.join(', '))}" aria-describedby="in-help"></label>${a.kind==='search'||a.kind==='subset'?`<label for="in-target">${esc(u(a.kind==='subset'?'subsetTarget':'target'))} <input type="text" inputmode="numeric" class="small" id="in-target" value="${esc(i.target)}"></label>`:''}`;
  return `<div class="inputs">${fields}<button type="button" id="in-apply">${esc(u('use'))}</button><button type="button" id="in-random">${esc(u('random'))}</button><span id="in-help" class="muted small-print">${esc(u(a.kind==='pair'?'helpPair':a.kind==='subset'?'helpSubset':a.sorted?'helpSorted':'helpList'))}</span></div>${cur.msg?`<p class="fb no" role="alert">${esc(u(cur.msg))}</p>`:''}`;}
-function renderBench(){const a=alg(),e=step(),nx=cur.events[cur.idx+1],asking=cur.pending&&nx&&nx.ask,t=tally(),active=document.activeElement&&$('alg').contains(document.activeElement)?document.activeElement.id:null;
+// On a narrow screen the flowchart scrolls sideways. A redraw keeps its scroll position (it would jump back to the
+// left), then moves only as far as needed to show the current box. A different algorithm starts from the left.
+let flowKey=null;
+function flowFollow(left){const f=$('flow');if(!f)return;const same=flowKey===cur.key;flowKey=cur.key;if(f.scrollWidth<=f.clientWidth+2)return;f.scrollLeft=same?left:0;
+ const n=f.querySelector('.fn.cur');if(!n)return;const fr=f.getBoundingClientRect(),nr=n.getBoundingClientRect(),pad=16;
+ // A box wider than the screen is centred, so its words are in view; any other box is brought fully into view.
+ if(nr.right-nr.left>fr.right-fr.left-2*pad)f.scrollLeft+=(nr.left+nr.right)/2-(fr.left+fr.right)/2;
+ else if(nr.left<fr.left+pad)f.scrollLeft-=fr.left+pad-nr.left;else if(nr.right>fr.right-pad)f.scrollLeft+=nr.right-(fr.right-pad);}
+function renderBench(){const flowLeft=$('flow')?$('flow').scrollLeft:0,a=alg(),e=step(),nx=cur.events[cur.idx+1],asking=cur.pending&&nx&&nx.ask,t=tally(),active=document.activeElement&&$('alg').contains(document.activeElement)?document.activeElement.id:null;
  $('alg').innerHTML=`
  <div class="alg-head"><p class="eyebrow">#${a.num} · ${esc(tx(a.level))}</p><h2 id="alg-title" tabindex="-1">${esc(tx(a.name))}</h2><p>${esc(tx(a.problem))}</p></div>
  ${inputsHtml()}
@@ -306,7 +322,7 @@ function renderBench(){const a=alg(),e=step(),nx=cur.events[cur.idx+1],asking=cu
   <div class="row"><button type="button" id="b-teach" aria-expanded="${cur.teach>=0}">${esc(u(cur.teach>=0?'teachClose':'teachOpen'))}</button></div>
   ${cur.teach>=0?teachBlock():''}
  </div>`;
- const tw=document.querySelector('#alg .tracewrap');if(tw)tw.scrollTop=tw.scrollHeight;flowFit();
+ const tw=document.querySelector('#alg .tracewrap');if(tw)tw.scrollTop=tw.scrollHeight;flowFit();flowFollow(flowLeft);
  if(asking){const o=document.querySelector('[data-opt]');if(o)o.focus();}
  else if(active){const el=$(active);if(el&&!el.disabled)el.focus();else if(active==='b-next'||active==='b-back'||active==='b-play'){const f=$('b-next')&&!$('b-next').disabled?$('b-next'):$('b-reset');f.focus();}}}
 // On a narrow screen the flowchart and the route map scroll sideways; say so only when one is wider than its box.
@@ -713,8 +729,8 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||
  else if(b.id==='im-go')testImprove();else if(b.id==='bk-go')runBreak();else if(b.dataset.cxCell)cycleCell(+b.dataset.cxCell);else if(b.dataset.cx!==undefined)answerCplx(+b.dataset.cx);else if(b.id==='cx-again'){delete ev().cplx;persist();renderChallenges();renderRec();}
  else if(b.id==='session'||b.id==='review-session')showSession();else if(b.id==='close-modal')$('modal').close();
  else if(b.id==='export')exportSession();else if(b.id==='export-original')exportOriginal();else if(b.id==='reset-open')showReset();else if(b.id==='reset-cancel')showSession();else if(b.id==='reset-confirm')resetAll();});
-document.addEventListener('click',e=>{const g=e.target.closest&&e.target.closest('#map [data-open]');if(g)openAlg(g.dataset.open,true);const n=e.target.closest&&e.target.closest('#flow .fn.pick');if(n)chooseBox(n.dataset.node);});
-document.addEventListener('keydown',e=>{if(e.key!=='Enter'&&e.key!==' ')return;const g=e.target.closest&&e.target.closest('#map [data-open]');if(g){e.preventDefault();openAlg(g.dataset.open,true);return;}const n=e.target.closest&&e.target.closest('#flow .fn.pick');if(n){e.preventDefault();chooseBox(n.dataset.node);}});
+document.addEventListener('click',e=>{const g=e.target.closest&&e.target.closest('#map [data-open],#map-list [data-open]');if(g)openAlg(g.dataset.open,true);const n=e.target.closest&&e.target.closest('#flow .fn.pick');if(n)chooseBox(n.dataset.node);});
+document.addEventListener('keydown',e=>{if(e.key!=='Enter'&&e.key!==' ')return;const g=e.target.closest&&e.target.closest('#map [data-open],#map-list [data-open]');if(g){e.preventDefault();openAlg(g.dataset.open,true);return;}const n=e.target.closest&&e.target.closest('#flow .fn.pick');if(n){e.preventDefault();chooseBox(n.dataset.node);}});
 document.addEventListener('keydown',e=>{const b=e.target.closest&&e.target.closest('button[data-cell],button[data-cx-cell]');if(!b||!/^Arrow/.test(e.key))return;e.preventDefault();const card=b.dataset.cxCell!==undefined,i=+(card?b.dataset.cxCell:b.dataset.cell),d={ArrowUp:-A.GC,ArrowDown:A.GC,ArrowLeft:-1,ArrowRight:1}[e.key];
  for(let j=i+d;j>=0&&j<A.GN&&!(Math.abs(d)===1&&Math.floor(j/A.GC)!==Math.floor(i/A.GC));j+=d){const el=$((card?'cx-cell-':'cell-')+j);if(el){b.tabIndex=-1;el.tabIndex=0;el.focus();if(card)cur.lastCxCell=j;else cur.lastCell=j;break;}}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&cur.pick){cur.pick=false;renderBench();renderChallenges();$('bn-go')?.focus();}});

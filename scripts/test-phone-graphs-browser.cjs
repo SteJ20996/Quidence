@@ -77,6 +77,27 @@ async function main(){
    }
    await ctx.close();
   }
+  // Algorithms on a phone: the route map is a list by level, and as the steps run, the flowchart keeps the
+  // current box in view (a box wider than the screen keeps its middle in view).
+  {const ctx=await browser.newContext({viewport:{width:375,height:900},isMobile:true,hasTouch:true}),page=await ctx.newPage();page.on('pageerror',e=>result.errors.push(e.message));
+   await page.goto(origin+'/courses/algorithms/');await page.waitForSelector('#app:not([hidden])');
+   assert.equal(await page.locator('#map').isVisible(),false,'the wide route map is hidden on a phone');
+   const keys=await page.locator('#map-list [data-open]').evaluateAll(b=>b.map(x=>x.dataset.open));assert.equal(keys.length,16);
+   const nums=await page.locator('#map-list section').evaluateAll(s=>s.map(x=>[...x.querySelectorAll('.num')].map(n=>+n.textContent.slice(1))));
+   for(const row of nums)assert.deepEqual(row,[...row].sort((a,b)=>a-b),'each level lists its algorithms in number order');
+   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth+2),false,'no sideways page scroll');
+   for(const key of keys){
+    await page.locator(`#map-list [data-open="${key}"]`).click();await page.waitForSelector(`#map-list [data-open="${key}"][aria-current="true"]`);
+    for(let i=0;i<25;i++){
+     const opt=page.locator('[data-opt]:visible').first();if(await opt.count())await opt.click();
+     const next=page.locator('#b-next');if(!(await next.count())||await next.isDisabled()){if(await page.locator('[data-opt]:visible').count())continue;break;}
+     await next.click();
+     const r=await page.evaluate(()=>{const f=document.getElementById('flow'),n=f&&f.querySelector('.fn.cur'),sizes=[...f.querySelectorAll('text')].filter(t=>t.getBoundingClientRect().width).map(t=>parseFloat(getComputedStyle(t).fontSize)*t.getScreenCTM().a);
+      if(!n)return{min:Math.min(...sizes),out:false};const fr=f.getBoundingClientRect(),nr=n.getBoundingClientRect(),wide=nr.right-nr.left>fr.right-fr.left-32,c=(nr.left+nr.right)/2;
+      return{min:Math.min(...sizes),out:wide?c<fr.left||c>fr.right:nr.left<fr.left-1||nr.right>fr.right+1,node:n.dataset.node};});
+     assert.equal(r.out,false,key+' step '+(i+1)+': the current box '+r.node+' is off screen');assert.ok(r.min>=11-0.05,key+': flowchart text at '+r.min.toFixed(1)+' px');result.algorithmSteps=(result.algorithmSteps||0)+1;}
+   }
+   await ctx.close();}
   assert.deepEqual(result.errors,[]);
   console.log(JSON.stringify(result));
  }finally{await browser.close();server.close();}

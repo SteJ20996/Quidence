@@ -1,3 +1,12 @@
+## 2026-12-03 · Algorithms on phones: the route map as a list, the flowchart follows the step
+
+- **Route map:** on phones it is a list by level, in number order. Each algorithm is a button that opens it, with the algorithms it leads to named underneath. It used to scroll about three screens sideways.
+- **Flowcharts:** on phones they are shown at full size, so labels are 11 px or more (were 9.4 px).
+  - A redraw no longer jumps back to the left edge, which was why the current step went off screen.
+  - The current box is kept in view; a box wider than the screen is centred.
+- **Tests:** the phone test opens all 16 algorithms and checks 369 steps at 375 px.
+- **Left:** wide flowcharts still scroll sideways on phones. Details are in `review/phone-graphs-20261203.md`.
+
 ## 2026-12-03 · Readable labels on the other pictures
 
 - **Seven more pages** now use the same label fitter as the course graphs:

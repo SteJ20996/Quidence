@@ -238,3 +238,12 @@ dialog{border:1px solid var(--line);border-radius:18px;width:min(800px,calc(100%
 .mapedgelabel,.flow .fl{paint-order:stroke;stroke:var(--q-paper,#fff);stroke-width:4px;stroke-linejoin:round}
 /* Short expressions such as n − 1 stay on one line when a step wraps. */
 .steps .nw{white-space:nowrap}
+/* Phones: the route map as a list by level (app.js renderMap), and the flowchart at full size, following the current box. */
+.maplist{display:none}
+@media(max-width:720px){.mapbox{display:none}.maplist{display:block}
+ .maplist section{margin:0 0 14px}.maplist h3{margin:0 0 6px}.maplist ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+ .maplist button{display:flex;align-items:center;flex-wrap:wrap;gap:6px;width:100%;text-align:left;min-height:44px;font-size:15px}
+ .maplist .num{font-family:var(--mono);font-weight:700}.maplist .on button{border-color:var(--ink);box-shadow:inset 3px 0 0 var(--accent,#087f76)}
+ .maplist .badge{font-size:12px;padding:1px 8px;border-radius:999px;background:rgba(8,127,118,.12);color:var(--ink)}
+ .maplist .leads{margin:4px 0 0 12px;font-size:13px;color:var(--muted)}.maplist .planned{color:var(--muted)}
+ .flow svg{width:max(100%,var(--fw))}}
