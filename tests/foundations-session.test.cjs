@@ -28,3 +28,22 @@ test('next checks retain explanation concerns and support conditions without inv
  for(const module of Object.keys(B.MODULES)){const session=complete(module).s,report=E.portable(session);assert.equal(report.scopeReview.groups.length,5);assert.ok(report.scopeReview.notChecked.length);assert.ok(report.scopeReview.suppliedInformation.every(x=>E.tasks(session).some(t=>t.id===x.task)));assert.match(E.markdown(session),/Not checked in these 15 questions/);}
 });
 
+test('foundation bank 2 revises only bl-f10, and a check saved with bank 1 keeps its original question and answers',()=>{
+ const V1='cluevera-foundations-1',old=B.HISTORY[V1],X=require('../assets/foundation-extension.js');
+ assert.equal(B.VERSION,'cluevera-foundations-2');
+ // Every other question, and every module's settings, is carried over as published.
+ for(const[id,m]of Object.entries(old)){const now=B.MODULES[id];assert.deepEqual({...now,tasks:null},{...m,tasks:null},id);
+  for(const t of m.tasks){const u=now.tasks.find(x=>x.id===t.id);if(t.id!=='bl-f10'){assert.deepEqual(u,t,t.id);continue;}
+   const{prompt,solution,...rest}=u,{prompt:p0,solution:s0,...rest0}=t;assert.deepEqual(rest,rest0,'fields and answers are unchanged');assert.notEqual(prompt,p0);assert.notEqual(solution,s0);}}
+ const t0=old['basic-logic'].tasks.find(t=>t.id==='bl-f10'),t1=B.MODULES['basic-logic'].tasks.find(t=>t.id==='bl-f10');
+ assert.match(t0.prompt,/^A sign says, “Children under 12 ride free\.”/);assert.match(t1.prompt,/in full: “Children under 12 ride free; everyone else pays\.”/);assert.match(t1.solution,/sufficient condition for riding free, not a necessary one/);
+ // A Basic Logic check taken before this change: its record names bank 1.
+ const E1=E.forBank({VERSION:V1,MODULES:old,SOURCE_FILES:B.SOURCE_FILES},X,E.settings),p=E1.fresh(),s=E1.createSession(p,'basic-logic');
+ for(const t of E1.tasks(s)){E1.edit(s,t,answer(t,t.id==='bl-f10'?'My own words about the sign, kept exactly.':undefined));assert.equal(E1.submit(s,t).ok,true);if(t.id==='bl-f10')break;}
+ const saved=JSON.parse(JSON.stringify(p)),restored=E.hydrate(saved);assert(restored,'a bank 1 record is accepted');
+ const r=restored.modules['basic-logic'].sessions[0];assert.equal(r.bankVersion,V1);assert.deepEqual(restored.modules['basic-logic'],saved.modules['basic-logic'],'answers are not rewritten');
+ const shown=E.tasks(r).find(t=>t.id==='bl-f10');assert.equal(shown.prompt,t0.prompt,'the saved check still shows the question it was taken with');
+ assert.equal(E.last(r,shown).answer.explanation,'My own words about the sign, kept exactly.');
+ // A new check uses bank 2 and the revised question.
+ const n=E.createSession(restored,'basic-logic');assert.equal(n.bankVersion,'cluevera-foundations-2');assert.equal(E.tasks(n).find(t=>t.id==='bl-f10').prompt,t1.prompt);
+});

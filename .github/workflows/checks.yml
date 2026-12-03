@@ -59,6 +59,8 @@ jobs:
         run: npm run test:studio:browser
       - name: Check that a second tab of a course never blocks or overwrites the first
         run: npm run test:two-tabs:browser
+      - name: Check that course graphs stay readable on phones, with labels inside the picture and clear of each other
+        run: npm run test:phone-graphs:browser
 
   browser-english-and-records:
     runs-on: ubuntu-latest

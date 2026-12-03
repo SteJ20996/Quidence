@@ -1,0 +1,69 @@
+'use strict';
+// Course graphs on phones. Every lab graph and classroom drawing of the courses built on the shared engine is drawn
+// at its default settings and at each end of each control, at two phone widths and one desktop width. After
+// assets/graph-labels.js has fitted them, labels must be readable, stay inside the picture and not cover one another.
+// A long label that cannot grow is listed under the picture with a numbered marker; its text must not be lost.
+const assert=require('node:assert/strict');
+const {chromium}=require('playwright'),{createServer}=require('../backend/server.cjs');
+const COURSES=['integrated-science','quantitative','physics-1','physics-2'];
+// Smallest label sizes allowed, in screen pixels. Words need a little more room than numbers and single letters.
+const LIMITS={375:{label:9,word:9.5},320:{label:8,word:9.5},1280:{label:11,word:11}};
+function inspect(){
+ const out=[];
+ for(const svg of document.querySelectorAll('#phone-graphs svg.course-model-graph')){
+  const r=svg.getBoundingClientRect();if(!r.width)continue;
+  const v=svg.viewBox.baseVal,k=r.width/v.width,sc=svg.getCTM();
+  const T=[...svg.querySelectorAll('text')].filter(t=>t.getBoundingClientRect().width>0&&t.getBBox().width>0).map(t=>{
+   const b=t.getBBox(),m=sc.inverse().multiply(t.getCTM());
+   const p=[[b.x,b.y],[b.x+b.width,b.y],[b.x,b.y+b.height],[b.x+b.width,b.y+b.height]].map(([x,y])=>[m.a*x+m.c*y+m.e,m.b*x+m.d*y+m.f]);
+   const xs=p.map(q=>q[0]),ys=p.map(q=>q[1]);
+   return{s:t.textContent.trim(),x0:Math.min(...xs),x1:Math.max(...xs),y0:Math.min(...ys),y1:Math.max(...ys),px:parseFloat(getComputedStyle(t).fontSize)*k};});
+  const over=[];for(let i=0;i<T.length;i++)for(let j=i+1;j<T.length;j++){const a=T[i],b=T[j],w=Math.min(a.x1,b.x1)-Math.max(a.x0,b.x0),h=Math.min(a.y1,b.y1)-Math.max(a.y0,b.y0);if(w>1&&h>1&&w*h>0.15*Math.min((a.x1-a.x0)*(a.y1-a.y0),(b.x1-b.x0)*(b.y1-b.y0)))over.push(a.s+' / '+b.s);}
+  const outside=T.filter(t=>t.x0<v.x-1||t.x1>v.x+v.width+1||t.y0<v.y-1||t.y1>v.y+v.height+1).map(t=>t.s);
+  // Every hidden label must appear, word for word, in the list under its picture.
+  const list=svg.parentElement.querySelector(':scope > ol.graph-notes'),listed=list?list.textContent:'';
+  const hidden=[...svg.querySelectorAll('text[data-gl]')].filter(t=>getComputedStyle(t).display==='none').map(t=>t.textContent.trim());
+  out.push({title:svg.querySelector('title').textContent,labels:T.map(t=>({s:t.s,px:t.px})),over,outside,lost:hidden.filter(s=>!listed.includes(s)),notes:list?list.children.length:0});
+ }
+ return out;
+}
+async function main(){
+ const server=createServer();await new Promise(r=>server.listen(0,'127.0.0.1',r));const origin='http://127.0.0.1:'+server.address().port;
+ const browser=await chromium.launch({executablePath:process.env.QUIDENCE_BROWSER_EXECUTABLE,args:['--no-sandbox']});
+ const result={graphs:0,noted:0,errors:[]};
+ try{
+  for(const width of [375,320,1280]){
+   const phone=width<700,ctx=await browser.newContext({viewport:{width,height:900},isMobile:phone,hasTouch:phone}),page=await ctx.newPage();
+   page.on('pageerror',e=>result.errors.push(e.message));
+   for(const course of COURSES){
+    await page.goto(origin+'/courses/'+course+'/');await page.waitForFunction(()=>window.QuidenceCourseGraphs&&window.QuidenceCourseContent&&window.QuidenceGraphLabels);
+    const count=await page.evaluate(()=>{
+     const C=window.QuidenceCourseContent,G=window.QuidenceCourseGraphs,host=document.createElement('div');host.id='phone-graphs';
+     (document.querySelector('main')||document.body).appendChild(host);let html='';
+     C.LESSONS.forEach((l,i)=>{const states=[JSON.parse(JSON.stringify(l.defaults))];
+      for(const c of l.controls||[])if(Number.isFinite(c.min)&&Number.isFinite(c.max))for(const end of [c.min,c.max])states.push({...JSON.parse(JSON.stringify(l.defaults)),[c.name]:end});
+      for(const s of states){try{html+='<div class="lab-graphs">'+G.lab(C.MODULE,i,s).graph+'</div>';}catch(e){/* a state the lab does not draw */}}
+      html+=G.investigation(C.MODULE,i)||'';});
+     host.innerHTML=html;return host.querySelectorAll('svg.course-model-graph').length;});
+    assert.ok(count>0,course+' draws graphs');
+    // The fitter runs on the next animation frame after the graphs are added.
+    await page.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(()=>setTimeout(r,50)))));
+    const graphs=await page.evaluate(inspect),limit=LIMITS[width];
+    for(const g of graphs){
+     const where=course+' at '+width+' px: '+g.title;
+     assert.deepEqual(g.over,[],where+' has labels covering one another');
+     assert.deepEqual(g.outside,[],where+' has labels outside the picture');
+     assert.deepEqual(g.lost,[],where+' hid a label without listing it');
+     for(const l of g.labels){const word=/[A-Za-z]{3}/.test(l.s);assert.ok(l.px>=(word?limit.word:limit.label)-0.05,where+': "'+l.s+'" is '+l.px.toFixed(1)+' px');}
+     if(width===1280)assert.equal(g.notes,0,where+' lists labels on a wide screen');
+     result.graphs++;result.noted+=g.notes?1:0;
+    }
+    await page.evaluate(()=>document.getElementById('phone-graphs').remove());
+   }
+   await ctx.close();
+  }
+  assert.deepEqual(result.errors,[]);
+  console.log(JSON.stringify(result));
+ }finally{await browser.close();server.close();}
+}
+main().catch(e=>{console.error(e);process.exitCode=1;});

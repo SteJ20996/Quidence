@@ -283,11 +283,15 @@ function lineages(split,rate){
  return{a,b,changes:k,diff,share:diff/SITES,expected:Math.min(1,2*rate/100*split/10)};
 }
 function alignment(v){
- let b='';const W=9,x0=35;
- for(let row=0;row<2;row++)for(const[j,seq,name]of[[0,v.a,'A'],[1,v.b,'B']]){
-  const y=50+row*90+j*26;b+=`<text x="${x0-10}" y="${y}" text-anchor="end" font-size="12" font-weight="700" fill="#52647b">${name}</text>`;
-  for(let i=0;i<50;i++){const p=row*50+i,x=x0+i*W,d=v.a[p]!==v.b[p];if(d&&j===0)b+=`<rect x="${x-1}" y="${y-15}" width="${W}" height="44" rx="2" fill="#f3d9a4"/>`;b+=`<text x="${x+3.5}" y="${y}" text-anchor="middle" font-family="monospace" font-size="12" fill="${d?'#8a3b12':'#263c5b'}">${seq[p]}</text>`;}
- }
+ // Two layouts of the same 100 positions: 50 to a row for wide screens; 25 to a row in larger letters for phones,
+ // where 50 letters to a row would be about 6 px wide (course.css switches them at 620 px).
+ const rows=(perRow,W,x0,top,block,gap,size,cls)=>{let b=`<g class="${cls}" data-gl-fixed="">`;
+  for(let row=0;row<100/perRow;row++)for(const[j,seq,name]of[[0,v.a,'A'],[1,v.b,'B']]){
+   const y=top+row*block+j*gap;b+=`<text x="${x0-10}" y="${y}" text-anchor="end" font-size="${size}" font-weight="700" fill="#52647b">${name}</text>`;
+   for(let i=0;i<perRow;i++){const p=row*perRow+i,x=x0+i*W,d=v.a[p]!==v.b[p];if(d&&j===0)b+=`<rect x="${x-1}" y="${y-size-3}" width="${W}" height="${gap+size+6}" rx="2" fill="#f3d9a4"/>`;b+=`<text x="${x+W/2-1}" y="${y}" text-anchor="middle" font-family="monospace" font-size="${size}" fill="${d?'#8a3b12':'#263c5b'}">${seq[p]}</text>`;}
+  }
+  return b+'</g>';};
+ let b=rows(50,9,35,50,90,26,12,'dna-wide')+rows(25,18,40,36,62,26,20,'dna-narrow');
  let shown=0;for(let p=0;p<100;p++)if(v.a[p]!==v.b[p])shown++;
  return M.graphic('Two DNA sequences from a shared ancestor',`The first 100 of 1,000 positions; highlighted positions differ (${shown} here). Across all 1,000 positions, ${v.diff} differ.`,b+`<text x="260" y="260" text-anchor="middle" font-size="13" fill="#52647b">first 100 of 1,000 positions · differences highlighted</text>`);
 }

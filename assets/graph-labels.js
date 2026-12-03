@@ -1,0 +1,139 @@
+(function(root){
+'use strict';
+// Course graphs are drawn on a fixed 520 × 300 picture and shrink with a narrow screen, so their labels shrink too:
+// a 12-unit label is about 7 px on a phone. On screen only, this keeps labels readable.
+//  - Each small label grows towards MIN px, as far as it fits inside the picture without coming near another label.
+//    A label that would leave the picture is moved back inside, or nudged a little to find room.
+//  - An axis tick only slides along its axis and may shrink to TICK px; an axis title may shrink, and a rotated one
+//    moves back inside as a whole. Ticks along one axis keep one size.
+//  - A long note, or a word that cannot reach WORD px, moves into a list under the picture, and a circled letter
+//    takes its place (circled letters, because several drawings number their steps with circled digits).
+// On a wide screen nothing grows; only a label that leaves the picture or covers another is fixed.
+// The drawing code, saved records and exports are unchanged.
+const MIN=12,FLOOR=11,WORD=9.5,TICK=9,LONG=12,PAD=1.5,MARKS='ⒶⒷⒸⒹⒺⒻⒼⒽⒾⒿⓀⓁⓂⓃⓄⓅⓆⓇⓈⓉⓊⓋⓌⓍⓎⓏ';
+const SELECTOR='svg.course-model-graph';
+const box=t=>{const b=t.getBBox(),m=t.getCTM(),s=t.ownerSVGElement.getCTM();
+ // Corners in the picture's own units: the label's transform (a rotated axis label) relative to the svg.
+ const r=s?s.inverse().multiply(m):m;const p=[[b.x,b.y],[b.x+b.width,b.y],[b.x,b.y+b.height],[b.x+b.width,b.y+b.height]].map(([x,y])=>[r.a*x+r.c*y+r.e,r.b*x+r.d*y+r.f]);
+ const xs=p.map(q=>q[0]),ys=p.map(q=>q[1]);return{x0:Math.min(...xs),x1:Math.max(...xs),y0:Math.min(...ys),y1:Math.max(...ys)};};
+// Two labels clash when they come closer than PAD units, so a fitted label never touches its neighbour.
+const hits=(a,b,pad=PAD)=>Math.min(a.x1,b.x1)-Math.max(a.x0,b.x0)>-pad&&Math.min(a.y1,b.y1)-Math.max(a.y0,b.y0)>-pad;
+const inside=(a,v)=>a.x0>=v.x-0.5&&a.x1<=v.x+v.width+0.5&&a.y0>=v.y-0.5&&a.y1<=v.y+v.height+0.5;
+function restore(svg){
+ for(const t of svg.querySelectorAll('text[data-gl]')){const o=JSON.parse(t.dataset.gl);t.style.fontSize=o.size;t.style.display=o.display;if(o.x===null)t.removeAttribute('x');else t.setAttribute('x',o.x);if(o.y===null)t.removeAttribute('y');else t.setAttribute('y',o.y);if(o.transform===null)t.removeAttribute('transform');else t.setAttribute('transform',o.transform);delete t.dataset.gl;}
+ for(const m of svg.querySelectorAll('.gl-marker'))m.remove();
+ const list=svg.parentElement&&svg.parentElement.querySelector(':scope > ol.graph-notes');if(list)list.remove();
+}
+function fit(svg){
+ if(!svg.isConnected||!svg.viewBox||!svg.viewBox.baseVal)return;
+ restore(svg);
+ const v=svg.viewBox.baseVal,w=svg.getBoundingClientRect().width;if(!w||!v.width)return;
+ // On a wide screen nothing needs to grow, but a label that leaves the picture or covers another is still fixed.
+ const k=w/v.width;
+ // Only labels on screen: getBBox() still measures a label inside a hidden group, the client rectangle does not.
+ // Labels a drawing lays out itself (data-gl-fixed) count as one block for the others to avoid; measuring
+ // hundreds of DNA letters one by one would slow every move of a slider.
+ const texts=[...svg.querySelectorAll('text')].filter(t=>!t.closest('defs')&&!t.closest('[data-gl-fixed]')&&t.getBoundingClientRect().width>0&&t.getBBox().width>0);
+ const blocks=[...svg.querySelectorAll('[data-gl-fixed]')].filter(g=>g.getBoundingClientRect().width>0).map(box);
+ const boxes=new Map(texts.map(t=>[t,box(t)]));
+ // A label's box includes the space above and below its letters, and drawings often set one label right against
+ // another, so labels as drawn clash only where they overlap by more than a sixth of the smaller box.
+ const area=b=>(b.x1-b.x0)*(b.y1-b.y0),cover=(a,b)=>{const w=Math.min(a.x1,b.x1)-Math.max(a.x0,b.x0),h=Math.min(a.y1,b.y1)-Math.max(a.y0,b.y0);return w>1&&h>1&&w*h>0.15*Math.min(area(a),area(b));};
+ const clash=t=>{const b=boxes.get(t);return!inside(b,v)||[...boxes].some(([o,ob])=>o!==t&&cover(b,ob))||blocks.some(o=>cover(b,o));};
+ if(!texts.some(t=>parseFloat(getComputedStyle(t).fontSize)*k<MIN-0.05||clash(t)))return;
+ for(const t of texts)t.dataset.gl=JSON.stringify({size:t.style.fontSize,display:t.style.display,x:t.getAttribute('x'),y:t.getAttribute('y'),transform:t.getAttribute('transform')});
+ // Lines stacked under one another with the same alignment read as one note, so they are judged together.
+ const anchorOf=t=>getComputedStyle(t).textAnchor,ax=(t,b)=>{const a=anchorOf(t);return a==='middle'?(b.x0+b.x1)/2:a==='end'?b.x1:b.x0;};
+ // Single letters or numbers in a column (a DNA sequence, a table) are not lines of a note.
+ const stacked=(u,w)=>{const p=boxes.get(u),q=boxes.get(w),gap=q.y0-p.y1;return u.textContent.trim().length>2&&w.textContent.trim().length>2&&anchorOf(u)===anchorOf(w)&&Math.abs(ax(u,p)-ax(w,q))<4&&gap>-1&&gap<(p.y1-p.y0)*0.9;};
+ const run=new Map(texts.map(t=>[t,t.textContent.trim().length]));
+ const groupOf=new Map(texts.map(t=>[t,[t]]));
+ for(const t of texts)for(const w of texts)if(w!==t&&groupOf.get(t)!==groupOf.get(w)&&stacked(t,w)){const g=groupOf.get(t).concat(groupOf.get(w));for(const u of g)groupOf.set(u,g);}
+ for(const g of new Set(groupOf.values()))if(g.length>1){const n=g.reduce((s,u)=>s+u.textContent.trim().length+1,0);for(const u of g)run.set(u,Math.max(run.get(u),n));}
+ // Short labels first, so a long note gives way to them rather than the other way round.
+ const order=texts.slice().sort((a,b)=>a.textContent.length-b.textContent.length);
+ const notes=[];
+ for(const t of order){
+  const f0=parseFloat(getComputedStyle(t).fontSize),x0=t.getAttribute('x'),y0=t.getAttribute('y'),big=f0*k>=MIN-0.05;
+  if(big&&!clash(t))continue;
+  const others=[...boxes].filter(([o])=>o!==t).map(([,b])=>b).concat(blocks);
+  // An axis tick or axis title marks a value or an axis: it is never nudged (a tick may only slide along its axis).
+  const turned=t.getAttribute('transform'),slide=x0!==null&&y0!==null&&!turned&&!/[ ,]/.test(x0.trim())&&!/[ ,]/.test(y0.trim()),movable=slide&&!t.matches('.tick,.axis-label');
+  // A small label grows towards MIN px. A label at MIN px or more that covers another or leaves the picture
+  // shrinks, down to FLOOR px for a word or TICK px for a tick. A long note stays in the picture only at FLOOR px.
+  const long=run.get(t)>=LONG,sizes=[];
+  // A word stays in the picture at WORD px or more; a number takes any size that fits.
+  const word=/[A-Za-z]{3}/.test(t.textContent);
+  // A tick may shrink a little further than other labels on a very narrow screen, rather than cover another.
+  if(big){const low=(word?FLOOR:t.matches('.tick')?TICK:WORD)/k;for(let f=f0;f>low;f*=0.93)sizes.push(f);sizes.push(low);}
+  else{const low=Math.max(f0*1.02,long?FLOOR/k:word?WORD/k:0);for(let f=MIN/k;f>=low;f*=0.93)sizes.push(f);}
+  let placed=false;
+  for(const f of sizes){
+   t.style.fontSize=f+'px';
+   // At each size: where it is, moved back inside the picture if it crosses an edge, then nudged a little.
+   // An axis tick only slides along its own axis, as charts do at a crowded corner: half its width for a
+   // centred tick on the horizontal axis, a little up or down for a right-aligned tick on the vertical one.
+   const tick=slide&&t.matches('.tick'),half=tick?(boxes.get(t).x1-boxes.get(t).x0)/2/f:0;
+   const tries=movable?[[0,0],[0,-0.35],[0,0.35],[0.35,0],[-0.35,0],[0,-0.7],[0,0.7]]:tick?(anchorOf(t)==='middle'?[[0,0],[half,0],[-half,0]]:[[0,0],[0,-0.45],[0,0.45],[0,-0.9]]):[[0,0]];
+   for(const[nx,ny]of tries){
+    if(movable||tick){t.setAttribute('x',String(parseFloat(x0)+nx*f));t.setAttribute('y',String(parseFloat(y0)+ny*f));}
+    let b=box(t);
+    if(movable){const dx=b.x0<v.x?v.x-b.x0+1:b.x1>v.x+v.width?v.x+v.width-b.x1-1:0;if(dx){t.setAttribute('x',String(parseFloat(t.getAttribute('x'))+dx));b=box(t);}}
+    // A rotated axis title that crosses an edge moves back inside as a whole.
+    else if(turned){const dx=b.x0<v.x?v.x-b.x0+1:b.x1>v.x+v.width?v.x+v.width-b.x1-1:0,dy=b.y0<v.y?v.y-b.y0+1:b.y1>v.y+v.height?v.y+v.height-b.y1-1:0;t.setAttribute('transform',(dx||dy?`translate(${dx} ${dy}) `:'')+turned);b=box(t);}
+    // Axis ticks and titles sit tight against each other by design, so only a real overlap counts for them.
+    if(inside(b,v)&&!others.some(o=>tick||t.matches('.axis-label')?cover(b,o):hits(b,o))){boxes.set(t,b);placed=true;break;}
+   }
+   if(placed)break;
+   if(slide){t.setAttribute('x',x0);t.setAttribute('y',y0);}
+   if(turned)t.setAttribute('transform',turned);
+  }
+  if(placed)continue;
+  t.style.fontSize='';boxes.set(t,box(t));
+  // A word that stays well under FLOOR px is listed under the picture too; a number stays where it is.
+  // An axis title that still leaves the picture or covers a label at FLOOR px is listed too (very narrow screens).
+  if(!big&&f0*k<FLOOR&&(long||(word&&f0*k<WORD))||big&&word&&(long||turned)&&clash(t))notes.push(t);
+ }
+ // Ticks along one axis keep one size: the smallest any of them needed (shrinking never makes a new clash).
+ for(const key of['y','x']){const rows=new Map();for(const t of texts)if(t.matches('.tick')&&t.getAttribute(key)!==null){const r=key+(key==='y'?t.getAttribute('y'):t.getAttribute('x')+anchorOf(t));rows.set(r,(rows.get(r)||[]).concat(t));}
+  for(const row of rows.values())if(row.length>1){const f=Math.min(...row.map(t=>parseFloat(getComputedStyle(t).fontSize)));for(const t of row)if(parseFloat(getComputedStyle(t).fontSize)>f+0.01){t.style.fontSize=f+'px';boxes.set(t,box(t));}}}
+ // A note keeps its other lines with it, so a paragraph is never split between the picture and the list.
+ for(const t of notes.slice())for(const u of groupOf.get(t))if(!notes.includes(u)){const o=JSON.parse(u.dataset.gl);u.style.fontSize=o.size;if(o.x!==null)u.setAttribute('x',o.x);if(o.y!==null)u.setAttribute('y',o.y);if(o.transform!==null)u.setAttribute('transform',o.transform);boxes.set(u,box(u));notes.push(u);}
+ if(!notes.length)return;
+ // Long notes that cannot grow: a numbered marker in the picture, the full text in a list under it.
+ // Lines of one note (stacked, same alignment) become one item with one marker.
+ notes.sort((a,b)=>{const p=boxes.get(a),q=boxes.get(b);return p.y0-q.y0||p.x0-q.x0;});
+ const groups=[];for(const t of notes){const b=boxes.get(t),g=groups.find(g=>{const l=g[g.length-1],lb=boxes.get(l),gap=b.y0-lb.y1;return anchorOf(l)===anchorOf(t)&&Math.abs(ax(l,lb)-ax(t,b))<4&&gap>-1&&gap<(lb.y1-lb.y0)*0.9;});if(g)g.push(t);else groups.push([t]);}
+ const list=document.createElement('ol');list.className='graph-notes';list.setAttribute('aria-label','Labels in the picture');
+ const taken=[...boxes].filter(([t])=>!notes.includes(t)).map(([,b])=>b).concat(blocks);
+ groups.slice(0,MARKS.length).forEach((g,i)=>{
+  const first=g[0],b=boxes.get(first),anchor=anchorOf(first);
+  const mark=document.createElementNS('http://www.w3.org/2000/svg','text');mark.setAttribute('class','gl-marker');mark.setAttribute('aria-hidden','true');
+  mark.setAttribute('text-anchor',anchor==='middle'?'middle':anchor==='end'?'end':'start');mark.style.fontSize=(MIN/k)+'px';mark.textContent=MARKS[i];
+  for(const t of g)t.style.display='none';first.parentNode.insertBefore(mark,first.nextSibling);
+  // Where the note was, or the nearest free spot around it, inside the picture.
+  const x=ax(first,b),y=b.y1-(b.y1-b.y0)*0.2,h=MIN/k,W=b.x1-b.x0;
+  // The hidden note's own line is free, so the marker may sit anywhere along it.
+  const along=(anchor==='middle'?[-0.25,0.25,-0.5,0.5]:[0.25,0.5,0.75,1].map(f=>anchor==='end'?-f:f)).map(f=>[f*W,0]);
+  const steps=[[0,0],...along,[0,-h],[0,h],[h,0],[-h,0],[0,-2*h],[0,2*h],[2*h,0],[-2*h,0],[h,-h],[-h,-h],[h,h],[-h,h]];
+  let best=null;
+  for(const size of[MIN/k,FLOOR/k]){mark.style.fontSize=size+'px';for(const[dx,dy]of steps){mark.setAttribute('x',String(x+dx));mark.setAttribute('y',String(y+dy));const mb=box(mark);if(inside(mb,v)&&!taken.some(o=>hits(mb,o))){best=mb;break;}}if(best)break;}
+  if(!best){mark.style.fontSize=(MIN/k)+'px';mark.setAttribute('x',String(x));mark.setAttribute('y',String(y));best=box(mark);}
+  taken.push(best);
+  const li=document.createElement('li');li.dataset.mark=MARKS[i];li.textContent=g.map(t=>t.textContent.trim()).join('\n');list.appendChild(li);
+ });
+ svg.insertAdjacentElement('afterend',list);
+}
+let queued=new Set(),frame=0;
+function schedule(svg){queued.add(svg);if(!frame)frame=requestAnimationFrame(()=>{frame=0;const all=[...queued];queued=new Set();for(const s of all)try{fit(s);}catch(e){/* a graph that cannot be measured is left as drawn */}});}
+function watch(){
+ if(!root.document||!root.MutationObserver)return;
+ const sizes=root.ResizeObserver?new ResizeObserver(entries=>{for(const e of entries)schedule(e.target);}):null;
+ const add=node=>{if(!(node instanceof Element))return;const svgs=node.matches(SELECTOR)?[node]:node.querySelectorAll(SELECTOR);for(const s of svgs){schedule(s);if(sizes)sizes.observe(s);}};
+ new MutationObserver(records=>{for(const r of records)for(const n of r.addedNodes)add(n);}).observe(document.body,{childList:true,subtree:true});
+ add(document.body);
+ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{for(const s of document.querySelectorAll(SELECTOR))schedule(s);});
+}
+const api={fit,restore,MIN,FLOOR};
+if(typeof module==='object'&&module.exports)module.exports=api;else{root.QuidenceGraphLabels=api;if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',watch);else watch();}
+})(typeof window==='undefined'?globalThis:window);
