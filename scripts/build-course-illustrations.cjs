@@ -42,6 +42,13 @@ b+='<rect x="60" y="110" width="56" height="22" rx="3" fill="#e2f3ef" stroke="#0
 {const h=[14,30,22,8,34,18];h.forEach((v,i)=>{const x=154+24*i,on=i===1||i===2;b+=`<rect x="${x}" y="48" width="22" height="48" rx="3" fill="${on?'#fbe9e3':'#ffffff'}" stroke="${on?'#a84324':'#8595ac'}" stroke-width="${on?2:1.4}"/><rect x="${x+6}" y="${92-v}" width="10" height="${v}" rx="1.5" fill="${on?'#a84324':'#6542c0'}"/>`;});}
 b+='<path d="M189 42Q201 28 213 42" fill="none" stroke="#a84324" stroke-width="2"/><path d="m183 116 6-10 6 10Z" fill="#087f76"/><path d="M154 132H296" class="axis"/>';
 out.algorithms=wrap('Algorithms','A small flowchart with a start box, a decision diamond and a step that loops back to the decision, beside a list of six bars in cells. Two neighbouring cells are highlighted as they are compared, and a pointer marks the current position.',b);
+// Contest Problem Solving: an answer column with one choice filled in, beside a stopwatch.
+b='<rect x="34" y="18" width="128" height="128" rx="8" fill="#ffffff" stroke="#8595ac" stroke-width="1.6"/>';
+['A','B','C','D','E'].forEach((l,i)=>{const y=40+22*i,on=l==='C';b+=`<circle cx="56" cy="${y}" r="8.5" fill="${on?'#a84324':'#ffffff'}" stroke="${on?'#a84324':'#6542c0'}" stroke-width="1.8"/><text x="56" y="${y+4}" text-anchor="middle" class="small"${on?' style="fill:#ffffff;font-weight:700"':''}>${l}</text><path d="M74 ${y}H${[136,120,142,112,128][i]}" class="axis" stroke-width="${on?2.4:1.6}"${on?' style="stroke:#a84324"':''}/>`;});
+b+='<path d="M236 30V40M226 26h20" stroke="#6542c0" stroke-width="3" stroke-linecap="round"/><circle cx="236" cy="88" r="46" fill="#f1edf9" stroke="#6542c0" stroke-width="2.5"/>';
+for(let k=0;k<12;k++){const a=k*Math.PI/6,r1=k%3?40:36;b+=`<path d="M${(236+r1*Math.sin(a)).toFixed(1)} ${(88-r1*Math.cos(a)).toFixed(1)}L${(236+43*Math.sin(a)).toFixed(1)} ${(88-43*Math.cos(a)).toFixed(1)}" class="axis" stroke-width="1.4"/>`;}
+b+='<path d="M236 88V56" stroke="#142236" stroke-width="2.4" stroke-linecap="round"/><path d="M236 88 262 102" stroke="#a84324" stroke-width="2.4" stroke-linecap="round"/><circle cx="236" cy="88" r="3.5" fill="#142236"/>';
+out['contest-problems']=wrap('Contest Problem Solving','A column of five answer bubbles, A to E, with C filled in, beside a stopwatch.',b);
 return out;}
 function build(){for(const[id,svg]of Object.entries(covers()))fs.writeFileSync(path.join(folder,id+'.svg'),svg);}
 if(require.main===module)build();module.exports={covers,build};

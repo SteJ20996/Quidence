@@ -7,7 +7,8 @@ const data={
         "Foundations",
         "University Maths",
         "Physics and Applications",
-        "Computer Science"
+        "Computer Science",
+        "Contest Preparation"
       ],
       "layers": [
         [
@@ -29,6 +30,11 @@ const data={
           "Modern Physics",
           "Deeper Directions",
           "Applications"
+        ],
+        [
+          "Entry Points",
+          "Methods",
+          "Further Directions"
         ],
         [
           "Entry Points",
@@ -261,6 +267,16 @@ const data={
         "en": "Algorithms 1 to 16 open · Flowcharts, steps and code in Python, Java and MATLAB"
       },
       "module": "algorithms"
+    },
+    {
+      "id": "contest",
+      "chapter": 4,
+      "node": "contest",
+      "en": "Contest Problem Solving",
+      "scope": {
+        "en": "48 problems in two banks, thinking and geometry · Six timed sets"
+      },
+      "module": "contest-problems"
     }
   ],
   "bindings": {
@@ -378,6 +394,43 @@ const data={
     ],
     "quantreason": [
       "quantitative"
+    ],
+    "contest": [
+      "contest"
+    ],
+    "contestcount": [
+      "discrete-math",
+      "probability"
+    ],
+    "contestshapes": [
+      "geometry"
+    ],
+    "symmetry": [
+      "contest"
+    ],
+    "counting": [
+      "contest"
+    ],
+    "parity": [
+      "contest"
+    ],
+    "expected": [
+      "contest"
+    ],
+    "areas": [
+      "contest"
+    ],
+    "similar": [
+      "contest"
+    ],
+    "coordinates": [
+      "contest"
+    ],
+    "circles": [
+      "contest"
+    ],
+    "reflect": [
+      "contest"
     ]
   },
   "chapters": [
@@ -1495,6 +1548,224 @@ const data={
         ]
       ],
       "separate": true
+    },
+    {
+      "initial": [
+        "contest"
+      ],
+      "groups": [
+        "entry",
+        "methods",
+        "frontier"
+      ],
+      "height": 860,
+      "regions": [
+        [
+          "symmetry",
+          "counting",
+          "parity",
+          "expected"
+        ],
+        [
+          "areas",
+          "similar",
+          "coordinates",
+          "circles",
+          "reflect"
+        ]
+      ],
+      "nodes": [
+        {
+          "id": "contestcount",
+          "x": 0.16,
+          "y": 0.93,
+          "layer": "entry",
+          "en": "Counting & chance"
+        },
+        {
+          "id": "contest",
+          "x": 0.5,
+          "y": 0.9,
+          "layer": "entry",
+          "en": "Contest problems"
+        },
+        {
+          "id": "contestshapes",
+          "x": 0.84,
+          "y": 0.93,
+          "layer": "entry",
+          "en": "Angles & areas"
+        },
+        {
+          "id": "symmetry",
+          "x": 0.1,
+          "y": 0.66,
+          "layer": "methods",
+          "en": "Symmetry"
+        },
+        {
+          "id": "counting",
+          "x": 0.31,
+          "y": 0.63,
+          "layer": "methods",
+          "en": "Counting shortcuts"
+        },
+        {
+          "id": "areas",
+          "x": 0.64,
+          "y": 0.63,
+          "layer": "methods",
+          "en": "Turns & areas"
+        },
+        {
+          "id": "similar",
+          "x": 0.86,
+          "y": 0.66,
+          "layer": "methods",
+          "en": "Similar & right triangles"
+        },
+        {
+          "id": "parity",
+          "x": 0.08,
+          "y": 0.4,
+          "layer": "methods",
+          "en": "Parity"
+        },
+        {
+          "id": "expected",
+          "x": 0.28,
+          "y": 0.38,
+          "layer": "methods",
+          "en": "Expected value & states"
+        },
+        {
+          "id": "coordinates",
+          "x": 0.5,
+          "y": 0.42,
+          "layer": "methods",
+          "en": "Coordinates"
+        },
+        {
+          "id": "circles",
+          "x": 0.7,
+          "y": 0.38,
+          "layer": "methods",
+          "en": "Circles"
+        },
+        {
+          "id": "reflect",
+          "x": 0.9,
+          "y": 0.41,
+          "layer": "methods",
+          "en": "Reflect & unfold"
+        },
+        {
+          "id": "olympiadcomb",
+          "x": 0.26,
+          "y": 0.13,
+          "layer": "frontier",
+          "en": "Olympiad combinatorics"
+        },
+        {
+          "id": "olympiadgeo",
+          "x": 0.74,
+          "y": 0.13,
+          "layer": "frontier",
+          "en": "Olympiad geometry"
+        }
+      ],
+      "links": [
+        [
+          "contestcount",
+          "contest"
+        ],
+        [
+          "contestshapes",
+          "contest"
+        ],
+        [
+          "contest",
+          "symmetry"
+        ],
+        [
+          "contest",
+          "counting"
+        ],
+        [
+          "contest",
+          "areas"
+        ],
+        [
+          "contest",
+          "similar"
+        ],
+        [
+          "contestcount",
+          "counting",
+          "r"
+        ],
+        [
+          "contestcount",
+          "expected",
+          "r"
+        ],
+        [
+          "contestshapes",
+          "areas",
+          "r"
+        ],
+        [
+          "symmetry",
+          "parity",
+          "r"
+        ],
+        [
+          "counting",
+          "expected"
+        ],
+        [
+          "similar",
+          "coordinates"
+        ],
+        [
+          "similar",
+          "circles"
+        ],
+        [
+          "areas",
+          "coordinates",
+          "r"
+        ],
+        [
+          "symmetry",
+          "reflect",
+          "r"
+        ],
+        [
+          "coordinates",
+          "reflect",
+          "r"
+        ],
+        [
+          "parity",
+          "olympiadcomb"
+        ],
+        [
+          "expected",
+          "olympiadcomb",
+          "r"
+        ],
+        [
+          "circles",
+          "olympiadgeo"
+        ],
+        [
+          "reflect",
+          "olympiadgeo",
+          "r"
+        ]
+      ],
+      "separate": true
     }
   ],
   "bridges": [
@@ -1786,6 +2057,62 @@ const data={
     "quantreason": {
       "en": "Applied mathematics for deciding under uncertainty: fast estimates, probability shortcuts, expected value, risk and how much to stake, in points, never money.",
       "relatedModule": "quantitative"
+    },
+    "contestcount": {
+      "en": "Count outcomes and compare chances. Many contest problems turn out to be counting problems in disguise.",
+      "relatedModule": "discrete-math"
+    },
+    "contest": {
+      "en": "An available course: 48 multiple-choice problems in two banks, thinking and geometry, with a worked example and two practice problems for each method, and timed sets.",
+      "relatedModule": "contest-problems"
+    },
+    "contestshapes": {
+      "en": "Angles, lengths and areas of triangles, polygons and circles: the facts that the geometry methods start from.",
+      "relatedModule": "geometry"
+    },
+    "symmetry": {
+      "en": "Pair each outcome with its mirror image, or fix one point on a circle or a cube, so that equal chances become easy to see.",
+      "relatedModule": "contest-problems"
+    },
+    "counting": {
+      "en": "Count the opposite of \"at least one\", add every total up at once, or count something easier that has the same answer.",
+      "relatedModule": "contest-problems"
+    },
+    "parity": {
+      "en": "Find something that every move changes in the same way, such as odd and even, to show what can never happen.",
+      "relatedModule": "contest-problems"
+    },
+    "expected": {
+      "en": "Add an expected value up one piece at a time, or give each situation of a process its own unknown and solve the equations.",
+      "relatedModule": "contest-problems"
+    },
+    "areas": {
+      "en": "Add up the turns around a loop, compare triangles with the same height by their bases, or write one area in two ways.",
+      "relatedModule": "contest-problems"
+    },
+    "similar": {
+      "en": "Match the angles to find similar triangles and scale them, or find a right angle and use Pythagoras.",
+      "relatedModule": "contest-problems"
+    },
+    "coordinates": {
+      "en": "Put a figure on a grid where its numbers are small, then compute lengths, areas and crossing points.",
+      "relatedModule": "contest-problems"
+    },
+    "circles": {
+      "en": "An inscribed angle is half its arc, and every line through one point cuts a circle in two lengths with the same product.",
+      "relatedModule": "contest-problems"
+    },
+    "reflect": {
+      "en": "Reflect the picture in a wall, and a path that bounces, like light or a billiard ball, becomes one straight line.",
+      "relatedModule": "contest-problems"
+    },
+    "olympiadcomb": {
+      "en": "Proofs about counting, invariants and games, where an answer has to be shown rather than chosen from five.",
+      "relatedModule": "discrete-math"
+    },
+    "olympiadgeo": {
+      "en": "Proofs about triangles and circles: the next step after the geometry methods of multiple-choice contests.",
+      "relatedModule": "geometry"
     }
   }
 };
