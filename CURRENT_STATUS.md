@@ -1,3 +1,16 @@
+## 2026-12-03 · Course graphs readable on phones
+
+- **The problem:** on phones the course graphs of Integrated Science, Quantitative Reasoning and Physics 1 and 2 shrank with the screen, labels to 5–9 px. Both spot-checks had left this open.
+- **The fix:** `assets/graph-labels.js` fits each graph's labels on screen.
+  - Small labels grow towards 12 px where they fit without covering another or leaving the picture.
+  - Axis ticks only slide along their axis.
+  - Long notes move into a numbered list under the picture, with a circled-letter marker in their place.
+  - Wide screens are unchanged, except for one label that had left its picture.
+- **Two graphs changed:** the DNA alignment has a phone layout of 25 positions to a row, and the long-run growth graph has room for its ticks.
+- **At 375 px:** graphs with a label under 11 px went from 57 of 90 to 4; the smallest label from 5.8 to 7.8 px. No labels overlap or leave a picture.
+- **New test:** `npm run test:phone-graphs:browser`, also in CI, draws all 777 graph states at 375, 320 and 1280 px.
+- **Left:** Coordinate Geometry, Think in Motion, the Algebra explanation plot, the Linear Algebra vector plane and the Algorithms flowcharts draw their own pictures and still need their own changes. Details are in `review/phone-graphs-20261203.md`.
+
 ## 2026-12-03 · Foundation questions get a version history; the "under 12" question revised
 
 - **The error:** Basic Logic's foundation question bl-f10 read the sign "Children under 12 ride free" as the whole fare rule, although on its own it states only a sufficient condition.

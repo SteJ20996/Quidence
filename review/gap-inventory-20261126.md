@@ -67,7 +67,7 @@ The notes record 57 open items; the main ones follow. The source notes give the 
   - the understanding check covers 10 of 12 lessons.
 
 **Site-wide layout.** Both spot-checks repeat these items:
-- chart labels shrink to 5–9 px on phones;
+- chart labels shrink to 5–9 px on phones (*update 2026-12-03: fixed for the course graphs of Integrated Science, Quantitative Reasoning and Physics 1–2; see phone-graphs-20261203.md*);
 - flowcharts scroll sideways;
 - knowledge-map edges run through labels, and its route numbering is out of order;
 - outlined labels that cannot be clicked look like buttons.

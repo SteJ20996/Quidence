@@ -35,7 +35,8 @@
     "test:studio:browser": "node scripts/test-studio-browser.cjs",
     "test:game-projects:browser": "node scripts/test-game-projects-browser.cjs",
     "test:intuition:browser": "node scripts/test-intuition-browser.cjs",
-    "test:two-tabs:browser": "node scripts/test-two-tabs-browser.cjs"
+    "test:two-tabs:browser": "node scripts/test-two-tabs-browser.cjs",
+    "test:phone-graphs:browser": "node scripts/test-phone-graphs-browser.cjs"
   },
   "devDependencies": {
     "playwright": "1.62.1"
