@@ -191,7 +191,18 @@ const MODULES={
 Object.assign(MODULES,typeof module==='object'&&module.exports?require('./subject-foundations.js'):(root.QuidenceSubjectFoundations||{}));
 Object.assign(MODULES,(typeof module==='object'&&module.exports?require('./additional-foundations.js'):root.QuidenceAdditionalFoundations).MODULES);
 for(const [module,definition] of Object.entries(MODULES))for(const t of definition.tasks){t.module=module;t.groupName=definition.groups[t.group];t.provenance='Composed for Quidence using standard mathematical ideas; source clearance has not been independently verified.';}
-const api={VERSION:'cluevera-foundations-1',MODULES,SOURCE_FILES:['assets/foundation-bank.js','assets/subject-foundations.js','assets/additional-foundations.js']};
+// Version history (2026-12-03). A published question is never edited in place: a saved check keeps showing the
+// questions it was taken with. The definitions above are version 1, exactly as published. Version 2 revises only
+// Basic Logic's bl-f10: "Children under 12 ride free" states a sufficient condition, so on its own it does not say
+// that a 12-year-old pays. The prompt now gives the whole fare rule; the fields and answers are unchanged.
+const FIRST='cluevera-foundations-1',VERSION='cluevera-foundations-2';
+const revised={
+ 'bl-f10':t=>({...t,
+  prompt:'A bus’s fare rule reads, in full: “Children under 12 ride free; everyone else pays.” Does a child who is exactly 12 years old ride free? Does an 11-year-old ride free? For how many whole-number ages from 0 to 20 does a child ride free?',
+  solution:'“Under 12” means younger than 12, so a 12-year-old pays. The free ages are 0, 1, …, 11: twelve ages. Answering 11 leaves out age 0. The rule says who pays as well as who rides free. A sign that said only “Children under 12 ride free” would give a sufficient condition for riding free, not a necessary one, so on its own it would not say that a 12-year-old pays.'})
+};
+const CURRENT=Object.fromEntries(Object.entries(MODULES).map(([id,m])=>[id,m.tasks.some(t=>revised[t.id])?{...m,tasks:m.tasks.map(t=>revised[t.id]?revised[t.id](t):t)}:m]));
+const api={VERSION,MODULES:CURRENT,HISTORY:{[FIRST]:MODULES},SOURCE_FILES:['assets/foundation-bank.js','assets/subject-foundations.js','assets/additional-foundations.js']};
 if(typeof module==='object'&&module.exports)module.exports=api;else root.QuidenceFoundationBank=api;
 })(typeof window==='undefined'?globalThis:window);
 

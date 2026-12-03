@@ -1,3 +1,13 @@
+## 2026-12-03 · Foundation questions get a version history; the "under 12" question revised
+
+- **The error:** Basic Logic's foundation question bl-f10 read the sign "Children under 12 ride free" as the whole fare rule, although on its own it states only a sufficient condition.
+- **Version history:** the foundation bank now keeps one, `cluevera-foundations-1` → `-2`, like the understanding checks.
+  - Saved checks keep the questions they were taken with, and their answers are not rewritten.
+  - New checks get the revised question, which gives the whole rule ("Children under 12 ride free; everyone else pays").
+  - Its fields and answers are unchanged.
+- **Earlier-check note:** it mentions the rounding rule only on questions with a number field.
+- **Details:** `review/foundation-versioning-20261203.md`.
+
 ## 2026-11-26 · What the site still needs, and a first round of consistency fixes
 
 - **Inventory:** every open item in the project's notes and scope lines, checked against later commits; 57 remain. The main ones are in `review/gap-inventory-20261126.md`:

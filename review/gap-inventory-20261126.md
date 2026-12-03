@@ -33,7 +33,7 @@ The repository owner asked what the site still needs to strengthen. This note re
 
 ## Left, and why
 
-- **Foundation question bl-f10** ("Children under 12 ride free"). The key treats a sufficient condition as the whole fare rule. That is a real error, and an awkward one in a logic course.
+- **Foundation question bl-f10** ("Children under 12 ride free"). *Update 2026-12-03: fixed; see foundation-versioning-20261203.md.* The key treats a sufficient condition as the whole fare rule. That is a real error, and an awkward one in a logic course.
   - Changing the wording would change what earlier saved foundation checks show, because the foundation bank has no version history.
   - It needs that history first (deep-audit-fixes-20261101.md), which is a separate change to the check engine.
 - **`∫₁^∞` in saved reports and the Markdown export.** Unicode has no superscript infinity, so plain text cannot do better. The lesson page itself sets the ∞ as a superscript.
