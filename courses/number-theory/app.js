@@ -110,7 +110,7 @@ function downloadNotes(text,name,type){try{const a=document.createElement('a'),u
 function exportSession(){persist();if(downloadNotes(sessionMarkdown(),'Quidence-number-theory-session.md','text/markdown;charset=utf-8'))toast('Your current session notes have been exported.');}
 function exportOriginal(){if(blockedOriginal===null)return;let json=true;try{JSON.parse(blockedOriginal);}catch{json=false;}if(downloadNotes(blockedOriginal,'Quidence-number-theory-saved-original.'+(json?'json':'txt'),json?'application/json':'text/plain;charset=utf-8'))toast('The previously saved original has been exported separately.');}
 
-function svg(body,label,height=235){return `<svg class="lab-svg" viewBox="0 0 330 ${height}" role="img" aria-label="${esc(label)}"><title>${esc(label)}</title>${body}</svg>`;}
+function svg(body,label,height=235){return `<svg class="lab-svg" viewBox="0 0 330 ${height}" data-fit-labels="" role="img" aria-label="${esc(label)}"><title>${esc(label)}</title>${body}</svg>`;}
 function labButton(action,label,disabled=false){return `<button data-lab="${action}" ${disabled?'disabled':''}>${label}</button>`;}
 function renderLab(){
   const id=current().id,l=labState[id]||(labState[id]={});let html='',title='Explore the idea';

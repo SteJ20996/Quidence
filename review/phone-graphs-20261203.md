@@ -79,3 +79,43 @@ The phone rule that enlarges ticks and axis titles caused the overlaps, which we
 - **No learners.** The test checks sizes and overlaps. Whether learners find the numbered list under a drawing easier to read than small labels in it has not been tried.
 - **Lab settings.** The test draws each control at its default and its ends. Settings in between, and combinations of two controls, were sampled only by the walk.
 - **Test width.** The test draws graphs in the page's main column. Inside a lesson card the picture is a little narrower, which is why the walk found a 7.8 px digit that the test, drawing the same picture slightly wider, measured at 9 px or more.
+
+## Update, later on 2026-12-03: the other pictures
+
+**Which pictures.** Seven more pages draw their own pictures. They now opt in to the same fitter by marking the picture `data-fit-labels`:
+- Coordinate Geometry's plot;
+- the Algebra explanation plot (`/explain/`);
+- Think in Motion's graph and track;
+- the Linear Algebra vector plane;
+- the lab pictures of Probability, Number Theory and Discrete Mathematics.
+
+**What changed in the fitter.**
+- **Inferred ticks.** These pictures do not mark their axis ticks, so a number with a short unit in a row or column of three or more such numbers is treated as a tick. It only slides along its axis and keeps one size with the others. Course graphs mark their ticks and are not affected.
+- **Pictures redrawn in place.** A picture whose labels are replaced inside the same `svg`, as Think in Motion does when a slider moves, is fitted again. The fitter's own markers do not set this off.
+- **Nudges.** A short label may move up to about one and a half letter heights to find room.
+- **Fingerprint.** `graph-labels.js` is now fingerprinted like the other shared assets, so browsers do not keep an old copy.
+
+**Wide screens too.** Several of these pictures had small labels on a desktop as well, because they are shown smaller than they are drawn. At 1280 px:
+- Probability and Number Theory labs: 8.5 px;
+- the explanation plot: 9.2 px;
+- Think in Motion: 10.4 px.
+
+Labels under 12 px on screen now grow on any screen width.
+
+**Results, as each page first opens:**
+
+| Page | 375 px before | 375 px after | 1280 px before | 1280 px after |
+| --- | --- | --- | --- | --- |
+| Coordinate Geometry plot | 8.2 | 12 | 14.9 | 14.9 |
+| Explanation plot | 5.1 | 12 | 9.2 | 12 |
+| Think in Motion graph | 5.6 | 12 | 10.4 | 12 |
+| Linear Algebra vector plane | 7.5 | 12 | 13.8 | 13.8 |
+| Probability lab | 10.1 | 12 | 8.5 | 12 |
+| Number Theory lab | 10.1 | 12 | 8.5 | 12 |
+| Discrete Mathematics lab | 13.8 | 13.8 | 11.6 | 12 |
+
+The table gives the smallest label in px. No labels overlap or leave a picture at 320, 375 or 1280 px. The phone test now covers these seven pages as well: 801 pictures in all.
+
+**Gaps.**
+- **First view only.** The test checks these pages as they first open. Moving sliders and pressing buttons was sampled by hand (three settings on each page), and one state stays small: in the explanation plot, when the vector lies on the x-axis, the "T(v)" label is squeezed between the enlarged ticks, at 9 px at 375 px and 7 px at 320 px.
+- **Algorithms.** The flowchart and route map still scroll sideways on phones. Their labels sit inside boxes and cannot simply grow, so they need their own phone layout.

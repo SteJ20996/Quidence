@@ -1,7 +1,7 @@
 import {fmt} from './core.js?v=six-subjects-1';
 const tx=(x,y,t,size=12,extra='')=>`<text x="${x}" y="${y}" font-size="${size}" ${extra}>${t}</text>`;
 const line=(x1,y1,x2,y2,color='#dce5dd',extra='')=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${color}" ${extra}/>`;
-const svg=(body,label)=>`<svg viewBox="0 0 600 380" role="img" aria-label="${label}">${body}</svg>`;
+const svg=(body,label)=>`<svg viewBox="0 0 600 380" data-fit-labels="" role="img" aria-label="${label}">${body}</svg>`;
 const range=(key,prop,label,value,min,max,step,suffix='')=>`<label class="control-label" for="${key}"><span>${label}</span><output data-output="${prop}" data-suffix="${suffix}">${value}${suffix}</output></label><input id="${key}" data-model-prop="${prop}" type="range" min="${min}" max="${max}" step="${step}" value="${value}">`;
 const select=(key,prop,label,value,options,disabled=false)=>`<label class="confidence-choice" for="${key}">${label}<select id="${key}" data-model-prop="${prop}"${disabled?' disabled':''}>${options.map(([n,t])=>`<option value="${n}"${value===n?' selected':''}>${t}</option>`).join('')}</select></label>`;
 function wavePlot(m){

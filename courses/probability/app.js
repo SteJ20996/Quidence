@@ -114,7 +114,7 @@ function downloadNotes(text,name,type){try{const a=document.createElement('a'),u
 function exportSession(){persist();if(downloadNotes(sessionMarkdown(),'Quidence-probability-session.md','text/markdown;charset=utf-8'))toast('Your current session notes have been exported.');}
 function exportOriginal(){if(blockedOriginal===null)return;let json=true;try{JSON.parse(blockedOriginal);}catch{json=false;}if(downloadNotes(blockedOriginal,'Quidence-probability-saved-original.'+(json?'json':'txt'),json?'application/json':'text/plain;charset=utf-8'))toast('The previously saved original has been exported separately.');}
 
-function svg(body,label,height=235){return `<svg class="lab-svg" viewBox="0 0 330 ${height}" role="img" aria-label="${esc(label)}"><title>${esc(label)}</title>${body}</svg>`;}
+function svg(body,label,height=235){return `<svg class="lab-svg" viewBox="0 0 330 ${height}" data-fit-labels="" role="img" aria-label="${esc(label)}"><title>${esc(label)}</title>${body}</svg>`;}
 function labButton(action,label,disabled=false,pressed=null){return `<button data-lab="${action}" ${disabled?'disabled':''}${pressed===null?'':` aria-pressed="${pressed}"`}>${label}</button>`;}
 const INK='#173f42',MUTED='#526b7c',GREEN='#2f8a62',CORAL='#c2553d',GOLD='#d39b2a',PALE='#e7f1ec',LINE='#9db8b0';
 const txt=(x,y,s,extra='')=>`<text x="${x}" y="${y}" font-family="system-ui" font-size="11" fill="${MUTED}" ${extra}>${s}</text>`;

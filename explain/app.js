@@ -1,5 +1,5 @@
 import {KEY,copy,fmt,parseNumber,blank,defaults,subject,modelFor,followup,targetFor,numericMatch,validDB,exampleAttempt,ids,checkpointCopy} from './core.js?v=c69296a05f04';
-import {extraView,sampleLabel} from './views.js?v=c384ce2676e4';
+import {extraView,sampleLabel} from './views.js?v=e1b254385b1e';
 import {VoiceRecorder,appendTranscript} from './recorder.js';
 const $=id=>document.getElementById(id),E=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const now=()=>new Date().toISOString(),fresh=()=>Object.fromEntries([['version',1],...ids.map(id=>[id,[blank(id)]])]);
@@ -23,7 +23,7 @@ function field(key,label,value,optional=false,disabled=false){return '<label cla
 function numberField(key,label,value,disabled=false){return '<label class="field" for="'+key+'">'+E(label)+'</label><input type="text" inputmode="decimal" id="'+key+'" value="'+E(value)+'"'+(disabled?' disabled':'')+'><p class="hint">Use a decimal point or comma. Two decimal places are enough.</p>';}
 function bindField(key,property,dirty){const e=$(key);if(!e||e.disabled)return;e.oninput=()=>{session()[property||key]=e.value;if(dirty)dirty();save();};}
 function advance(phase){const s=session();s.phase=phase;s.reached=Math.max(s.reached,phase);save();render();$('conversation-title').scrollIntoView({block:'start'});}
-function svg(body,label){return '<svg viewBox="0 0 600 380" role="img" aria-label="'+E(label)+'"><defs><marker id="arrow" viewBox="0 0 10 10" markerWidth="6" markerHeight="6" refX="8" refY="5" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#15565b"/></marker><marker id="oldarrow" viewBox="0 0 10 10" markerWidth="6" markerHeight="6" refX="8" refY="5" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#a89abf"/></marker></defs>'+body+'</svg>';}
+function svg(body,label){return '<svg viewBox="0 0 600 380" data-fit-labels="" role="img" aria-label="'+E(label)+'"><defs><marker id="arrow" viewBox="0 0 10 10" markerWidth="6" markerHeight="6" refX="8" refY="5" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#15565b"/></marker><marker id="oldarrow" viewBox="0 0 10 10" markerWidth="6" markerHeight="6" refX="8" refY="5" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#a89abf"/></marker></defs>'+body+'</svg>';}
 const line=(x1,y1,x2,y2,color='#c8d7d0',extra='')=>'<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="'+color+'" '+extra+'/>';
 const text=(x,y,content,size=12,extra='')=>'<text x="'+x+'" y="'+y+'" font-size="'+size+'" '+extra+'>'+E(content)+'</text>';
 function vectorPlot(m){

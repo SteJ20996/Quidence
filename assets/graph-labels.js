@@ -11,7 +11,8 @@
 // On a wide screen nothing grows; only a label that leaves the picture or covers another is fixed.
 // The drawing code, saved records and exports are unchanged.
 const MIN=12,FLOOR=11,WORD=9.5,TICK=9,LONG=12,PAD=1.5,MARKS='ⒶⒷⒸⒹⒺⒻⒼⒽⒾⒿⓀⓁⓂⓃⓄⓅⓆⓇⓈⓉⓊⓋⓌⓍⓎⓏ';
-const SELECTOR='svg.course-model-graph';
+// Course graphs, and any other picture that opts in with data-fit-labels (coordinate planes, lab pictures).
+const SELECTOR='svg.course-model-graph, svg[data-fit-labels]';
 const box=t=>{const b=t.getBBox(),m=t.getCTM(),s=t.ownerSVGElement.getCTM();
  // Corners in the picture's own units: the label's transform (a rotated axis label) relative to the svg.
  const r=s?s.inverse().multiply(m):m;const p=[[b.x,b.y],[b.x+b.width,b.y],[b.x,b.y+b.height],[b.x+b.width,b.y+b.height]].map(([x,y])=>[r.a*x+r.c*y+r.e,r.b*x+r.d*y+r.f]);
@@ -46,6 +47,12 @@ function fit(svg){
  const anchorOf=t=>getComputedStyle(t).textAnchor,ax=(t,b)=>{const a=anchorOf(t);return a==='middle'?(b.x0+b.x1)/2:a==='end'?b.x1:b.x0;};
  // Single letters or numbers in a column (a DNA sequence, a table) are not lines of a note.
  const stacked=(u,w)=>{const p=boxes.get(u),q=boxes.get(w),gap=q.y0-p.y1;return u.textContent.trim().length>2&&w.textContent.trim().length>2&&anchorOf(u)===anchorOf(w)&&Math.abs(ax(u,p)-ax(w,q))<4&&gap>-1&&gap<(p.y1-p.y0)*0.9;};
+ // An axis tick: marked .tick, or a number (with a short unit) in a row or column of three or more such numbers,
+ // as drawings that label their own axes set them out.
+ const num=t=>/^[−–-]?\d[\d.,]*(\s?[A-Za-z°µ%][A-Za-z°µ%]{0,3})?$/.test(t.textContent.trim());
+ const ticks=new Set(texts.filter(t=>t.matches('.tick')));
+ // Course graphs mark their ticks, so only pictures that opt in with data-fit-labels have them inferred.
+ if(svg.matches('[data-fit-labels]'))for(const key of['y','x']){const lines=new Map();for(const t of texts)if(num(t)&&t.getAttribute(key)!==null){const r=Math.round(parseFloat(t.getAttribute(key)))+anchorOf(t);lines.set(r,(lines.get(r)||[]).concat(t));}for(const l of lines.values())if(l.length>=3)for(const t of l)ticks.add(t);}
  const run=new Map(texts.map(t=>[t,t.textContent.trim().length]));
  const groupOf=new Map(texts.map(t=>[t,[t]]));
  for(const t of texts)for(const w of texts)if(w!==t&&groupOf.get(t)!==groupOf.get(w)&&stacked(t,w)){const g=groupOf.get(t).concat(groupOf.get(w));for(const u of g)groupOf.set(u,g);}
@@ -58,14 +65,14 @@ function fit(svg){
   if(big&&!clash(t))continue;
   const others=[...boxes].filter(([o])=>o!==t).map(([,b])=>b).concat(blocks);
   // An axis tick or axis title marks a value or an axis: it is never nudged (a tick may only slide along its axis).
-  const turned=t.getAttribute('transform'),slide=x0!==null&&y0!==null&&!turned&&!/[ ,]/.test(x0.trim())&&!/[ ,]/.test(y0.trim()),movable=slide&&!t.matches('.tick,.axis-label');
+  const turned=t.getAttribute('transform'),slide=x0!==null&&y0!==null&&!turned&&!/[ ,]/.test(x0.trim())&&!/[ ,]/.test(y0.trim()),movable=slide&&!ticks.has(t)&&!t.matches('.axis-label');
   // A small label grows towards MIN px. A label at MIN px or more that covers another or leaves the picture
   // shrinks, down to FLOOR px for a word or TICK px for a tick. A long note stays in the picture only at FLOOR px.
   const long=run.get(t)>=LONG,sizes=[];
   // A word stays in the picture at WORD px or more; a number takes any size that fits.
   const word=/[A-Za-z]{3}/.test(t.textContent);
   // A tick may shrink a little further than other labels on a very narrow screen, rather than cover another.
-  if(big){const low=(word?FLOOR:t.matches('.tick')?TICK:WORD)/k;for(let f=f0;f>low;f*=0.93)sizes.push(f);sizes.push(low);}
+  if(big){const low=(word?FLOOR:ticks.has(t)?TICK:WORD)/k;for(let f=f0;f>low;f*=0.93)sizes.push(f);sizes.push(low);}
   else{const low=Math.max(f0*1.02,long?FLOOR/k:word?WORD/k:0);for(let f=MIN/k;f>=low;f*=0.93)sizes.push(f);}
   let placed=false;
   for(const f of sizes){
@@ -73,8 +80,8 @@ function fit(svg){
    // At each size: where it is, moved back inside the picture if it crosses an edge, then nudged a little.
    // An axis tick only slides along its own axis, as charts do at a crowded corner: half its width for a
    // centred tick on the horizontal axis, a little up or down for a right-aligned tick on the vertical one.
-   const tick=slide&&t.matches('.tick'),half=tick?(boxes.get(t).x1-boxes.get(t).x0)/2/f:0;
-   const tries=movable?[[0,0],[0,-0.35],[0,0.35],[0.35,0],[-0.35,0],[0,-0.7],[0,0.7]]:tick?(anchorOf(t)==='middle'?[[0,0],[half,0],[-half,0]]:[[0,0],[0,-0.45],[0,0.45],[0,-0.9]]):[[0,0]];
+   const tick=slide&&ticks.has(t),half=tick?(boxes.get(t).x1-boxes.get(t).x0)/2/f:0;
+   const tries=movable?[[0,0],[0,-0.35],[0,0.35],[0.35,0],[-0.35,0],[0,-0.7],[0,0.7],[0.7,0],[-0.7,0],[0,-1.05],[0,1.05],[1.05,0],[-1.05,0],[0,-1.4],[0,1.4]]:tick?(anchorOf(t)==='middle'?[[0,0],[half,0],[-half,0]]:[[0,0],[0,-0.45],[0,0.45],[0,-0.9]]):[[0,0]];
    for(const[nx,ny]of tries){
     if(movable||tick){t.setAttribute('x',String(parseFloat(x0)+nx*f));t.setAttribute('y',String(parseFloat(y0)+ny*f));}
     let b=box(t);
@@ -95,7 +102,7 @@ function fit(svg){
   if(!big&&f0*k<FLOOR&&(long||(word&&f0*k<WORD))||big&&word&&(long||turned)&&clash(t))notes.push(t);
  }
  // Ticks along one axis keep one size: the smallest any of them needed (shrinking never makes a new clash).
- for(const key of['y','x']){const rows=new Map();for(const t of texts)if(t.matches('.tick')&&t.getAttribute(key)!==null){const r=key+(key==='y'?t.getAttribute('y'):t.getAttribute('x')+anchorOf(t));rows.set(r,(rows.get(r)||[]).concat(t));}
+ for(const key of['y','x']){const rows=new Map();for(const t of texts)if(ticks.has(t)&&t.getAttribute(key)!==null){const r=key+Math.round(parseFloat(t.getAttribute(key)))+anchorOf(t);rows.set(r,(rows.get(r)||[]).concat(t));}
   for(const row of rows.values())if(row.length>1){const f=Math.min(...row.map(t=>parseFloat(getComputedStyle(t).fontSize)));for(const t of row)if(parseFloat(getComputedStyle(t).fontSize)>f+0.01){t.style.fontSize=f+'px';boxes.set(t,box(t));}}}
  // A note keeps its other lines with it, so a paragraph is never split between the picture and the list.
  for(const t of notes.slice())for(const u of groupOf.get(t))if(!notes.includes(u)){const o=JSON.parse(u.dataset.gl);u.style.fontSize=o.size;if(o.x!==null)u.setAttribute('x',o.x);if(o.y!==null)u.setAttribute('y',o.y);if(o.transform!==null)u.setAttribute('transform',o.transform);boxes.set(u,box(u));notes.push(u);}
@@ -130,7 +137,11 @@ function watch(){
  if(!root.document||!root.MutationObserver)return;
  const sizes=root.ResizeObserver?new ResizeObserver(entries=>{for(const e of entries)schedule(e.target);}):null;
  const add=node=>{if(!(node instanceof Element))return;const svgs=node.matches(SELECTOR)?[node]:node.querySelectorAll(SELECTOR);for(const s of svgs){schedule(s);if(sizes)sizes.observe(s);}};
- new MutationObserver(records=>{for(const r of records)for(const n of r.addedNodes)add(n);}).observe(document.body,{childList:true,subtree:true});
+ // A picture redrawn in place (new labels inside the same svg) is fitted again; the markers this script adds are not
+ // a redraw, so they do not set it off again.
+ const own=n=>n instanceof Element&&n.classList.contains('gl-marker');
+ new MutationObserver(records=>{for(const r of records){for(const n of r.addedNodes)add(n);
+  const svg=r.target instanceof Element&&r.target.closest(SELECTOR);if(svg&&[...r.addedNodes,...r.removedNodes].some(n=>!own(n)))schedule(svg);}}).observe(document.body,{childList:true,subtree:true});
  add(document.body);
  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{for(const s of document.querySelectorAll(SELECTOR))schedule(s);});
 }

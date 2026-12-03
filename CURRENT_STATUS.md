@@ -1,3 +1,17 @@
+## 2026-12-03 · Readable labels on the other pictures
+
+- **Seven more pages** now use the same label fitter as the course graphs:
+  - Coordinate Geometry's plot;
+  - the Algebra explanation plot;
+  - Think in Motion;
+  - the Linear Algebra vector plane;
+  - the lab pictures of Probability, Number Theory and Discrete Mathematics.
+- **Fitter changes:** unmarked axis ticks are recognised and only slide along their axis, and pictures redrawn in place are fitted again.
+- **Smallest labels at 375 px:** from 5.1–10.1 px to 12 px or more.
+- **Desktop:** labels that were small on a desktop too now grow; Probability and Number Theory labs were 8.5 px there.
+- **Tests:** the phone test covers these pages, 801 pictures in all.
+- **Left:** the Algorithms flowchart and route map, which need their own phone layout. Details are in `review/phone-graphs-20261203.md`.
+
 ## 2026-12-03 · Course graphs readable on phones
 
 - **The problem:** on phones the course graphs of Integrated Science, Quantitative Reasoning and Physics 1 and 2 shrank with the screen, labels to 5–9 px. Both spot-checks had left this open.
