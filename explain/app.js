@@ -1,5 +1,5 @@
 import {KEY,copy,fmt,parseNumber,blank,defaults,subject,modelFor,followup,targetFor,numericMatch,validDB,exampleAttempt,ids,checkpointCopy} from './core.js?v=c69296a05f04';
-import {extraView,sampleLabel} from './views.js?v=e1b254385b1e';
+import {extraView,sampleLabel} from './views.js?v=a4586f1e3daa';
 import {VoiceRecorder,appendTranscript} from './recorder.js';
 const $=id=>document.getElementById(id),E=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const now=()=>new Date().toISOString(),fresh=()=>Object.fromEntries([['version',1],...ids.map(id=>[id,[blank(id)]])]);
@@ -23,7 +23,7 @@ function field(key,label,value,optional=false,disabled=false){return '<label cla
 function numberField(key,label,value,disabled=false){return '<label class="field" for="'+key+'">'+E(label)+'</label><input type="text" inputmode="decimal" id="'+key+'" value="'+E(value)+'"'+(disabled?' disabled':'')+'><p class="hint">Use a decimal point or comma. Two decimal places are enough.</p>';}
 function bindField(key,property,dirty){const e=$(key);if(!e||e.disabled)return;e.oninput=()=>{session()[property||key]=e.value;if(dirty)dirty();save();};}
 function advance(phase){const s=session();s.phase=phase;s.reached=Math.max(s.reached,phase);save();render();$('conversation-title').scrollIntoView({block:'start'});}
-function svg(body,label){return '<svg viewBox="0 0 600 380" data-fit-labels="" role="img" aria-label="'+E(label)+'"><defs><marker id="arrow" viewBox="0 0 10 10" markerWidth="6" markerHeight="6" refX="8" refY="5" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#15565b"/></marker><marker id="oldarrow" viewBox="0 0 10 10" markerWidth="6" markerHeight="6" refX="8" refY="5" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#a89abf"/></marker></defs>'+body+'</svg>';}
+function svg(body,label,height=380){return '<svg viewBox="0 0 600 '+height+'" data-fit-labels="" role="img" aria-label="'+E(label)+'"><defs><marker id="arrow" viewBox="0 0 10 10" markerWidth="6" markerHeight="6" refX="8" refY="5" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#15565b"/></marker><marker id="oldarrow" viewBox="0 0 10 10" markerWidth="6" markerHeight="6" refX="8" refY="5" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#a89abf"/></marker></defs>'+body+'</svg>';}
 const line=(x1,y1,x2,y2,color='#c8d7d0',extra='')=>'<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="'+color+'" '+extra+'/>';
 const text=(x,y,content,size=12,extra='')=>'<text x="'+x+'" y="'+y+'" font-size="'+size+'" '+extra+'>'+E(content)+'</text>';
 function vectorPlot(m){
@@ -33,22 +33,30 @@ function vectorPlot(m){
  b+=line(55,300,560,300,'#8da69e')+line(75,35,75,325,'#8da69e');
  b+=line(X(0),Y(0),X(m.x),Y(m.y),'#a89abf','stroke-width="4" marker-end="url(#oldarrow)"')+line(X(0),Y(0),X(m.k*m.x),Y(m.y),'#15565b','stroke-width="4" marker-end="url(#arrow)"');
  b+='<circle cx="'+X(m.x)+'" cy="'+Y(m.y)+'" r="5" fill="#a89abf"/><circle cx="'+X(m.k*m.x)+'" cy="'+Y(m.y)+'" r="5" fill="#15565b"/>';
- b+=text(X(m.x)+9,Y(m.y)-12,'v',16)+text(X(m.k*m.x)+9,Y(m.y)+24,'T(v)',16);
- b+=text(64,320,'0',11)+text(562,319,'x',14)+text(60,36,'y',14);
- for(let i=1;i<=Math.floor(470/scale);i++)b+=text(X(i),320,i,10,'text-anchor="middle"');
+ // "T(v)" sits under its tip, unless that is down among the numbers under the x axis (a vector along the axis): then it
+ // sits above its tip, as "v" does.
+ const under=Y(m.y)+24<=296;
+ b+=text(X(m.x)+9,Y(m.y)-12,'v',16)+text(X(m.k*m.x)+9,under?Y(m.y)+24:Y(m.y)-12,'T(v)',16);
+ // The numbers under the x axis hang from it: on a phone they grow downwards, away from the axis (data-gl-hang).
+ // The "y" sits just right of the top of its axis, so on a phone it grows away from the axis and the numbers beside it.
+ b+=text(71,320,'0',11,'text-anchor="end" data-gl-hang=""')+text(562,319,'x',14)+text(82,36,'y',14);
+ for(let i=1;i<=Math.floor(470/scale);i++)b+=text(X(i),320,i,10,'text-anchor="middle" data-gl-hang=""');
  for(let j=1;j<=Math.floor(250/scale);j++)b+=text(61,Y(j)+4,j,10,'text-anchor="end"');
- b+='<circle cx="38" cy="356" r="5" fill="#a89abf"/>'+text(50,360,'Original vector',11)+'<circle cx="205" cy="356" r="5" fill="#15565b"/>'+text(217,360,'After horizontal stretch',11);
- return svg(b,'The original vector and its horizontal stretch share the same vertical coordinate. Both axes use the same scale.');
+ // The key is text under the picture, so its second entry follows the first and moves to a new line when there is
+ // no room (the note under the plot says the same for screen readers).
+ return svg(b,'The original vector and its horizontal stretch share the same vertical coordinate. Both axes use the same scale.',352)
+  +'<ul class="plot-legend" aria-hidden="true"><li><span class="dot" style="background:#a89abf"></span>Original vector</li><li><span class="dot" style="background:#15565b"></span>After horizontal stretch</li></ul>';
 }
 function intervalPlot(m){
  const X=x=>40+(x+24)*520/54;let pts=[],shade=[];for(let i=0;i<=100;i++){const x=m.mean-24+i*.48,y=185-105*Math.exp(-.5*((x-m.mean)/m.sigma)**2);pts.push(X(x)+','+y);shade.push(X(x)+','+y);}
  let b=text(30,32,'Individual score changes',14)+text(30,53,'Illustrative spread around the sample mean · SD = 8 points',11);
  b+='<polygon points="'+X(m.mean-24)+',185 '+shade.join(' ')+' '+X(m.mean+24)+',185" fill="#e8e0f1"/><polyline points="'+pts.join(' ')+'" fill="none" stroke="#aa98bf" stroke-width="2"/>';
  b+=line(40,185,560,185)+line(X(m.mean),70,X(m.mean),300,'#8ba79a','stroke-dasharray="4 5"');
- b+=text(30,226,m.level+'% confidence interval for the population mean',14);
+ // The dashed line from the mean runs behind the caption, which has a halo in the colour of the plot.
+ b+=text(30,226,m.level+'% confidence interval for the population mean',14,'class="halo"');
  b+='<rect x="'+X(m.lo)+'" y="246" width="'+(X(m.hi)-X(m.lo))+'" height="22" rx="6" fill="#97c6b0"/>'+line(X(m.lo),238,X(m.lo),276,'#15565b','stroke-width="2"')+line(X(m.hi),238,X(m.hi),276,'#15565b','stroke-width="2"')+'<circle cx="'+X(m.mean)+'" cy="257" r="5" fill="#15565b"/>';
  b+=text(X(m.lo)-6,296,fmt(m.lo),12,'text-anchor="end"')+text(X(m.hi)+6,296,fmt(m.hi),12);
- b+=line(40,327,560,327,'#8da69e');for(const x of [-20,-10,0,10,20])b+=line(X(x),322,X(x),332,'#8da69e')+text(X(x),348,x,11,'text-anchor="middle"');
+ b+=line(40,327,560,327,'#8da69e');for(const x of [-20,-10,0,10,20])b+=line(X(x),322,X(x),332,'#8da69e')+text(X(x),348,x,11,'text-anchor="middle" data-gl-hang=""');
  b+=text(300,372,'Score change (points) · one shared horizontal scale',11,'text-anchor="middle"');
  return svg(b,'Individual changes have a broad spread with standard deviation 8. The confidence interval below estimates the population mean, on the same horizontal scale.');
 }

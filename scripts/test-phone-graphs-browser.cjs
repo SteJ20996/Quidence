@@ -4,12 +4,67 @@
 // pictures that opt in with data-fit-labels are checked on their pages as they first open. After
 // assets/graph-labels.js has fitted them, labels must be readable, stay inside the picture and not cover one another.
 // A long label that cannot grow is listed under the picture with a numbered marker; its text must not be lost.
+// No line may run through the letters of a label in those pictures, nor in the pictures that change as a learner
+// works: every subject of Explain with each control at its ends and in the new case, Think in Motion along its time
+// slider, every task of Vectors and every step of the matrix guide (second batch of
+// review/accessibility-audit-20261204.md). The course labs are not held to that yet.
 const assert=require('node:assert/strict');
-const {chromium}=require('playwright'),{createServer}=require('../backend/server.cjs'),{lowContrastText}=require('./accessibility-audit.cjs');
+const {chromium}=require('playwright'),{createServer}=require('../backend/server.cjs'),{lowContrastText,labelsCrossedByLines}=require('./accessibility-audit.cjs');
 const COURSES=['integrated-science','quantitative','physics-1','physics-2'];
 const PAGES=['/courses/coordinate-geometry/','/explain/','/modules/ad01/dist/think/','/modules/ab01/dist/vectors.html','/courses/probability/','/courses/number-theory/','/courses/discrete-math/'];
+const SUBJECTS=['linear','statistics','precalculus','game-theory','geometry','algebra-2'];
 // Smallest label sizes allowed, in screen pixels. Words need a little more room than numbers and single letters.
 const LIMITS={375:{label:9,word:9.5},320:{label:8,word:9.5},1280:{label:11,word:11}};
+// Labels still crossed by a line, each waiting for a decision recorded in the audit. Any other crossing fails.
+const KNOWN=[
+ // Think in Motion: "t (min)" at the right end of the time axis, which the time line reaches at the end of the ride
+ // and the new case's curve passes.
+ {where:/"Velocity over time"/,text:/^t \(min\)$/,line:/#dc795e|#153f44/},
+ // Vectors: on the narrowest phone the "0" at the origin has no room between the "-1" and the two axes, and the
+ // vector drawn from the origin passes it.
+ {where:/"Coordinate plane\./,text:/^0$/,line:/#087e73|#3658d4|#91a3ba/,width:320},
+ // Vectors: a vector drawn from a task's numbers passes through a number on an axis or the other vector's name. In a
+ // wide font (the fallback for system-ui where Inter is missing, as in CI) the first task's u also passes the "1".
+ {where:/"Coordinate plane\. u = \(2, 1\)\. v = \(−1, 2\)\. "/,text:/^(1|v)$/,line:/#3658d4|#91a3ba/},
+ {where:/"Coordinate plane\. u = \(3, −2\)\. "/,text:/^1$/,line:/#087e73/},
+ {where:/"Coordinate plane\. u = \(1, 2\)\. v = \(2, 4\)\./,text:/^u$/,line:/#3658d4/},
+];
+const settle=page=>page.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(()=>setTimeout(r,50)))));
+async function noCrossings(page,selector,where,width,result){
+ const found=await page.evaluate(labelsCrossedByLines,{selector});
+ const other=found.filter(c=>{const i=KNOWN.findIndex(k=>k.where.test(c.where)&&k.text.test(c.text)&&k.line.test(c.line)&&(!k.width||k.width===width));if(i>=0)result.known[i]=(result.known[i]||0)+1;return i<0;});
+ assert.deepEqual(other.map(c=>`"${c.text}" crossed by ${c.line}, ${c.where}`),[],where+' at '+width+' px: a label crossed by a line');
+ result.crossingChecks++;
+}
+// A number hung under an axis (data-gl-hang) grows downwards: the top of its digits stays where it was drawn. An axis
+// name hung there may be nudged clear of a number; the crossing check keeps it off the axis.
+function risenHangers(selector){
+ const out=[];
+ for(const t of document.querySelectorAll(selector+' text[data-gl-hang]')){
+  if(!t.getBoundingClientRect().width||!/^[−–-]?\d[\d.,]*$/.test(t.textContent.trim()))continue;
+  const o=t.dataset.gl?JSON.parse(t.dataset.gl):null,f0=parseFloat(t.getAttribute('font-size')),f=parseFloat(getComputedStyle(t).fontSize);
+  const y0=parseFloat(o&&o.y!==null?o.y:t.getAttribute('y')),y=parseFloat(t.getAttribute('y'));
+  if(Number.isFinite(f0)&&y-0.72*f<y0-0.72*f0-0.01)out.push(t.textContent.trim());
+ }
+ return out;
+}
+// Geometry: the area label inside the rectangle where it fits, else to its left, else under it; clear of its sides.
+function areaLabel(){
+ const rect=document.querySelector('#plot svg rect[data-gl-within]'),t=rect&&rect.nextElementSibling;
+ if(!t||t.localName!=='text')return null;
+ const r=rect.getBBox(),b=t.getBBox(),half=parseFloat(getComputedStyle(rect).strokeWidth)/2||0,x=parseFloat(t.getAttribute('x')),y=parseFloat(t.getAttribute('y'));
+ const spot=getComputedStyle(t).textAnchor==='end'?'left':y>r.y+r.height?'below':x>r.x&&x<r.x+r.width?'inside':'?';
+ const clear=spot==='inside'||spot==='left'&&b.x+b.width<=r.x-half||spot==='below'&&b.y>=r.y+r.height+half;
+ return {spot,clear,shown:getComputedStyle(t).display!=='none'};
+}
+// Explain's key under the linear picture: its entries never overlap and it never runs off the side.
+function legendClash(){
+ const key=document.querySelector('#plot .plot-legend');if(!key)return null;
+ const items=[...key.querySelectorAll('li')].map(li=>li.getBoundingClientRect()),bad=[];
+ for(let i=0;i<items.length;i++)for(let j=i+1;j<items.length;j++){const a=items[i],b=items[j];if(Math.min(a.right,b.right)-Math.max(a.left,b.left)>0.5&&Math.min(a.bottom,b.bottom)-Math.max(a.top,b.top)>0.5)bad.push('entries '+(i+1)+' and '+(j+1)+' overlap');}
+ if(key.scrollWidth>key.clientWidth+1)bad.push('the key runs off the side');
+ return bad;
+}
 function inspect(selector){
  const out=[];
  for(const svg of document.querySelectorAll(selector)){
@@ -41,10 +96,11 @@ function check(g,where,width,result){
 async function main(){
  const server=createServer();await new Promise(r=>server.listen(0,'127.0.0.1',r));const origin='http://127.0.0.1:'+server.address().port;
  const browser=await chromium.launch({executablePath:process.env.QUIDENCE_BROWSER_EXECUTABLE,args:['--no-sandbox']});
- const result={graphs:0,noted:0,errors:[]};
+ const result={graphs:0,noted:0,errors:[],crossingChecks:0,known:{},areaSpots:{}};
  try{
   for(const width of [375,320,1280]){
-   const phone=width<700,ctx=await browser.newContext({viewport:{width,height:900},isMobile:phone,hasTouch:phone}),page=await ctx.newPage();
+   // Phones of these widths draw two device pixels per CSS pixel; the ink of a label is measured at that density.
+   const phone=width<700,ctx=await browser.newContext({viewport:{width,height:900},isMobile:phone,hasTouch:phone,deviceScaleFactor:phone?2:1}),page=await ctx.newPage();
    page.on('pageerror',e=>result.errors.push(e.message));
    for(const course of COURSES){
     await page.goto(origin+'/courses/'+course+'/');await page.waitForFunction(()=>window.QuidenceCourseGraphs&&window.QuidenceCourseContent&&window.QuidenceGraphLabels);
@@ -77,7 +133,61 @@ async function main(){
     const pictures=await page.evaluate(inspect,'svg[data-fit-labels]');assert.ok(pictures.length,path+' shows a picture');
     for(const g of pictures)check(g,path+' at '+width+' px: '+g.title,width,result);
     assert.deepEqual((await lowContrastText(page,'svg[data-fit-labels]')).map(x=>`"${x.text}" ${x.ratio} < ${x.need}: ${x.fg} on ${x.bg}`),[],path+' at '+width+' px: label contrast');
+    await noCrossings(page,'svg[data-fit-labels]',path,width,result);
    }
+   // Explain: each subject as it opens, with each slider at both ends (the rectangle at every width), each choice in
+   // each list (the ones changed before stay where they were left), then in the fixed new case.
+   for(const subject of SUBJECTS){
+    await page.goto(origin+'/explain/#'+subject);await page.reload();
+    await page.waitForFunction(()=>{const p=document.getElementById('plot');return p&&p.children.length&&window.QuidenceGraphLabels;});await settle(page);
+    const controls=await page.locator('#model-controls input[type=range], #model-controls select').evaluateAll(es=>es.map(e=>({id:e.id,values:e.localName==='select'?[...e.options].map(o=>o.value):
+     e.id==='rect-width'?Array.from({length:Math.round((+e.max-+e.min)/(+e.step||1))+1},(_,j)=>String(+e.min+j*(+e.step||1))):[e.min,e.max]})));
+    for(const [id,value] of [[null,null],...controls.flatMap(c=>c.values.map(v=>[c.id,v]))]){
+     if(id){await page.locator('#'+id).evaluate((e,v)=>{e.value=v;e.dispatchEvent(new Event('input',{bubbles:true}));e.dispatchEvent(new Event('change',{bubbles:true}));},value);await settle(page);}
+     const where='Explain '+subject+(id?' with '+id+' = '+value:'');
+     await noCrossings(page,'#plot',where,width,result);
+     assert.deepEqual(await page.evaluate(risenHangers,'#plot'),[],where+' at '+width+' px: a number under the axis rose into it');
+     if(subject==='linear')assert.deepEqual(await page.evaluate(legendClash),[],where+' at '+width+' px: the key');
+     if(subject==='geometry'){const a=await page.evaluate(areaLabel);assert.ok(a&&a.shown&&a.clear,where+' at '+width+' px: the area label '+JSON.stringify(a));
+      if(id==='rect-width')(result.areaSpots[width]=result.areaSpots[width]||{})[value]=a.spot;}
+    }
+   }
+   await page.evaluate(async()=>{const c=await import('/explain/core.js');const at=new Date().toISOString();
+    const db=Object.fromEntries([['version',1],...c.ids.map(id=>{const s=c.exampleAttempt(id);s.followSaved={text:'x',raw:'',target:null,matches:null,at};s.followText='x';s.phase=s.reached=3;return [id,[s]];})]);
+    if(!c.validDB(db))throw new Error('the new case could not be set up');localStorage.setItem(c.KEY,JSON.stringify(db));});
+   for(const subject of SUBJECTS){
+    await page.goto(origin+'/explain/#'+subject);await page.reload();
+    await page.waitForFunction(()=>{const p=document.getElementById('plot');return p&&p.children.length&&window.QuidenceGraphLabels;});await settle(page);
+    await noCrossings(page,'#plot','Explain '+subject+' (new case)',width,result);
+    assert.deepEqual(await page.evaluate(risenHangers,'#plot'),[],'Explain '+subject+' (new case) at '+width+' px: a number under the axis rose into it');
+   }
+   await page.evaluate(()=>localStorage.clear());
+   // Think in Motion along its time slider, first ride and new case.
+   for(const stage of ['first ride','new case']){
+    await page.goto(origin+'/modules/ad01/dist/think/');await page.waitForSelector('#graph');
+    if(stage==='new case'){await page.evaluate(async()=>{const m=await import('./model.js');const s=m.initial();s.stage=3;s.claim='yes';s.samples=[{t:1,note:''}];
+      s.challenge={mode:'pick',direction:'forward',speed:'faster',reason:'x',hinted:false};if(!m.valid(s))throw new Error('the new case could not be set up');localStorage.setItem(m.KEY,JSON.stringify(s));});
+     await page.reload();await page.waitForSelector('#graph');}
+    for(const t of ['0','1','2.5','4','5']){
+     await page.locator('#time').evaluate((e,v)=>{e.value=v;e.dispatchEvent(new Event('input',{bubbles:true}));},t);await settle(page);
+     await noCrossings(page,'#graph','Think in Motion, '+stage+', t = '+t,width,result);
+     assert.deepEqual(await page.evaluate(risenHangers,'#graph'),[],'Think in Motion, '+stage+', t = '+t+' at '+width+' px: a number under the axis rose into it');
+    }
+    await page.evaluate(()=>localStorage.clear());
+   }
+   // Vectors: every task in its list, as it opens.
+   await page.goto(origin+'/modules/ab01/dist/vectors.html');await page.waitForSelector('#plane');await settle(page);
+   const tasks=await page.locator('[data-jump]').count();assert.ok(tasks>=8,'Vectors lists its tasks');
+   for(let i=0;i<tasks;i++){await page.locator('[data-jump]').nth(i).evaluate(e=>e.click());await settle(page);await noCrossings(page,'#plane','Vectors task '+(i+1),width,result);}
+   await page.evaluate(()=>localStorage.clear());
+   // The matrix guide at each of its steps, once the step has played.
+   await page.goto(origin+'/modules/ab01/dist/matrix.html');await page.waitForLoadState('load');
+   for(const sel of['[data-action="open"]','[data-step]']){const x=page.locator(sel).first();if(await x.count()&&await x.isVisible().catch(()=>false)){await x.click();break;}}
+   await page.waitForSelector('#guide-svg');
+   const steps=await page.locator('[data-guide-step]').count();assert.equal(steps,7,'the matrix guide has seven steps');
+   for(let i=0;i<steps;i++){await page.evaluate(i=>window.MatrixGuide.show(i),i);await page.waitForFunction(()=>window.MatrixGuide.read().progress>=1);await settle(page);
+    await noCrossings(page,'#guide-svg','Matrix guide step '+(i+1),width,result);}
+   await page.evaluate(()=>localStorage.clear());
    await ctx.close();
   }
   // Algorithms on a phone: the route map is a list by level, and as the steps run, the flowchart keeps the
@@ -102,6 +212,10 @@ async function main(){
    }
    await ctx.close();}
   assert.deepEqual(result.errors,[]);
+  // How often each known crossing was seen. Some show only in one font (with Inter or with the wider fallback, as in
+  // CI); an entry seen in neither has been fixed and can go.
+  result.known=KNOWN.map((k,i)=>({text:String(k.text),where:String(k.where).slice(1,40),seen:result.known[i]||0}));
+  for(const k of result.known)if(!k.seen)console.error('A known crossing was not seen in this font: '+k.text+' in '+k.where);
   console.log(JSON.stringify(result));
  }finally{await browser.close();server.close();}
 }

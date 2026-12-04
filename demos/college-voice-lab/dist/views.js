@@ -18,15 +18,18 @@ function wavePlot(m){
 function rectanglePlot(m){
  const k=24,w=m.w*k,h=m.h*k,X=300-w/2,Y=180-h/2;let b='';
  for(let x=48;x<=552;x+=24)b+=line(x,35,x,325,'#e4e9df');for(let y=36;y<=324;y+=24)b+=line(45,y,555,y,'#e4e9df');
- b+=`<rect x="${X}" y="${Y}" width="${w}" height="${h}" rx="2" fill="#dcece3" stroke="#15565b" stroke-width="3"/>`;
- b+=tx(300,Y-14,'width = '+m.w,14,'text-anchor="middle"')+tx(X+w+15,184,'h = '+m.h,13)+tx(300,182,fmt(m.area)+' square units',15,'text-anchor="middle"');
+ // The area is written inside the rectangle (its holder, data-gl-within). Where it does not fit, it goes to the left
+ // of the rectangle, across from the height, or else under it (data-gl-spots), so the sides never cross it.
+ b+=`<rect x="${X}" y="${Y}" width="${w}" height="${h}" rx="2" fill="#dcece3" stroke="#15565b" stroke-width="3" data-gl-within=""/>`;
+ b+=tx(300,182,fmt(m.area)+' square units',15,'text-anchor="middle" data-gl-spots="'+(X-15)+' 184 end; 300 '+(Y+h+36)+' middle"');
+ b+=tx(300,Y-14,'width = '+m.w,14,'text-anchor="middle"')+tx(X+w+15,184,'h = '+m.h,13);
  b+=tx(300,354,'Perimeter = 2('+m.w+' + '+m.h+') = '+m.perimeter,13,'text-anchor="middle"')+tx(300,376,'One grid square is 1 × 1 unit.',11,'text-anchor="middle"');
  return svg(b,'A rectangle with width '+m.w+' and height '+m.h+'. Its perimeter is '+m.perimeter+' and its area is '+m.area+'.');
 }
 function growthPlot(m){
  const maxX=5,maxY=m.start*m.b**maxX,X=x=>55+x*96,Y=y=>315-y*250/maxY;let b='';
  for(let i=0;i<=4;i++){const y=maxY*i/4;b+=line(55,Y(y),546,Y(y))+tx(46,Y(y)+4,fmt(y,1),11,'text-anchor="end"');}
- for(let x=0;x<=5;x++)b+=line(X(x),315,X(x),322,'#8da69e')+tx(X(x),343,x,12,'text-anchor="middle"');
+ for(let x=0;x<=5;x++)b+=line(X(x),315,X(x),322,'#8da69e')+tx(X(x),343,x,12,'text-anchor="middle" data-gl-hang=""');
  b+=line(55,315,546,315,'#8da69e')+line(55,55,55,322,'#8da69e');const pts=[];for(let i=0;i<=100;i++){const x=i/20;pts.push(X(x)+','+Y(m.start*m.b**x));}b+=`<polyline points="${pts.join(' ')}" fill="none" stroke="#a89abf" stroke-width="3"/>`;
  for(let x=0;x<=5;x++)b+=`<circle cx="${X(x)}" cy="${Y(m.start*m.b**x)}" r="4" fill="#a89abf"/>`;
  b+=`<path d="M${X(m.x)},${Y(m.value)} H${X(m.x+1)} V${Y(m.next)}" fill="none" stroke="#15565b" stroke-width="3" stroke-dasharray="5 4"/><circle cx="${X(m.x)}" cy="${Y(m.value)}" r="6" fill="#15565b"/><circle cx="${X(m.x+1)}" cy="${Y(m.next)}" r="6" fill="#15565b"/>`;

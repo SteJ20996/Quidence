@@ -1,10 +1,11 @@
-# Accessibility audit and the first batch of fixes · 2026-12-04
+# Accessibility audit and the first two batches of fixes · 2026-12-04
 
 The landmark and skip-link work of 2026-12-04 ran every axe-core rule on the homepage only; the other 38 pages were checked for landmarks alone. This audit checked all 39 public pages with every rule, in all four appearances. This note records:
 - how the pages were checked;
 - what the audit found;
 - the first batch of fixes, and the problems of the same kinds found while making them;
 - the shared check that now guards these rules in the browser tests;
+- the second batch: labels crossed by lines, and the check that now finds them;
 - what remains, including what the checks cannot see.
 
 ## How the pages were checked
@@ -35,7 +36,7 @@ Ten items to fix. Contrast is WCAG 1.4.3 (4.5:1 for normal text).
 Item 7 is the same pattern as the Studio line fixed on 2026-12-04. That check missed it because the panel was closed; a check on load alone is not enough.
 
 **Not in this batch:**
-- **53 labels crossed by lines.** Their colours are dark enough, but an axis or a grid line runs through the number, as the y axis does through the "0" at the Matrix origin. They are on Explain, Think and Vectors at phone width, and on Matrix. Coordinate Geometry already draws a light halo behind its labels, so it has none. Whether each picture gets a halo or moves its label is a design choice, so these wait for a look at the pictures (the second batch).
+- **53 labels crossed by lines.** Their colours are dark enough, but an axis or a grid line runs through the number, as the y axis does through the "0" at the Matrix origin. They are on Explain, Think and Vectors at phone width, and on Matrix. Coordinate Geometry already draws a light halo behind its labels, so it has none. Whether each picture gets a halo or moves its label is a design choice, so these waited for a look at the pictures (the second batch, below).
 - **The "x" on the Paper cover of Algebra II** was marked exempt as pure decoration, which WCAG allows. It was later darkened instead (see below).
 
 ## The first batch
@@ -106,7 +107,7 @@ The problems below are of the same kinds and were not in the audit's list. The a
 
 **Where it runs now** (each suite fails on any problem; the CI job is in brackets):
 - **Themes** [layouts and themes]: every page in all four appearances at 320 and 1,440 px, with its disclosures open (312 layouts), and 13 states in four appearances (52): open dialogs, the Explain sample at 1,440 and 375 px, the homepage map and Intuition views, the science and quantitative graphs.
-- **Phone graphs** [layouts and themes]: the label contrast of every course graph.
+- **Phone graphs** [layouts and themes]: the label contrast of every course graph, and, since the second batch, lines through labels (below).
 - **Studio** and **Atlas** [layouts and themes]: the homepage at 375 and 1,512 px.
 - **Algorithms** [English and records]: every algorithm at five widths from 1,440 to 320 px, and keyboard scrolling and names in each code language.
 - **Cross-disciplinary** [English and records]: every step of the four projects at 1,440 and 375 px with the proof open, and each lab after its controls.
@@ -118,11 +119,77 @@ The problems below are of the same kinds and were not in the audit's list. The a
 
 CI has no Inter font, so every suite was run both with Inter and without it.
 
+## The second batch: labels crossed by lines
+
+The pictures with crossed labels were shown to the owner case by case before anything changed, on a comparison page that is not kept in the repository. The owner chose the recommended option for each of the four decisions:
+
+1. **Numbers under a horizontal axis grow downwards on a phone.** On a phone the label fitter (`assets/graph-labels.js`) makes small labels bigger. It kept their baseline, so a number under an axis grew upwards into it. A label marked `data-gl-hang` now keeps the top of its digits where it was drawn and grows down (`HANG`, the height of digits as a share of the font size). Marked: the numbers under the x axis on Explain's Linear Algebra, Statistics and Algebra II pictures, and the time numbers and "t (min)" on Think in Motion, whose picture is 6 units taller (viewBox 600 × 336) to give them room.
+2. **The "0" at the origin sits at its lower left, right-aligned,** in line with the numbers on the vertical axis: the Matrix guide and Explain's Linear Algebra picture. The comparison page said Vectors already drew it that way. It does not: its "0" starts at the corner and reaches right towards the y axis. It is unchanged (see what is still crossed).
+3. **A halo for Explain's Statistics caption.** The dashed line from the mean runs behind "95% confidence interval for the population mean"; the caption now has a halo in the plot's colour (`.plot text.halo`).
+4. **Geometry's area label** goes inside the rectangle where it fits, else to its left (across from the height), else under it. Two new attributes do this:
+   - `data-gl-within` on the rectangle: a label must fit inside it, a quarter of its font size from each side and inside half the outline's width;
+   - `data-gl-spots` on the label: the other places it may go, tried in order.
+
+   On a 320 px phone with Inter, widths 1–6 put it on the left, 7, 8 and 11 under, 9 and 10 inside. Without Inter, widths 1–5 go on the left, 6–9 and 11 under, and only 10 inside.
+
+Fixed without a choice:
+- **Explain's key under the Linear Algebra picture** is a list in the page, so "After horizontal stretch" moves to its own line when there is no room instead of running over the first entry. The picture is 28 units shorter.
+- **Circled markers** for labels listed under a picture go on their label's own line first, and clear of the picture's straight lines (axes, ticks, a grid) wherever one spot is.
+- **Think in Motion:** the "−2" and the time "0" at the lower-left corner no longer touch, since the time numbers hang (1).
+- **Explain's Linear Algebra picture:** the "y" sits just right of the top of its axis.
+- **The Matrix guide:**
+  - the point's coordinates sit at its upper left, or upper right when the upper left would reach the vertical axis;
+  - at step 7, "2 up" sits outside the corner of the route.
+- **Vectors:** the x axis runs a little past the last grid line, so its arrowhead stays clear of the last number.
+
+**Found by the new check** (next section):
+- **Explain's Linear Algebra picture, "T(v)" at angle 0.** It was drawn under its tip, which at angle 0 is down among the axis numbers; in a wider font the fitter moved it onto the axis. It now sits above its tip whenever under it would reach the axis numbers.
+- **The Matrix guide, "e₂ = (0, 1)" at step 1.** The guide places labels with an estimate of 8 units a letter. On a 375 px screen in a wider font the label is 72.5 units long and reached the y axis. A label set to end left of its point is now measured in the page's font and shrinks, to no less than 12 px, to keep at least half its gap (`modules/ab01/dist/matrix-guide.js`).
+- **Rows of axis numbers in the fitter.** The numbers along one axis get one size, the smallest any of them needed. Shrinking a number makes its box smaller, so the share of it a neighbour may overlap (15 %) gets smaller too. On Integrated Science's warming graph at 375 px, the "0", moved up clear of "278", then covered the "1" by 16 %. The row now shrinks a step at a time, down to the floor for numbers, until no new overlap is left. The code's comment had said shrinking never makes one.
+- **Device scale.** The suite drew phones at one device pixel to a CSS pixel. There the browser rounds a label's ink box out to whole pixels: the first Vectors task's u then "crossed" the "1", which it clears by 1.6 px on a phone, while the Integrated Science overlap above did not show. Phone widths now draw two device pixels to a CSS pixel, as phones of these widths do; 1,280 px stays at one.
+
+### The check
+
+`labelsCrossedByLines()` in `scripts/accessibility-audit.cjs` lists the labels a visible line runs through:
+- **The letters:** each character's ink, measured at its size on the screen, half a pixel inside.
+- **The lines:** the strokes of lines, polylines, polygons, paths, rectangles, circles and ellipses, and thin filled rectangles drawn as lines.
+- **Not counted:**
+  - a line fainter than 1.5:1 against the picture's background (a light grid);
+  - a line drawn before a label that has a halo;
+  - a stretch of line hidden by an opaque shape drawn between it and the label, or outside its clip path.
+
+The phone-graph suite (`npm run test:phone-graphs:browser`, in CI) runs it at 375, 320 and 1,280 px on:
+- every picture on the pages it already checked, as they open;
+- every subject of Explain with each slider at both ends (the rectangle at every width), each choice in each list, and the new case;
+- Think in Motion at five times on its slider, in the first ride and in the new case;
+- every Vectors task;
+- every step of the Matrix guide, once the step has played.
+
+That is 222 checks a run. On the same states it also checks that:
+- a number marked to hang never rises above where it was drawn;
+- Geometry's area label is shown and clear of the rectangle's sides (the run reports where it went at each width);
+- the entries of Explain's key never overlap or run off the side.
+
+Every value of every Explain control (213 states, one control moved at a time from the defaults) was also checked at the three widths, with and without Inter: no label is crossed.
+
+### What is still crossed
+
+The test lists these as known, each waiting for a decision; any other crossing fails it:
+- **Think in Motion, "t (min)":** the time line reaches it at the end of the ride (t from 4.9 to 5), and the new case's curve ends at it.
+- **Vectors at 320 px, the "0" at the origin:** there is no room for it between the "−1" under the axis, the "−1" beside it and the two axes, and the vector drawn from the origin passes it.
+- **Vectors, a vector through a label:**
+  - in task 2, v passes the "1" beside the y axis, and at 320 px the fitter moves the name "v" onto an axis;
+  - in task 6, where u and v lie on one line, v passes "u";
+  - in a wider font, the first task's u passes the "1" under the x axis.
+
+  The fitter moves labels away from other labels but not from lines, so a vector set by the task's numbers can run through them.
+- **The course labs** are not held to the check yet. A scan during this batch found 125 crossed labels there at 375 and 320 px, counted once per picture, label and line: Integrated Science 70, Quantitative 36, Physics 1 10, Physics 2 9.
+
 ## What remains
 
-- **The second batch:** the 53 crossed labels.
+- **The third batch:** the crossings listed under "What is still crossed", which wait for the owner's choices.
 - **What the check cannot see:**
-  - **Shapes drawn after the text.** A line drawn across a label is not its background, so those 53 labels pass it. They need a person to look, or a separate rule.
+  - **Shapes drawn after the text.** A line drawn across a label is not its background, so the contrast check passes it. The separate crossing check (second batch) covers the pictures listed there, not the course labs.
   - **Text over a photograph** has no single background colour and is not judged.
   - **Hover and focus colours** are not checked.
   - **States reached only by typing.** The crawl clicks but does not type, and the suites run the check mostly on states reached by clicking, so diagnostics after a finished set and most course feedback are not covered.
