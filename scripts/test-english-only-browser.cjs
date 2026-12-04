@@ -4,7 +4,7 @@
 // an earlier Spanish site language is saved. Every page must stay English, offer no language choice, show no Spanish
 // and leave the saved preference and the learner's own words exactly as they were.
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
-const {chromium}=require('playwright'),{createServer}=require('../backend/server.cjs');
+const {chromium}=require('playwright'),{createServer}=require('../backend/server.cjs'),{pageProblems}=require('./accessibility-audit.cjs');
 const {files}=require('./build-static-release.cjs');
 const LANGUAGE_CONTROLS='#quidence-language,#language,[data-language-host],.language-toolbar,.lang-select,select[aria-label="Language"],select[aria-label="Idioma"]';
 // Collect what a reader can see or hear on the page: visible text, accessible names, tooltips, placeholders and alt text.
@@ -115,7 +115,9 @@ async function run(){
  {const p=await browser.newPage();p.on('pageerror',e=>errors.push('fractions: '+e.message));await p.goto(origin+'/modules/ae01/dist/?lang=es');
   await p.locator('[data-action="open"][data-index="3"]').first().click();await p.locator('#answer-form input[value="unsure"]').check();await p.locator('#answer-form textarea[name="explanation"]').fill('Not sure.');await p.locator('#answer-form button[type="submit"]').click();await p.locator('[data-action="next"]').click();await p.locator('#lab-condition').selectOption('club');
   assert.match(await p.locator('#live-readout').textContent(),/Relevant fraction = 12\/20 = 0\.6/);
-  assert.deepEqual(await p.locator('#live-readout .q-frac').evaluateAll(es=>es.map(e=>[e.dataset.n,e.dataset.d,e.textContent])),[['12','20','12/20']]);await p.close();}
+  assert.deepEqual(await p.locator('#live-readout .q-frac').evaluateAll(es=>es.map(e=>[e.dataset.n,e.dataset.d,e.textContent])),[['12','20','12/20']]);
+  // The lab passes the shared accessibility checks; the two-way table's empty corner cell is a td, not an empty header.
+  assert.deepEqual(await pageProblems(p),[],'AE01 lab accessibility');await p.close();}
  assert.deepEqual(found,[],'Spanish shown on a page');
  assert.deepEqual([...broken],[],'a page or asset failed to load');
  assert.equal(errors.length,0,errors.join('\n'));

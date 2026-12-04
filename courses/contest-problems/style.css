@@ -84,7 +84,7 @@ h1{font-size:clamp(27px,2.5vw,36px);letter-spacing:-1.1px;font-weight:600;margin
 .figure{margin:0 0 18px;max-width:330px}
 .figure svg{width:100%;height:auto;display:block;background:#f8fbfa;border:1px solid #e7eeeb;border-radius:10px}
 .figure text{font:13px system-ui,sans-serif;fill:#30485a}
-.figure .fig-note{font-size:12px;fill:#6b7f8b}
+.figure .fig-note{font-size:12px;fill:#62747f}
 .fig-dot{fill:#e3f0ea;stroke:#217b61;stroke-width:1.6}
 .fig-pt{fill:#526b7c}
 .fig-edge{fill:none;stroke:#3f6475;stroke-width:1.8}

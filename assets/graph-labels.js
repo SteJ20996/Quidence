@@ -8,6 +8,10 @@
 //    moves back inside as a whole. Ticks along one axis keep one size.
 //  - A long note, or a word that cannot reach WORD px, moves into a list under the picture, and a circled letter
 //    takes its place (circled letters, because several drawings number their steps with circled digits).
+//  - A label drawn on a shape of its own names that shape, drawn just before it. A badge (data-gl-badge: a numbered
+//    disc, a nucleus, a scale's display) grows and moves with its label, about the label's anchor point, and the two
+//    count as one box. A holder (data-gl-within: a bar drawn to scale) stays as drawn, and the label grows only as far
+//    as its letters stay inside it, a quarter of the font size from its sides.
 // On a wide screen nothing grows; only a label that leaves the picture or covers another is fixed.
 // The drawing code, saved records and exports are unchanged.
 const MIN=12,FLOOR=11,WORD=9.5,TICK=9,LONG=12,PAD=1.5,MARKS='ⒶⒷⒸⒹⒺⒻⒼⒽⒾⒿⓀⓁⓂⓃⓄⓅⓆⓇⓈⓉⓊⓋⓌⓍⓎⓏ';
@@ -20,8 +24,12 @@ const box=t=>{const b=t.getBBox(),m=t.getCTM(),s=t.ownerSVGElement.getCTM();
 // Two labels clash when they come closer than PAD units, so a fitted label never touches its neighbour.
 const hits=(a,b,pad=PAD)=>Math.min(a.x1,b.x1)-Math.max(a.x0,b.x0)>-pad&&Math.min(a.y1,b.y1)-Math.max(a.y0,b.y0)>-pad;
 const inside=(a,v)=>a.x0>=v.x-0.5&&a.x1<=v.x+v.width+0.5&&a.y0>=v.y-0.5&&a.y1<=v.y+v.height+0.5;
+const shapeFor=(t,attr)=>{const s=t.previousElementSibling;return s&&s.hasAttribute(attr)?s:null;};
+// A badge's own transform and display, kept the first time the fitter changes it.
+const keep=s=>{if(!s.dataset.gl)s.dataset.gl=JSON.stringify({transform:s.getAttribute('transform'),display:s.style.display});return JSON.parse(s.dataset.gl);};
 function restore(svg){
  for(const t of svg.querySelectorAll('text[data-gl]')){const o=JSON.parse(t.dataset.gl);t.style.fontSize=o.size;t.style.display=o.display;if(o.x===null)t.removeAttribute('x');else t.setAttribute('x',o.x);if(o.y===null)t.removeAttribute('y');else t.setAttribute('y',o.y);if(o.transform===null)t.removeAttribute('transform');else t.setAttribute('transform',o.transform);delete t.dataset.gl;}
+ for(const s of svg.querySelectorAll('[data-gl-badge][data-gl]')){const o=JSON.parse(s.dataset.gl);if(o.transform===null)s.removeAttribute('transform');else s.setAttribute('transform',o.transform);s.style.display=o.display;delete s.dataset.gl;}
  for(const m of svg.querySelectorAll('.gl-marker'))m.remove();
  const list=svg.parentElement&&svg.parentElement.querySelector(':scope > ol.graph-notes');if(list)list.remove();
 }
@@ -36,17 +44,30 @@ function fit(svg){
  // hundreds of DNA letters one by one would slow every move of a slider.
  const texts=[...svg.querySelectorAll('text')].filter(t=>!t.closest('defs')&&!t.closest('[data-gl-fixed]')&&t.getBoundingClientRect().width>0&&t.getBBox().width>0);
  const blocks=[...svg.querySelectorAll('[data-gl-fixed]')].filter(g=>g.getBoundingClientRect().width>0).map(box);
- const boxes=new Map(texts.map(t=>[t,box(t)]));
+ // A badge follows its label: scaled as the label grew, about the label's anchor point, and moved as the label moved.
+ const size0=new Map(texts.map(t=>[t,parseFloat(getComputedStyle(t).fontSize)]));
+ const follow=t=>{const s=shapeFor(t,'data-gl-badge');if(!s||!t.dataset.gl)return s;
+  const g=keep(s),o=JSON.parse(t.dataset.gl),f=parseFloat(getComputedStyle(t).fontSize)/size0.get(t),ax=parseFloat(o.x),ay=parseFloat(o.y),x=parseFloat(t.getAttribute('x')),y=parseFloat(t.getAttribute('y'));
+  if(![f,ax,ay,x,y].every(Number.isFinite))return s;
+  if(Math.abs(f-1)<1e-6&&x===ax&&y===ay){if(g.transform===null)s.removeAttribute('transform');else s.setAttribute('transform',g.transform);}
+  else s.setAttribute('transform',`translate(${x} ${y}) scale(${f}) translate(${-ax} ${-ay})`+(g.transform?' '+g.transform:''));
+  return s;};
+ const measure=t=>{const s=follow(t),b=box(t);if(!s)return b;const c=box(s);return{x0:Math.min(b.x0,c.x0),x1:Math.max(b.x1,c.x1),y0:Math.min(b.y0,c.y0),y1:Math.max(b.y1,c.y1)};};
+ // A label's box reaches about a quarter of the font size above its capitals and a fifth below the baseline.
+ const fits=(t,b)=>{const s=shapeFor(t,'data-gl-within');if(!s)return true;const c=box(s),f=parseFloat(getComputedStyle(t).fontSize);return b.x0>=c.x0+f/4&&b.x1<=c.x1-f/4&&b.y0+f/4>=c.y0&&b.y1-f/5<=c.y1;};
+ const boxes=new Map(texts.map(t=>[t,measure(t)]));
  // A label's box includes the space above and below its letters, and drawings often set one label right against
  // another, so labels as drawn clash only where they overlap by more than a sixth of the smaller box.
  const area=b=>(b.x1-b.x0)*(b.y1-b.y0),cover=(a,b)=>{const w=Math.min(a.x1,b.x1)-Math.max(a.x0,b.x0),h=Math.min(a.y1,b.y1)-Math.max(a.y0,b.y0);return w>1&&h>1&&w*h>0.15*Math.min(area(a),area(b));};
- const clash=t=>{const b=boxes.get(t);return!inside(b,v)||[...boxes].some(([o,ob])=>o!==t&&cover(b,ob))||blocks.some(o=>cover(b,o));};
+ const clash=t=>{const b=boxes.get(t);return!inside(b,v)||!fits(t,b)||[...boxes].some(([o,ob])=>o!==t&&cover(b,ob))||blocks.some(o=>cover(b,o));};
  if(!texts.some(t=>parseFloat(getComputedStyle(t).fontSize)*k<MIN-0.05||clash(t)))return;
  for(const t of texts)t.dataset.gl=JSON.stringify({size:t.style.fontSize,display:t.style.display,x:t.getAttribute('x'),y:t.getAttribute('y'),transform:t.getAttribute('transform')});
  // Lines stacked under one another with the same alignment read as one note, so they are judged together.
  const anchorOf=t=>getComputedStyle(t).textAnchor,ax=(t,b)=>{const a=anchorOf(t);return a==='middle'?(b.x0+b.x1)/2:a==='end'?b.x1:b.x0;};
- // Single letters or numbers in a column (a DNA sequence, a table) are not lines of a note.
- const stacked=(u,w)=>{const p=boxes.get(u),q=boxes.get(w),gap=q.y0-p.y1;return u.textContent.trim().length>2&&w.textContent.trim().length>2&&anchorOf(u)===anchorOf(w)&&Math.abs(ax(u,p)-ax(w,q))<4&&gap>-1&&gap<(p.y1-p.y0)*0.9;};
+ // Single letters or numbers in a column (a DNA sequence, a table) are not lines of a note, nor is a label on a
+ // shape of its own (a reading in its display).
+ const onShape=t=>!!(shapeFor(t,'data-gl-badge')||shapeFor(t,'data-gl-within'));
+ const stacked=(u,w)=>{const p=boxes.get(u),q=boxes.get(w),gap=q.y0-p.y1;return u.textContent.trim().length>2&&w.textContent.trim().length>2&&!onShape(u)&&!onShape(w)&&anchorOf(u)===anchorOf(w)&&Math.abs(ax(u,p)-ax(w,q))<4&&gap>-1&&gap<(p.y1-p.y0)*0.9;};
  // An axis tick: marked .tick, or a number (with a short unit) in a row or column of three or more such numbers,
  // as drawings that label their own axes set them out.
  const num=t=>/^[−–-]?\d[\d.,]*(\s?[A-Za-z°µ%][A-Za-z°µ%]{0,3})?$/.test(t.textContent.trim());
@@ -84,28 +105,38 @@ function fit(svg){
    const tries=movable?[[0,0],[0,-0.35],[0,0.35],[0.35,0],[-0.35,0],[0,-0.7],[0,0.7],[0.7,0],[-0.7,0],[0,-1.05],[0,1.05],[1.05,0],[-1.05,0],[0,-1.4],[0,1.4]]:tick?(anchorOf(t)==='middle'?[[0,0],[half,0],[-half,0]]:[[0,0],[0,-0.45],[0,0.45],[0,-0.9]]):[[0,0]];
    for(const[nx,ny]of tries){
     if(movable||tick){t.setAttribute('x',String(parseFloat(x0)+nx*f));t.setAttribute('y',String(parseFloat(y0)+ny*f));}
-    let b=box(t);
-    if(movable){const dx=b.x0<v.x?v.x-b.x0+1:b.x1>v.x+v.width?v.x+v.width-b.x1-1:0;if(dx){t.setAttribute('x',String(parseFloat(t.getAttribute('x'))+dx));b=box(t);}}
+    let b=measure(t);
+    if(movable){const dx=b.x0<v.x?v.x-b.x0+1:b.x1>v.x+v.width?v.x+v.width-b.x1-1:0;if(dx){t.setAttribute('x',String(parseFloat(t.getAttribute('x'))+dx));b=measure(t);}}
     // A rotated axis title that crosses an edge moves back inside as a whole.
-    else if(turned){const dx=b.x0<v.x?v.x-b.x0+1:b.x1>v.x+v.width?v.x+v.width-b.x1-1:0,dy=b.y0<v.y?v.y-b.y0+1:b.y1>v.y+v.height?v.y+v.height-b.y1-1:0;t.setAttribute('transform',(dx||dy?`translate(${dx} ${dy}) `:'')+turned);b=box(t);}
+    else if(turned){const dx=b.x0<v.x?v.x-b.x0+1:b.x1>v.x+v.width?v.x+v.width-b.x1-1:0,dy=b.y0<v.y?v.y-b.y0+1:b.y1>v.y+v.height?v.y+v.height-b.y1-1:0;t.setAttribute('transform',(dx||dy?`translate(${dx} ${dy}) `:'')+turned);b=measure(t);}
     // Axis ticks and titles sit tight against each other by design, so only a real overlap counts for them.
-    if(inside(b,v)&&!others.some(o=>tick||t.matches('.axis-label')?cover(b,o):hits(b,o))){boxes.set(t,b);placed=true;break;}
+    if(inside(b,v)&&fits(t,b)&&!others.some(o=>tick||t.matches('.axis-label')?cover(b,o):hits(b,o))){boxes.set(t,b);placed=true;break;}
    }
    if(placed)break;
    if(slide){t.setAttribute('x',x0);t.setAttribute('y',y0);}
    if(turned)t.setAttribute('transform',turned);
   }
   if(placed)continue;
-  t.style.fontSize='';boxes.set(t,box(t));
+  t.style.fontSize='';boxes.set(t,measure(t));
   // A word that stays well under FLOOR px is listed under the picture too; a number stays where it is.
   // An axis title that still leaves the picture or covers a label at FLOOR px is listed too (very narrow screens).
   if(!big&&f0*k<FLOOR&&(long||(word&&f0*k<WORD))||big&&word&&(long||turned)&&clash(t))notes.push(t);
  }
  // Ticks along one axis keep one size: the smallest any of them needed (shrinking never makes a new clash).
  for(const key of['y','x']){const rows=new Map();for(const t of texts)if(ticks.has(t)&&t.getAttribute(key)!==null){const r=key+Math.round(parseFloat(t.getAttribute(key)))+anchorOf(t);rows.set(r,(rows.get(r)||[]).concat(t));}
-  for(const row of rows.values())if(row.length>1){const f=Math.min(...row.map(t=>parseFloat(getComputedStyle(t).fontSize)));for(const t of row)if(parseFloat(getComputedStyle(t).fontSize)>f+0.01){t.style.fontSize=f+'px';boxes.set(t,box(t));}}}
+  for(const row of rows.values())if(row.length>1){const f=Math.min(...row.map(t=>parseFloat(getComputedStyle(t).fontSize)));for(const t of row)if(parseFloat(getComputedStyle(t).fontSize)>f+0.01){t.style.fontSize=f+'px';boxes.set(t,measure(t));}}}
  // A note keeps its other lines with it, so a paragraph is never split between the picture and the list.
- for(const t of notes.slice())for(const u of groupOf.get(t))if(!notes.includes(u)){const o=JSON.parse(u.dataset.gl);u.style.fontSize=o.size;if(o.x!==null)u.setAttribute('x',o.x);if(o.y!==null)u.setAttribute('y',o.y);if(o.transform!==null)u.setAttribute('transform',o.transform);boxes.set(u,box(u));notes.push(u);}
+ for(const t of notes.slice())for(const u of groupOf.get(t))if(!notes.includes(u)){const o=JSON.parse(u.dataset.gl);u.style.fontSize=o.size;if(o.x!==null)u.setAttribute('x',o.x);if(o.y!==null)u.setAttribute('y',o.y);if(o.transform!==null)u.setAttribute('transform',o.transform);boxes.set(u,measure(u));notes.push(u);}
+ // Badges drawn alike in a column or a row (numbered steps, two nuclei) keep one size, the smallest any of them got,
+ // and one that was nudged goes back where it was drawn if there is room there now.
+ for(const key of['x','y']){const lines=new Map();for(const t of texts)if(shapeFor(t,'data-gl-badge')&&!notes.includes(t)){const o=JSON.parse(t.dataset.gl),r=key+o[key]+anchorOf(t)+size0.get(t);lines.set(r,(lines.get(r)||[]).concat(t));}
+  for(const line of lines.values())if(line.length>1){const f=Math.min(...line.map(t=>parseFloat(getComputedStyle(t).fontSize)));
+   for(const t of line){if(parseFloat(getComputedStyle(t).fontSize)>f+0.01)t.style.fontSize=f+'px';
+    const o=JSON.parse(t.dataset.gl),x=t.getAttribute('x'),y=t.getAttribute('y');
+    if(o.x!==null&&o.y!==null&&(x!==o.x||y!==o.y)){t.setAttribute('x',o.x);t.setAttribute('y',o.y);const b=measure(t);
+     if(inside(b,v)&&fits(t,b)&&![...boxes].some(([u,ub])=>u!==t&&!notes.includes(u)&&hits(b,ub))&&!blocks.some(c=>hits(b,c))){boxes.set(t,b);continue;}
+     t.setAttribute('x',x);t.setAttribute('y',y);}
+    boxes.set(t,measure(t));}}}
  if(!notes.length)return;
  // Long notes that cannot grow: a numbered marker in the picture, the full text in a list under it.
  // Lines of one note (stacked, same alignment) become one item with one marker.
@@ -117,7 +148,8 @@ function fit(svg){
   const first=g[0],b=boxes.get(first),anchor=anchorOf(first);
   const mark=document.createElementNS('http://www.w3.org/2000/svg','text');mark.setAttribute('class','gl-marker');mark.setAttribute('aria-hidden','true');
   mark.setAttribute('text-anchor',anchor==='middle'?'middle':anchor==='end'?'end':'start');mark.style.fontSize=(MIN/k)+'px';mark.textContent=MARKS[i];
-  for(const t of g)t.style.display='none';first.parentNode.insertBefore(mark,first.nextSibling);
+  // A listed label's badge is hidden with it: the marker takes the place of both.
+  for(const t of g){t.style.display='none';const s=shapeFor(t,'data-gl-badge');if(s){keep(s);s.style.display='none';}}first.parentNode.insertBefore(mark,first.nextSibling);
   // Where the note was, or the nearest free spot around it, inside the picture.
   const x=ax(first,b),y=b.y1-(b.y1-b.y0)*0.2,h=MIN/k,W=b.x1-b.x0;
   // The hidden note's own line is free, so the marker may sit anywhere along it.

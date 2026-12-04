@@ -2,7 +2,7 @@
 // User-supplied regressions: real motion, browse-only navigation and exact drafts.
 // Pages are opened with ?lang=es, a value an earlier version understood, and must still be English.
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
-const {chromium}=require('playwright'),{createServer}=require('../backend/server.cjs');
+const {chromium}=require('playwright'),{createServer}=require('../backend/server.cjs'),{pageProblems}=require('./accessibility-audit.cjs');
 const KEY='quidence:number-theory-preview:v1',GOAL='cluevera_learning_goal_v1';
 const RAW='Save my answer\nThe unsaved proof uses gcd invariance. 保留这一段原文。';
 async function main(){
@@ -24,6 +24,10 @@ async function main(){
   await page.goto(origin+'/modules/ab01/dist/matrix.html?lang=es');await english(page);await page.locator('#guide-mode').click();
   // Keep animation enabled. requestAnimationFrame may precede the click timestamp.
   for(let i=0;i<30;i++){await page.evaluate(()=>{document.querySelector('[data-guide-step="0"]').click();document.querySelector('#guide-next').click();document.querySelector('#guide-next').click();});await page.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));assert(await page.evaluate(()=>MatrixGuide.read().progress>=0&&MatrixGuide.read().progress<=1));}
+  // The guide's text (key terms in teal, the result in orange, the notes) passes the shared accessibility checks, on a
+  // desktop and on a phone.
+  assert.deepEqual(await pageProblems(page),[],'matrix guide at 1280 px');
+  await page.setViewportSize({width:375,height:800});assert.deepEqual(await pageProblems(page),[],'matrix guide at 375 px');await page.setViewportSize({width:1280,height:900});
   await page.goto(origin+'/courses/number-theory/?lang=es');await english(page);await page.locator('#f-gcd').fill('84');await page.locator('#f-gcd').blur();await page.waitForTimeout(250);
   await page.locator('[data-step="1"]').click();const other=await context.newPage();watch(other);await other.goto(origin+'/courses/number-theory/?lang=es');await english(other);await other.locator('[data-step="1"]').click();
   // Give A a distinct new revision after B loaded the original.

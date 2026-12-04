@@ -25,6 +25,10 @@
 .x-lab-slot:empty{display:none}
 .x-lab-slot{margin:0 0 22px}
 .x-lab-slot .x-lab-card{border-color:#d6e8df}
+/* The lab's title is an h3, level with the step's title: on narrow screens the lab sits inside the step, where an
+   h2 put a level-4 self-check right after a level-2 heading. It keeps the size of the h2 it replaced; each
+   appearance still sets its heading font. */
+.lab-heading h3{font-size:17px;font-weight:550;line-height:1.55;letter-spacing:normal;margin:5px 0 0}
 .x-views{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 2px}
 .x-views button{padding:6px 11px;font-size:11px;border-radius:999px;min-height:36px}
 .x-views button[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}

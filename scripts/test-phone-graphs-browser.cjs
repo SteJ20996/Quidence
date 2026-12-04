@@ -5,7 +5,7 @@
 // assets/graph-labels.js has fitted them, labels must be readable, stay inside the picture and not cover one another.
 // A long label that cannot grow is listed under the picture with a numbered marker; its text must not be lost.
 const assert=require('node:assert/strict');
-const {chromium}=require('playwright'),{createServer}=require('../backend/server.cjs');
+const {chromium}=require('playwright'),{createServer}=require('../backend/server.cjs'),{lowContrastText}=require('./accessibility-audit.cjs');
 const COURSES=['integrated-science','quantitative','physics-1','physics-2'];
 const PAGES=['/courses/coordinate-geometry/','/explain/','/modules/ad01/dist/think/','/modules/ab01/dist/vectors.html','/courses/probability/','/courses/number-theory/','/courses/discrete-math/'];
 // Smallest label sizes allowed, in screen pixels. Words need a little more room than numbers and single letters.
@@ -64,6 +64,8 @@ async function main(){
      const where=course+' at '+width+' px: '+g.title;
      check(g,where,width,result);
     }
+    // Every label is readable against what is drawn behind it, in every state drawn (WCAG 1.4.3).
+    assert.deepEqual((await lowContrastText(page,'#phone-graphs')).map(x=>`"${x.text}" ${x.ratio} < ${x.need}: ${x.fg} on ${x.bg}`),[],course+' at '+width+' px: label contrast');
     await page.evaluate(()=>document.getElementById('phone-graphs').remove());
    }
    // Pictures on their own pages, as the page first opens (the first lab or lesson opened where there is one).
@@ -74,6 +76,7 @@ async function main(){
     await page.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(()=>setTimeout(r,50)))));
     const pictures=await page.evaluate(inspect,'svg[data-fit-labels]');assert.ok(pictures.length,path+' shows a picture');
     for(const g of pictures)check(g,path+' at '+width+' px: '+g.title,width,result);
+    assert.deepEqual((await lowContrastText(page,'svg[data-fit-labels]')).map(x=>`"${x.text}" ${x.ratio} < ${x.need}: ${x.fg} on ${x.bg}`),[],path+' at '+width+' px: label contrast');
    }
    await ctx.close();
   }

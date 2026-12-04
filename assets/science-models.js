@@ -74,7 +74,7 @@ const MOLECULES={
  methane:{atoms:[['C',0,0],['H',0,-28],['H',28,0],['H',0,28],['H',-28,0]],bonds:[[0,1],[0,2],[0,3],[0,4]]},
  ethanol:{atoms:[['C',-30,0],['C',2,0],['O',34,-12],['H',-48,-18],['H',-50,12],['H',-30,28],['H',2,-28],['H',2,28],['H',58,-2]],bonds:[[0,1],[1,2],[0,3],[0,4],[0,5],[1,6],[1,7],[2,8]]}
 };
-const ATOM_STYLE={H:{r:10,fill:'#f4f6f8',text:'#263c5b'},C:{r:14,fill:'#3d4852',text:'#ffffff'},O:{r:15,fill:'#d64545',text:'#ffffff'}};
+const ATOM_STYLE={H:{r:10,fill:'#f4f6f8',text:'#263c5b'},C:{r:14,fill:'#3d4852',text:'#ffffff'},O:{r:15,fill:'#d43d3d',text:'#ffffff'}};
 let boxSerial=0;
 function particleBox(key,v){
  const L=24,T=34,S=220,clip='particle-box-'+(++boxSerial),rand=seeded(7+key.length),dot=(x,y)=>`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="9" fill="#087f76" opacity=".85"/>`;
@@ -113,9 +113,11 @@ function reaction(key,times){
 }
 function massBars(v){
  const H=190,base=255,scale=H/Math.max(v.before.mass,v.after.mass),colors=['#087f76','#6542c0'];
- const bar=(x,side,label)=>{let y=base,b='';side.parts.forEach((p,i)=>{const h=p.mass*scale;y-=h;b+=`<rect x="${x}" y="${y.toFixed(1)}" width="120" height="${h.toFixed(1)}" fill="${colors[i]}" opacity="${i?.75:.85}" stroke="#ffffff"/><text x="${x+60}" y="${(y+h/2+5).toFixed(1)}" text-anchor="middle" font-size="14" fill="#ffffff">${esc(p.count+' '+p.formula+' · '+fmt(p.mass)+' u')}</text>`;});
-  return b+`<text x="${x+60}" y="${base+22}" text-anchor="middle" class="tick">${label} · ${fmt(side.mass)} u</text>`;};
- return`<path d="M40 ${base}H480" stroke="#8391a5"/>`+bar(90,v.before,'Before')+bar(310,v.after,'After')+`<text x="260" y="${base-H-12}" text-anchor="middle" font-size="13" fill="#52647b">Both bars use the same scale</text>`;
+ // Only the heights are to scale. Each part's label stays inside its part (data-gl-within): the bars are wide enough
+ // for the longest label, and on a narrow phone a label that cannot stay readable there is listed under the picture.
+ const bar=(x,side,label)=>{let y=base,b='';side.parts.forEach((p,i)=>{const h=p.mass*scale;y-=h;b+=`<rect x="${x}" y="${y.toFixed(1)}" width="180" height="${h.toFixed(1)}" fill="${colors[i]}" stroke="#ffffff" data-gl-within=""/><text x="${x+90}" y="${(y+h/2+5).toFixed(1)}" text-anchor="middle" font-size="14" fill="#ffffff">${esc(p.count+' '+p.formula+' · '+fmt(p.mass)+' u')}</text>`;});
+  return b+`<text x="${x+90}" y="${base+22}" text-anchor="middle" class="tick">${label} · ${fmt(side.mass)} u</text>`;};
+ return`<path d="M40 ${base}H480" stroke="#8391a5"/>`+bar(60,v.before,'Before')+bar(280,v.after,'After')+`<text x="260" y="${base-H-12}" text-anchor="middle" font-size="13" fill="#52647b">Both bars use the same scale</text>`;
 }
 // Seafloor stripes: intervals of normal polarity (the same as today) in millions of years, rounded from the geomagnetic
 // polarity time scale (Brunhes, Jaramillo, Olduvai, Gauss and the Gilbert subchrons). Between them the field was reversed.
@@ -129,7 +131,7 @@ function stripes(s,v){
  const edge=Math.min(200,STRIPE_LIMIT*v.kmPerMyr);
  if(edge<200)for(const sign of[-1,1]){const a=X(sign*edge),c=X(sign*200);b+=`<rect x="${Math.min(a,c)}" y="${top}" width="${Math.abs(c-a)}" height="${h}" fill="#e7ebf2"/>`;}
  for(const[a,c]of NORMAL)for(const sign of[-1,1]){const k0=Math.min(200,a*v.kmPerMyr),k1=Math.min(200,c*v.kmPerMyr);if(k1>k0){const x0=X(sign*k0),x1=X(sign*k1);b+=`<rect x="${Math.min(x0,x1)}" y="${top}" width="${Math.abs(x1-x0)}" height="${h}" fill="#263c5b"/>`;}}
- b+=`<path d="M${X(0)} ${top-8}V${top+h+8}" stroke="#d64545" stroke-width="2.5"/><text x="${X(0)}" y="${top-12}" text-anchor="middle" font-size="13" fill="#d64545">ridge</text>`;
+ b+=`<path d="M${X(0)} ${top-8}V${top+h+8}" stroke="#d64545" stroke-width="2.5"/><text x="${X(0)}" y="${top-12}" text-anchor="middle" font-size="13" fill="#bf3a3a">ridge</text>`;
  b+=`<path d="M${X(s.distance)} ${top+h+4}l-6 10h12z" fill="#6542c0"/>`;
  // Age against distance on both sides, up to 10 million years.
  const gx=km=>X(km),gy=age=>270-age*15,maxKm=Math.min(200,10*v.kmPerMyr);
@@ -246,7 +248,7 @@ function pyramid(v,levels){
  const max=v.energy[0],H=42,top=30;let b='';
  // Bars start after a column of level names; the value sits inside a wide bar and after a narrow one.
  v.energy.forEach((x,k)=>{const y=top+(levels-1-k)*(H+8),x0=165,w=Math.max(2,290*x/max),inside=w>70;
-  b+=`<rect x="${x0}" y="${y}" width="${w.toFixed(1)}" height="${H}" rx="4" fill="${k?'#6542c0':'#087f76'}" opacity="${(0.95-0.12*k).toFixed(2)}"/><text x="${x0-10}" y="${y+H/2+5}" text-anchor="end" font-size="13" fill="#263c5b">${esc(LEVELS[k])}</text><text x="${(inside?x0+w-8:x0+w+8).toFixed(1)}" y="${y+H/2+5}" text-anchor="${inside?'end':'start'}" font-size="13" fill="${inside?'#ffffff':'#263c5b'}">${esc(fmt(x))}</text>`;});
+  b+=`<rect x="${x0}" y="${y}" width="${w.toFixed(1)}" height="${H}" rx="4" fill="${k?'#6542c0':'#07756b'}" opacity="${(0.95-0.12*k).toFixed(2)}"/><text x="${x0-10}" y="${y+H/2+5}" text-anchor="end" font-size="13" fill="#263c5b">${esc(LEVELS[k])}</text><text x="${(inside?x0+w-8:x0+w+8).toFixed(1)}" y="${y+H/2+5}" text-anchor="${inside?'end':'start'}" font-size="13" fill="${inside?'#ffffff':'#263c5b'}">${esc(fmt(x))}</text>`;});
  return M.graphic('Energy at each level of a food chain',`Each bar is drawn to the same scale. Plants capture ${fmt(v.energy[0])} units; the top level receives ${fmt(v.top)} units, ${fmt(100*v.share)}% of the plants’ energy.`,b);
 }
 // Carbon dioxide records (NOAA Global Monitoring Laboratory), simplified: a yearly cycle on a rising trend from 2020.
@@ -390,7 +392,8 @@ function ionic(metal,nonmetal){
  return{metal:m,nonmetal:n,nm,nn,formula:metal+sub(nm)+nonmetal+sub(nn),name:m.name+' '+n.anion,valenceMetal:m.shells[m.shells.length-1],valenceNonmetal:n.shells[n.shells.length-1],ionMetal:metal+charge(m.charge),ionNonmetal:nonmetal+charge(n.charge)};
 }
 function atomDrawing(sym,el,cx,cy,highlight){
- let b=`<circle cx="${cx}" cy="${cy}" r="12" fill="#263c5b"/><text x="${cx}" y="${cy+5}" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">${sym}</text>`;
+ // The nucleus is the symbol's badge: on a phone it grows with the symbol, about the atom's centre.
+ let b=`<circle cx="${cx}" cy="${cy}" r="12" fill="#263c5b" data-gl-badge=""/><text x="${cx}" y="${cy}" dominant-baseline="central" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">${sym}</text>`;
  el.shells.forEach((n,i)=>{const r=24+i*16;b+=`<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="#c3cbd8"/>`;for(let k=0;k<n;k++){const a=2*Math.PI*k/n-Math.PI/2,outer=i===el.shells.length-1;b+=`<circle cx="${(cx+r*Math.cos(a)).toFixed(1)}" cy="${(cy+r*Math.sin(a)).toFixed(1)}" r="${outer?4.5:3}" fill="${outer?highlight:'#8391a5'}"/>`;}});
  return b;
 }

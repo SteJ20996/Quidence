@@ -8,9 +8,13 @@
 const M=typeof module==='object'&&module.exports?require('./course-models.js'):root.QuidenceCourseModels;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const INK='#263c5b',MUTED='#52647b',LINE='#8391a5',TEAL='#087f76',PURPLE='#6542c0',RED='#d64545',WATER='#cfe3f3';
+// Red words are a little darker than red shapes, so they read at 4.5:1 on the page.
+const RED_TEXT='#bf3a3a';
 const f1=n=>Number(n.toFixed(1));
-const text=(x,y,t,o={})=>`<text x="${f1(x)}" y="${f1(y)}" font-size="${o.size||13}" ${o.anchor?`text-anchor="${o.anchor}"`:''} ${o.bold?'font-weight="700"':''} fill="${o.fill||INK}">${esc(t)}</text>`;
-const step=(n,x,y,t)=>`<circle cx="${x}" cy="${y-4}" r="9" fill="${TEAL}"/>${text(x,y,String(n),{anchor:'middle',fill:'#ffffff',bold:true,size:12})}${text(x+15,y,t,{size:12})}`;
+// A label with mid is centred on y, as a reading in its display.
+const text=(x,y,t,o={})=>`<text x="${f1(x)}" y="${f1(y)}" font-size="${o.size||13}" ${o.anchor?`text-anchor="${o.anchor}"`:''} ${o.mid?'dominant-baseline="central"':''} ${o.bold?'font-weight="700"':''} fill="${o.fill||INK}">${esc(t)}</text>`;
+// The disc is the number's badge: on a phone it grows with the number (assets/graph-labels.js).
+const step=(n,x,y,t)=>`<circle cx="${x}" cy="${y-4}" r="9" fill="${TEAL}" data-gl-badge=""/>${text(x,y,String(n),{anchor:'middle',fill:'#ffffff',bold:true,size:12})}${text(x+15,y,t,{size:12})}`;
 const arrow=(x1,y1,x2,y2,c=PURPLE)=>{const a=Math.atan2(y2-y1,x2-x1),h=8;return`<path d="M${f1(x1)} ${f1(y1)}L${f1(x2)} ${f1(y2)}" stroke="${c}" stroke-width="2.5"/><path d="M${f1(x2)} ${f1(y2)}L${f1(x2-h*Math.cos(a-0.45))} ${f1(y2-h*Math.sin(a-0.45))}M${f1(x2)} ${f1(y2)}L${f1(x2-h*Math.cos(a+0.45))} ${f1(y2-h*Math.sin(a+0.45))}" stroke="${c}" stroke-width="2.5"/>`;};
 // A scale bar: length in pixels and its label in real units.
 const scaleBar=(x,y,px,label)=>`<path d="M${f1(x)} ${f1(y)}h${f1(px)}M${f1(x)} ${f1(y-5)}v10M${f1(x+px)} ${f1(y-5)}v10" stroke="${INK}" stroke-width="2"/>`+text(x+px/2,y-8,label,{anchor:'middle',size:11,fill:MUTED});
@@ -64,7 +68,7 @@ const DRAWINGS={
   for(const m of[0,2,4,6])b+=`<path d="M${f1(X(m*60))} ${gy}v4" stroke="${LINE}"/>`+text(X(m*60),gy+16,m+' min',{anchor:'middle',size:11,fill:MUTED});
   let d='';for(let s=0;s<=348;s+=3)d+=(s?'L':'M')+f1(X(s))+' '+f1(Y(heatingCurve(s)));b+=`<path d="${d}" fill="none" stroke="${PURPLE}" stroke-width="3"/>`;
   b+=text(X(125),Y(0)-8,'melting: about 4 minutes',{anchor:'middle',size:11,fill:PURPLE})+text(gx+4,gy-gh-8,'100 g of ice, 150 W reaching it',{size:11,fill:MUTED});
-  b+=text(262,280,'With an adult. Wear goggles:',{size:12,fill:RED})+text(262,295,'the hot plate stays hot.',{size:12,fill:RED});
+  b+=text(262,280,'With an adult. Wear goggles:',{size:12,fill:RED_TEXT})+text(262,295,'the hot plate stays hot.',{size:12,fill:RED_TEXT});
   return['Heating crushed ice','To scale, with a 10 cm scale bar. A 250 mL beaker of crushed ice on a hot plate, with a 30 cm thermometer and a stirring rod leaning in it. Beside it, the graph expected for 100 g of ice from −10 °C if 150 W reaches it: a few seconds to warm to 0 °C, about 4 minutes flat at 0 °C while the ice melts, then about 2 minutes to reach 40 °C. Safety: work with an adult and wear goggles.',b];},
  5:()=>{let b='';
   // At 7 px per cm: a 500 mL bottle 21 cm tall and 6.5 cm wide in a bowl of water 22 cm wide. Warming the bottle's air
@@ -75,7 +79,7 @@ const DRAWINGS={
    s+=`<path d="M${x-w/2} ${floor-0.5*k}V${top+6*k}q0-${2.5*k} ${(w-neck)/2} -${3.5*k}V${top}h${neck}v${2.5*k}q${(w-neck)/2} ${1*k} ${(w-neck)/2} ${3.5*k}V${floor-0.5*k}z" fill="#ffffff" fill-opacity=".55" stroke="${INK}" stroke-width="2"/>`;
    s+=hot?`<circle cx="${x}" cy="${top-2.5*k}" r="${2.5*k}" fill="${PURPLE}" opacity=".85"/>`:`<path d="M${x-neck/2} ${top}q${neck/2} ${1.5*k} ${neck} 0" fill="${PURPLE}" opacity=".85"/>`;
    s+=`<path d="M${x-neck/2-2} ${top}h${neck+4}" stroke="${INK}" stroke-width="3"/>`;
-   s+=text(x,floor+18,hot?'hot water, about 60 °C':'ice water, about 0 °C',{anchor:'middle',size:12,fill:hot?RED:'#2f6ea8'});
+   s+=text(x,floor+18,hot?'hot water, about 60 °C':'ice water, about 0 °C',{anchor:'middle',size:12,fill:hot?RED_TEXT:'#2f6ea8'});
    const pts=[[x-8,floor-16*k],[x+9,floor-12*k],[x-6,floor-8*k],[x+8,floor-4*k],[x-9,floor-19*k]],len=hot?13:6;
    for(const[i,[px,py]]of pts.entries()){const a=i*1.3;s+=`<circle cx="${px}" cy="${f1(py)}" r="3.5" fill="${TEAL}"/><path d="M${px} ${f1(py)}l${f1(len*Math.cos(a))} ${f1(len*Math.sin(a))}" stroke="${TEAL}" stroke-width="2"/>`;}
    return s;};
@@ -86,7 +90,8 @@ const DRAWINGS={
  6:()=>{let b='';
   // At 8 px per cm: kitchen scales with 18 cm platforms, and 500 mL soda bottles 22 cm tall and 6.5 cm wide holding
   // 200 mL of water. Readings are examples: about 27 g of bottle and cap, 200 g of water and half a 3.2 g tablet.
-  const k=8,floor=250,setup=(x,capped,reading)=>{let s=`<rect x="${x-9*k}" y="${floor-3*k}" width="${18*k}" height="${3*k}" rx="4" fill="${MUTED}"/><rect x="${x-3.5*k}" y="${floor-2.4*k}" width="${7*k}" height="${1.8*k}" rx="2" fill="#e9f3ea"/>`+text(x,floor-1*k,reading,{anchor:'middle',bold:true,size:12,fill:'#1d5c2e'});
+  // The display holds its reading (data-gl-within), and is wide enough for it at a phone's label size.
+  const k=8,floor=250,setup=(x,capped,reading)=>{let s=`<rect x="${x-9*k}" y="${floor-3*k}" width="${18*k}" height="${3*k}" rx="4" fill="${MUTED}"/><rect x="${x-5.5*k}" y="${floor-2.6*k}" width="${11*k}" height="${2.2*k}" rx="2" fill="#e9f3ea" data-gl-within=""/>`+text(x,floor-1.5*k,reading,{anchor:'middle',mid:true,bold:true,size:12,fill:'#1d5c2e'});
    const w=6.5*k,base=floor-3*k,top=base-22*k,neck=2.5*k;
    s+=`<path d="M${x-w/2} ${base}V${top+8*k}q0-${3*k} ${(w-neck)/2} -${5.5*k}V${top}h${neck}v${2.5*k}q${(w-neck)/2} ${2.5*k} ${(w-neck)/2} ${5.5*k}V${base}z" fill="#ffffff" fill-opacity=".6" stroke="${INK}" stroke-width="2"/>`;
    s+=`<path d="M${x-w/2+2} ${base-1}V${base-6.6*k}h${w-4}V${base-1}z" fill="${WATER}"/>`;
@@ -189,8 +194,8 @@ const DRAWINGS={
   b+=`<path d="M28 ${h(16)}H${cx-3.3*k}" stroke="${INK}" stroke-width="3"/>`;
   b+=`<rect x="${cx+5}" y="${h(36.5)}" width="5" height="${30*k}" rx="2" fill="#ffffff" stroke="${LINE}"/><circle cx="${cx+7.5}" cy="${h(6.5)}" r="4" fill="${RED}"/><path d="M${cx+7.5} ${h(6.5)}V${h(21)}" stroke="${RED}" stroke-width="2"/>`;
   b+=text(cx+16,h(32),'thermometer',{size:11,fill:MUTED})+text(cx+22,h(15),'can',{size:11,fill:MUTED})+text(cx+22,h(7.6),'100 g water',{size:11,fill:MUTED})+text(cx+22,h(2),'tea light',{size:11,fill:MUTED});
-  // The scale, with the same candle on it, put out and cooled.
-  const sx=215;b+=`<rect x="${sx-9*k}" y="${h(3)}" width="${18*k}" height="${3*k}" rx="4" fill="${MUTED}"/><rect x="${sx-6*k}" y="${h(2.4)}" width="${12*k}" height="${1.8*k}" rx="2" fill="#e9f3ea"/>`+text(sx,h(1),'14.0 g',{anchor:'middle',bold:true,size:11,fill:'#1d5c2e'});
+  // The scale, with the same candle on it, put out and cooled. Its display holds the reading (data-gl-within).
+  const sx=215;b+=`<rect x="${sx-9*k}" y="${h(3)}" width="${18*k}" height="${3*k}" rx="4" fill="${MUTED}"/><rect x="${sx-7*k}" y="${h(2.8)}" width="${14*k}" height="${2.6*k}" rx="2" fill="#e9f3ea" data-gl-within=""/>`+text(sx,h(1.5),'14.0 g',{anchor:'middle',mid:true,bold:true,size:11,fill:'#1d5c2e'});
   b+=tealight(sx,h(3),false)+text(sx,278,'on a 0.1 g scale',{anchor:'middle',size:11,fill:MUTED});
   b+=step(1,282,52,'Weigh the candle: 14.6 g')+step(2,282,80,'Heat 100 g of water')+step(3,282,108,'Water: 20 °C → 40 °C')+step(4,282,136,'Cool, weigh again: 14.0 g');
   b+=text(282,172,'100 g × 4.18 × 20 °C = 8.4 kJ',{size:11})+text(282,190,'0.6 g of wax: 14 kJ per gram',{size:11})+text(282,208,'The lab: 44.4 kJ/g for octane.',{size:11,fill:MUTED})+text(282,226,'Most of the heat missed the can.',{size:11,fill:MUTED});

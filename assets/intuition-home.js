@@ -20,8 +20,11 @@ function picture(d,lang,theme){
  return `<img src="assets/${special?'intuition-'+d.id+'.svg':'illustrations/'+course.illustration+'.svg'}" alt="" width="320" height="164" loading="lazy">`;
 }
 function card(d,lang,c,theme,progress){
+ // Classic and Atlas put the cards under a heading for each group, so a card's title is an h3 there; Paper and Studio
+ // show one grid under the page's h1, so it is an h2.
+ const h=theme==='classic'||theme==='atlas'?'h3':'h2';
  const subject=window.QuidenceCourseCatalog.COURSES[ids[d.id]].title,arrow={classic:'→',atlas:'›'}[theme]||'↗';
- return `<a class="qi-card" href="intuition/#${d.id}" data-intuition-activity="${d.id}" data-intuition-subject="${ids[d.id]}"><span class="qi-card-art" aria-hidden="true">${picture(d,lang,theme)}</span><span class="qi-card-copy"><span class="qi-eyebrow">${e(subject)}</span><h3>${e(d.title[lang])}</h3><span class="qi-card-meta">${c.time} · ${c.reason}</span><span class="qi-card-action">${started(progress[d.id])?c.resume:c.start} <i aria-hidden="true">${arrow}</i></span></span></a>`;
+ return `<a class="qi-card" href="intuition/#${d.id}" data-intuition-activity="${d.id}" data-intuition-subject="${ids[d.id]}"><span class="qi-card-art" aria-hidden="true">${picture(d,lang,theme)}</span><span class="qi-card-copy"><span class="qi-eyebrow">${e(subject)}</span><${h}>${e(d.title[lang])}</${h}><span class="qi-card-meta">${c.time} · ${c.reason}</span><span class="qi-card-action">${started(progress[d.id])?c.resume:c.start} <i aria-hidden="true">${arrow}</i></span></span></a>`;
 }
 function filters(c,theme,shown){
  // Paper Explorer reuses the category drawings already placed in its subject tabs.

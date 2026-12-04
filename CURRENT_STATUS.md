@@ -1,3 +1,24 @@
+## 2026-12-04 · Accessibility: the first batch of fixes, and a shared check in the browser tests
+
+- **What:**
+  - **A full audit.** The landmark work below ran every axe-core rule on the homepage only. This audit ran every rule on all 39 pages in all four appearances at 1,440 and 375 px, again after clicking through each page, and measured from the screen the text axe-core cannot judge (over pictures, gradients and layers). It found ten items to fix, and 53 labels that lines run through. The record is `review/accessibility-audit-20261204.md`.
+  - **The ten items:**
+    - Algorithms on a phone: the flowchart and the code scroll sideways but could not be reached by keyboard. Each joins the tab order while it is wider than its box, so the arrow keys scroll it. The trace table and the code are named groups.
+    - Text under 4.5:1, now above it: tick numbers in Vectors, Matrix and Coordinate Geometry; Coordinate Geometry's "S (9, 7)"; Matrix's teal numbers and guide note, and the orange results across Linear Algebra; Explain's small review labels and the purple payoff in Game Theory; Atlas's "Bring your curiosity"; Studio's "Saved requests and sharing", seen only with its panel open.
+    - Intuition Lab: the card titles are h2, after the page's h1; the filter buttons are a group named "Filter explorations by subject".
+    - Course tables whose top-left corner was an empty header cell, Applied Statistics among them, use a plain cell there. The fix is in `assets/course-graphs.js`, so it covers every course table drawn there.
+  - **More of the same kinds**, found while fixing (details in the record): contest figure notes; the status line under the answer box in Foundations, Diagnostics and Projects (Classic and Atlas); two colours in Cross-disciplinary; Integrated Science labs on phones, where the label fitter now grows a numbered disc with its number and keeps a reading inside its display (`assets/graph-labels.js`); the Paper homepage pictures; heading order on the homepage Intuition view, in Coordinate Geometry projects and in the Cross-disciplinary lab on phones; names on step tabs and other groups in five activities; and parts of Algorithms and Matrix that scrolled sideways at 320 px.
+  - **A shared check.** `scripts/accessibility-audit.cjs` checks a page state for text contrast (including SVG text over shapes, halos, gradients and the paper texture), parts that scroll but cannot be reached by keyboard, names on elements whose role takes none, skipped heading levels and empty header cells. Eleven browser suites run it, from every page in four appearances (themes) to every stage of the Intuition Lab and every step of Coordinate Geometry and Cross-disciplinary.
+- **Checked:**
+  - `npm test`; every browser suite, with Inter and without it (CI has no Inter).
+  - The shared check, run by a click crawl over 3,254 states of the pages before this change, found 138 problems, all ten items among them; on the fixed pages the same crawl finds none.
+  - The ratios before and after each colour change are in the record.
+- **Not done:**
+  - **Labels crossed by lines (the second batch).** 53 labels on Explain, Think, Vectors and Matrix have dark enough colours, but an axis or a grid line runs through them. Whether each picture gets a halo or moves its label waits for a look at the pictures.
+  - The check does not see shapes drawn after the text, and does not judge text over photographs, hover and focus colours, or states reached only by typing.
+  - The suites run with Inter and with CI's fallback font, not with San Francisco, Roboto or Segoe UI; the Matrix overflow at 320 px failed the check only with a font other than Inter.
+  - No one has used these pages with a screen reader, or with only a keyboard from start to finish.
+
 ## 2026-12-04 · Homepage landmarks, and a skip link on every page
 
 - **What:**

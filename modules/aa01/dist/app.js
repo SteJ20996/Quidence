@@ -166,7 +166,7 @@
     return `<svg class="lap-model" viewBox="0 0 500 320" role="img" aria-label="${n} equal laps around the same track. Every outline has the same radius. Small drawing offsets distinguish repetitions, not different track sizes.${showTimes?` Each lap is 2.5 minutes; ${n} laps take ${n*2.5} minutes.`:''}">${rings}<text x="145" y="154" text-anchor="middle" class="model-center">${n}</text><text x="145" y="181" text-anchor="middle" class="model-small">${n===1?'lap':'laps'}</text>${labels}</svg><p class="model-caption">Same track. Same distance each lap. The equal-size outlines are slightly offset so you can count them.</p>`;
   }
   function timeGroups(count=3,showTimes=false){
-    return `<div class="time-groups" aria-label="${count} equal time groups"><div class="time-cells">${Array.from({length:count},(_,i)=>`<div><span>Lap ${i+1}</span><strong>${showTimes?'2.5':'?'}</strong><small>min</small></div>`).join('')}</div><div class="time-total">${count===3?'Given total: 7.5 min':showTimes?`Total: ${count*2.5} min`:`Total for ${count} ${count===1?'lap':'laps'}: ? min`}</div></div>`;
+    return `<div class="time-groups" role="group" aria-label="${count} equal time groups"><div class="time-cells">${Array.from({length:count},(_,i)=>`<div><span>Lap ${i+1}</span><strong>${showTimes?'2.5':'?'}</strong><small>min</small></div>`).join('')}</div><div class="time-total">${count===3?'Given total: 7.5 min':showTimes?`Total: ${count*2.5} min`:`Total for ${count} ${count===1?'lap':'laps'}: ? min`}</div></div>`;
   }
   function separateAreaDiagram(x=3,showAreas=false,{height=3,constant=2}={}){
     const v=Number.isInteger(x)&&x>=1&&x<=6?x:3;

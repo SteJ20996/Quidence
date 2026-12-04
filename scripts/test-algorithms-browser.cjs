@@ -5,7 +5,7 @@
 // changed or unreadable record is never overwritten.
 const assert=require('node:assert/strict'),fs=require('node:fs');
 const {chromium}=require('playwright'),{createServer}=require('../backend/server.cjs');
-const A=require('../courses/algorithms/core.js');
+const A=require('../courses/algorithms/core.js'),{pageProblems,unreachableScrollRegions,namedGenericElements}=require('./accessibility-audit.cjs');
 const LOCALE='quidence_ui_locale_v1',NOTE='Write your answers and explanations in English. Work you saved earlier stays exactly as you wrote it.';
 const KEY='quidence:algorithms:v1',RAW='Primero miro el medio / I look at the middle\n  <img src=x onerror=alert(1)> & spaces.';
 async function main(){
@@ -167,7 +167,25 @@ async function main(){
     assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false,`overflow ${k} ${width}`);
     const tight=await page.evaluate(()=>[...document.querySelectorAll('#flow .fn')].filter(g=>{const t=g.querySelector('text').getBBox(),s=g.querySelector('rect,polygon').getBBox(),dec=g.querySelector('polygon');return t.width>(dec?s.width*(1-t.height/s.height):s.width-8);}).map(g=>g.dataset.node));
     assert.deepEqual(tight,[],`flowchart labels ${k} ${width}`);
-    if(width<=375){const box=await page.locator('#flow svg').boundingBox();assert.ok(box.width/A.ALGS[k].flow.w>=.84,`flowchart readable at ${width}: ${k}`);}}
+    if(width<=375){const box=await page.locator('#flow svg').boundingBox();assert.ok(box.width/A.ALGS[k].flow.w>=.84,`flowchart readable at ${width}: ${k}`);}
+    // Readable text, headings in order, and every part that scrolls reachable from the keyboard, in each code
+    // language: Java and MATLAB have the longest lines. A flowchart wider than its box joins the tab order, named
+    // after its heading and described by the hint; one that fits stays out of it.
+    assert.deepEqual(await pageProblems(page),[],`accessibility ${k} ${width}`);
+    for(const lang of ['java','matlab','python']){await page.locator(`[data-lang="${lang}"]`).click();
+     assert.deepEqual(await page.evaluate(unreachableScrollRegions),[],`keyboard scrolling ${k} ${lang} ${width}`);
+     assert.deepEqual(await page.evaluate(namedGenericElements),[],`labels ${k} ${lang} ${width}`);}
+    const flow=await page.evaluate(()=>{const f=document.getElementById('flow'),h=document.getElementById('flow-hint');return{wide:f.scrollWidth>f.clientWidth+2,tab:f.tabIndex,role:f.getAttribute('role'),label:f.getAttribute('aria-label'),hint:h&&!h.hidden};});
+    if(flow.wide)assert.deepEqual([flow.tab,flow.role,flow.label,flow.hint],[0,'group','Logic chain',true],`wide flowchart ${k} ${width}`);
+    else assert.deepEqual([flow.tab,flow.role,flow.hint],[-1,null,false],`flowchart that fits ${k} ${width}`);}
+   // On a phone the arrow keys scroll the flowchart and the code, and the next step keeps the code where it was.
+   if(width===375){await open('find-max');await page.locator('[data-lang="java"]').click();
+    const left=s=>page.locator(s).evaluate(e=>e.scrollLeft);
+    // Keyboard scrolling is animated, so wait until the part has moved and stopped.
+    for(const part of ['#flow','#code-listing']){await page.locator(part).focus();await page.keyboard.press('ArrowRight');
+     await page.waitForFunction(s=>{const v=document.querySelector(s).scrollLeft,still=v>0&&window.lastLeft===v;window.lastLeft=v;return still;},part,{polling:100,timeout:3000}).catch(()=>assert.fail('the arrow keys scroll '+part));}
+    const code=await left('#code-listing');await page.locator('#b-next').click();assert.equal(await left('#code-listing'),code,'a step keeps the code scrolled');
+    await page.locator('[data-lang="python"]').click();}
    result.layouts++;}
 
   // A record changed in another tab is not overwritten, and its original can be exported.

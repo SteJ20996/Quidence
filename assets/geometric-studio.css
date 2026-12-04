@@ -65,7 +65,8 @@ html[data-ui-theme="studio"] body[data-q-theme].quidence-home #goal-copy{width:1
 html[data-ui-theme="studio"] body[data-q-theme].quidence-home .q-paper-review{display:block;grid-column:3;grid-row:3;font-size:11px;line-height:1.4;text-align:center;color:#506976;margin:0}
 html[data-ui-theme="studio"] body[data-q-theme].quidence-home .q-paper-options{display:block;grid-column:1/-1;grid-row:5;font-size:12px;margin:0;min-width:0}
 html[data-ui-theme="studio"] body[data-q-theme].quidence-home .q-paper-options>summary{min-height:32px;padding:6px 0;color:#4a636f;cursor:pointer}
-/* Studio's muted ink falls just short of 4.5:1 on the tinted request panel and on the pink course nodes of the map, so these two use a slightly darker shade. */
+/* Studio's muted ink falls just short of 4.5:1 on the tinted request panel and on the pink course nodes of the map, so the two summaries on the panel (options above, saved requests below) and the node labels use a slightly darker shade. */
+html[data-ui-theme="studio"] body[data-q-theme].quidence-home .qs-request-details>summary{color:#4a636f}
 html[data-ui-theme="studio"] #cartoon-knowledge-map .node-kind{color:#4a636f}
 html[data-ui-theme="studio"] body[data-q-theme].quidence-home .q-paper-options-body{display:flex;flex-direction:column;gap:12px;padding:10px 0}
 html[data-ui-theme="studio"] body[data-q-theme].quidence-home .q-paper-options-body .goal-report-option{display:flex;align-items:start;gap:8px;font-size:12px;padding:0;margin:0}
