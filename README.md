@@ -1,3 +1,26 @@
+## 2026-12-04 · 首頁的地標區塊，以及每頁都有「跳到內容」
+
+- **內容：**
+  - **首頁的地標區塊。** 2026-12-04 留下的問題在四種外觀都修好了：
+    - 每種外觀最下面的連結（紀錄說明、Quidence 標語、Qidolab 連結）放進名為「More from Quidence」的補充區塊：Classic 是在 Qidolab 卡片外面包一層 `aside`（`index.html`），Paper、Atlas、Studio 是 `assets/paper-home.js`、`atlas-home.js`、`studio-home.js` 產生的頁尾；
+    - Classic：「Knowledge Map」這個名稱只留給外層的地圖區塊，裡面那層地圖不再命名（`index.html`、`assets/knowledge-map.js`）；地圖說明改成一般區塊，不再是巢狀在地圖裡的補充區塊；
+    - Atlas：Atlas 把課程卡片搬進自己的分組後，被搬空的原分組不再是有名稱的區塊，所以「Computer Science」「Contest Preparation」「Cross-disciplinary Projects」不會出現兩次。換回別的外觀、卡片搬回去時，名稱也恢復（`assets/atlas-home.js`）。
+  - **完整 axe-core 檢查在首頁找到的其他問題**，都是這次修改之前就有的：
+    - 六個課程卡片格在一般 `div` 上加了 `aria-label`，輔助科技可能不讀，而且和分組標題重複；這些標籤拿掉了（`scripts/build-course-home.cjs`，再重建 `index.html`）；
+    - Paper 和 Studio 把課程視圖的標題「Choose from Subject Blocks」整個藏起來，課程卡片的 h3 直接接在頁面的 h1 後面。現在這個標題畫面上仍看不到，但螢幕閱讀器讀得到；它下面的說明段落照舊不顯示（`assets/cartoon-home.css`）；
+    - Studio：淡綠請求面板上的「More options & sharing」（4.45:1）和地圖粉紅課程節點上的標籤（4.47:1）略低於 4.5:1，兩處都改用稍深的 `#4a636f`（4.89:1 和 4.90:1；`assets/geometric-studio.css`）。
+  - **每頁都有「跳到內容」。** 原本只有 Coordinate Geometry 有；其他頁用鍵盤要先經過 4 到 17 個停點（1,440 px；手機寬度 1 到 14 個）（紀錄提示、外觀選擇列、頁首）才到內容。現在 `assets/themes.js` 會在沒有這個連結的頁面最前面放上「Skip to content」。它把焦點移到 `<main>`，但不改網址，因為首頁、Contest Problem Solving、Explain 和 Intuition 實驗室都把狀態存在網址「#」後面。取得焦點前不顯示在畫面上（`assets/appearance-layout.css`）。
+- **檢查：**
+  - `npm test`；CI 跑的每一套瀏覽器測試，以及 Coordinate Geometry 的。
+  - 主題測試現在在 39 頁 × 四種外觀都按 Tab、Enter、Tab：跳到內容的連結會出現在畫面上，下一個停點在 `<main>` 裡，網址不變。
+  - Studio 測試在每種外觀檢查「More from Quidence」地標、只有一個「Knowledge Map」名稱、哪些課程分組有名稱、課程視圖的標題，並在 Studio 檢查上面兩段文字的對比。兩項新檢查在修改前的程式上都會失敗。
+  - axe-core 4.10：地標規則在 39 頁 × 1,440 和 375 px × 四種外觀都沒有發現；所有規則在首頁的預設、課程、地圖視圖 × 兩種寬度 × 四種外觀也都沒有發現。
+  - 首頁修改前後的整頁截圖（四種外觀 × 兩種寬度）：只有 Studio 的「More options & sharing」文字顏色變了。
+- **還沒做：**
+  - 自動檢查只抓得到人實際會遇到的一部分問題。還沒有人用螢幕閱讀器（NVDA、VoiceOver），或只用鍵盤從頭到尾走過這些頁面。
+  - 跳到內容的連結是 JavaScript 產生的，沒有 JavaScript 的瀏覽器看不到；Coordinate Geometry 自己的連結寫在頁面裡。
+  - Classic 首頁的「Pick your subject」標題（h2）在頁面標題（h1）前面。axe-core 不算錯，但標題大綱的順序不對。
+
 ## 2026-12-04 · 全站的地標區塊，以及不限時套題的計數
 
 - **內容：**

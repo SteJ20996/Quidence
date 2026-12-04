@@ -2,6 +2,25 @@
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
 const {chromium}=require('playwright'),{createServer}=require('../backend/server.cjs');
 const {chooseTheme}=require('./theme-choice.cjs');
+// Homepage landmarks in every appearance: one labelled aside for the closing links, one "Knowledge Map" region, and
+// course groups named only while they hold course cards (Atlas moves the cards into its own named groups).
+async function landmarks(page,theme){
+ assert.equal(await page.getByRole('complementary',{name:'More from Quidence',exact:true}).count(),1,theme+' closing links aside');
+ const s=await page.evaluate(()=>({map:document.querySelectorAll('[aria-label="Knowledge Map"]').length,guide:document.querySelector('.q-map-guide').tagName,shell:document.getElementById('knowledge-map').hasAttribute('aria-label'),
+  groups:[...document.querySelectorAll('section.catalogue-group')].map(g=>[g.getAttribute('aria-labelledby'),g.querySelector('h2').id,g.querySelectorAll('.subject-card').length]),
+  heading:(h=>getComputedStyle(h).display!=='none'&&getComputedStyle(h.parentElement).display!=='none')(document.getElementById('practice-heading'))}));
+ assert.deepEqual([s.map,s.guide,s.shell],[1,'DIV',false],theme+' map landmark');
+ for(const [labelledby,id,cards]of s.groups)assert.equal(labelledby,theme==='atlas'&&!cards?null:id,theme+' '+id);
+ assert(s.heading,theme+' course view h2 stays available to screen readers');
+}
+// Lowest contrast ratio of the text in the matched elements against the backgrounds painted behind it.
+function lowestContrast(page,selector){return page.locator(selector).evaluateAll(es=>{
+ const ctx=document.createElement('canvas').getContext('2d',{willReadFrequently:true});
+ const rgba=c=>{ctx.clearRect(0,0,1,1);ctx.fillStyle='#000';ctx.fillStyle=c;ctx.fillRect(0,0,1,1);const [r,g,b,a]=ctx.getImageData(0,0,1,1).data;return [r,g,b,a/255];};
+ const lum=c=>{const [r,g,b]=c.slice(0,3).map(v=>{v/=255;return v<=0.03928?v/12.92:((v+0.055)/1.055)**2.4;});return 0.2126*r+0.7152*g+0.0722*b;};
+ return Math.min(...es.map(e=>{const layers=[];for(let p=e;p;p=p.parentElement){const c=rgba(getComputedStyle(p).backgroundColor);if(c[3]>0)layers.push(c);if(c[3]>=1)break;}
+  let bg=[255,255,255];for(const c of layers.reverse())bg=bg.map((v,i)=>c[i]*c[3]+v*(1-c[3]));
+  const [a,b]=[lum(rgba(getComputedStyle(e).color)),lum(bg)].sort((x,y)=>y-x);return (a+0.05)/(b+0.05);}));});}
 async function main(){
  const server=createServer();await new Promise(r=>server.listen(0,'127.0.0.1',r));let browser;
  const result={layouts:0,categories:0,themeRoundTrips:0,errors:[],failedRequests:[]};
@@ -32,7 +51,7 @@ async function main(){
    assert.equal(await page.evaluate(()=>localStorage.getItem('cluevera_learning_goal_v1')),stored);
    assert.equal(await page.locator('#goal-include-report').isChecked(),true);
    assert.deepEqual(await page.locator('.subject-card').evaluateAll(es=>Object.fromEntries(es.map(e=>[e.dataset.subject,[...e.querySelectorAll('a')].map(a=>a.getAttribute('href'))]))),originalLinks);
-   assert.equal(await page.locator('#goal-include-report').count(),1);assert(await page.evaluate(()=>originalFormNodes.every(el=>el===document.getElementById(el.id))),'original form nodes survive theme switches');assert.equal(await page.locator('.qf-request-heading:visible').count(),1);result.themeRoundTrips++;
+   assert.equal(await page.locator('#goal-include-report').count(),1);assert(await page.evaluate(()=>originalFormNodes.every(el=>el===document.getElementById(el.id))),'original form nodes survive theme switches');assert.equal(await page.locator('.qf-request-heading:visible').count(),1);await landmarks(page,theme);result.themeRoundTrips++;
   }
   await page.reload();await english();assert.equal(await page.locator('#learning-goal').inputValue(),raw);assert.equal(await page.locator('#request-subject').inputValue(),'geometry');
   // A language saved by an earlier version, or a lang address parameter, still opens the English page with the exact draft.
@@ -52,7 +71,9 @@ async function main(){
    if([375,1512].includes(width))await page.screenshot({path:path.join(shots,'studio-en-'+width+'.png'),fullPage:width===1512});
    assert.equal(await page.locator('.q-studio-footer:visible').count(),1);
    assert.match(await page.locator('.q-paper-records').textContent(),/My records/);
-   await page.locator('button[data-home-view="map"]').click();assert.equal(await page.locator('#cartoon-knowledge-map .map-panel').count(),5);assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+   if(width===1512)assert(await lowestContrast(page,'.q-paper-options>summary')>=4.5,'options summary contrast');
+   await page.locator('button[data-home-view="map"]').click();assert.equal(await page.locator('#cartoon-knowledge-map .map-panel').count(),5);
+   if(width===1512)assert(await lowestContrast(page,'#cartoon-knowledge-map .node-kind')>=4.5,'map node label contrast');assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
    await page.locator('button[data-home-view="courses"]').click();result.layouts++;
   }
   await page.locator('.subject-card[data-subject="geometry"] summary').click();assert(await page.locator('.subject-card[data-subject="geometry"] .project-link').isVisible());

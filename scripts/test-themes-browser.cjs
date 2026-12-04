@@ -11,7 +11,7 @@ async function english(page,where){
 }
 async function main(){
  const server=createServer();await new Promise(r=>server.listen(0,'127.0.0.1',r));let browser;
- const result={layouts:0,buttonChecks:0,stateButtonChecks:0,headerContrastChecks:0,logoLoadChecks:0,pages:files().filter(f=>f.endsWith('.html')).length,themes:4,alignedHomeLayouts:0,classicCardLayouts:0,logoContrastChecks:0,errors:[],failures:[]};
+ const result={layouts:0,buttonChecks:0,stateButtonChecks:0,headerContrastChecks:0,logoLoadChecks:0,pages:files().filter(f=>f.endsWith('.html')).length,themes:4,alignedHomeLayouts:0,classicCardLayouts:0,logoContrastChecks:0,skipLinkChecks:0,errors:[],failures:[]};
  const homeEdges=new Map();
  const shots=path.join(__dirname,'../review/theme-screenshots');fs.mkdirSync(shots,{recursive:true});
  try{
@@ -91,9 +91,10 @@ async function main(){
     await english(page,file);assert.equal(await page.locator('.q-theme-label').textContent(),'Appearance',file+' appearance label');
     assert.equal(await page.locator('html').getAttribute('data-ui-theme'),theme,file);
     assert.equal(await page.locator('.q-theme-bar').count(),1,file);
-    // The bar is a labelled landmark, and a page's skip link stays the first thing the keyboard reaches.
+    // The bar is a labelled landmark, and every page starts with a skip link to its <main>: the page's own, or one made by
+    // themes.js.
     assert.deepEqual(await page.locator('.q-theme-bar').evaluate(e=>[e.tagName,e.getAttribute('aria-label')]),['ASIDE','Appearance'],file);
-    assert.equal(await page.evaluate(()=>{const s=document.querySelector('a.skip[href^="#"]');return!s||document.body.firstElementChild===s;}),true,file+' skip link first');
+    assert.equal(await page.evaluate(()=>{const s=document.body.firstElementChild;return s.matches('a.skip,a.q-skip')&&s.textContent==='Skip to content'&&document.querySelector(s.getAttribute('href'))===document.querySelector('main');}),true,file+' skip link first');
     assert.equal(await page.locator('[data-theme-choice="'+theme+'"]').getAttribute('aria-pressed'),'true',file);
     const bounds=await page.evaluate(()=>({overflow:document.documentElement.scrollWidth-innerWidth,buttons:[...document.querySelectorAll('[data-theme-choice],.q-theme-toggle')].filter(e=>e.getClientRects().length).map(e=>{const r=e.getBoundingClientRect();return{x:r.left,right:r.right,h:r.height};}),bg:getComputedStyle(document.body).backgroundColor,bar:document.querySelector('.q-theme-bar').getBoundingClientRect().height}));
     assert(bounds.overflow<=1,`${theme} ${file} ${width}: overflow ${bounds.overflow}`);
@@ -118,6 +119,17 @@ async function main(){
     assert.deepEqual(await page.evaluate(linkLikeControls),[],`${theme} ${file} ${width}: every link and control must look like a button`);
     result.buttonChecks++;
     assert.equal(await page.evaluate(key=>localStorage.getItem(key),LOCALE),'es',file+' left the saved language preference in place');
+    // From the keyboard: the first Tab shows the skip link on screen, Enter skips the bar and the header, and the next
+    // Tab lands inside <main>. The made link leaves the address alone, since some pages keep their state after "#".
+    if(width===1440){
+     const hash=await page.evaluate(()=>location.hash);await page.keyboard.press('Tab');
+     const shown=await page.evaluate(()=>{const e=document.activeElement,r=e.getBoundingClientRect();return e===document.body.firstElementChild&&r.top>=0&&r.bottom<=innerHeight&&r.left>=0;});
+     assert(shown,`${theme} ${file}: the first Tab shows the skip link`);
+     const made=await page.evaluate(()=>document.activeElement.matches('.q-skip'));await page.keyboard.press('Enter');await page.keyboard.press('Tab');
+     assert(await page.evaluate(()=>{const m=document.querySelector('main'),e=document.activeElement;return m.contains(e)&&e!==m;}),`${theme} ${file}: after the skip link the next Tab is inside main`);
+     if(made)assert.equal(await page.evaluate(()=>location.hash),hash,`${theme} ${file}: the skip link keeps the address`);
+     result.skipLinkChecks++;
+    }
     result.layouts++;
    }
    await page.goto(origin+'/?view=courses');await page.waitForFunction(()=>window.QuidenceI18n?.locale==='en');
