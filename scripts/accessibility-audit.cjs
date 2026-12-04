@@ -8,7 +8,7 @@
 // at least 18.66px and bold). Sizes are rendered sizes, so SVG text that is scaled down on a phone counts as small.
 // The background is what is painted behind the text: the element's own background and its ancestors', and, for SVG
 // text, the SVG shapes drawn before it that cover its letters. A thin line through part of a label is not its
-// background; it is checked separately by eye. In a drawing, a symbol with no letter or digit (an arrow, the × of a
+// background; labelsCrossedByLines (below) checks for it. In a drawing, a symbol with no letter or digit (an arrow, the × of a
 // field into the page) is a graphical object and needs 3:1 (success criterion 1.4.11). A label with a halo (paint-order: stroke, at least 2px wide on the
 // screen) is measured against the halo. Over a gradient, the text is measured against each of its colors and the
 // lowest result counts. The paper texture (assets/paper-texture.svg, a faint gray noise) is measured as gray
@@ -145,6 +145,178 @@ function textContrast(options){
   return out;
 }
 
+// Labels crossed by lines. An axis through the "0" at an origin, or a dashed guide through a caption, makes a label
+// hard to read even when its colors pass 1.4.3, and the contrast check above does not see it, because a line is not
+// the label's background. A label counts as crossed when the stroke of a line, an outline or a curve in the same
+// picture reaches at least half a screen pixel into the ink of one of its characters. The ink is each character's own
+// glyph box, from the font's metrics at the size drawn on the screen, not the label's box: that box is taller than the
+// letters and spans the gaps between words, so a line that passes just above a number would count. A filled
+// rectangle thinner than 3 screen pixels is a line too. Not counted: a line fainter than 1.5:1 against the color
+// behind the picture (a light grid: a label that reaches 4.5:1 against the background still has 3:1 against such a
+// line); a line covered where it meets the letters by an opaque shape drawn after it and before the label (an edge of
+// a graph that ends under the disc a letter sits on) or cut off there by its clip path (grid lines clipped to a
+// circle); and a line drawn before a label with an opaque halo
+// (paint-order: stroke, at least 2px wide on the screen), which stops the line short of the letters. Options:
+// selector (the pictures, default every svg), minContrast. Returns one entry per crossed label: {where, text, line, px}.
+function labelsCrossedByLines(options){
+  const {selector='svg',minContrast=1.5}=options||{};
+  const ctx=document.createElement('canvas').getContext('2d',{willReadFrequently:true}),dpr=window.devicePixelRatio||1;
+  const parse=value=>{
+    const m=/^rgba?\(([^)]*)\)$/.exec(value||'');
+    if(m){const v=m[1].split(/[\s,/]+/).filter(Boolean).map(parseFloat);return [v[0],v[1],v[2],v.length>3?v[3]:1];}
+    if(!value||!CSS.supports('color',value))return null;
+    ctx.clearRect(0,0,1,1);ctx.fillStyle='#000';ctx.fillStyle=value;ctx.fillRect(0,0,1,1);const d=ctx.getImageData(0,0,1,1).data;
+    return [d[0],d[1],d[2],d[3]/255];
+  };
+  const linear=v=>{v/=255;return v<=.04045?v/12.92:((v+.055)/1.055)**2.4;};
+  const luminance=c=>.2126*linear(c[0])+.7152*linear(c[1])+.0722*linear(c[2]);
+  const over=(top,bottom)=>bottom.map((v,i)=>i<3?top[i]*top[3]+v*(1-top[3]):1);
+  const hex=c=>'#'+c.slice(0,3).map(v=>Math.round(v).toString(16).padStart(2,'0')).join('');
+  const scaleOf=m=>m?Math.sqrt(Math.abs(m.a*m.d-m.b*m.c)):1;
+  const opacity=(e,stop)=>{let a=1;for(let x=e;x&&x!==stop;x=x.parentElement)a*=parseFloat(getComputedStyle(x).opacity);return a;};
+  const skip='defs,clipPath,mask,marker,pattern,symbol';
+  const describe=e=>e.localName+(e.id?'#'+e.id:'')+[...e.classList].slice(0,2).map(c=>'.'+c).join('');
+  // The color behind the picture: the backgrounds of the svg and its ancestors over white, or a filled rectangle that
+  // covers the whole picture as its first shape.
+  const backdrop=svg=>{
+    const v=svg.viewBox&&svg.viewBox.baseVal,first=svg.querySelector('rect');
+    if(v&&v.width&&first&&!first.closest(skip)&&getComputedStyle(first).fill!=='none'){
+      const b=first.getBBox(),c=parse(getComputedStyle(first).fill);
+      if(c&&c[3]>=1&&b.width>=v.width*.9&&b.height>=v.height*.9)return c;
+    }
+    const layers=[];
+    for(let x=svg;x&&x.nodeType===1;x=x.parentElement){const c=parse(getComputedStyle(x).backgroundColor);if(c&&c[3]>0){layers.push(c);if(c[3]>=1)break;}}
+    return layers.reverse().reduce((b,c)=>over(c,b),[255,255,255,1]);
+  };
+  // The characters of a label as drawn: the text of its text nodes with white space collapsed as SVG does, each with
+  // the element whose font draws it. Null if that does not match the browser's count of characters.
+  const characters=t=>{
+    const runs=[];const walk=n=>{for(const c of n.childNodes){if(c.nodeType===3)runs.push([c.textContent,c.parentElement]);else if(c.nodeType===1&&c.localName!=='title'&&c.localName!=='desc')walk(c);}};walk(t);
+    for(const newline of [' ','']){
+      const out=[];let space=true;
+      for(const [s,e] of runs)for(const ch of s.replace(/\n/g,newline).replace(/\t/g,' ')){if(ch===' '){if(space)continue;space=true;}else space=false;out.push([ch,e]);}
+      while(out.length&&out[out.length-1][0]===' ')out.pop();
+      if(out.reduce((n,[ch])=>n+ch.length,0)===t.getNumberOfChars())return out;
+    }
+    return null;
+  };
+  // The ink box of each character, in the label's own coordinates. Characters are laid out at their size on the
+  // screen, so the font is measured at that size.
+  const inkBoxes=t=>{
+    const k=scaleOf(t.getScreenCTM())*dpr,chars=characters(t),out=[];
+    if(!chars){for(let i=0;i<t.getNumberOfChars();i++){const r=t.getExtentOfChar(i),f=r.height/1.2;out.push([r.x,r.y+f*.25,r.x+r.width,r.y+r.height-f*.2]);}return out;}
+    let i=0;
+    for(const [ch,e] of chars){
+      const r=t.getExtentOfChar(i),turned=t.getRotationOfChar(i);i+=ch.length;
+      if(ch===' ')continue;
+      if(turned){out.push([r.x,r.y,r.x+r.width,r.y+r.height]);continue;}
+      const s=getComputedStyle(e);ctx.font=`${s.fontStyle} ${s.fontWeight} ${parseFloat(s.fontSize)*k}px ${s.fontFamily}`;
+      const m=ctx.measureText(ch),base=r.y+m.fontBoundingBoxAscent/k;
+      const box=[r.x-m.actualBoundingBoxLeft/k,base-m.actualBoundingBoxAscent/k,r.x+m.actualBoundingBoxRight/k,base+m.actualBoundingBoxDescent/k];
+      if(box[2]>box[0]&&box[3]>box[1])out.push(box);
+    }
+    return out;
+  };
+  // The centre line of a shape's stroke as segments in its own coordinates, and the stroke's half width there.
+  const segments=x=>{
+    const n=x.localName,a=name=>x[name].baseVal.value;
+    if(n==='line')return [[a('x1'),a('y1'),a('x2'),a('y2')]];
+    if(n==='rect'){const X=a('x'),Y=a('y'),W=a('width'),H=a('height');return [[X,Y,X+W,Y],[X+W,Y,X+W,Y+H],[X+W,Y+H,X,Y+H],[X,Y+H,X,Y]];}
+    if(n==='polyline'||n==='polygon'){const p=[...x.points].map(q=>[q.x,q.y]);if(n==='polygon'&&p.length)p.push(p[0]);return p.slice(1).map((q,i)=>[...p[i],...q]);}
+    if(n==='circle'||n==='ellipse'){const cx=a('cx'),cy=a('cy'),rx=n==='circle'?a('r'):a('rx'),ry=n==='circle'?a('r'):a('ry'),p=[];
+      for(let i=0;i<=72;i++){const u=i/72*2*Math.PI;p.push([cx+rx*Math.cos(u),cy+ry*Math.sin(u)]);}return p.slice(1).map((q,i)=>[...p[i],...q]);}
+    if(n==='path'){const length=x.getTotalLength(),step=Math.max(.25,Math.min(2,length/400)),p=[];
+      for(let s=0;s<=length+step/2;s+=step){const q=x.getPointAtLength(Math.min(s,length));p.push([q.x,q.y]);}
+      // Consecutive points further apart than the step are the two sides of a move to a new start, not a stroke.
+      return p.slice(1).map((q,i)=>[...p[i],...q]).filter(g=>Math.hypot(g[2]-g[0],g[3]-g[1])<=step*1.5);}
+    return [];
+  };
+  // The part of segment (ax, ay)–(bx, by) inside the box [x0, x1] × [y0, y1], as fractions of the segment
+  // (Liang–Barsky), or null if it does not meet the box.
+  const meets=(ax,ay,bx,by,x0,y0,x1,y1)=>{
+    let t0=0,t1=1;const dx=bx-ax,dy=by-ay;
+    for(const [p,q] of [[-dx,ax-x0],[dx,x1-ax],[-dy,ay-y0],[dy,y1-ay]]){
+      if(p===0){if(q<0)return null;continue;}
+      const r=q/p;if(p<0){if(r>t1)return null;if(r>t0)t0=r;}else{if(r<t0)return null;if(r<t1)t1=r;}
+    }
+    return [t0,t1];
+  };
+  const out=[],pictures=new Set();
+  for(const e of document.querySelectorAll(selector))for(const svg of e instanceof SVGSVGElement?[e]:e.querySelectorAll('svg'))pictures.add(svg);
+  for(const svg of pictures){
+    if(!svg.getClientRects().length||svg.ownerSVGElement&&pictures.has(svg.ownerSVGElement))continue;
+    const bg=backdrop(svg),label=svg.getAttribute('aria-label')||(svg.querySelector('title')||{}).textContent||svg.id||'picture';
+    // Opaque filled shapes, which hide the lines drawn before them. A fill that is a gradient or a pattern counts as opaque.
+    const solids=[];
+    for(const x of svg.querySelectorAll('rect,circle,ellipse,path,polygon')){
+      if(x.closest(skip))continue;const s=getComputedStyle(x);if(s.display==='none'||s.visibility!=='visible'||s.fill==='none')continue;
+      const c=parse(s.fill),a=(c?c[3]:1)*parseFloat(s.fillOpacity)*opacity(x,svg.parentElement);const m=x.getScreenCTM();
+      if(a>=.99&&m)solids.push({x,inverse:m.inverse()});
+    }
+    // The clip paths a shape is drawn through, on it or on a group around it, each as a test of whether a point on the
+    // screen shows. Only clip paths in user space (the default) are followed; any other shows everything.
+    const clipsOf=x=>{
+      const out=[];
+      for(let e=x;e&&e!==svg.parentElement;e=e.parentElement){
+        const id=/url\(["']?#([^"')]+)["']?\)/.exec(getComputedStyle(e).clipPath||'');if(!id)continue;
+        const c=document.getElementById(id[1]),host=e.getScreenCTM();
+        if(!c||c.localName!=='clipPath'||(c.getAttribute('clipPathUnits')||'userSpaceOnUse')!=='userSpaceOnUse'||!host)continue;
+        const kids=[...c.children].filter(k=>k instanceof SVGGeometryElement),inverse=host.inverse();if(!kids.length)continue;
+        out.push(p=>kids.some(k=>{let q=p.matrixTransform(inverse);const t=k.transform.baseVal.consolidate();if(t)q=q.matrixTransform(t.matrix.inverse());return k.isPointInFill(q);}));
+      }
+      return out;
+    };
+    const lines=[];
+    for(const x of svg.querySelectorAll('line,polyline,polygon,path,rect,circle,ellipse')){
+      if(x.closest(skip))continue;const s=getComputedStyle(x);if(s.display==='none'||s.visibility!=='visible')continue;
+      const m=x.getScreenCTM(),r=x.getBoundingClientRect();if(!m)continue;
+      const alpha=opacity(x,svg.parentElement);if(alpha<=0)continue;
+      let paint=null,half=0,parts=null;
+      if(s.stroke!=='none'&&parseFloat(s.strokeWidth)>0){
+        paint=parse(s.stroke);if(paint)paint[3]*=parseFloat(s.strokeOpacity)*alpha;
+        half=s.vectorEffect==='non-scaling-stroke'?parseFloat(s.strokeWidth)/2/scaleOf(m):parseFloat(s.strokeWidth)/2;
+      }else if(x.localName==='rect'&&s.fill!=='none'&&Math.min(r.width,r.height)<3&&Math.max(r.width,r.height)>=3*Math.min(r.width,r.height)){
+        paint=parse(s.fill);if(paint)paint[3]*=parseFloat(s.fillOpacity)*alpha;
+        const X=x.x.baseVal.value,Y=x.y.baseVal.value,W=x.width.baseVal.value,H=x.height.baseVal.value;
+        parts=W>=H?[[X,Y+H/2,X+W,Y+H/2]]:[[X+W/2,Y,X+W/2,Y+H]];half=Math.min(W,H)/2;
+      }
+      if(!half||parts&&!parts.length)continue;
+      // A stroke whose color cannot be read (a gradient or a pattern) counts as visible.
+      if(paint){if(paint[3]<=0)continue;const a=luminance(over(paint,bg)),b=luminance(bg);if((Math.max(a,b)+.05)/(Math.min(a,b)+.05)<minContrast)continue;}
+      const grow=half*scaleOf(m);
+      lines.push({x,m,half,parts,color:paint?hex(over(paint,bg)):s.stroke,box:{left:r.left-grow,right:r.right+grow,top:r.top-grow,bottom:r.bottom+grow}});
+    }
+    // The segments of a curve are worked out only when it passes near a label.
+    const partsOf=l=>l.parts||(l.parts=segments(l.x));
+    for(const t of svg.querySelectorAll('text')){
+      if(t.closest(skip)||!t.getNumberOfChars())continue;const s=getComputedStyle(t);
+      if(s.display==='none'||s.visibility!=='visible'||opacity(t,svg.parentElement)<=0)continue;
+      const r=t.getBoundingClientRect();if(!r.width||!r.height)continue;
+      const near=lines.filter(l=>l.box.left<r.right&&l.box.right>r.left&&l.box.top<r.bottom&&l.box.bottom>r.top);if(!near.length)continue;
+      const tm=t.getScreenCTM(),k=scaleOf(tm),inset=.5/k,boxes=inkBoxes(t),inverse=tm.inverse();
+      const halo=/^stroke/.test(s.paintOrder)&&s.stroke!=='none'&&parseFloat(s.strokeWidth)*k>=2&&(parse(s.stroke)||[0,0,0,0])[3]*parseFloat(s.strokeOpacity)>=.99;
+      for(const l of near){
+        if(halo&&l.x.compareDocumentPosition(t)&Node.DOCUMENT_POSITION_FOLLOWING)continue;
+        // From the line's coordinates into the label's, where the ink boxes are; the half width scales with them.
+        const m=inverse.multiply(l.m),pt=(x,y)=>[m.a*x+m.c*y+m.e,m.b*x+m.d*y+m.f],hw=l.half*scaleOf(m);
+        const covers=solids.filter(o=>l.x.compareDocumentPosition(o.x)&Node.DOCUMENT_POSITION_FOLLOWING&&o.x.compareDocumentPosition(t)&Node.DOCUMENT_POSITION_FOLLOWING);
+        // Whether the stretch of the line from fraction u0 to u1 shows: some point on it inside its clip paths that
+        // no shape covers.
+        const clips=l.clips||(l.clips=clipsOf(l.x));
+        const shows=(px,py,qx,qy,u0,u1)=>!covers.length&&!clips.length||Array.from({length:9},(_,i)=>u0+(u1-u0)*i/8).some(u=>{
+          const p=new DOMPoint(px+(qx-px)*u,py+(qy-py)*u).matrixTransform(tm);
+          return clips.every(f=>f(p))&&!covers.some(o=>o.x.isPointInFill(p.matrixTransform(o.inverse)));});
+        const hit=partsOf(l).some(([ax,ay,bx,by])=>{const [px,py]=pt(ax,ay),[qx,qy]=pt(bx,by);
+          return boxes.some(([x0,y0,x1,y1])=>{
+            const cx=(x0+x1)/2,cy=(y0+y1)/2,X0=Math.min(x0+inset,cx),X1=Math.max(x1-inset,cx),Y0=Math.min(y0+inset,cy),Y1=Math.max(y1-inset,cy);
+            const part=meets(px,py,qx,qy,X0-hw,Y0-hw,X1+hw,Y1+hw);return !!part&&shows(px,py,qx,qy,part[0],part[1]);});});
+        if(hit){out.push({where:describe(t)+' in "'+label.slice(0,60)+'"',text:t.textContent.trim().replace(/\s+/g,' ').slice(0,40),line:describe(l.x)+' '+l.color,px:Math.round(parseFloat(s.fontSize)*k*10)/10});break;}
+      }
+    }
+  }
+  return out;
+}
+
 // Parts of the page that scroll but cannot be reached with the keyboard (WCAG 2.1.1). An element that scrolls by
 // more than 13px (axe-core's threshold) must be in the tab order itself or contain something that is; otherwise a
 // keyboard user cannot scroll it. Whether an element is in the tab order is read from its markup, not from the
@@ -257,4 +429,4 @@ async function pageProblems(page,{ignore=''}={}){
   return [...contrast,...(await page.evaluate(unreachableScrollRegions)).map(x=>'keyboard cannot scroll: '+x),...(await page.evaluate(namedGenericElements)).map(x=>'name not allowed: '+x),
     ...(await page.evaluate(skippedHeadingLevels)).map(x=>'heading skips a level: '+x),...(await page.evaluate(emptyTableHeaders))];
 }
-module.exports={textContrast,renderedContrast,unreachableScrollRegions,namedGenericElements,skippedHeadingLevels,emptyTableHeaders,lowContrastText,lowestContrast,pageProblems};
+module.exports={textContrast,labelsCrossedByLines,renderedContrast,unreachableScrollRegions,namedGenericElements,skippedHeadingLevels,emptyTableHeaders,lowContrastText,lowestContrast,pageProblems};

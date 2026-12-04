@@ -1,3 +1,29 @@
+## 2026-12-04 · Accessibility: the second batch, labels crossed by lines
+
+- **What:**
+  - **The owner's four choices,** made from a comparison of each case:
+    - numbers under a horizontal axis grow downwards on a phone (`data-gl-hang` in `assets/graph-labels.js`): Explain's Linear Algebra, Statistics and Algebra II, and Think in Motion's time axis;
+    - the "0" at the origin sits at its lower left, right-aligned: the Matrix guide and Explain's Linear Algebra;
+    - a halo for Explain's Statistics caption;
+    - Geometry's area label goes inside the rectangle where it fits, else to its left, else under it (`data-gl-within`, `data-gl-spots`).
+  - **Fixed without a choice:** Explain's key under the Linear Algebra picture is a list that wraps; circled markers go on their label's own line first and clear of straight lines; the "y" on Explain's Linear Algebra picture, the Matrix guide's point label and "2 up", and the arrowhead of the Vectors x axis keep clear of the lines and numbers beside them.
+  - **A crossing check.** `labelsCrossedByLines()` in `scripts/accessibility-audit.cjs` lists the labels a visible line runs through, from each letter's ink. The phone-graph suite runs it at 375, 320 and 1,280 px: every subject and control of Explain and its new case, Think in Motion along its time slider, every Vectors task and every step of the Matrix guide, 222 checks a run. On the same states it checks that hung numbers never rise, that Geometry's area label stays clear of the rectangle and that Explain's key never overlaps.
+  - **Found by the check and fixed:**
+    - "T(v)" at angle 0 on Explain's Linear Algebra picture;
+    - "e₂ = (0, 1)" against the y axis in the Matrix guide, in a wider font;
+    - an overlap the fitter made when it gave a row of axis numbers one size (Integrated Science's warming graph at 375 px).
+
+    Phone widths in the suite now draw two device pixels to a CSS pixel, as phones do; at one, rounding hid the overlap and showed a crossing that is not there.
+- **Checked:**
+  - `npm test`; every browser suite; the phone-graph suite with Inter and without it.
+  - Every value of every Explain control (213 states) at three widths, with and without Inter: no label is crossed.
+  - Screenshots before and after: Geometry at 320 px with widths 7 and 8, and "T(v)" and "e₂ = (0, 1)" in a wider font.
+- **Not done (the third batch, waiting for choices):**
+  - Think in Motion's "t (min)": the time line reaches it at the end of the ride, and the new case's curve ends at it.
+  - Vectors at 320 px: the "0" at the origin.
+  - Vectors: a vector set by a task's numbers can run through a number or the other vector's name (tasks 2 and 6, and the first task's "1" in a wider font). The fitter moves labels away from labels, not from lines.
+  - The course labs are not held to the crossing check yet: 125 crossed labels at phone widths in Integrated Science, Quantitative, and Physics 1 and 2.
+
 ## 2026-12-04 · Accessibility: the first batch of fixes, and a shared check in the browser tests
 
 - **What:**
@@ -14,7 +40,7 @@
   - The shared check, run by a click crawl over 3,254 states of the pages before this change, found 138 problems, all ten items among them; on the fixed pages the same crawl finds none.
   - The ratios before and after each colour change are in the record.
 - **Not done:**
-  - **Labels crossed by lines (the second batch).** 53 labels on Explain, Think, Vectors and Matrix have dark enough colours, but an axis or a grid line runs through them. Whether each picture gets a halo or moves its label waits for a look at the pictures.
+  - **Labels crossed by lines (the second batch).** 53 labels on Explain, Think, Vectors and Matrix have dark enough colours, but an axis or a grid line runs through them. Whether each picture gets a halo or moves its label waits for a look at the pictures. (Done in the second batch, above.)
   - The check does not see shapes drawn after the text, and does not judge text over photographs, hover and focus colours, or states reached only by typing.
   - The suites run with Inter and with CI's fallback font, not with San Francisco, Roboto or Segoe UI; the Matrix overflow at 320 px failed the check only with a font other than Inter.
   - No one has used these pages with a screen reader, or with only a keyboard from start to finish.
