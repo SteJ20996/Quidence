@@ -27,7 +27,9 @@ html:not([data-ui-theme="classic"]) body[data-q-theme].quidence-home .q-categori
 html:not([data-ui-theme="classic"]) body[data-q-theme].quidence-home #knowledge-map{display:none}
 html:not([data-ui-theme="classic"]) body[data-q-theme].quidence-home .home-course-view:not([hidden]){display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;align-items:start}
 html:not([data-ui-theme="classic"]) body[data-q-theme].quidence-home .catalogue-group,html:not([data-ui-theme="classic"]) body[data-q-theme].quidence-home .subject-grid{display:contents}
-html:not([data-ui-theme="classic"]) body[data-q-theme].quidence-home .catalogue-heading,html:not([data-ui-theme="classic"]) body[data-q-theme].quidence-home .group-heading{display:none}
+html:not([data-ui-theme="classic"]) body[data-q-theme].quidence-home .catalogue-heading p,html:not([data-ui-theme="classic"]) body[data-q-theme].quidence-home .group-heading{display:none}
+/* The course view keeps its heading for screen readers, so the course card headings (h3) follow an h2 rather than the page h1. */
+html:not([data-ui-theme="classic"]) body[data-q-theme].quidence-home .catalogue-heading{position:absolute;width:1px;height:1px;margin:-1px;padding:0;border:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 html:not([data-ui-theme="classic"]) body[data-q-theme].quidence-home .catalogue-scope,html:not([data-ui-theme="classic"]) body[data-q-theme].quidence-home .closing-note{grid-column:1/-1;order:9999;font-size:12px;line-height:1.6;margin:0;color:var(--q-muted)}
 html:not([data-ui-theme="classic"]) body[data-q-theme].quidence-home .subject-card{display:flex;flex-direction:column;position:relative;min-width:0;min-height:285px;margin:0;padding:20px;border:1px solid var(--q-line);border-radius:var(--theme-radius);box-shadow:var(--theme-shadow);background:var(--q-paper);gap:0}
 html:not([data-ui-theme="classic"]) body[data-q-theme].quidence-home .subject-card[hidden]{display:none!important}
@@ -60,7 +62,7 @@ html:not([data-ui-theme="classic"]) body[data-q-theme].quidence-home .goal-shari
 html:not([data-ui-theme="classic"]) body[data-q-theme].quidence-home .goal-sharing-note p{margin:0 0 5px}
 html:not([data-ui-theme="classic"]) body[data-q-theme].quidence-home .qs-request-details,html:not([data-ui-theme="classic"]) body[data-q-theme].quidence-home #goal-status,html:not([data-ui-theme="classic"]) body[data-q-theme].quidence-home #goal-markdown{grid-column:1/-1}
 html:not([data-ui-theme="classic"]) body[data-q-theme].quidence-home .qs-record-copy{margin:22px 0;font-size:12px}
-html:not([data-ui-theme="classic"]) body[data-q-theme].quidence-home #qidolab{display:none}
+html:not([data-ui-theme="classic"]) body[data-q-theme].quidence-home :is(#qidolab,.q-qidolab-aside){display:none}
 html:not([data-ui-theme="classic"]) body[data-q-theme].quidence-home .feedback-section{max-width:1452px;margin:26px auto;border-radius:var(--theme-radius);background:var(--q-paper)}
 html:not([data-ui-theme="classic"]) body[data-q-theme].quidence-home footer{max-width:1452px;margin:0 auto;padding:20px 0;font-size:12px}
 html[data-ui-theme="paper"] body[data-q-theme].quidence-home .subject-card{border-radius:14px 18px 15px 12px;box-shadow:3px 4px 0 #d8dcc6}

@@ -1,3 +1,26 @@
+## 2026-12-04 · Homepage landmarks, and a skip link on every page
+
+- **What:**
+  - **Homepage landmarks.** The findings left open on 2026-12-04 are fixed in all four appearances:
+    - each appearance's closing links (the records note, the Quidence motto and the Qidolab link) sit in a complementary landmark named "More from Quidence": a new `aside` around Classic's Qidolab card (`index.html`), and the Paper, Atlas and Studio footers made by `assets/paper-home.js`, `atlas-home.js` and `studio-home.js`;
+    - Classic: "Knowledge Map" names only the outer map section; the map shell inside it is no longer named (`index.html`, `assets/knowledge-map.js`), and the map guide is a plain block instead of a complementary landmark nested inside the map;
+    - Atlas: a course group emptied when Atlas moves its cards into its own groups stops being a named region, so "Computer Science", "Contest Preparation" and "Cross-disciplinary Projects" are no longer named twice. Its name comes back when another appearance puts the cards back (`assets/atlas-home.js`).
+  - **Other homepage findings from a full axe-core run**, all there before this change:
+    - the six course grids had an `aria-label` on a plain `div`, which assistive technology may ignore and which repeated the group heading; the labels are gone (`scripts/build-course-home.cjs`, then `index.html` rebuilt);
+    - Paper and Studio hid the course view's heading, "Choose from Subject Blocks", so the course card headings (h3) came straight after the page h1. The heading stays hidden on screen but is read by screen readers; its paragraph stays hidden (`assets/cartoon-home.css`);
+    - Studio: "More options & sharing" on the tinted request panel (4.45:1) and the course labels on the pink map nodes (4.47:1) were just under 4.5:1. Both use a slightly darker shade, `#4a636f` (4.89:1 and 4.90:1; `assets/geometric-studio.css`).
+  - **A skip link on every page.** Only Coordinate Geometry had one; elsewhere a keyboard passed 4 to 17 tab stops at 1,440 px (1 to 14 on a phone) (the records banner, the appearance bar and the page header) before the content. `assets/themes.js` now puts "Skip to content" first on every page that lacks one. It moves focus to `<main>` without changing the address, because the homepage, Contest Problem Solving, Explain and the Intuition lab keep their state after "#". It is off screen until focused (`assets/appearance-layout.css`).
+- **Checked:**
+  - `npm test`; every browser suite CI runs, and Coordinate Geometry's.
+  - The theme suite now presses Tab, Enter and Tab on all 39 pages in all four appearances: the skip link shows on screen, the next stop is inside `<main>`, and the address is unchanged.
+  - The Studio suite checks, in each appearance, the "More from Quidence" landmark, the one "Knowledge Map" name, which course groups are named and the course view heading, and in Studio the contrast of the two texts above. Both new checks fail on the code before this change.
+  - axe-core 4.10: the landmark rules on all 39 pages at 1,440 and 375 px in all four appearances find nothing; every rule on the homepage's default, course and map views at both widths in all four appearances finds nothing.
+  - Full-page screenshots of the homepage before and after, in all four appearances at both widths: only the Studio "More options & sharing" text changed.
+- **Not done:**
+  - Automated checks find only part of what a person meets. No one has used these pages with a screen reader (NVDA, VoiceOver) or with only a keyboard from start to finish.
+  - The skip link is made by JavaScript, so a browser without JavaScript gets none; Coordinate Geometry's own link is in its markup.
+  - Classic's homepage puts the "Pick your subject" heading (h2) before the page title (h1). axe-core does not flag it, but the outline reads out of order.
+
 ## 2026-12-04 · Landmarks across the site, and the count of untimed sets
 
 - **What:**

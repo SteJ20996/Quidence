@@ -149,12 +149,30 @@
     const watch = new root.MutationObserver(() => { if (document.body) { watch.disconnect(); run(); } });
     watch.observe(document.documentElement, {childList:true});
   }
-  // A skip link has to be the first thing the keyboard reaches. The banner and the bar go in before the page's own
-  // markup is parsed, so a skip link at the top of that markup lands behind them; once the page is parsed it moves back
-  // in front. It is off screen until focused, so the move shifts nothing.
-  function skipFirst() {
-    const body = root.document.body, first = body && [...body.children].find(e => !e.matches('aside[data-records-banner],.q-theme-bar'));
-    if (first && first.matches('a[href^="#"]') && body.firstElementChild !== first) body.prepend(first);
+  // Every page starts with a skip link to its main region: the records banner, the appearance bar and the page header
+  // come first, which can be more than a dozen tab stops. A page's own skip link is kept. Otherwise one is made here; it moves focus
+  // to <main> without changing the address, because several pages keep their state in the address after "#". The
+  // banner and the bar go in before the page's markup is parsed, so the link is put in front of them once the page is
+  // parsed. It is off screen until focused, so it shifts nothing.
+  function skipLink() {
+    const doc = root.document, body = doc.body;
+    if (!body) return;
+    let link = [...body.children].find(e => !e.matches('aside[data-records-banner],.q-theme-bar'));
+    if (!link || !link.matches('a[href^="#"]')) {
+      const main = doc.querySelector('main');
+      if (!main) return;
+      if (!main.id) main.id = doc.getElementById('main-content') ? 'main-content-' + Date.now() : 'main-content';
+      link = doc.createElement('a');
+      link.className = 'q-skip';
+      link.href = '#' + main.id;
+      link.textContent = 'Skip to content';
+      link.addEventListener('click', event => {
+        event.preventDefault();
+        if (!main.hasAttribute('tabindex')) { main.tabIndex = -1; main.dataset.skipTarget = ''; }
+        main.focus();
+      });
+    }
+    if (body.firstElementChild !== link) body.prepend(link);
   }
   // Logos that could not be settled when parsed, and every logo after a change of appearance, are checked in the next
   // frame once the page's styles have loaded.
@@ -183,7 +201,7 @@
   }
   if (root.document) {
     apply(read()); watchLogos(); whenBody(() => { mount(); recordsBanner(); });
-    if (root.document.readyState === 'loading') root.document.addEventListener('DOMContentLoaded', skipFirst, {once:true}); else skipFirst();
+    if (root.document.readyState === 'loading') root.document.addEventListener('DOMContentLoaded', skipLink, {once:true}); else skipLink();
   }
   return Object.freeze({KEY,DEFAULT,THEMES,valid,apply,reportAppearance,get current(){return current;}});
 });

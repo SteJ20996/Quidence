@@ -87,6 +87,11 @@ html[data-ui-theme] body[data-q-theme] :is(.q-paper-footer,.q-atlas-qidolab,.q-s
 html[data-ui-theme] body[data-q-theme] :where(p,li,aside,footer,figcaption,small,dd,td,blockquote,.related-courses,.breadcrumbs,[class*="footer"],.q-atlas-only,.q-studio-only,.q-paper-only) a[href]:not([class]):not(:where(nav) a):not(:where(.course-bridge,.subject-home-nav,.readiness-links,.q-paper-options-body,.f-toolbar,.intuition-subject-entry)>a):hover,
 html[data-ui-theme] body[data-q-theme] :is(.q-paper-footer,.q-atlas-qidolab,.q-studio-qidolab,.q-studio-record-note,.q-atlas-note,.qi-records):hover{background:color-mix(in srgb,currentColor 15%,transparent);border-color:currentColor;text-decoration:none}
 html[data-ui-theme] body[data-q-theme] a.skip{text-decoration:none}
+/* The skip link made by themes.js: off screen until the keyboard reaches it, then over the header in every appearance. */
+html[data-ui-theme] body[data-q-theme] a.q-skip{position:fixed;top:-80px;left:16px;z-index:10000;padding:12px 18px;border-radius:8px;background:#103746;color:#fff;font:700 16px/1.3 system-ui,sans-serif;text-decoration:none}
+html[data-ui-theme] body[data-q-theme] a.q-skip:focus{top:12px;outline:3px solid #f2b84b;outline-offset:2px}
+/* <main> takes focus only from the skip link, so it shows no focus ring of its own. */
+html[data-ui-theme] body[data-q-theme] main[data-skip-target]:focus{outline:none}
 html[data-ui-theme] body[data-q-theme] :where(p,li,aside,footer,figcaption,small,dd,td,blockquote,.related-courses,.breadcrumbs,[class*="footer"],.q-atlas-only,.q-studio-only,.q-paper-only) a[href]:not([class]):not(:where(nav) a):not(:where(.course-bridge,.subject-home-nav,.readiness-links,.q-paper-options-body,.f-toolbar,.intuition-subject-entry)>a){color:var(--q-primary)}
 /* A chip moves to the next line as a whole rather than splitting; one longer than the line still wraps inside. */
 :where(html[data-ui-theme] body[data-q-theme] :is(p,li,aside,footer,figcaption,small,dd,td,blockquote) a[href]:not([class])){display:inline-block;max-width:100%;line-height:1.35}
