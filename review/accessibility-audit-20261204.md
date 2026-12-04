@@ -130,7 +130,7 @@ The pictures with crossed labels were shown to the owner case by case before any
    - `data-gl-within` on the rectangle: a label must fit inside it, a quarter of its font size from each side and inside half the outline's width;
    - `data-gl-spots` on the label: the other places it may go, tried in order.
 
-   On a 320 px phone with Inter, widths 1–6 put it on the left, 7, 8 and 11 under, 9 and 10 inside. Without Inter, widths 6–9 go under.
+   On a 320 px phone with Inter, widths 1–6 put it on the left, 7, 8 and 11 under, 9 and 10 inside. Without Inter, widths 1–5 go on the left, 6–9 and 11 under, and only 10 inside.
 
 Fixed without a choice:
 - **Explain's key under the Linear Algebra picture** is a list in the page, so "After horizontal stretch" moves to its own line when there is no room instead of running over the first entry. The picture is 28 units shorter.
