@@ -1,3 +1,16 @@
+## 2026-12-04 · 全站的地標區塊，以及不限時套題的計數
+
+- **內容：**
+  - **外觀選擇列成為地標區塊。** 它原本是每頁最上面的一般方塊，不在任何地標區塊裡，用螢幕閱讀器按地標跳的人會跳過它。現在它是名為「Appearance」的補充區塊，和上面的紀錄提示一樣（`assets/themes.js`）。修改前 axe-core 在 39 頁、兩種寬度全都標出它，現在一頁都沒有。
+  - **「跳到內容」連結重新排在最前面。** 唯一有這個連結的 Coordinate Geometry 頁，紀錄提示和外觀選擇列被插在它前面，用鍵盤要先經過提示的連結和主題按鈕，才到得了「Skip to content」。現在頁面讀完以後，頁面最上方的這個連結會移回最前面。它在取得焦點前不顯示在畫面上，所以版面不會跳動。
+  - **Contest Problem Solving：** 練習摘要原本把不限時的套題也算成限時套題，現在分開算，例如「3 timed sets finished · 1 without a time limit」。
+- **檢查：** `npm test`；主題（現在也檢查選擇列是有名稱的地標、跳到內容的連結排第一）、English only、品牌、首頁和它的四種外觀、競賽頁、Coordinate Geometry 的瀏覽器測試；axe-core 的地標規則跑過 39 頁 × 1,440 和 375 px × 四種外觀。
+- **還沒做：** 同一次 axe 檢查只在首頁還找到地標問題，都是建議做法，不是 WCAG 不合格：
+  - 四種外觀的頁尾（紀錄說明和 Qidolab 連結）不在任何地標區塊裡；
+  - Classic：地圖和裡面那層地圖同名「Knowledge Map」，地圖說明是巢狀在地圖裡的補充區塊；
+  - Atlas：Computer Science、Contest Preparation、Cross-disciplinary 三組和課程清單的分組同名。
+  - 大多數頁面沒有「跳到內容」連結。螢幕閱讀器可以靠標題和地標跳，只用鍵盤的人不行。
+
 ## 2026-12-03 · Contest Problem Solving：延長時間、時間提醒和鍵盤焦點
 
 - **內容：** 對 `courses/contest-problems/` 做了無障礙檢查（axe-core 4.10，在 1,440 和 375 px 檢查頁面的每種狀態，再用鍵盤走一遍焦點），修了找到的問題。

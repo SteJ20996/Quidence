@@ -32,6 +32,7 @@
     if (!bar) return;
     const text = COPY.en;
     bar.querySelector('.q-theme-label').textContent = text.label;
+    bar.setAttribute('aria-label', text.label);
     bar.querySelector('[role="group"]').setAttribute('aria-label', text.label);
     bar.querySelector('.q-theme-note').textContent = persistent ? text.saved : text.unavailable;
     [...bar.querySelectorAll('[data-theme-choice]')].forEach((button, i) => {
@@ -107,7 +108,8 @@
   }
   function mount() {
     if (root.document.querySelector('.q-theme-bar')) return;
-    bar = root.document.createElement('div'); bar.className = 'q-theme-bar'; bar.setAttribute('data-no-translate','');
+    // A labelled landmark, like the records banner, so that no content on the page sits outside one.
+    bar = root.document.createElement('aside'); bar.className = 'q-theme-bar'; bar.setAttribute('data-no-translate','');
     const label = root.document.createElement('span'); label.className = 'q-theme-label'; bar.append(label);
     const toggle = root.document.createElement('button'); toggle.type = 'button'; toggle.className = 'q-theme-toggle'; toggle.setAttribute('aria-controls','q-theme-choices');
     toggle.innerHTML = '<span class="q-theme-thumb"></span><span class="q-theme-current"></span><span class="q-theme-caret">' + CHEVRON + '</span>';
@@ -147,6 +149,13 @@
     const watch = new root.MutationObserver(() => { if (document.body) { watch.disconnect(); run(); } });
     watch.observe(document.documentElement, {childList:true});
   }
+  // A skip link has to be the first thing the keyboard reaches. The banner and the bar go in before the page's own
+  // markup is parsed, so a skip link at the top of that markup lands behind them; once the page is parsed it moves back
+  // in front. It is off screen until focused, so the move shifts nothing.
+  function skipFirst() {
+    const body = root.document.body, first = body && [...body.children].find(e => !e.matches('aside[data-records-banner],.q-theme-bar'));
+    if (first && first.matches('a[href^="#"]') && body.firstElementChild !== first) body.prepend(first);
+  }
   // Logos that could not be settled when parsed, and every logo after a change of appearance, are checked in the next
   // frame once the page's styles have loaded.
   let logoFrame = 0, logoWaits = 0;
@@ -172,6 +181,9 @@
       .observe(root.document.documentElement, {childList:true, subtree:true});
     root.addEventListener('load', queueLogos, {once:true});
   }
-  if (root.document) { apply(read()); watchLogos(); whenBody(() => { mount(); recordsBanner(); }); }
+  if (root.document) {
+    apply(read()); watchLogos(); whenBody(() => { mount(); recordsBanner(); });
+    if (root.document.readyState === 'loading') root.document.addEventListener('DOMContentLoaded', skipFirst, {once:true}); else skipFirst();
+  }
   return Object.freeze({KEY,DEFAULT,THEMES,valid,apply,reportAppearance,get current(){return current;}});
 });

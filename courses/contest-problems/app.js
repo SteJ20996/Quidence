@@ -242,8 +242,8 @@ function showAbout(){
 function bankSummary(bank){
  const b=rec.banks[bank.id]||{practice:{},examples:{},sets:[]},order=bank.units.flatMap(u=>u.problems),practice=order.filter(id=>bank.problems[id].kind==='practice');
  const firsts=practice.map(id=>b.practice[id]?.[0]).filter(Boolean),right=firsts.filter(a=>a.verdict==='right').length,points=firsts.reduce((s,a)=>s+a.points,0);
- const read=order.filter(id=>bank.problems[id].kind==='example'&&(b.examples[id]?.shown||0)>=bank.problems[id].steps.length).length,examples=order.length-practice.length,sets=b.sets.filter(r=>r.finishedAt).length,c=K.overall(rec,bank);
- return`${BANK_IDS.length>1?`<h3>${esc(bank.title)}</h3>`:''}<div class="stats"><div><span>${firsts.length}</span>of ${practice.length} practice problems tried</div><div><span>${right}</span>right on the first try · ${fmt(points)} of ${firsts.length*6} points</div><div><span>${sets}</span>timed sets finished · ${read} of ${examples} examples read</div></div>
+ const read=order.filter(id=>bank.problems[id].kind==='example'&&(b.examples[id]?.shown||0)>=bank.problems[id].steps.length).length,examples=order.length-practice.length,done=b.sets.filter(r=>r.finishedAt),sets=done.filter(r=>r.limit!==null).length,untimed=done.length-sets,c=K.overall(rec,bank);
+ return`${BANK_IDS.length>1?`<h3>${esc(bank.title)}</h3>`:''}<div class="stats"><div><span>${firsts.length}</span>of ${practice.length} practice problems tried</div><div><span>${right}</span>right on the first try · ${fmt(points)} of ${firsts.length*6} points</div><div><span>${sets}</span>timed sets finished${untimed?` · ${untimed} without a time limit`:''} · ${read} of ${examples} examples read</div></div>
 ${c.count?`<${BANK_IDS.length>1?'h4':'h3'}>How sure, and how often right</${BANK_IDS.length>1?'h4':'h3'}><ul>${c.levels.map(l=>`<li>${esc(l.label)}: ${l.right} of ${l.count} right</li>`).join('')}</ul><p>Brier score ${c.brier} over ${c.count} first attempts and set answers (0 is perfect).</p>`:''}`;
 }
 function showSession(){
