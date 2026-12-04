@@ -1,4 +1,4 @@
-# Accessibility audit and the first two batches of fixes · 2026-12-04
+# Accessibility audit and the first three batches of fixes · 2026-12-04
 
 The landmark and skip-link work of 2026-12-04 ran every axe-core rule on the homepage only; the other 38 pages were checked for landmarks alone. This audit checked all 39 public pages with every rule, in all four appearances. This note records:
 - how the pages were checked;
@@ -6,6 +6,7 @@ The landmark and skip-link work of 2026-12-04 ran every axe-core rule on the hom
 - the first batch of fixes, and the problems of the same kinds found while making them;
 - the shared check that now guards these rules in the browser tests;
 - the second batch: labels crossed by lines, and the check that now finds them;
+- the third batch: the crossings the second left on Think in Motion and Vectors, and what checking every state of those pictures found;
 - what remains, including what the checks cannot see.
 
 ## How the pages were checked
@@ -161,11 +162,11 @@ Fixed without a choice:
 The phone-graph suite (`npm run test:phone-graphs:browser`, in CI) runs it at 375, 320 and 1,280 px on:
 - every picture on the pages it already checked, as they open;
 - every subject of Explain with each slider at both ends (the rectangle at every width), each choice in each list, and the new case;
-- Think in Motion at five times on its slider, in the first ride and in the new case;
-- every Vectors task;
+- Think in Motion at five times on its slider, in the first ride and in the new case (every step since the third batch);
+- every Vectors task (with the follow-up tasks, dragged endpoints and coefficients since the third batch);
 - every step of the Matrix guide, once the step has played.
 
-That is 222 checks a run. On the same states it also checks that:
+That was 222 checks a run (see the third batch for the count now). On the same states it also checks that:
 - a number marked to hang never rises above where it was drawn;
 - Geometry's area label is shown and clear of the rectangle's sides (the run reports where it went at each width);
 - the entries of Explain's key never overlap or run off the side.
@@ -174,22 +175,69 @@ Every value of every Explain control (213 states, one control moved at a time fr
 
 ### What is still crossed
 
-The test lists these as known, each waiting for a decision; any other crossing fails it:
-- **Think in Motion, "t (min)":** the time line reaches it at the end of the ride (t from 4.9 to 5), and the new case's curve ends at it.
+As the second batch left them; the third batch fixed all but the course labs. The test listed these as known, each waiting for a decision; any other crossing failed it:
+- **Think in Motion, "t (min)":** the time line reaches it near the end of the ride, and the new case's curve ends at it. *Corrected in the third batch:* this record said t from 4.9 to 5. Checked at every step of the slider, the time line crosses it from t = 4.30 to 4.55 on a phone and from 4.85 to 4.90 at 1,280 px.
 - **Vectors at 320 px, the "0" at the origin:** there is no room for it between the "−1" under the axis, the "−1" beside it and the two axes, and the vector drawn from the origin passes it.
 - **Vectors, a vector through a label:**
-  - in task 2, v passes the "1" beside the y axis, and at 320 px the fitter moves the name "v" onto an axis;
-  - in task 6, where u and v lie on one line, v passes "u";
+  - in task 3, v passes the "1" beside the y axis, and at 320 px the fitter moves the name "v" onto an axis;
+  - in task 7, where u and v lie on one line, v passes "u";
   - in a wider font, the first task's u passes the "1" under the x axis.
 
-  The fitter moves labels away from other labels but not from lines, so a vector set by the task's numbers can run through them.
+  The fitter moves labels away from other labels but not from lines, so a vector set by the task's numbers can run through them. *Corrected in the third batch:* this record said tasks 2 and 6. They are the third and seventh tasks: u = (2, 1) with v = (−1, 2), and u = (1, 2) with v = (2, 4).
 - **The course labs** are not held to the check yet. A scan during this batch found 125 crossed labels there at 375 and 320 px, counted once per picture, label and line: Integrated Science 70, Quantitative 36, Physics 1 10, Physics 2 9.
+
+## The third batch: Think in Motion and Vectors
+
+The crossings the second batch left on Think in Motion and Vectors were shown to the owner on a second comparison page, also not kept in the repository. The owner chose the recommended option for each of the three decisions:
+
+1. **Think in Motion: "t (min)" sits under the time numbers,** where no line reaches it: about a line below them on a wide screen, nudged down clear of them on a phone. The time line starts at y 66, under "v (m/s)", for the same reason.
+2. **Vectors: the "0" at the origin is left out on a small plane.** While the plane is drawn narrower than on a 360 px screen (286 px), there is no room for it between the axes and the first numbers, which still show where 0 is. A new attribute, `data-gl-hide-below` (in px), leaves a label out while its picture is drawn narrower than that. The "0" shows from 360 px up and is left out at 320 and 340 px. A label left out this way is not listed under the picture.
+3. **Vectors: names keep clear of lines, and numbers go over vectors.**
+   - The names of the arrows and the target's label keep clear of the arrows, the axes, the target and the handle (`data-gl-clear`, a selector for what to keep clear of). Each tries its drawn place, then 24 places around its point, the way its arrow points first (`data-gl-spots`; a place may now be given partly in font sizes, so it moves out as the label grows). It tries every place at one size before a smaller one.
+   - The numbers on the axes and the "0" are drawn after the vectors, with a halo in the plane's colour, so a vector that passes a number goes under it.
+
+Fixed without a choice:
+- **The first Vectors task** described its arrow as u, which the picture names v. The description now says "v = (3, −2)". The test checks in every state that the description and the picture name the same vectors.
+- **The numbers under Vectors' x axis** sit 3 units lower (y 262 instead of 259), so their halos leave the axis whole when they grow on a phone. Hung from the axis instead (the second batch's `data-gl-hang`), the "−1" under it ran into the "−1" beside the y axis.
+
+**Changed from the comparison page,** each found by checking every state:
+- **Think in Motion's picture is 44 units taller (viewBox 600 × 380), not 20.** With 20, a 320 px phone in a wider font listed "t (min)" under the picture: it could not grow to the size of a word. The page's scan looked for crossings only. "t (min)" is drawn at y 344 and is 12 px or more at every width in both fonts.
+- **A last resort for names.** In 46 of the 4,056 drag pictures (see below), the learner's vector is short and ends among u and v (the fourth task at (1, 0) and (1, 1), the sixth at a = 0, b = 0.5 and at a = 0.5, b = 0), or reaches a top or bottom corner of a 320 px plane. No place around a name's point is clear at any size there. The name then tries the same places keeping clear of arrowheads, the target and the handle only, and only then goes where any other label would. Where a line still crosses it, it gets a halo in the plane's colour, a quarter of its font size wide (`data-gl-halo`).
+- **Names give way.** The fitter places short labels first. It made them avoid the place a longer label was drawn, even when that label was about to move: "your vector" pushed the "y" onto its axis (three states at 768 px) and kept the numbers from growing at 320 and 340 px. A label that keeps clear of lines is now placed after the others without being in their way.
+- **Arrowheads are triangles.** The fitter first stood for an arrowhead by discs along it. The last disc reached half the head's width behind its back, which ruled out places just behind a short vector's head and sent names to the last resort, onto another arrowhead.
+
+**Found while checking:**
+- **The plane's box on a tablet or a computer.** Vectors' style limited the plane's height (460 px, 400 px under 900 px) and let its width fill the column, so the box was wider than the square drawn in it. A click or a drag maps the box's width onto the picture: a click on (5, 0) set (3, 0) at 768 px and (4, 0) at 1,280 px. The fitter also took the box's width for the picture's, so it judged labels bigger than they were drawn. The plane now limits its width (`svg.plane` in `modules/ab01/dist/style.css`), so its box is the square drawn. Phones, where the column is narrower than the limit, are unchanged.
+- **The follow-up tasks** had never been checked: in three of the five, u passed the "1" on an axis at every width. They are clear now and in the test.
+- **Zoomed-out planes, not fixed** (the fourth batch). A long vector in a coefficient task zooms the plane out:
+  - at 320 px its numbers are drawn 6.1 to 7.8 px when it reaches 7 to 10 (68 of the 169 pairs), and 9.7 px with Inter when it reaches 12; at 375 px, 7.5 to 11.2 px when it reaches 8 to 10 (46 pairs);
+  - when the plane reaches an odd number above 10 (a = b = −3, for example), it numbers every second line counting from that odd end, so no number is drawn on either axis, and the grid lines fall on odd values (12 pairs).
+
+  Both were there before. Fixing them means choosing how many numbers a phone shows, so they wait for a decision. The test checks these states for crossings, names and arrowheads, but not the size of their numbers.
+
+### How it was checked
+
+- **Every task as it opens,** the 8 tasks and the 5 follow-up tasks, at 320, 340, 360, 375, 414, 768, 1,024 and 1,280 px, with Inter and without (208 pictures): no label crossed, no name on an arrowhead, nothing listed under a plane, no halo needed. Every name and number is 12 px or more.
+- **Every state a learner can drag or set:** each of the 13 × 13 endpoints of the three tasks with a handle, and each of the 13 × 13 coefficient pairs of task 6, at 320 and 375 px with Inter and without, at 768 px with Inter and at 1,280 px without (4,056 pictures):
+  - No label is crossed, nothing is listed under a plane and nothing runs off it. 46 pictures needed the last resort and a halo.
+  - Of their 10,116 names, 9,987 are 12 px or more and 127 are 9.5 to 12 px, nearly all of them "your vector" ending near the left or right side of a phone's plane, most at 320 px without Inter. At 320 px without Inter, where the learner's vector ends next to the target in the top right corner, "w (5, 5)" is drawn 8.3 px (a = 1.5, b = 1) and "au + bv" 9 px (a = 2.5, b = 0.5); neither is a word, so the test lets them go to 8 px there.
+  - **Names on arrowheads, at 320 and 375 px only:** in 9 of the 46 pictures the name's halo lies over the edge of an arrowhead beside it: "your vector" in the fourth task at (1, 1), and at (1, 0) at 375 px; "au + bv" at a = 0, b = 0.5. The arrowheads still show which way they point. The test lists these as known (the fourth batch); any other name on an arrowhead fails it.
+- **Think in Motion** at all 101 steps of its slider, in both stages, at 375, 320 and 1,280 px, in both fonts: no label crossed, "t (min)" 12 px or more, nothing listed under the picture.
+- **Clicks** on drawn grid points at 320, 375, 768, 1,024 and 1,280 px set those points.
+- **Boxes that still touch:** the boxes of the "−1" under the x axis and the "−1" beside the y axis touch near the origin, and on a wide screen so do those of the "2" beside the y axis and the name "v" in task 3. They overlap by less than the 15 % the fitter and the test allow; the letters do not touch.
+
+The phone-graph suite now also runs, at 375, 320 and 1,280 px, and for Vectors at 768 px:
+- Think in Motion at every step of its slider in both stages, checking each picture as it checks the others (sizes, overlaps, nothing lost), and that "t (min)" is 12 px or more and nothing is listed under the picture;
+- Vectors: every task and follow-up task; 15 endpoints in each task with a handle, clicked with the mouse on their drawn grid points (each click must set that endpoint); and 11 coefficient pairs. In each it checks that no name lies on an arrowhead (its marker's triangle), that the description names the vectors drawn, that the numbers under the x axis leave it whole, and that the "0" shows exactly when the plane is 286 px or wider.
+
+The list of known crossings is now empty: any crossing fails. A run checks 1,683 pictures and makes 1,050 crossing checks (222 before); it passes with Inter and without. The names on arrowheads listed as known were met five times with Inter ("your vector" three times, "au + bv" twice) and four times without.
 
 ## What remains
 
-- **The third batch:** the crossings listed under "What is still crossed", which wait for the owner's choices.
+- **The fourth batch,** waiting for the owner's choices: the course labs (125 crossed labels at phone widths), Vectors' zoomed-out planes (numbers drawn small, or not at all, on a phone), and the names of short vectors that lie over the edge of an arrowhead on a phone (9 of the 4,056 drag pictures).
 - **What the check cannot see:**
   - **Shapes drawn after the text.** A line drawn across a label is not its background, so the contrast check passes it. The separate crossing check (second batch) covers the pictures listed there, not the course labs.
+  - **Arrowheads.** The crossing check reads strokes, not markers, so a label over an arrowhead passes it. The Vectors test checks its names against arrowheads; other pictures with arrowheads are not checked. A one-off look during the third batch, at the course labs as the phone-graph suite draws them, at the other pictures it checks as they open, at Explain's six subjects and at the Matrix guide's seven steps, at 375, 320 and 1,280 px, found no label over an arrowhead. States reached with a slider, and pages outside the suite (Cross-disciplinary, Algorithms, the cartoon map), were not looked at.
   - **Text over a photograph** has no single background colour and is not judged.
   - **Hover and focus colours** are not checked.
   - **States reached only by typing.** The crawl clicks but does not type, and the suites run the check mostly on states reached by clicking, so diagnostics after a finished set and most course feedback are not covered.

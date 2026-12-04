@@ -5,30 +5,34 @@
 // assets/graph-labels.js has fitted them, labels must be readable, stay inside the picture and not cover one another.
 // A long label that cannot grow is listed under the picture with a numbered marker; its text must not be lost.
 // No line may run through the letters of a label in those pictures, nor in the pictures that change as a learner
-// works: every subject of Explain with each control at its ends and in the new case, Think in Motion along its time
-// slider, every task of Vectors and every step of the matrix guide (second batch of
-// review/accessibility-audit-20261204.md). The course labs are not held to that yet.
+// works: every subject of Explain with each control at its ends and in the new case, Think in Motion at every step of
+// its time slider, every task of Vectors (follow-up tasks, dragged endpoints and coefficients too) and every step of
+// the matrix guide (second and third batches of review/accessibility-audit-20261204.md). The course labs are not held
+// to that yet.
 const assert=require('node:assert/strict');
 const {chromium}=require('playwright'),{createServer}=require('../backend/server.cjs'),{lowContrastText,labelsCrossedByLines}=require('./accessibility-audit.cjs');
 const COURSES=['integrated-science','quantitative','physics-1','physics-2'];
 const PAGES=['/courses/coordinate-geometry/','/explain/','/modules/ad01/dist/think/','/modules/ab01/dist/vectors.html','/courses/probability/','/courses/number-theory/','/courses/discrete-math/'];
 const SUBJECTS=['linear','statistics','precalculus','game-theory','geometry','algebra-2'];
 // Smallest label sizes allowed, in screen pixels. Words need a little more room than numbers and single letters.
-const LIMITS={375:{label:9,word:9.5},320:{label:8,word:9.5},1280:{label:11,word:11}};
-// Labels still crossed by a line, each waiting for a decision recorded in the audit. Any other crossing fails.
-const KNOWN=[
- // Think in Motion: "t (min)" at the right end of the time axis, which the time line reaches at the end of the ride
- // and the new case's curve passes.
- {where:/"Velocity over time"/,text:/^t \(min\)$/,line:/#dc795e|#153f44/},
- // Vectors: on the narrowest phone the "0" at the origin has no room between the "-1" and the two axes, and the
- // vector drawn from the origin passes it.
- {where:/"Coordinate plane\./,text:/^0$/,line:/#087e73|#3658d4|#91a3ba/,width:320},
- // Vectors: a vector drawn from a task's numbers passes through a number on an axis or the other vector's name. In a
- // wide font (the fallback for system-ui where Inter is missing, as in CI) the first task's u also passes the "1".
- {where:/"Coordinate plane\. u = \(2, 1\)\. v = \(−1, 2\)\. "/,text:/^(1|v)$/,line:/#3658d4|#91a3ba/},
- {where:/"Coordinate plane\. u = \(3, −2\)\. "/,text:/^1$/,line:/#087e73/},
- {where:/"Coordinate plane\. u = \(1, 2\)\. v = \(2, 4\)\./,text:/^u$/,line:/#3658d4/},
+// The tablet width is used for Vectors only.
+const LIMITS={375:{label:9,word:9.5},320:{label:8,word:9.5},768:{label:9.5,word:9.5},1280:{label:11,word:11}};
+// Labels still crossed by a line, each waiting for a decision recorded in the audit, as {where, text, line, width}
+// (patterns for the picture's title, the label and the line's colour; width if only at one width). Any other crossing
+// fails. The third batch left none.
+const KNOWN=[];
+// Vectors: names still lying on an arrowhead on a phone, waiting for a decision (the fourth batch of the audit), as
+// {where, text, widths}. A short vector among u, v and the numbers leaves its name no clear place; the name then has
+// a halo and lies over an arrowhead next to it. Any other name on an arrowhead fails.
+const KNOWN_HEADS=[
+ {where:/v = \(−1, 2\)\. Your current endpoint is \(1, [01]\)\./,text:/^your vector$/,widths:[320,375]},
+ {where:/v = \(1, 3\)\. Target w = \(5, 5\)\. Your current endpoint is \(0\.5, 1\.5\)\./,text:/^au \+ bv$/,widths:[320,375]},
 ];
+// Vectors: the key its record is saved under (modules/ab01/dist/app.js), endpoints to drag to (along the axes, next
+// to the origin, in each corner and in between) and coefficient pairs (short and long vectors, every direction).
+const VECTORS_KEY='aa01_2_beta01_draft_v1';
+const ENDPOINTS=[[0,6],[1,0],[1,1],[0,1],[-1,0],[6,0],[0,-6],[-6,-6],[6,6],[-6,6],[6,-6],[3,-2],[-3,4],[2,-5],[5,0]];
+const PAIRS=[[2,1],[0,0.5],[0.5,0],[2.5,0.5],[3,0.5],[1,1],[-3,-3],[3,3],[-3,3],[3,-3],[0,0]];
 const settle=page=>page.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(()=>setTimeout(r,50)))));
 async function noCrossings(page,selector,where,width,result){
  const found=await page.evaluate(labelsCrossedByLines,{selector});
@@ -77,26 +81,104 @@ function inspect(selector){
    return{s:t.textContent.trim(),x0:Math.min(...xs),x1:Math.max(...xs),y0:Math.min(...ys),y1:Math.max(...ys),px:parseFloat(getComputedStyle(t).fontSize)*k};});
   const over=[];for(let i=0;i<T.length;i++)for(let j=i+1;j<T.length;j++){const a=T[i],b=T[j],w=Math.min(a.x1,b.x1)-Math.max(a.x0,b.x0),h=Math.min(a.y1,b.y1)-Math.max(a.y0,b.y0);if(w>1&&h>1&&w*h>0.15*Math.min((a.x1-a.x0)*(a.y1-a.y0),(b.x1-b.x0)*(b.y1-b.y0)))over.push(a.s+' / '+b.s);}
   const outside=T.filter(t=>t.x0<v.x-1||t.x1>v.x+v.width+1||t.y0<v.y-1||t.y1>v.y+v.height+1).map(t=>t.s);
-  // Every hidden label must appear, word for word, in the list under its picture.
+  // Every hidden label must appear, word for word, in the list under its picture, except one the drawing leaves out
+  // on a small picture (data-gl-hide-below: it repeats what the picture shows).
   const list=svg.parentElement.querySelector(':scope > ol.graph-notes'),listed=list?list.textContent:'';
-  const hidden=[...svg.querySelectorAll('text[data-gl]')].filter(t=>getComputedStyle(t).display==='none').map(t=>t.textContent.trim());
+  const hidden=[...svg.querySelectorAll('text[data-gl]')].filter(t=>getComputedStyle(t).display==='none'&&!t.hasAttribute('data-gl-hide-below')).map(t=>t.textContent.trim());
   out.push({title:(svg.querySelector('title')||{}).textContent||svg.getAttribute('aria-label')||svg.id||'picture',labels:T.map(t=>({s:t.s,px:t.px})),over,outside,lost:hidden.filter(s=>!listed.includes(s)),notes:list?list.children.length:0});
  }
  return out;
 }
-function check(g,where,width,result){
+// Vectors, in the page: the names of the arrows over an arrowhead, the vectors the description names and those named
+// in the picture, numbers under the x axis whose halos cut into it, whether the 0 at the origin shows and whether it
+// should (the plane drawn 286 px wide or more), and the endpoint the description gives.
+function vectorPlane(){
+ const svg=document.getElementById('plane'),r=svg.getBoundingClientRect(),shown=t=>t.getBoundingClientRect().width>0&&getComputedStyle(t).display!=='none';
+ const corners=t=>{const b=t.getBBox();return[[b.x,b.y],[b.x+b.width,b.y],[b.x+b.width,b.y+b.height],[b.x,b.y+b.height]];};
+ // An arrowhead: its marker's shape, scaled by the arrow's stroke width, laid back from the arrow's end.
+ const heads=[...svg.querySelectorAll('path[marker-end]')].map(p=>{const L=p.getTotalLength(),e=p.getPointAtLength(L),q=p.getPointAtLength(Math.max(0,L-0.5)),d=Math.hypot(e.x-q.x,e.y-q.y)||1,ux=(e.x-q.x)/d,uy=(e.y-q.y)/d;
+  const m=document.getElementById(/#([^"')]+)/.exec(getComputedStyle(p).markerEnd)[1]),b=m.firstElementChild.getBBox(),sw=parseFloat(getComputedStyle(p).strokeWidth),rx=m.refX.baseVal.value,ry=m.refY.baseVal.value;
+  const len=(rx-b.x)*sw,half=Math.max(ry-b.y,b.y+b.height-ry)*sw;
+  return[[e.x,e.y],[e.x-ux*len-uy*half,e.y-uy*len+ux*half],[e.x-ux*len+uy*half,e.y-uy*len-ux*half]];});
+ // Two convex shapes are apart when a line along one of their sides separates them.
+ const apart=(a,b)=>[a,b].some(s=>s.some((p,i)=>{const q=s[(i+1)%s.length],nx=q[1]-p[1],ny=p[0]-q[0],pa=a.map(([x,y])=>x*nx+y*ny),pb=b.map(([x,y])=>x*nx+y*ny);return Math.max(...pa)<=Math.min(...pb)||Math.max(...pb)<=Math.min(...pa);}));
+ const names=[...svg.querySelectorAll('text[data-gl-clear]')].filter(shown),label=svg.getAttribute('aria-label');
+ // A number under the x axis (drawn at y 262): the top of its digits (0.72 of its size) and its halo (3 units) stay
+ // under the axis line (y 240, 1.6 wide).
+ const cut=[...svg.querySelectorAll('text')].filter(t=>shown(t)&&/^[−-]?\d+$/.test(t.textContent.trim())&&(t.dataset.gl?JSON.parse(t.dataset.gl).y:t.getAttribute('y'))==='262')
+  .filter(t=>parseFloat(t.getAttribute('y'))-0.72*parseFloat(getComputedStyle(t).fontSize)-3<240.8).map(t=>t.textContent.trim());
+ const zero=svg.querySelector('text[data-gl-hide-below]'),e=/Your current endpoint is \(([^,]+), ([^)]+)\)/.exec(label),w=Math.min(r.width,r.height);
+ // The plane zooms out when a vector reaches past 5: its x axis then numbers more than -6 to 6, or none at all.
+ const along=[...svg.querySelectorAll('text')].filter(t=>/^[−-]?\d+$/.test(t.textContent.trim())&&(t.dataset.gl?JSON.parse(t.dataset.gl).y:t.getAttribute('y'))==='262').map(t=>Math.abs(Number(t.textContent.trim().replace('−','-'))));
+ return{zoomed:!along.length||Math.max(...along)>6,heads:names.filter(t=>heads.some(h=>!apart(h,corners(t)))).map(t=>t.textContent.trim()),
+  said:[...label.matchAll(/(?:^|\. )([uv]) = \(/g)].map(m=>m[1]).sort(),drawn:names.map(t=>t.textContent.trim()).filter(s=>/^[uv]$/.test(s)).sort(),
+  cut,label,zero:!!zero&&getComputedStyle(zero).display!=='none',zeroWanted:w>=286,plane:+w.toFixed(1),endpoint:e?[e[1],e[2]].map(s=>Number(s.replace('−','-'))):null};
+}
+// Vectors: every task as it opens, the tasks with an endpoint to drag at each of ENDPOINTS (clicked on its drawn grid
+// point, which must put the endpoint there), the coefficient task at each of PAIRS and the follow-up tasks (opened
+// from a saved record). In each: no line through a label, no name over an arrowhead, no label listed under the
+// picture, the names drawn are those the description gives, the numbers under the x axis leave it whole, and the 0
+// at the origin shows unless the plane is drawn narrower than 286 px (third batch of the audit).
+async function vectors(page,origin,width,result){
+ const look=async where=>{
+  await settle(page);where+=' at '+width+' px';
+  await noCrossings(page,'#plane',where,width,result);
+  const p=await page.evaluate(vectorPlane),[g]=await page.evaluate(inspect,'#plane');
+  // On a phone, the numbers of a zoomed-out plane (a long vector in a coefficient task) are still drawn small or
+  // not at all: the fourth batch of the audit. Their size is not checked there; everything else is.
+  const small=p.zoomed&&width<700;if(small)result.vectorZoomed=(result.vectorZoomed||0)+1;
+  check(g,where,width,result,small?l=>/^[−-]?\d+$/.test(l.s):null);assert.equal(g.notes,0,where+' lists labels under the plane');
+  const heads=p.heads.filter(n=>{const i=KNOWN_HEADS.findIndex(k=>k.where.test(p.label)&&k.text.test(n)&&(!k.widths||k.widths.includes(width)));if(i>=0)result.knownHeads[i]=(result.knownHeads[i]||0)+1;return i<0;});
+  assert.deepEqual(heads,[],where+': a name over an arrowhead');
+  assert.deepEqual(p.said,p.drawn,where+': the description names other vectors than the picture');
+  assert.deepEqual(p.cut,[],where+': a number cuts into the x axis');
+  assert.equal(p.zero,p.zeroWanted,where+': the 0 at the origin on a '+p.plane+' px plane');
+  result.vectorStates=(result.vectorStates||0)+1;return p;};
+ const open=async i=>{await page.locator('[data-jump]').nth(i).evaluate(e=>e.click());await settle(page);};
+ await page.goto(origin+'/modules/ab01/dist/vectors.html');await page.waitForSelector('#plane');await settle(page);
+ const tasks=await page.locator('[data-jump]').count();assert.ok(tasks>=8,'Vectors lists its tasks');
+ for(let i=0;i<tasks;i++){await open(i);await look('Vectors task '+(i+1));}
+ // The second, fourth and fifth tasks have an endpoint to drag.
+ for(const i of [1,3,4]){
+  await open(i);await page.locator('#plane').scrollIntoViewIfNeeded();
+  for(const [x,y] of ENDPOINTS){
+   const [cx,cy]=await page.evaluate(([x,y])=>{const svg=document.getElementById('plane'),q=svg.createSVGPoint();q.x=240+x*34;q.y=240-y*34;const s=q.matrixTransform(svg.getScreenCTM());return[s.x,s.y];},[x,y]);
+   await page.mouse.click(cx,cy);
+   const p=await look('Vectors task '+(i+1)+' with the point at ('+x+', '+y+') clicked');
+   assert.deepEqual(p.endpoint,[x,y],'Vectors task '+(i+1)+' at '+width+' px: a click on ('+x+', '+y+') put the endpoint elsewhere');
+   result.vectorClicks=(result.vectorClicks||0)+1;
+  }
+ }
+ // The sixth task: the coefficients a and b of au + bv.
+ await open(5);
+ for(const [a,b] of PAIRS){
+  await page.evaluate(([a,b])=>{for(const [i,v] of [[0,a],[1,b]]){const e=document.getElementById('range-'+i);e.value=String(v);e.dispatchEvent(new Event('input',{bubbles:true}));}},[a,b]);
+  await look('Vectors task 6 with a = '+a+', b = '+b);
+ }
+ // The follow-up tasks: at most four in one record, so the fifth in a second one.
+ for(const set of [['f-r','f-a','f-s','f-c'],['f-t']])for(let i=0;i<set.length;i++){
+  await page.evaluate(([key,set,i])=>{const s={version:'Vector learning record · 1',schema:1,sessionId:'phone-graphs',createdAt:new Date().toISOString(),stage:'followup',index:i,records:{},followups:set,exposures:[],events:[]};
+   (window.QuidenceStorage||localStorage).setItem(key,JSON.stringify(s));},[VECTORS_KEY,set,i]);
+  await page.reload();await page.waitForSelector('#plane');
+  assert.equal(await page.evaluate(()=>document.querySelector('h1').textContent),'Look from another angle.','Vectors opens the follow-up task '+set[i]);
+  await look('Vectors follow-up '+set[i]);
+ }
+ await page.evaluate(()=>localStorage.clear());
+}
+// skip: labels whose size is not checked in this picture (none if not given).
+function check(g,where,width,result,skip){
  const limit=LIMITS[width];
  assert.deepEqual(g.over,[],where+' has labels covering one another');
  assert.deepEqual(g.outside,[],where+' has labels outside the picture');
  assert.deepEqual(g.lost,[],where+' hid a label without listing it');
- for(const l of g.labels){const word=/[A-Za-z]{3}/.test(l.s);assert.ok(l.px>=(word?limit.word:limit.label)-0.05,where+': "'+l.s+'" is '+l.px.toFixed(1)+' px');}
+ for(const l of g.labels){if(skip&&skip(l))continue;const word=/[A-Za-z]{3}/.test(l.s);assert.ok(l.px>=(word?limit.word:limit.label)-0.05,where+': "'+l.s+'" is '+l.px.toFixed(1)+' px');}
  if(width===1280)assert.equal(g.notes,0,where+' lists labels on a wide screen');
  result.graphs++;result.noted+=g.notes?1:0;
 }
 async function main(){
  const server=createServer();await new Promise(r=>server.listen(0,'127.0.0.1',r));const origin='http://127.0.0.1:'+server.address().port;
  const browser=await chromium.launch({executablePath:process.env.QUIDENCE_BROWSER_EXECUTABLE,args:['--no-sandbox']});
- const result={graphs:0,noted:0,errors:[],crossingChecks:0,known:{},areaSpots:{}};
+ const result={graphs:0,noted:0,errors:[],crossingChecks:0,known:{},knownHeads:{},areaSpots:{}};
  try{
   for(const width of [375,320,1280]){
    // Phones of these widths draw two device pixels per CSS pixel; the ink of a label is measured at that density.
@@ -162,24 +244,28 @@ async function main(){
     assert.deepEqual(await page.evaluate(risenHangers,'#plot'),[],'Explain '+subject+' (new case) at '+width+' px: a number under the axis rose into it');
    }
    await page.evaluate(()=>localStorage.clear());
-   // Think in Motion along its time slider, first ride and new case.
+   // Think in Motion at every step of its time slider, first ride and new case: "t (min)" keeps 12 px and nothing is
+   // listed under the picture.
    for(const stage of ['first ride','new case']){
     await page.goto(origin+'/modules/ad01/dist/think/');await page.waitForSelector('#graph');
     if(stage==='new case'){await page.evaluate(async()=>{const m=await import('./model.js');const s=m.initial();s.stage=3;s.claim='yes';s.samples=[{t:1,note:''}];
       s.challenge={mode:'pick',direction:'forward',speed:'faster',reason:'x',hinted:false};if(!m.valid(s))throw new Error('the new case could not be set up');localStorage.setItem(m.KEY,JSON.stringify(s));});
      await page.reload();await page.waitForSelector('#graph');}
-    for(const t of ['0','1','2.5','4','5']){
+    const steps=await page.locator('#time').evaluate(e=>Array.from({length:Math.round((+e.max-+e.min)/+e.step)+1},(_,i)=>(+e.min+i*+e.step).toFixed(2)));
+    assert.equal(steps.length,101,'the time slider has 101 steps');
+    for(const t of steps){
      await page.locator('#time').evaluate((e,v)=>{e.value=v;e.dispatchEvent(new Event('input',{bubbles:true}));},t);await settle(page);
-     await noCrossings(page,'#graph','Think in Motion, '+stage+', t = '+t,width,result);
-     assert.deepEqual(await page.evaluate(risenHangers,'#graph'),[],'Think in Motion, '+stage+', t = '+t+' at '+width+' px: a number under the axis rose into it');
+     const where='Think in Motion, '+stage+', t = '+t;
+     await noCrossings(page,'#graph',where,width,result);
+     assert.deepEqual(await page.evaluate(risenHangers,'#graph'),[],where+' at '+width+' px: a number under the axis rose into it');
+     const [g]=await page.evaluate(inspect,'#graph');check(g,where+' at '+width+' px',width,result);
+     assert.equal(g.notes,0,where+' at '+width+' px lists labels under the picture');
+     const name=g.labels.find(l=>l.s==='t (min)');assert.ok(name&&name.px>=12-0.05,where+' at '+width+' px: "t (min)" is '+(name?name.px.toFixed(1)+' px':'missing'));
+     result.thinkSteps=(result.thinkSteps||0)+1;
     }
     await page.evaluate(()=>localStorage.clear());
    }
-   // Vectors: every task in its list, as it opens.
-   await page.goto(origin+'/modules/ab01/dist/vectors.html');await page.waitForSelector('#plane');await settle(page);
-   const tasks=await page.locator('[data-jump]').count();assert.ok(tasks>=8,'Vectors lists its tasks');
-   for(let i=0;i<tasks;i++){await page.locator('[data-jump]').nth(i).evaluate(e=>e.click());await settle(page);await noCrossings(page,'#plane','Vectors task '+(i+1),width,result);}
-   await page.evaluate(()=>localStorage.clear());
+   await vectors(page,origin,width,result);
    // The matrix guide at each of its steps, once the step has played.
    await page.goto(origin+'/modules/ab01/dist/matrix.html');await page.waitForLoadState('load');
    for(const sel of['[data-action="open"]','[data-step]']){const x=page.locator(sel).first();if(await x.count()&&await x.isVisible().catch(()=>false)){await x.click();break;}}
@@ -190,6 +276,10 @@ async function main(){
    await page.evaluate(()=>localStorage.clear());
    await ctx.close();
   }
+  // Vectors on a tablet, where the plane is drawn 400 px wide: before the third batch its box was wider than that, so
+  // a click landed on the wrong point and labels were fitted for a bigger picture.
+  {const ctx=await browser.newContext({viewport:{width:768,height:1024}}),page=await ctx.newPage();page.on('pageerror',e=>result.errors.push(e.message));
+   await vectors(page,origin,768,result);await ctx.close();}
   // Algorithms on a phone: the route map is a list by level, and as the steps run, the flowchart keeps the
   // current box in view (a box wider than the screen keeps its middle in view).
   {const ctx=await browser.newContext({viewport:{width:375,height:900},isMobile:true,hasTouch:true}),page=await ctx.newPage();page.on('pageerror',e=>result.errors.push(e.message));
@@ -216,6 +306,8 @@ async function main(){
   // CI); an entry seen in neither has been fixed and can go.
   result.known=KNOWN.map((k,i)=>({text:String(k.text),where:String(k.where).slice(1,40),seen:result.known[i]||0}));
   for(const k of result.known)if(!k.seen)console.error('A known crossing was not seen in this font: '+k.text+' in '+k.where);
+  result.knownHeads=KNOWN_HEADS.map((k,i)=>({text:String(k.text),where:String(k.where).slice(1,60),seen:result.knownHeads[i]||0}));
+  for(const k of result.knownHeads)if(!k.seen)console.error('A known name on an arrowhead was not seen in this font: '+k.text+' in '+k.where);
   console.log(JSON.stringify(result));
  }finally{await browser.close();server.close();}
 }
