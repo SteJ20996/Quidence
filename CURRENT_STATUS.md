@@ -1,3 +1,24 @@
+## 2026-12-04 · Accessibility: the third batch, Think in Motion and Vectors
+
+- **What:**
+  - **The owner's three choices,** made from a second comparison page:
+    - Think in Motion's "t (min)" sits under the time numbers, where no line reaches it. The picture is 44 units taller (viewBox 600 × 380), not the 20 the page showed, so that it keeps 12 px on a 320 px phone in a wider font;
+    - Vectors leaves out the "0" at the origin while the plane is drawn narrower than 286 px, as on 320 and 340 px screens (`data-gl-hide-below` in `assets/graph-labels.js`);
+    - the names of Vectors' arrows and target keep clear of the arrows, the axes, the target and the handle, trying places around their point (`data-gl-clear`; `data-gl-spots` given partly in font sizes), and the axis numbers are drawn over the vectors with a halo.
+  - **Fixed without a choice:** the first Vectors task's description named its arrow u, which the picture names v; Think's time line starts under "v (m/s)"; the numbers under Vectors' x axis sit 3 units lower, so their halos leave the axis whole.
+  - **Found by checking every state:**
+    - Vectors' plane was wider than the square drawn in it on a tablet or a computer: a click on (5, 0) set (3, 0) at 768 px and (4, 0) at 1,280 px, and labels were fitted for a bigger picture. The plane now limits its width.
+    - The follow-up tasks had never been checked: in three of the five, u passed the "1" on an axis.
+    - The fitter now gives names a last resort (clear of arrowheads, the target and the handle only, then a halo where a line still crosses them), places them after the numbers and axis letters, measures arrowheads as triangles, and keeps them at 11 px or more on a wide screen.
+  - **The phone-graph suite** checks Think in Motion at every step of its slider (101 in each stage), and Vectors in every task and follow-up task, at 15 endpoints clicked with the mouse (each click must set its point) and at 11 coefficient pairs, at 375, 320 and 1,280 px and on a 768 px tablet. The list of known crossings is empty. A run checks 1,683 pictures and makes 1,050 crossing checks, up from 222.
+- **Checked:**
+  - `npm test`; the phone-graph suite with Inter and without it; the 20 other browser suites CI runs; the static build and Explain's build check.
+  - Every Vectors task as it opens at eight widths in both fonts (208 pictures), and every endpoint and coefficient pair a learner can set, at 320 and 375 px in both fonts, 768 and 1,280 px (4,056 pictures). No label is crossed.
+- **Not done (the fourth batch, waiting for choices):**
+  - Vectors' zoomed-out planes on a phone: when a long vector zooms the plane out to 7–10, its numbers are 6–8 px at 320 px, and 7.5–11 px at 375 px from 8 up; at an odd number above 10, no number is drawn on either axis.
+  - Names of short vectors over the edge of an arrowhead on a phone: "your vector" in the fourth task at (1, 0) or (1, 1), and "au + bv" at a = 0, b = 0.5 (9 of the 4,056 drag pictures, all at 320 or 375 px). The arrowheads still show their direction; the test lists these as known.
+  - The course labs: 125 crossed labels at phone widths.
+
 ## 2026-12-04 · Accessibility: the second batch, labels crossed by lines
 
 - **What:**

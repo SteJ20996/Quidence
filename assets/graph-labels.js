@@ -16,8 +16,19 @@
 //    it was drawn and grows downwards, so it never grows up into the line.
 //  - A label may name other places for itself (data-gl-spots="x y anchor; x y anchor"), tried in turn when it cannot
 //    stay where it was drawn (inside its holder, if it has one): there it stays clear of its holder and a quarter of
-//    the font size inside the picture, and is not nudged.
-// On a wide screen nothing grows; only a label that leaves the picture or covers another is fixed.
+//    the font size inside the picture, and is not nudged. A place may be given partly in font sizes (x+0.9em y-0.3em),
+//    so that it moves out as the label grows.
+//  - A label may keep clear of lines (data-gl-clear: a selector for them, such as the arrows and axes of a plane). Its
+//    box then keeps PAD units from each line, from the arrowhead at the end of one (a triangle), and from a filled
+//    shape the selector names. It tries every place it has at one size before a smaller one; if none is clear at any
+//    size, it tries them again clear of arrowheads and filled shapes only, and then is placed as any other label.
+//    Where it still crosses a line, it gets a halo if it names one (data-gl-halo: the picture's background colour), so
+//    that the line goes under it. Such a label gives way to the others: a label placed before it does not avoid the
+//    place where it was drawn, since it finds a place of its own afterwards.
+//  - A label that repeats what the picture already shows (the 0 at the origin of a plane with numbered axes) may be
+//    left out while the picture is drawn narrower than a given width (data-gl-hide-below, in px).
+// On a wide screen nothing grows; only a label that leaves the picture, covers another or crosses a line it keeps
+// clear of is fixed.
 // The drawing code, saved records and exports are unchanged.
 // HANG is the height of capitals and digits as a share of the font size (0.70–0.73 in common sans-serif fonts).
 const MIN=12,FLOOR=11,WORD=9.5,TICK=9,LONG=12,PAD=1.5,HANG=0.72,MARKS='ⒶⒷⒸⒹⒺⒻⒼⒽⒾⒿⓀⓁⓂⓃⓄⓅⓆⓇⓈⓉⓊⓋⓌⓍⓎⓏ';
@@ -35,15 +46,25 @@ const shapeFor=(t,attr)=>{const s=t.previousElementSibling;return s&&s.hasAttrib
 const keep=s=>{if(!s.dataset.gl)s.dataset.gl=JSON.stringify({transform:s.getAttribute('transform'),display:s.style.display});return JSON.parse(s.dataset.gl);};
 function restore(svg){
  for(const t of svg.querySelectorAll('text[data-gl]')){const o=JSON.parse(t.dataset.gl);t.style.fontSize=o.size;t.style.display=o.display;if(o.x===null)t.removeAttribute('x');else t.setAttribute('x',o.x);if(o.y===null)t.removeAttribute('y');else t.setAttribute('y',o.y);if(o.transform===null)t.removeAttribute('transform');else t.setAttribute('transform',o.transform);
-  if(o.anchor!==undefined){if(o.anchor===null)t.removeAttribute('text-anchor');else t.setAttribute('text-anchor',o.anchor);}delete t.dataset.gl;}
+  if(o.anchor!==undefined){if(o.anchor===null)t.removeAttribute('text-anchor');else t.setAttribute('text-anchor',o.anchor);}
+  if(o.paint)[t.style.paintOrder,t.style.stroke,t.style.strokeWidth,t.style.strokeLinejoin]=o.paint;delete t.dataset.gl;}
  for(const s of svg.querySelectorAll('[data-gl-badge][data-gl]')){const o=JSON.parse(s.dataset.gl);if(o.transform===null)s.removeAttribute('transform');else s.setAttribute('transform',o.transform);s.style.display=o.display;delete s.dataset.gl;}
  for(const m of svg.querySelectorAll('.gl-marker'))m.remove();
  const list=svg.parentElement&&svg.parentElement.querySelector(':scope > ol.graph-notes');if(list)list.remove();
 }
+// The saved state of a label, put back by restore().
+const save=t=>{t.dataset.gl=JSON.stringify({size:t.style.fontSize,display:t.style.display,x:t.getAttribute('x'),y:t.getAttribute('y'),transform:t.getAttribute('transform'),anchor:t.getAttribute('text-anchor'),paint:[t.style.paintOrder,t.style.stroke,t.style.strokeWidth,t.style.strokeLinejoin]});};
+// A place in a spot: units of the picture, with an optional part in font sizes (300+0.9em).
+const place=s=>{const m=/^([-+]?(?:\d+\.?\d*|\.\d+))(?:([-+](?:\d+\.?\d*|\.\d+))em)?$/.exec(s||'');return m?{u:parseFloat(m[1]),em:m[2]?parseFloat(m[2]):0}:null;};
 function fit(svg){
  if(!svg.isConnected||!svg.viewBox||!svg.viewBox.baseVal)return;
  restore(svg);
- const v=svg.viewBox.baseVal,w=svg.getBoundingClientRect().width;if(!w||!v.width)return;
+ const v=svg.viewBox.baseVal,rect=svg.getBoundingClientRect(),w=rect.width;if(!w||!v.width)return;
+ // A label left out on a small picture. The picture is drawn at the scale that fits its box (preserveAspectRatio,
+ // "meet" unless it says otherwise), which is narrower than the box when CSS limits the height.
+ const par=svg.preserveAspectRatio&&svg.preserveAspectRatio.baseVal,sx=w/v.width,sy=v.height?rect.height/v.height:sx;
+ const drawn=(!par||par.align===1?sx:par.meetOrSlice===2?Math.max(sx,sy):Math.min(sx,sy))*v.width;
+ for(const t of svg.querySelectorAll('text[data-gl-hide-below]')){const n=parseFloat(t.getAttribute('data-gl-hide-below'));if(!t.closest('defs')&&Number.isFinite(n)&&drawn<n){save(t);t.style.display='none';}}
  // On a wide screen nothing needs to grow, but a label that leaves the picture or covers another is still fixed.
  const k=w/v.width;
  // Only labels on screen: getBBox() still measures a label inside a hidden group, the client rectangle does not.
@@ -72,14 +93,52 @@ function fit(svg){
   return b.x0>=v.x+f/4&&b.x1<=v.x+v.width-f/4&&b.y0>=v.y+f/4&&b.y1<=v.y+v.height-f/4&&!(s&&hits(b,box(s),f/4));};
  // A hanging label moves down as it grows, by the growth of its capitals; shrinking keeps its baseline.
  const drop=(t,f,f0)=>t.hasAttribute('data-gl-hang')?HANG*Math.max(0,f-f0):0;
- const spotsOf=t=>(t.getAttribute('data-gl-spots')||'').split(';').map(s=>s.trim().split(/\s+/)).filter(p=>p.length>=2&&p.slice(0,2).every(n=>Number.isFinite(parseFloat(n)))).map(([x,y,a])=>({x,y,anchor:a||null}));
+ const spotsOf=t=>(t.getAttribute('data-gl-spots')||'').split(';').map(s=>s.trim().split(/\s+/)).map(([x,y,a])=>({x:place(x),y:place(y),anchor:a||null})).filter(s=>s.x&&s.y);
+ // The lines a label keeps clear of, found once for each selector: points along each stroke, half its width around
+ // each; the arrowhead at the end of a line (marker-end) as a triangle from its tip to its back; a filled circle as a
+ // circle, with its stroke; any other filled shape as its box.
+ const inks=new Map(),s0=svg.getCTM();
+ const inkOf=sel=>{
+  if(inks.has(sel))return inks.get(sel);const ink={pts:[],heads:[],boxes:[],circles:[]};inks.set(sel,ink);
+  let els=[];try{els=[...svg.querySelectorAll(sel)];}catch(e){return ink;}
+  for(const el of els){
+   if(el.closest('defs')||typeof el.getBBox!=='function')continue;const r=el.getBoundingClientRect(),st=getComputedStyle(el);if(r.width+r.height===0||st.visibility==='hidden')continue;
+   const m=s0?s0.inverse().multiply(el.getCTM()):el.getCTM(),at=p=>({x:m.a*p.x+m.c*p.y+m.e,y:m.b*p.x+m.d*p.y+m.f});
+   const sw=st.stroke&&st.stroke!=='none'?parseFloat(st.strokeWidth)||0:0;
+   if(sw>0&&typeof el.getTotalLength==='function'){const L=el.getTotalLength(),n=Math.max(1,Math.ceil(L/2));
+    for(let i=0;i<=n;i++)ink.pts.push({...at(el.getPointAtLength(L*i/n)),r:sw/2});
+    const id=/url\(["']?#([^"')]+)["']?\)/.exec(st.markerEnd||''),mk=id&&svg.ownerDocument.getElementById(id[1]);
+    if(mk&&mk.localName==='marker'&&L>0.5){
+     // The head's shape in the marker's units, scaled by the stroke width (markerUnits="strokeWidth", the default)
+     // and by the marker's viewBox, if it has one; its tip and back are measured from the line's end.
+     const shapes=[...mk.children].filter(c=>typeof c.getBBox==='function').map(c=>c.getBBox());
+     if(shapes.length){const bx0=Math.min(...shapes.map(b=>b.x)),bx1=Math.max(...shapes.map(b=>b.x+b.width)),by0=Math.min(...shapes.map(b=>b.y)),by1=Math.max(...shapes.map(b=>b.y+b.height));
+      const vb=mk.viewBox.baseVal,f=(mk.markerUnits.baseVal===1?1:sw)*(vb&&vb.width&&vb.height?Math.min(mk.markerWidth.baseVal.value/vb.width,mk.markerHeight.baseVal.value/vb.height):1);
+      const rx=mk.refX.baseVal.value,ry=mk.refY.baseVal.value,front=(bx1-rx)*f,back=(rx-bx0)*f,half=Math.max(ry-by0,by1-ry)*f;
+      const e=at(el.getPointAtLength(L)),q=at(el.getPointAtLength(Math.max(0,L-0.5))),d=Math.hypot(e.x-q.x,e.y-q.y)||1,ux=(e.x-q.x)/d,uy=(e.y-q.y)/d;
+      ink.heads.push([[e.x+ux*front,e.y+uy*front],[e.x-ux*back-uy*half,e.y-uy*back+ux*half],[e.x-ux*back+uy*half,e.y-uy*back-ux*half]]);}}}
+   if(st.fill&&st.fill!=='none'&&el.localName==='circle'){const c=at({x:el.cx.baseVal.value,y:el.cy.baseVal.value});ink.circles.push({...c,r:el.r.baseVal.value*Math.sqrt(Math.abs(m.a*m.d-m.b*m.c))+sw/2});}
+   else if(st.fill&&st.fill!=='none'&&/^(ellipse|rect|polygon)$/.test(el.localName)){const b=box(el);ink.boxes.push({x0:b.x0-sw/2,x1:b.x1+sw/2,y0:b.y0-sw/2,y1:b.y1+sw/2});}
+  }
+  return ink;};
+ // An arrowhead comes within PAD of a box unless a line along a side of one of them (the box grown by PAD) separates
+ // them. Without lines, only the arrowheads and filled shapes count.
+ const near=(b,p)=>p.x>b.x0-p.r-PAD&&p.x<b.x1+p.r+PAD&&p.y>b.y0-p.r-PAD&&p.y<b.y1+p.r+PAD;
+ const apart=(a,c)=>[a,c].some(s=>s.some((p,i)=>{const q=s[(i+1)%s.length],nx=q[1]-p[1],ny=p[0]-q[0];if(!nx&&!ny)return false;
+  const pa=a.map(([x,y])=>x*nx+y*ny),pc=c.map(([x,y])=>x*nx+y*ny);return Math.max(...pa)<=Math.min(...pc)||Math.max(...pc)<=Math.min(...pa);}));
+ const onHead=(b,h)=>!apart([[b.x0-PAD,b.y0-PAD],[b.x1+PAD,b.y0-PAD],[b.x1+PAD,b.y1+PAD],[b.x0-PAD,b.y1+PAD]],h);
+ const crosses=(t,b,lines=true)=>{const sel=t.getAttribute('data-gl-clear');if(!sel)return false;const ink=inkOf(sel);
+  return lines&&ink.pts.some(p=>near(b,p))||ink.heads.some(h=>onHead(b,h))||ink.boxes.some(o=>hits(b,o))||
+   ink.circles.some(c=>Math.hypot(Math.max(b.x0,Math.min(c.x,b.x1))-c.x,Math.max(b.y0,Math.min(c.y,b.y1))-c.y)<c.r+PAD);};
  const boxes=new Map(texts.map(t=>[t,measure(t)]));
  // A label's box includes the space above and below its letters, and drawings often set one label right against
  // another, so labels as drawn clash only where they overlap by more than a sixth of the smaller box.
  const area=b=>(b.x1-b.x0)*(b.y1-b.y0),cover=(a,b)=>{const w=Math.min(a.x1,b.x1)-Math.max(a.x0,b.x0),h=Math.min(a.y1,b.y1)-Math.max(a.y0,b.y0);return w>1&&h>1&&w*h>0.15*Math.min(area(a),area(b));};
- const clash=t=>{const b=boxes.get(t);return!inside(b,v)||!fits(t,b)||[...boxes].some(([o,ob])=>o!==t&&cover(b,ob))||blocks.some(o=>cover(b,o));};
+ // A label that keeps clear of lines and is not placed yet gives way (once the labels are being placed: away, true).
+ const done=new Set(),gives=o=>o.hasAttribute('data-gl-clear')&&!done.has(o);
+ const clash=(t,away=false)=>{const b=boxes.get(t);return!inside(b,v)||!fits(t,b)||crosses(t,b)||[...boxes].some(([o,ob])=>o!==t&&!(away&&gives(o))&&cover(b,ob))||blocks.some(o=>cover(b,o));};
  if(!texts.some(t=>parseFloat(getComputedStyle(t).fontSize)*k<MIN-0.05||clash(t)))return;
- for(const t of texts)t.dataset.gl=JSON.stringify({size:t.style.fontSize,display:t.style.display,x:t.getAttribute('x'),y:t.getAttribute('y'),transform:t.getAttribute('transform'),anchor:t.getAttribute('text-anchor')});
+ for(const t of texts)save(t);
  // Lines stacked under one another with the same alignment read as one note, so they are judged together.
  const anchorOf=t=>getComputedStyle(t).textAnchor,ax=(t,b)=>{const a=anchorOf(t);return a==='middle'?(b.x0+b.x1)/2:a==='end'?b.x1:b.x0;};
  // Single letters or numbers in a column (a DNA sequence, a table) are not lines of a note, nor is a label on a
@@ -100,9 +159,10 @@ function fit(svg){
  const order=texts.slice().sort((a,b)=>a.textContent.length-b.textContent.length);
  const notes=[];
  for(const t of order){
+  done.add(t);
   const f0=parseFloat(getComputedStyle(t).fontSize),x0=t.getAttribute('x'),y0=t.getAttribute('y'),big=f0*k>=MIN-0.05;
-  if(big&&!clash(t))continue;
-  const others=[...boxes].filter(([o])=>o!==t).map(([,b])=>b).concat(blocks);
+  if(big&&!clash(t,true))continue;
+  const others=[...boxes].filter(([o])=>o!==t&&!gives(o)).map(([,b])=>b).concat(blocks);
   // An axis tick or axis title marks a value or an axis: it is never nudged (a tick may only slide along its axis).
   const turned=t.getAttribute('transform'),slide=x0!==null&&y0!==null&&!turned&&!/[ ,]/.test(x0.trim())&&!/[ ,]/.test(y0.trim()),movable=slide&&!ticks.has(t)&&!t.matches('.axis-label');
   // A small label grows towards MIN px. A label at MIN px or more that covers another or leaves the picture
@@ -110,43 +170,50 @@ function fit(svg){
   const long=run.get(t)>=LONG,sizes=[];
   // A word stays in the picture at WORD px or more; a number takes any size that fits.
   const word=/[A-Za-z]{3}/.test(t.textContent);
-  // A tick may shrink a little further than other labels on a very narrow screen, rather than cover another.
-  if(big){const low=(word?FLOOR:ticks.has(t)?TICK:WORD)/k;for(let f=f0;f>low;f*=0.93)sizes.push(f);sizes.push(low);}
+  // A tick may shrink a little further than other labels on a very narrow screen, rather than cover another. A label
+  // that keeps clear of lines (an arrow's name) keeps FLOOR px as a word does: below that it rather takes its halo.
+  if(big){const low=(word||t.hasAttribute('data-gl-clear')?FLOOR:ticks.has(t)?TICK:WORD)/k;for(let f=f0;f>low;f*=0.93)sizes.push(f);sizes.push(low);}
   else{const low=Math.max(f0*1.02,long?FLOOR/k:word?WORD/k:0);for(let f=MIN/k;f>=low;f*=0.93)sizes.push(f);}
   let placed=false;
-  // Where it was drawn first, then the other spots the drawing names for it, each at every size in turn.
-  const a0=t.getAttribute('text-anchor'),spots=[null,...(slide?spotsOf(t):[])];
-  for(const spot of spots){
-   const bx=spot?spot.x:x0,by=spot?spot.y:y0;
-   if(spot&&spot.anchor)t.setAttribute('text-anchor',spot.anchor);
-   for(const f of sizes){
-    t.style.fontSize=f+'px';
-    // At each size: where it is, moved back inside the picture if it crosses an edge, then nudged a little.
-    // An axis tick only slides along its own axis, as charts do at a crowded corner: half its width for a
-    // centred tick on the horizontal axis, a little up or down for a right-aligned tick on the vertical one.
-    const tick=slide&&ticks.has(t),half=tick?(boxes.get(t).x1-boxes.get(t).x0)/2/f:0;
-    const tries=spot?[[0,0]]:movable?[[0,0],[0,-0.35],[0,0.35],[0.35,0],[-0.35,0],[0,-0.7],[0,0.7],[0.7,0],[-0.7,0],[0,-1.05],[0,1.05],[1.05,0],[-1.05,0],[0,-1.4],[0,1.4]]:tick?(anchorOf(t)==='middle'?[[0,0],[half,0],[-half,0]]:[[0,0],[0,-0.45],[0,0.45],[0,-0.9]]):[[0,0]];
-    for(const[nx,ny]of tries){
-     if(spot||movable||tick||slide&&t.hasAttribute('data-gl-hang')){t.setAttribute('x',String(parseFloat(bx)+nx*f));t.setAttribute('y',String(parseFloat(by)+drop(t,f,f0)+ny*f));}
-     let b=measure(t);
-     if(movable&&!spot){const dx=b.x0<v.x?v.x-b.x0+1:b.x1>v.x+v.width?v.x+v.width-b.x1-1:0;if(dx){t.setAttribute('x',String(parseFloat(t.getAttribute('x'))+dx));b=measure(t);}}
-     // A rotated axis title that crosses an edge moves back inside as a whole.
-     else if(turned){const dx=b.x0<v.x?v.x-b.x0+1:b.x1>v.x+v.width?v.x+v.width-b.x1-1:0,dy=b.y0<v.y?v.y-b.y0+1:b.y1>v.y+v.height?v.y+v.height-b.y1-1:0;t.setAttribute('transform',(dx||dy?`translate(${dx} ${dy}) `:'')+turned);b=measure(t);}
-     // Axis ticks and titles sit tight against each other by design, so only a real overlap counts for them.
-     if(inside(b,v)&&(spot?clear(t,b):fits(t,b))&&!others.some(o=>tick||t.matches('.axis-label')?cover(b,o):hits(b,o))){boxes.set(t,b);placed=true;break;}
-    }
-    if(placed)break;
-    if(slide){t.setAttribute('x',x0);t.setAttribute('y',y0);}
-    if(turned)t.setAttribute('transform',turned);
+  // Where it was drawn first, then the other spots the drawing names for it, each at every size in turn. A label that
+  // keeps clear of lines tries every place at one size before a smaller one, first clear of its lines (pass 2), then
+  // clear of their arrowheads and filled shapes only (pass 1); only then is it placed as any other label (pass 0).
+  const a0=t.getAttribute('text-anchor'),spots=[null,...(slide?spotsOf(t):[])],tick=slide&&ticks.has(t);
+  const at=(spot,f,pass)=>{
+   if(spot&&spot.anchor)t.setAttribute('text-anchor',spot.anchor);else if(a0===null)t.removeAttribute('text-anchor');else t.setAttribute('text-anchor',a0);
+   t.style.fontSize=f+'px';
+   const bx=spot?spot.x.u+spot.x.em*f:parseFloat(x0),by=spot?spot.y.u+spot.y.em*f:parseFloat(y0);
+   // At each size: where it is, moved back inside the picture if it crosses an edge, then nudged a little.
+   // An axis tick only slides along its own axis, as charts do at a crowded corner: half its width for a
+   // centred tick on the horizontal axis, a little up or down for a right-aligned tick on the vertical one.
+   const half=tick?(boxes.get(t).x1-boxes.get(t).x0)/2/f:0;
+   const tries=spot?[[0,0]]:movable?[[0,0],[0,-0.35],[0,0.35],[0.35,0],[-0.35,0],[0,-0.7],[0,0.7],[0.7,0],[-0.7,0],[0,-1.05],[0,1.05],[1.05,0],[-1.05,0],[0,-1.4],[0,1.4]]:tick?(anchorOf(t)==='middle'?[[0,0],[half,0],[-half,0]]:[[0,0],[0,-0.45],[0,0.45],[0,-0.9]]):[[0,0]];
+   for(const[nx,ny]of tries){
+    if(spot||movable||tick||slide&&t.hasAttribute('data-gl-hang')){t.setAttribute('x',String(bx+nx*f));t.setAttribute('y',String(by+drop(t,f,f0)+ny*f));}
+    let b=measure(t);
+    if(movable&&!spot){const dx=b.x0<v.x?v.x-b.x0+1:b.x1>v.x+v.width?v.x+v.width-b.x1-1:0;if(dx){t.setAttribute('x',String(parseFloat(t.getAttribute('x'))+dx));b=measure(t);}}
+    // A rotated axis title that crosses an edge moves back inside as a whole.
+    else if(turned){const dx=b.x0<v.x?v.x-b.x0+1:b.x1>v.x+v.width?v.x+v.width-b.x1-1:0,dy=b.y0<v.y?v.y-b.y0+1:b.y1>v.y+v.height?v.y+v.height-b.y1-1:0;t.setAttribute('transform',(dx||dy?`translate(${dx} ${dy}) `:'')+turned);b=measure(t);}
+    // Axis ticks and titles sit tight against each other by design, so only a real overlap counts for them.
+    if(inside(b,v)&&(spot?clear(t,b):fits(t,b))&&!(pass&&crosses(t,b,pass===2))&&!others.some(o=>tick||t.matches('.axis-label')?cover(b,o):hits(b,o))){boxes.set(t,b);return true;}
    }
-   if(placed)break;
-   if(a0===null)t.removeAttribute('text-anchor');else t.setAttribute('text-anchor',a0);
+   if(slide){t.setAttribute('x',x0);t.setAttribute('y',y0);}
+   if(turned)t.setAttribute('transform',turned);
+   return false;
+  };
+  for(const pass of t.hasAttribute('data-gl-clear')?[2,1,0]:[0]){
+   const order=pass?sizes.flatMap(f=>spots.map(s=>[s,f])):spots.flatMap(s=>sizes.map(f=>[s,f]));
+   if(order.some(([s,f])=>at(s,f,pass))){placed=true;break;}
   }
-  if(placed)continue;
-  t.style.fontSize='';boxes.set(t,measure(t));
+  if(!placed){if(a0===null)t.removeAttribute('text-anchor');else t.setAttribute('text-anchor',a0);}
+  // A label that still crosses a line it keeps clear of: a halo a quarter of its font size wide, if it names one.
+  const halo=()=>{const c=t.getAttribute('data-gl-halo');if(!c||!crosses(t,boxes.get(t)))return;
+   t.style.paintOrder='stroke';t.style.stroke=c;t.style.strokeWidth=(parseFloat(getComputedStyle(t).fontSize)/4)+'px';t.style.strokeLinejoin='round';};
+  if(placed){halo();continue;}
+  t.style.fontSize='';boxes.set(t,measure(t));halo();
   // A word that stays well under FLOOR px is listed under the picture too; a number stays where it is.
   // An axis title that still leaves the picture or covers a label at FLOOR px is listed too (very narrow screens).
-  if(!big&&f0*k<FLOOR&&(long||(word&&f0*k<WORD))||big&&word&&(long||turned)&&clash(t))notes.push(t);
+  if(!big&&f0*k<FLOOR&&(long||(word&&f0*k<WORD))||big&&word&&(long||turned)&&clash(t,true))notes.push(t);
  }
  // Ticks along one axis keep one size: the smallest any of them needed.
  // Rows are found where the ticks were drawn, since a hanging tick has moved down by now.
