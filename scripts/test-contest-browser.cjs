@@ -5,6 +5,7 @@
 // or that another tab changed, and layouts from desktop to a narrow phone. Then the real page and its problems.
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
 const {chromium}=require('playwright'),{createServer}=require('../backend/server.cjs');
+const {pageProblems}=require('./accessibility-audit.cjs');
 const K=require('../courses/contest-problems/core.js'),REAL=require('../courses/contest-problems/bank.js'),FIX=require('../tests/fixtures/contest-bank.js');
 const {BANKS}=FIX,BANK=BANKS.thinking,KEY='quidence_contest_problems_v1',LOCALE='quidence_ui_locale_v1';
 const FIXTURE=fs.readFileSync(path.join(__dirname,'../tests/fixtures/contest-bank.js'),'utf8');
@@ -239,8 +240,12 @@ async function main(){
    for(const[bankId,order]of[['thinking',RO],['geometry',GO]]){
     await rp.locator(`[data-bank="${bankId}"]`).click();assert.equal(await rp.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false,`real overflow ${bankId} at ${width}`);
     for(const id of order){if(phone)await rp.locator('#problem-select').selectOption(id);else await rp.locator(`.route-item[data-problem="${id}"]`).click();assert.equal(await rp.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false,`real overflow ${id} at ${width}`);
-     if(REAL.BANKS[bankId].problems[id].figure)assert.ok(await rp.locator('#work .figure svg').evaluate(s=>{const r=s.getBoundingClientRect();return r.width>100&&r.right<=innerWidth;}),`figure ${id} at ${width}`);}
+     if(REAL.BANKS[bankId].problems[id].figure)assert.ok(await rp.locator('#work .figure svg').evaluate(s=>{const r=s.getBoundingClientRect();return r.width>100&&r.right<=innerWidth;}),`figure ${id} at ${width}`);
+     // The shared accessibility checks (scripts/accessibility-audit.cjs) on each figure, on a wide screen and a phone:
+     // the contrast of its labels and notes over its shapes, and the page's names, headings and table headers.
+     if(REAL.BANKS[bankId].problems[id].figure&&[1440,375].includes(width))assert.deepEqual(await pageProblems(rp),[],`accessibility ${id} at ${width}`);}
     await rp.locator('[data-report]').first().click();assert.equal(await rp.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false,`real report overflow ${bankId} at ${width}`);
+    if([1440,375].includes(width))assert.deepEqual(await pageProblems(rp),[],`report accessibility ${bankId} at ${width}`);
     if([1440,375].includes(width)){const shot=bankId==='thinking'?RO[0]:'g13';if(phone)await rp.locator('#problem-select').selectOption(shot);else await rp.locator(`.route-item[data-problem="${shot}"]`).click();
      await rp.evaluate(()=>scrollTo(0,0));await rp.screenshot({path:path.join(__dirname,`../review/screenshots/contest-${bankId==='thinking'?'problems':'geometry'}-${width}-20261203.webp`),type:'webp',fullPage:true});}
    }

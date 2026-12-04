@@ -109,7 +109,9 @@ const grouped=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,',');
 // A power written exactly while it is short, and as m × 10ᵏ once it is long.
 function powerText(base,n){const v=BigInt(base)**BigInt(n),s=String(v);if(s.length<=16)return `${base}${sup(n)} = ${grouped(s)}`;
   let lead=String(Math.round(Number(s.slice(0,5))/10)),exp=s.length-1;if(lead.length>4){lead=lead.slice(0,4);exp++;}return `${base}${sup(n)} ≈ ${lead[0]}.${lead.slice(1)} × 10${sup(exp)}`;}
-const DIGIT_FILL=['#2f6f63','#4f8f83','#6fa597','#8fbaa9','#b0cbb9','#c9d9c3','#dfe5c8','#ece3c2','#f2dcb8'];
+// One colour per leading digit, dark to light. A digit drawn on its colour is white on the first two and dark on the
+// rest, which keeps every digit at 4.5:1 or more; the second colour is dark enough for white.
+const DIGIT_FILL=['#2f6f63','#457d72','#6fa597','#8fbaa9','#b0cbb9','#c9d9c3','#dfe5c8','#ece3c2','#f2dcb8'];
 // Nine bars, one per first digit, in a 420 × 250 picture. `value` gives each bar's height on the scale 0 to max.
 function digitBars({values,max,ticks,format=v=>String(v),reference=null,dots=null,highlight=0,ghosts=null,under=null,labels=false,h=250,id='bf'}){
   const x0=52,step=40,base=h-46,top=24,Y=v=>base-(base-top)*Math.min(v,max)/max;let body='';
@@ -150,7 +152,7 @@ function rulerLab(l,action,value){
   const x=()=>2n**BigInt(l.k),digits=()=>String(x()).length,m=()=>{const s=String(x());return s.length>1?s[0]+'.'+s.slice(1):s;};
   const X0=30,W=360,pos=v=>l.view==='log'?X0+W*Math.log10(v):X0+W*(v-1)/9;
   const picture=()=>{let body='';
-    for(let d=1;d<=9;d++){const a=pos(d),b=pos(d+1);body+=`<rect x="${a.toFixed(1)}" y="96" width="${(b-a).toFixed(1)}" height="30" fill="${DIGIT_FILL[Math.min(d-1,8)]}" stroke="#ffffff" stroke-width="1"/><text class="x-small" x="${((a+b)/2).toFixed(1)}" y="116" text-anchor="middle" font-weight="700" style="fill:${d<4?'#ffffff':'#193347'}">${d}</text>`;}
+    for(let d=1;d<=9;d++){const a=pos(d),b=pos(d+1);body+=`<rect x="${a.toFixed(1)}" y="96" width="${(b-a).toFixed(1)}" height="30" fill="${DIGIT_FILL[Math.min(d-1,8)]}" stroke="#ffffff" stroke-width="1"/><text class="x-small" x="${((a+b)/2).toFixed(1)}" y="116" text-anchor="middle" font-weight="700" style="fill:${d<3?'#ffffff':'#193347'}">${d}</text>`;}
     // On the log scale 9 and 10 are too close to label both; the stretch for 9 carries its own label.
     for(let v=1;v<=10;v++)body+=`<line x1="${pos(v).toFixed(1)}" y1="126" x2="${pos(v).toFixed(1)}" y2="134" stroke="#536875"/>${l.view==='log'&&v===9?'':`<text class="x-small" x="${pos(v).toFixed(1)}" y="150" text-anchor="middle">${v}</text>`}`;
     // The values of m reached so far: on the log scale they step along by the same distance each time.
@@ -177,7 +179,7 @@ function sharesLab(l,action){
   const picture=()=>{
     if(l.view==='bars')return svg(digitBars({values:P,max:.35,ticks:[0,.1,.2,.3],format:t=>t?t.toFixed(1):'0',dots:l.compare?observed():null}),'Benford’s share for each first digit',250);
     let body='',at=0;const X0=30,W=360;
-    P.forEach((p,i)=>{const a=X0+W*at,w=W*p;body+=`<rect x="${a.toFixed(1)}" y="70" width="${w.toFixed(1)}" height="54" fill="${DIGIT_FILL[Math.min(i,8)]}" stroke="#ffffff" stroke-width="1.2"/><text class="x-small" x="${(a+w/2).toFixed(1)}" y="102" text-anchor="middle" font-weight="700" style="fill:${i<3?'#ffffff':'#193347'}">${i+1}</text>`;at+=p;});
+    P.forEach((p,i)=>{const a=X0+W*at,w=W*p;body+=`<rect x="${a.toFixed(1)}" y="70" width="${w.toFixed(1)}" height="54" fill="${DIGIT_FILL[Math.min(i,8)]}" stroke="#ffffff" stroke-width="1.2"/><text class="x-small" x="${(a+w/2).toFixed(1)}" y="102" text-anchor="middle" font-weight="700" style="fill:${i<2?'#ffffff':'#193347'}">${i+1}</text>`;at+=p;});
     if(l.compare){at=0;observed().forEach((p,i)=>{body+=`<line x1="${(X0+W*(at+p)).toFixed(1)}" y1="132" x2="${(X0+W*(at+p)).toFixed(1)}" y2="146" stroke="${CUT}" stroke-width="2.2"/>`;at+=p;});}
     body+=`<text class="x-small" x="${X0}" y="60">0</text><text class="x-small" x="${X0+W}" y="60" text-anchor="end">1</text>`;
     return svg(body,'Benford’s nine shares laid end to end',170);};
@@ -1027,7 +1029,8 @@ function squareLab(l,action,value){
     let body=`<rect x="${x0}" y="${y0}" width="${size}" height="${size}" fill="#ffffff" stroke="${INK}" stroke-width="2.4"/>`;
     body+=`<polygon points="${[[l.a,0],[n,l.a],[l.b,n],[0,l.b]].map(P).join(' ')}" fill="#bcd3ee" stroke="#3e6aa0" stroke-width="1.6" opacity="${(1-.85*l.lifted).toFixed(3)}" id="dy-csq"/>`;
     tri.forEach((t,i)=>{body+=`<polygon points="${t.map(P).join(' ')}" fill="${PIECE_IN}" stroke="${PIECE_EDGE}" stroke-width="1.4"/>`;});
-    body+=`<text class="x-small" x="${(x0+size/2).toFixed(1)}" y="${(y0+size/2+4).toFixed(1)}" text-anchor="middle" font-weight="700" fill="#1f3f66" opacity="${(1-l.lifted).toFixed(3)}" id="dy-ctext">c²</text>`;
+    // The label's colour is a style, not a fill attribute: the x-small class would override an attribute.
+    body+=`<text class="x-small" x="${(x0+size/2).toFixed(1)}" y="${(y0+size/2+4).toFixed(1)}" text-anchor="middle" font-weight="700" style="fill:#1f3f66" opacity="${(1-l.lifted).toFixed(3)}" id="dy-ctext">c²</text>`;
     body+=`<text class="x-small" x="${(x0+l.a*u/2).toFixed(1)}" y="${(y0-6).toFixed(1)}" text-anchor="middle">a</text><text class="x-small" x="${(x0+(l.a+n)*u/2).toFixed(1)}" y="${(y0-6).toFixed(1)}" text-anchor="middle">b</text>`;
     return svg(body,`A square with side a + b = ${n}, holding the square on the hypotenuse and four copies of the triangle${l.lifted?'; the square on the hypotenuse is taken away':''}`,290);};
   const rows=()=>{const n=l.a+l.b;return [['(a + b)²',String(n*n)],['c²',r2(c()**2)],['(a + b)² − c²',r2(n*n-c()**2)],['(a + b + c)(a + b − c)',r2((n+c())*(n-c()))]];};

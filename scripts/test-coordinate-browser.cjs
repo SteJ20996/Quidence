@@ -1,6 +1,6 @@
 'use strict';
 const assert=require('node:assert/strict'),{chromium}=require('playwright'),{createServer}=require('../backend/server.cjs');
-const {chooseTheme}=require('./theme-choice.cjs');
+const {chooseTheme}=require('./theme-choice.cjs'),{pageProblems}=require('./accessibility-audit.cjs');
 const KEY='quidence-coordinate-project-studio-v1',RAW='Original explanation — keep my words. 中文 / español.';
 // The course is English only: no language control exists, and neither ?lang nor an earlier saved language changes that.
 const english=async p=>{assert.equal(await p.locator('html').getAttribute('lang'),'en');assert.equal(await p.locator('#quidence-language,#language,.language-toolbar,[data-language-host]').count(),0,'no language control');};
@@ -13,12 +13,14 @@ const english=async p=>{assert.equal(await p.locator('html').getAttribute('lang'
    await p.goto(origin+'/courses/coordinate-geometry/?lang=en');await p.locator('[data-action="open"][data-project="plan"]').waitFor();
    await english(p);
    // Each lesson opens from the overview, has no sideways scroll, shows point names as subscripts, and its graph answers the keyboard.
+   // Every lesson and project step passes the shared accessibility checks: the plane's ticks and point labels included.
    for(let i=0;i<4;i++){
     await p.locator('.lesson-card[data-lesson="'+i+'"]').click();await p.locator('.lesson-plane').waitFor();assert.equal(new URL(p.url()).hash,'#lesson-'+(i+1));
     assert.doesNotMatch(await p.locator('main').innerText(),/\b[xy]_[A-Z]\b/,'lesson '+(i+1)+' shows raw subscript notation');if(i===0||i===2)assert(await p.locator('.lesson-formula sub').count()>0,'lesson '+(i+1)+' formula subscripts');
     const before=await p.locator('.lesson-readout').innerText();await p.locator('.lp-drag').first().focus();await p.keyboard.press('ArrowRight');assert.notEqual(await p.locator('.lesson-readout').innerText(),before,'lesson '+(i+1)+' keyboard move');
     assert.doesNotMatch(await p.locator('main').innerText(),/NaN|undefined/);
     assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false,`${theme} ${width} lesson ${i+1}`);layouts++;
+    assert.deepEqual(await pageProblems(p),[],`${theme} ${width} lesson ${i+1} accessibility`);
     await p.locator('.breadcrumb [data-action="home"]').click();await p.locator('.lesson-cards').waitFor();
    }
    for(const project of ['plan','station']){
@@ -27,6 +29,7 @@ const english=async p=>{assert.equal(await p.locator('html').getAttribute('lang'
     for(let step=0;step<6;step++){
      await p.locator('[data-action="step"][data-step="'+step+'"]').click();assert.equal(await p.locator('.q-speech-entry').count(),1);assert.ok((await p.locator('.small-goal').textContent()).trim());
      assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false,`${theme} ${width} ${project} ${step}`);layouts++;
+     assert.deepEqual(await pageProblems(p),[],`${theme} ${width} ${project} ${step} accessibility`);
     }
    }
    await p.locator('.q-speech-entry').click();assert.equal(await p.locator('.q-speech-dialog').getAttribute('lang'),'en');assert.equal(await p.getByRole('button',{name:'Add reviewed text',exact:true}).isEnabled(),false);

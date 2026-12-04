@@ -70,7 +70,7 @@ html[data-ui-theme="atlas"] body[data-q-theme].quidence-home .home-map-view{grid
 html[data-ui-theme="atlas"] body[data-q-theme].quidence-home .qf-right-rail{grid-column:2;grid-row:2/4;align-self:start;position:static;margin:0;padding:0;max-height:none;width:auto;min-width:0;overflow:visible}
 html[data-ui-theme="atlas"] body[data-q-theme].quidence-home .qs-request-panel{position:relative;padding:19px 22px 0;border:1px solid #a8b6b8;border-radius:7px;background:#fbf9f3 var(--atlas-grain);overflow:hidden;box-shadow:none}
 html[data-ui-theme="atlas"] body[data-q-theme].quidence-home .learning-request{display:flex;flex-direction:column;gap:12px}
-html[data-ui-theme="atlas"] body[data-q-theme].quidence-home .q-atlas-kicker{display:flex;align-items:center;gap:15px;margin:0 0 14px;color:#a58045;font:11px/1.3 'Quidence Atlas Serif',Georgia,serif;letter-spacing:1.2px;text-transform:uppercase}
+html[data-ui-theme="atlas"] body[data-q-theme].quidence-home .q-atlas-kicker{display:flex;align-items:center;gap:15px;margin:0 0 14px;color:#846637;font:11px/1.3 'Quidence Atlas Serif',Georgia,serif;letter-spacing:1.2px;text-transform:uppercase}
 .q-atlas-kicker svg{width:50px;height:50px;flex-shrink:0}.q-atlas-kicker span{flex:1;padding:0 0 10px;border-bottom:1px solid #b59c70}
 html[data-ui-theme="atlas"] body[data-q-theme].quidence-home .qf-optional{display:none}
 html[data-ui-theme="atlas"] body[data-q-theme].quidence-home .qf-request-heading{font:700 36px/1.12 'Quidence Atlas Serif',Georgia,serif;letter-spacing:-.8px;margin:0 0 5px}

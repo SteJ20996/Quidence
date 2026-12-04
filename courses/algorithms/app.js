@@ -68,7 +68,7 @@ const U={
  predict:L('Predict:'),skipOne:L('Skip this one'),
  matched:L('Your prediction matched.'),missed:L('Not this time.'),
  trace:L('Trace table'),traceEmpty:L('Rows appear as the algorithm runs.'),
- code:L('The same logic in code'),langGroup:L('Programming language'),
+ code:L('The same logic in code'),codeIn:L('{lang} code'),langGroup:L('Programming language'),
  matlabNote:L('MATLAB counts positions from 1, so its positions are one higher than the ones shown above.'),
  teachOpen:L('Teach me to write it'),teachClose:L('Close the guide'),
  guide:L('Guide · line {i} of {n}'),logic:L('Logic:'),
@@ -263,7 +263,7 @@ function predictBox(ask){return `<div class="predict" role="group" aria-labelled
 
 /* ---------------- Code and the guide ---------------- */
 function codeBlock(){const a=alg(),c=a.code[state.lang],e=step(),on=new Set(e&&e.line>=0?c.map[e.line]:[]),fresh=cur.teach>=0?new Set(c.map[cur.teach]):null;
- return `<pre class="code" data-no-frac aria-label="${esc(LANG_NAMES[state.lang])}">${c.lines.map((l,i)=>`<div class="${on.has(i+1)?'cur':''}${fresh&&fresh.has(i+1)?' new':''}"><span class="n" aria-hidden="true">${i+1}</span>${esc(l)}</div>`).join('')}</pre>`;}
+ return `<pre class="code" id="code-listing" role="group" data-no-frac aria-label="${esc(u('codeIn',{lang:LANG_NAMES[state.lang]}))}">${c.lines.map((l,i)=>`<div class="${on.has(i+1)?'cur':''}${fresh&&fresh.has(i+1)?' new':''}"><span class="n" aria-hidden="true">${i+1}</span>${esc(l)}</div>`).join('')}</pre>`;}
 function teachBlock(){const a=alg(),i=cur.teach,s=a.teach[i];
  return `<div class="teach"><span class="eyebrow">${esc(u('guide',{i:i+1,n:a.teach.length}))}</span><p><strong>${esc(u('logic'))}</strong> ${esc(tx(s.step))}</p><p class="mono" data-no-frac>${esc(a.pseudo[lc()][i].trim())}</p><p><strong>${LANG_NAMES[state.lang]}:</strong> ${esc(tx(s[state.lang]))} ${esc(u('newCode'))}</p><div class="row"><button type="button" id="t-prev"${i?'':' disabled'}>${esc(u('prevLine'))}</button><button type="button" class="primary" id="t-next"${i<a.teach.length-1?'':' disabled'}>${esc(u('nextLine'))}</button></div></div>`;}
 
@@ -284,7 +284,7 @@ function flowFollow(left){const f=$('flow');if(!f)return;const same=flowKey===cu
  // A box wider than the screen is centred, so its words are in view; any other box is brought fully into view.
  if(nr.right-nr.left>fr.right-fr.left-2*pad)f.scrollLeft+=(nr.left+nr.right)/2-(fr.left+fr.right)/2;
  else if(nr.left<fr.left+pad)f.scrollLeft-=fr.left+pad-nr.left;else if(nr.right>fr.right-pad)f.scrollLeft+=nr.right-(fr.right-pad);}
-function renderBench(){const flowLeft=$('flow')?$('flow').scrollLeft:0,a=alg(),e=step(),nx=cur.events[cur.idx+1],asking=cur.pending&&nx&&nx.ask,t=tally(),active=document.activeElement&&$('alg').contains(document.activeElement)?document.activeElement.id:null;
+function renderBench(){const flowLeft=$('flow')?$('flow').scrollLeft:0,codeLeft=$('code-listing')?$('code-listing').scrollLeft:0,a=alg(),e=step(),nx=cur.events[cur.idx+1],asking=cur.pending&&nx&&nx.ask,t=tally(),active=document.activeElement&&$('alg').contains(document.activeElement)?document.activeElement.id:null;
  $('alg').innerHTML=`
  <div class="alg-head"><p class="eyebrow">#${a.num} · ${esc(tx(a.level))}</p><h2 id="alg-title" tabindex="-1">${esc(tx(a.name))}</h2><p>${esc(tx(a.problem))}</p></div>
  ${inputsHtml()}
@@ -312,7 +312,7 @@ function renderBench(){const flowLeft=$('flow')?$('flow').scrollLeft:0,a=alg(),e
     <label class="toggle" for="skip"><input type="checkbox" id="skip"${skipOn()?' checked':''}> ${esc(u('skip'))}</label>
     <span class="tally">${esc(u('tally',{n:a.num,m:t.matched,a:t.asked}))}</span>
    </div>
-   <div class="panel trace-panel"><span class="eyebrow">${esc(u('trace'))}</span><div class="tracewrap" tabindex="0" aria-label="${esc(u('trace'))}">${traceTable()}</div></div>
+   <div class="panel trace-panel"><span class="eyebrow">${esc(u('trace'))}</span><div class="tracewrap" id="tracewrap" role="group" tabindex="0" aria-label="${esc(u('trace'))}">${traceTable()}</div></div>
   </div>
  </div>
  <div class="panel code-panel">
@@ -322,13 +322,22 @@ function renderBench(){const flowLeft=$('flow')?$('flow').scrollLeft:0,a=alg(),e
   <div class="row"><button type="button" id="b-teach" aria-expanded="${cur.teach>=0}">${esc(u(cur.teach>=0?'teachClose':'teachOpen'))}</button></div>
   ${cur.teach>=0?teachBlock():''}
  </div>`;
- const tw=document.querySelector('#alg .tracewrap');if(tw)tw.scrollTop=tw.scrollHeight;flowFit();flowFollow(flowLeft);
+ const tw=document.querySelector('#alg .tracewrap');if(tw)tw.scrollTop=tw.scrollHeight;flowFit();flowFollow(flowLeft);codeFollow(codeLeft);
  if(asking){const o=document.querySelector('[data-opt]');if(o)o.focus();}
  else if(active){const el=$(active);if(el&&!el.disabled)el.focus();else if(active==='b-next'||active==='b-back'||active==='b-play'){const f=$('b-next')&&!$('b-next').disabled?$('b-next'):$('b-reset');f.focus();}}}
-// On a narrow screen the flowchart and the route map scroll sideways; say so only when one is wider than its box.
-function flowFit(){const f=$('flow'),h=$('flow-hint');if(f&&h)h.hidden=!(f.scrollWidth>f.clientWidth+2);
+// On a narrow screen the flowchart, the code and the route map scroll sideways; say so only when one is wider than its
+// box. A part that scrolls joins the tab order, so it can be scrolled with the arrow keys, and the flowchart is then
+// named after its heading for screen readers. When everything fits it leaves the tab order again.
+const wide=e=>e.scrollWidth>e.clientWidth+2;
+function flowFit(){const f=$('flow'),h=$('flow-hint'),c=$('code-listing');
+ if(f){const w=wide(f);if(h)h.hidden=!w;f.tabIndex=w?0:-1;
+  if(w){f.setAttribute('role','group');f.setAttribute('aria-label',u('chain'));f.setAttribute('aria-describedby','flow-hint');}else for(const k of ['role','aria-label','aria-describedby'])f.removeAttribute(k);}
+ if(c){if(wide(c))c.tabIndex=0;else c.removeAttribute('tabindex');}
  const m=$('map');if(!m)return;let mh=$('map-hint');if(!mh){mh=document.createElement('p');mh.id='map-hint';mh.className='flow-hint muted small-print';m.after(mh);}mh.textContent=u('mapHint');mh.hidden=!(m.scrollWidth>m.clientWidth+2);}
 addEventListener('resize',()=>flowFit());
+// A redraw keeps the code where the learner scrolled it, as long as the algorithm and the language stay the same.
+let codeKey=null;
+function codeFollow(left){const c=$('code-listing');if(!c)return;const key=cur.key+'|'+state.lang;if(codeKey===key)c.scrollLeft=left;codeKey=key;}
 function say(text){const el=$('announce');el.textContent='';setTimeout(()=>{el.textContent=text;},40);}
 function announce(){const e=step();say(e?plain(tx(e.note)):'');}
 function focusNext(){const n=$('b-next');(n&&!n.disabled?n:$('b-reset')).focus();}

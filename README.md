@@ -1,3 +1,24 @@
+## 2026-12-04 · 無障礙：第一批修正，以及瀏覽器測試裡的共用檢查
+
+- **內容：**
+  - **完整稽核。** 下面的地標修正只在首頁跑了 axe-core 的全部規則。這次在 39 頁 × 四種外觀 × 1,440 和 375 px 跑全部規則，每頁點過按鈕之後再跑一次；axe-core 判斷不了的文字（壓在圖片、漸層、疊層上）則從畫面上量。找到十項要修，另有 53 個被線穿過的標籤。紀錄在 `review/accessibility-audit-20261204.md`。
+  - **十項：**
+    - 手機上的 Algorithms：流程圖和程式碼會左右捲動，但鍵盤到不了。現在它們比外框寬時就加入 Tab 順序，可以用方向鍵捲動；追蹤表和程式碼是有名稱的群組。
+    - 低於 4.5:1 的文字都調到 4.5:1 以上：Vectors、Matrix、Coordinate Geometry 的刻度數字；Coordinate Geometry 的「S (9, 7)」；Matrix 的青綠數字和導覽說明，以及整個線性代數單元的橘色結果；Explain 的小審閱標籤和賽局理論報酬表的紫色數字；Atlas 的「Bring your curiosity」；Studio 的「Saved requests and sharing」（要打開面板才看得到）。
+    - Intuition 實驗室：卡片標題改成 h2，接在頁面的 h1 後面；篩選按鈕是名為「Filter explorations by subject」的群組。
+    - 左上角是空白標題格的課程表格（包括 Applied Statistics）改用一般格。改在 `assets/course-graphs.js`，所以那裡畫的課程表格都一起修好。
+  - **修的時候找到的同類問題**（細節見紀錄）：競賽題圖的說明文字；Foundations、Diagnostics、Projects 答案框下的狀態列（Classic 和 Atlas）；Cross-disciplinary 的兩處顏色；手機上的 Integrated Science 實驗圖（標籤調整器現在讓編號圓圈跟著數字一起放大，讀數留在顯示框裡，`assets/graph-labels.js`）；Paper 首頁的圖；首頁 Intuition 視圖、Coordinate Geometry 專題、手機上 Cross-disciplinary 實驗的標題順序；五個活動裡步驟分頁等群組的名稱；Algorithms 和 Matrix 在 320 px 會左右捲動的地方。
+  - **共用的檢查。** `scripts/accessibility-audit.cjs` 檢查一個頁面狀態的文字對比（包括壓在圖形上的 SVG 文字、描邊光暈、漸層、紙張紋理）、會捲動但鍵盤到不了的區塊、加在不能命名的元素上的名稱、跳級的標題、空白的標題格。十一套瀏覽器測試會跑它，從四種外觀的每一頁（主題測試）到 Intuition 實驗室的每個階段、Coordinate Geometry 和 Cross-disciplinary 的每一步。
+- **檢查：**
+  - `npm test`；每一套瀏覽器測試，裝了 Inter 和沒裝 Inter（CI 沒有 Inter）各跑一次。
+  - 用點擊爬過修改前頁面的 3,254 個狀態跑這個共用檢查，找到 138 個問題，十項全在裡面；修好的頁面上同樣的爬法找不到問題。
+  - 每個顏色修改前後的對比值寫在紀錄裡。
+- **還沒做：**
+  - **被線穿過的標籤（第二批）。** Explain、Think、Vectors、Matrix 上有 53 個標籤顏色夠深，但有座標軸或格線穿過。每張圖要加光暈還是挪標籤，等看過圖再決定。
+  - 這個檢查看不到畫在文字之後的圖形，也不判斷壓在照片上的文字、滑鼠移過和取得焦點時的顏色，以及只有打字才會出現的狀態。
+  - 測試只用 Inter 和 CI 的替代字型跑，沒有用 San Francisco、Roboto、Segoe UI；Matrix 在 320 px 左右捲動的問題，只有在 Inter 以外的字型下才超過檢查的門檻。
+  - 還沒有人用螢幕閱讀器，或只用鍵盤從頭到尾走過這些頁面。
+
 ## 2026-12-04 · 首頁的地標區塊，以及每頁都有「跳到內容」
 
 - **內容：**

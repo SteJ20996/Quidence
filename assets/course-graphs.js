@@ -26,7 +26,8 @@ const value=(s,x)=>s.fn==='sqrt'?(x>=s.k?Math.sqrt(x-s.k):null):s.fn==='reciproc
 let serial=0;
 function svg(title,description,body,w=520,h=290){const id='course-plot-'+(++serial);return`<svg class="calculus-graph" viewBox="0 0 ${w} ${h}" role="img" aria-labelledby="${id}-title ${id}-desc"><title id="${id}-title">${esc(title)}</title><desc id="${id}-desc">${esc(description)}</desc>${body}</svg>`;}
 const figure=(graphic,caption)=>`<figure class="graph-figure">${graphic}<figcaption>${esc(caption)}</figcaption></figure>`;
-function table(headers,rows,caption){return`<figure class="graph-figure"><div class="table-wrap"><table class="summary-table course-data"><thead><tr>${headers.map(h=>`<th scope="col">${esc(h)}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map((v,i)=>i===0?`<th scope="row">${esc(v)}</th>`:`<td>${esc(v)}</td>`).join('')}</tr>`).join('')}</tbody></table></div><figcaption>${esc(caption)}</figcaption></figure>`;}
+// An empty corner cell is a td: an empty th would be a header with nothing for screen readers to announce.
+function table(headers,rows,caption){return`<figure class="graph-figure"><div class="table-wrap"><table class="summary-table course-data"><thead><tr>${headers.map(h=>h===''?'<td></td>':`<th scope="col">${esc(h)}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map((v,i)=>i===0?`<th scope="row">${esc(v)}</th>`:`<td>${esc(v)}</td>`).join('')}</tr>`).join('')}</tbody></table></div><figcaption>${esc(caption)}</figcaption></figure>`;}
 function dots(values,caption='Each dot is one observation; the horizontal axis gives waiting time in minutes.'){
  const counts=new Map();for(const x of values)counts.set(x,(counts.get(x)||0)+1);
  const min=Math.min(...values)-1,max=Math.max(...values)+1,px=x=>48+(x-min)/(max-min)*444,base=223;

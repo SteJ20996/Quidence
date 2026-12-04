@@ -2,7 +2,7 @@
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
 const {chromium}=require('playwright'),{createServer}=require('../backend/server.cjs'),{files}=require('./build-static-release.cjs');
 const {chooseTheme}=require('./theme-choice.cjs'),{linkLikeControls}=require('./link-button-audit.cjs'),{lowContrastHeaderText}=require('./header-contrast-audit.cjs'),{recordLogo,logoReport}=require('./load-stability-probe.cjs');
-const {KEY,THEMES}=require('../assets/themes.js');
+const {KEY,THEMES}=require('../assets/themes.js'),{pageProblems}=require('./accessibility-audit.cjs');
 // Quidence is published in English only. A language preference saved by an earlier version stays in storage untouched.
 const LOCALE='quidence_ui_locale_v1',LANGUAGE_CONTROLS='#quidence-language,#language,.language-toolbar,[data-language-host]';
 async function english(page,where){
@@ -11,7 +11,7 @@ async function english(page,where){
 }
 async function main(){
  const server=createServer();await new Promise(r=>server.listen(0,'127.0.0.1',r));let browser;
- const result={layouts:0,buttonChecks:0,stateButtonChecks:0,headerContrastChecks:0,logoLoadChecks:0,pages:files().filter(f=>f.endsWith('.html')).length,themes:4,alignedHomeLayouts:0,classicCardLayouts:0,logoContrastChecks:0,skipLinkChecks:0,errors:[],failures:[]};
+ const result={layouts:0,buttonChecks:0,stateButtonChecks:0,accessibilityChecks:0,stateAccessibilityChecks:0,headerContrastChecks:0,logoLoadChecks:0,pages:files().filter(f=>f.endsWith('.html')).length,themes:4,alignedHomeLayouts:0,classicCardLayouts:0,logoContrastChecks:0,skipLinkChecks:0,errors:[],failures:[]};
  const homeEdges=new Map();
  const shots=path.join(__dirname,'../review/theme-screenshots');fs.mkdirSync(shots,{recursive:true});
  try{
@@ -118,6 +118,10 @@ async function main(){
     await page.evaluate(()=>document.querySelectorAll('details').forEach(d=>{d.open=true;}));
     assert.deepEqual(await page.evaluate(linkLikeControls),[],`${theme} ${file} ${width}: every link and control must look like a button`);
     result.buttonChecks++;
+    // The shared accessibility checks (scripts/accessibility-audit.cjs), with the disclosures open: text contrast,
+    // keyboard access to scrolling parts, names only where a role allows one, heading order and table headers.
+    assert.deepEqual(await pageProblems(page),[],`${theme} ${file} ${width}: accessibility`);
+    result.accessibilityChecks++;
     assert.equal(await page.evaluate(key=>localStorage.getItem(key),LOCALE),'es',file+' left the saved language preference in place');
     // From the keyboard: the first Tab shows the skip link on screen, Enter skips the bar and the header, and the next
     // Tab lands inside <main>. The made link leaves the address alone, since some pages keep their state after "#".
@@ -143,14 +147,16 @@ async function main(){
    assert.equal(await offline.locator('.student-work').textContent(),'My exact answer: −1/3');
    await offline.emulateMedia({media:'print'});assert.equal(await offline.locator('body').evaluate(e=>getComputedStyle(e).backgroundColor),'rgb(255, 255, 255)');await offline.close();
    // Page states with controls of their own: an activity, a project, an algorithm, the map, lessons that show photo
-   // credits, a safety notice or a proof, and the dialogs with fixed content, opened.
-   await page.setViewportSize({width:1440,height:1000});
-   for(const [url,open] of [['/intuition/#multiply'],['/cross-disciplinary/?project=cross-p01'],['/courses/algorithms/?algorithm=dijkstra'],['/modules/ac01/dist/projects/?activity=food-trucks'],['/?view=map'],['/?view=intuition'],['/courses/integrated-science/',7],['/courses/quantitative/',8],['/courses/discrete-math/'],['/explain/','dialogs'],['/modules/ad01/dist/think/','dialogs']]){
-    await page.goto(origin+url);await page.waitForFunction(()=>window.QuidenceI18n?.locale==='en');
+   // credits, a safety notice or a proof, the dialogs with fixed content, opened, and the Explain page's Game Theory
+   // model with the authored example loaded (its payoff table and review card), on a desktop and on a phone.
+   for(const [url,open,width=1440] of [['/intuition/#multiply'],['/cross-disciplinary/?project=cross-p01'],['/courses/algorithms/?algorithm=dijkstra'],['/modules/ac01/dist/projects/?activity=food-trucks'],['/?view=map'],['/?view=intuition'],['/courses/integrated-science/',7],['/courses/quantitative/',8],['/courses/discrete-math/'],['/explain/','dialogs'],['/modules/ad01/dist/think/','dialogs'],['/explain/#game-theory','#preview-sample'],['/explain/#game-theory','#preview-sample',375]]){
+    await page.setViewportSize({width,height:1000});await page.goto(origin+url);await page.waitForFunction(()=>window.QuidenceI18n?.locale==='en');
     if(open==='dialogs')await page.evaluate(()=>document.querySelectorAll('dialog').forEach(d=>{if(!d.open)d.show();}));
+    else if(typeof open==='string'){await page.locator(open).click();await page.locator('.review-label').waitFor();}
     else if(open!==undefined){await page.locator(`[data-action="open"][data-index="${open}"]`).first().click();await page.locator('.lesson-link.active').waitFor();}
     await page.evaluate(()=>document.querySelectorAll('details').forEach(d=>{d.open=true;}));
     assert.deepEqual(await page.evaluate(linkLikeControls),[],`${theme} ${url} ${open??''}: every link and control must look like a button`);result.stateButtonChecks++;
+    assert.deepEqual(await pageProblems(page),[],`${theme} ${url} ${open??''} ${width}: accessibility`);result.stateAccessibilityChecks++;
     if(open==='dialogs')await page.evaluate(()=>document.querySelectorAll('dialog[open]').forEach(d=>d.close()));
    }
   }

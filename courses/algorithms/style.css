@@ -236,8 +236,10 @@ dialog{border:1px solid var(--line);border-radius:18px;width:min(800px,calc(100%
 .flow-hint{margin:6px 0 0}
 /* Diagram labels keep a halo in the panel's color, so a line passing behind them never cuts the words. */
 .mapedgelabel,.flow .fl{paint-order:stroke;stroke:var(--q-paper,#fff);stroke-width:4px;stroke-linejoin:round}
-/* Short expressions such as n − 1 stay on one line when a step wraps. */
-.steps .nw{white-space:nowrap}
+/* Short expressions such as n − 1 stay on one line when a step wraps: as an inline block, an expression moves to the
+   next line whole. One longer than the whole line (a Dijkstra step on a 320px screen) wraps at its own spaces
+   instead of making the list scroll sideways. */
+.steps .nw{display:inline-block;max-width:100%}
 /* Phones: the route map as a list by level (app.js renderMap), and the flowchart at full size, following the current box. */
 .maplist{display:none}
 @media(max-width:720px){.mapbox{display:none}.maplist{display:block}

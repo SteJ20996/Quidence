@@ -2,6 +2,7 @@
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
 const {chromium}=require('playwright'),{createServer}=require('../backend/server.cjs');
 const {chooseTheme}=require('./theme-choice.cjs');
+const {pageProblems}=require('./accessibility-audit.cjs');
 async function main(){
  const server=createServer();await new Promise(r=>server.listen(0,'127.0.0.1',r));let browser;
  const result={layouts:0,categories:0,mapViews:0,themeRoundTrips:0,errors:[],failedRequests:[]};
@@ -46,6 +47,9 @@ async function main(){
    }
    await page.locator('button[data-category="all"]').click();await page.locator('button[data-home-view="courses"]').click();
    if([375,1512].includes(width))await page.screenshot({path:path.join(shots,'atlas-en-'+width+'.png')});
+   // The shared accessibility checks (scripts/accessibility-audit.cjs), on a phone and a wide screen: text contrast over
+   // the observatory and its kicker, keyboard access to scrolling parts, names, heading order and table headers.
+   if([375,1512].includes(width))assert.deepEqual(await pageProblems(page),[],width+' Atlas home accessibility');
    assert.equal(await page.getByRole('button',{name:'Explore the knowledge map',exact:true}).count(),1,'map link accessible name follows the visible title');
    await page.locator('.q-atlas-map-link').click();assert.equal(await page.locator('#quidence-home').getAttribute('data-home-view'),'map');await page.locator('button[data-home-view="courses"]').click();result.layouts++;
   }

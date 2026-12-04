@@ -5,6 +5,7 @@
 // in another language) are kept and exported exactly as written.
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
 const {chromium}=require('playwright'),{createServer}=require('../backend/server.cjs');
+const {pageProblems}=require('./accessibility-audit.cjs');
 const data=require('../cross-disciplinary/data.json'),C=require('../courses/number-theory/core.js'),source=require('../content/cross-disciplinary/projects.cjs');
 const KEY='quidence:cross-disciplinary:v1',RAW='Mi razonamiento original / my own proof\n  <img src=x onerror=alert(1)> & spaces.';
 const LOCALE='quidence_ui_locale_v1',NOTE='Write your responses in English. Work you saved earlier stays exactly as you wrote it.';
@@ -33,7 +34,7 @@ async function main(){
   await page.locator('[data-lab="view-ball"]').click();assert.doesNotMatch(await page.locator('#lab').textContent(),/\b15 of the 16\b|No piece/);
   // Each lab reaches the counts that the project proves.
   const idle=()=>page.locator('#lab:not(.x-busy)').waitFor();
-  const run=async(i,actions)=>{await step(i);for(const a of actions)await page.locator(`#lab [data-lab="${a}"]`).click();await idle();result.labs++;return normalize(await page.locator('#lab-status').textContent());};
+  const run=async(i,actions)=>{await step(i);for(const a of actions)await page.locator(`#lab [data-lab="${a}"]`).click();await idle();assert.deepEqual(await pageProblems(page),[],'accessibility after the lab controls at step '+i);result.labs++;return normalize(await page.locator('#lab-status').textContent());};
   assert.equal(await run(0,['stick-next','stick-next','stick-next']),'Cut 3 landed inside one piece and split it in two: 4 pieces.');
   assert.match(await run(0,['stick-repeat']),/still 4 pieces/);
   assert.equal(await run(1,['pizza-next','pizza-next','pizza-next','pizza-next']),'Cut 4 crossed 3 earlier cuts, so it has 4 segments and added 4 pieces: 11 in all.');
@@ -128,16 +129,20 @@ async function main(){
   assert.equal(await old.locator('#f-face').inputValue(),RAW);assert.equal(await old.evaluate(k=>localStorage.getItem(k),KEY),before);
   assert.equal(await old.evaluate(k=>localStorage.getItem(k),LOCALE),'es');await oldContext.close();
   assert.equal(await page.locator('#f-face').inputValue(),RAW);assert.equal(await page.evaluate(k=>localStorage.getItem(k),KEY),before);
-  // Each authored English source is what the page shows, at desktop and phone widths.
+  // Each authored English source is what the page shows, at desktop and phone widths. On a phone the lab sits inside
+  // the step with its own h3 title, so the step's title is the other h3.
   for(const width of [1440,375]){await page.setViewportSize({width,height:900});for(let i=0;i<p.steps.length;i++){
    const authored=source[0].steps[i];await step(i);await page.locator('#proof').evaluate(e=>e.open=true);
    assert.equal(await page.locator('#project-head h2').textContent(),normalize(source[0].title.en));
-   assert.equal(await page.locator('#work h3').textContent(),normalize(authored.title.en));
+   assert.equal(await page.locator('#work h3:not(#lab-title)').textContent(),normalize(authored.title.en));
    assert.deepEqual((await page.locator('.proof-content > p:not(.proof-label)').allTextContents()).map(normalize),authored.proof.map(x=>normalize(x.en)));
    for(const f of p.steps[i].fields)if(f.options)assert.deepEqual(await page.locator(`input[data-field="${f.id}"]`).evaluateAll(es=>es.map(e=>e.value)),C.orderedOptions(f,p.id+':'+i+':'+f.id).map(o=>o.value));
    // On a phone the lab sits inside the step, after the question that refers to it.
    assert.equal(await page.locator('#lab-slot #lab-card').count(),width<=1000?1:0);
    assert(await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth)<=1,'overflow at step '+i+' and '+width);
+   // The shared accessibility checks (scripts/accessibility-audit.cjs) with the proof open: text and lab label contrast,
+   // keyboard access to scrolling parts, names, heading order and table headers.
+   assert.deepEqual(await pageProblems(page),[],'accessibility at project 1 step '+i+' and '+width);
   }}
   await page.setViewportSize({width:1440,height:900});
   // Every lab control runs without a page error.
@@ -153,14 +158,14 @@ async function main(){
   for(const width of [1440,375]){await page.setViewportSize({width,height:900});for(let i=0;i<p2.steps.length;i++){
    const authored=source[1].steps[i];await step(i);await page.locator('#proof').evaluate(e=>e.open=true);
    assert.equal(await page.locator('#project-head h2').textContent(),normalize(source[1].title.en));
-   assert.equal(await page.locator('#work h3').textContent(),normalize(authored.title.en));
+   assert.equal(await page.locator('#work h3:not(#lab-title)').textContent(),normalize(authored.title.en));
    assert.deepEqual((await page.locator('.proof-content > p:not(.proof-label)').allTextContents()).map(normalize),authored.proof.map(x=>normalize(x.en)));
-   assert(await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth)<=1,'overflow at project 2 step '+i+' and '+width);
+   assert(await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth)<=1,'overflow at project 2 step '+i+' and '+width);assert.deepEqual(await pageProblems(page),[],'accessibility at project 2 step '+i+' and '+width);
   }}
   await page.setViewportSize({width:1440,height:900});
   for(const [i,actions]of [[0,['view-general','circle-next','circle-next','circle-next','circle-reset','view-hexagon','circle-next']],[1,['chord-reset','chord-next','chord-next','chord-all']],
    [2,['view-pairs','pairs-play','pairs-new','view-map','map-reset','map-next','map-play']],[3,['table-reset','table-next','table-fill']],[4,['pair-play']],[5,['diff-build','diff-all']]]){
-   await step(i);for(const a of actions)await page.locator(`#lab [data-lab="${a}"]`).click();await idle();
+   await step(i);for(const a of actions)await page.locator(`#lab [data-lab="${a}"]`).click();await idle();assert.deepEqual(await pageProblems(page),[],'accessibility after the lab controls at step '+i);
   }
   await step(4);await page.locator('#lab [data-lab="pair-n"]').evaluate(e=>{e.value=8;e.dispatchEvent(new Event('input',{bubbles:true}));});
   assert.equal(await page.locator('#lab-status').textContent(),'Points: 8. Row 7 has 8 numbers and the sum uses only the first five, so R(8) = 99, not 128.');
@@ -169,14 +174,14 @@ async function main(){
   for(const width of [1440,375]){await page.setViewportSize({width,height:900});for(let i=0;i<p3.steps.length;i++){
    const authored=source[2].steps[i];await step(i);await page.locator('#proof').evaluate(e=>e.open=true);
    assert.equal(await page.locator('#project-head h2').textContent(),normalize(source[2].title.en));
-   assert.equal(await page.locator('#work h3').textContent(),normalize(authored.title.en));
+   assert.equal(await page.locator('#work h3:not(#lab-title)').textContent(),normalize(authored.title.en));
    assert.deepEqual((await page.locator('.proof-content > p:not(.proof-label)').allTextContents()).map(normalize),authored.proof.map(x=>normalize(x.en)));
-   assert(await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth)<=1,'overflow at project 3 step '+i+' and '+width);
+   assert(await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth)<=1,'overflow at project 3 step '+i+' and '+width);assert.deepEqual(await pageProblems(page),[],'accessibility at project 3 step '+i+' and '+width);
   }}
   await page.setViewportSize({width:1440,height:900});
   for(const [i,actions]of [[0,['pow-reset','pow-one','pow-ten']],[1,['ruler-reset','ruler-double','view-plain','view-log']],[2,['view-bars','shares-compare','view-line','shares-compare']],
    [3,['view-two','wheel-one','wheel-ten','view-ten','wheel-one','wheel-reset']],[4,['units-reset','units-two','units-three','units-reset']],[5,['view-threes','view-fib','view-heights']]]){
-   await step(i);for(const a of actions)await page.locator(`#lab [data-lab="${a}"]`).click();await idle();
+   await step(i);for(const a of actions)await page.locator(`#lab [data-lab="${a}"]`).click();await idle();assert.deepEqual(await pageProblems(page),[],'accessibility after the lab controls at step '+i);
   }
   await step(4);await page.locator('#lab [data-lab="units-two"]').click();
   assert.equal(await page.locator('#lab-status').textContent(),'Every number is multiplied by 2. Powers of 2 starting with 1: 301 of 1000. Whole numbers starting with 1: 555 of 999.');
@@ -185,11 +190,11 @@ async function main(){
   for(const width of [1440,375]){await page.setViewportSize({width,height:900});for(let i=0;i<p4.steps.length;i++){
    const authored=source[3].steps[i];await step(i);await page.locator('#proof').evaluate(e=>e.open=true);
    assert.equal(await page.locator('#project-head h2').textContent(),normalize(source[3].title.en));
-   assert.equal(await page.locator('#work h3').textContent(),normalize(authored.title.en));
+   assert.equal(await page.locator('#work h3:not(#lab-title)').textContent(),normalize(authored.title.en));
    assert.deepEqual(await page.locator('#work .x-chip').evaluateAll(as=>as.map(a=>a.dataset.course)),p4.steps[i].connects);
    assert.deepEqual((await page.locator('.proof-content > p:not(.proof-label)').allTextContents()).map(normalize),authored.proof.map(x=>normalize(x.en)));
    assert.equal(await page.locator('[data-field]').count(),p4.steps[i].fields.reduce((n,f)=>n+(f.type==='choice'?f.options.length:1),0));
-   assert(await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth)<=1,'overflow at project 4 step '+i+' and '+width);
+   assert(await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth)<=1,'overflow at project 4 step '+i+' and '+width);assert.deepEqual(await pageProblems(page),[],'accessibility at project 4 step '+i+' and '+width);
    if(width===1440)result.steps++;
   }}
   await page.setViewportSize({width:1440,height:900});
@@ -215,7 +220,7 @@ async function main(){
   assert.equal(await run(5,['dy-lift']),'What is left is the four triangles, each of area ab/2 = 30.');
   for(const [i,actions]of [[0,['dy-clear','dy-join']],[1,['view-eastLeg','dy-join','view-southLeg','dy-join','view-hypotenuse','dy-join','dy-clear']],[2,['view-acrossSouth','dy-join','view-acrossHypotenuse','dy-join','dy-clear']],
    [3,['view-y','dy-start','view-x','dy-start']],[4,['view-map','dy-p2','dy-p8','dy-p10','dy-clear-map','view-scale','dy-k1']],[5,['dy-back','dy-lift','dy-back']]]){
-   await step(i);for(const a of actions)await page.locator(`#lab [data-lab="${a}"]`).click();await idle();assert.doesNotMatch(await page.locator('#lab').innerHTML(),/NaN|Infinity|undefined/,'lab '+(i+1));
+   await step(i);for(const a of actions)await page.locator(`#lab [data-lab="${a}"]`).click();await idle();assert.deepEqual(await pageProblems(page),[],'accessibility after the lab controls at step '+i);assert.doesNotMatch(await page.locator('#lab').innerHTML(),/NaN|Infinity|undefined/,'lab '+(i+1));
   }
   await project('cross-p01');
   await step(3);await page.locator('#session').click();assert((await page.locator('.student-work').allTextContents()).includes(RAW));assert.equal(await page.locator('.student-work img').count(),0);
