@@ -1,3 +1,16 @@
+## 2026-12-04 · Landmarks across the site, and the count of untimed sets
+
+- **What:**
+  - **The appearance bar is a landmark.** It was a plain box at the top of every page, outside every landmark, so a screen reader moving by landmark skipped it. It is now a complementary landmark named "Appearance", like the records banner above it (`assets/themes.js`). axe-core flagged it on all 39 pages at both widths before; it flags it on none now.
+  - **The skip link comes first again.** On the one page with a skip link, Coordinate Geometry, the records banner and the appearance bar were inserted ahead of it, so a keyboard reached "Skip to content" only after the banner's link and the theme buttons. Once the page is parsed, a skip link at the top of the page's markup moves back in front. It is off screen until focused, so nothing shifts.
+  - **Contest Problem Solving:** the summary of a learner's practice counted a set taken without a time limit as a timed set. It now says, for example, "3 timed sets finished · 1 without a time limit".
+- **Checked:** `npm test`; the browser suites for themes (now also checking that the bar is a named landmark and that a skip link stays first), English only, brand, the homepage and its four appearances, the contest page and Coordinate Geometry. axe-core's landmark rules on all 39 pages at 1,440 and 375 px in all four appearances.
+- **Not done:** the same axe run found landmark problems on the homepage only, all best practices rather than WCAG failures:
+  - each appearance's footer, with the records note and the Qidolab link, sits outside every landmark;
+  - Classic: the map and the map inside it have the same name, "Knowledge Map", and the map guide is a complementary landmark nested inside the map;
+  - Atlas: the Computer Science, Contest Preparation and Cross-disciplinary groups have the same names as the course list's groups.
+  - Most pages have no skip link. Their headings and landmarks let a screen reader skip ahead, but a keyboard without one cannot.
+
 ## 2026-12-03 · Contest Problem Solving: extra time, time warnings and keyboard focus
 
 - **What:** fixes from an accessibility check of `courses/contest-problems/` (axe-core 4.10 in every state at 1,440 and 375 px, and a walk of the keyboard focus).

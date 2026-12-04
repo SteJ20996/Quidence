@@ -130,6 +130,8 @@ async function main(){
   await page.locator('#finish').click();await page.locator('#confirm-finish').click();
   assert.equal(await page.locator('#time-note').textContent(),'Taken with no time limit, in 180 minutes. The standard time is 6 minutes.');
   assert.ok(K.hydrate(JSON.parse(await stored(page)),BANKS));
+  // The summary counts a set without a limit apart from the timed ones.
+  await page.locator('#session').click();assert.match(await page.locator('#modal-body .stats').textContent(),/3timed sets finished · 1 without a time limit · /);await page.locator('#close-modal').click();
 
   // Another tab changes the saved record: this tab stops saving and never overwrites it.
   const other=JSON.parse(await stored(page));other.banks.thinking.practice.f06=[{choice:'D',sure:95,blank:false,hint:false,verdict:'right',points:6,version:BANK.version,at:new Date().toISOString()}];

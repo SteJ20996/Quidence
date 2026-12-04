@@ -91,6 +91,9 @@ async function main(){
     await english(page,file);assert.equal(await page.locator('.q-theme-label').textContent(),'Appearance',file+' appearance label');
     assert.equal(await page.locator('html').getAttribute('data-ui-theme'),theme,file);
     assert.equal(await page.locator('.q-theme-bar').count(),1,file);
+    // The bar is a labelled landmark, and a page's skip link stays the first thing the keyboard reaches.
+    assert.deepEqual(await page.locator('.q-theme-bar').evaluate(e=>[e.tagName,e.getAttribute('aria-label')]),['ASIDE','Appearance'],file);
+    assert.equal(await page.evaluate(()=>{const s=document.querySelector('a.skip[href^="#"]');return!s||document.body.firstElementChild===s;}),true,file+' skip link first');
     assert.equal(await page.locator('[data-theme-choice="'+theme+'"]').getAttribute('aria-pressed'),'true',file);
     const bounds=await page.evaluate(()=>({overflow:document.documentElement.scrollWidth-innerWidth,buttons:[...document.querySelectorAll('[data-theme-choice],.q-theme-toggle')].filter(e=>e.getClientRects().length).map(e=>{const r=e.getBoundingClientRect();return{x:r.left,right:r.right,h:r.height};}),bg:getComputedStyle(document.body).backgroundColor,bar:document.querySelector('.q-theme-bar').getBoundingClientRect().height}));
     assert(bounds.overflow<=1,`${theme} ${file} ${width}: overflow ${bounds.overflow}`);
