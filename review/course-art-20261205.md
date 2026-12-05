@@ -158,3 +158,68 @@ The descriptions say what changed where it matters to a reader: the lens is "a r
 - **States the suite does not draw.** It draws one control at a time at its ends. The redrawn diagrams were also drawn in 26 further states, most with two or more controls at their ends (for example a −4 μC probe 0.2 m from the source, a 12 N push against 6 N, the lens at each pair of extremes): all clean. Other combinations were not drawn.
 - **The object check** reads only what is in a scene. Arrows, rays and wires are outside it and are checked for crossing and contrast only.
 
+
+## The phone listing check
+
+In art batch 2, a note under the cart of Physics 1 lab 2 was listed under the picture on a phone in every state, and no check reported it (above). The phone-graph suite now does.
+
+### The check
+
+- `inspect()` records the labels listed under each picture (`ol.graph-notes`), each with its lines joined by " / ".
+- On a phone (375 and 320 px) and a tablet, a label listed under a picture fails unless `LISTED` names it: the picture's title, the label word for word and, for one listed only on the narrower phone, that width. Where a chart's title changes with a control ("How many of 10 people draw their own name"), the entry gives a pattern. At 1,280 px a picture still may not list anything.
+- The suite gathers every label `LISTED` does not allow and reports them together at the end, so that one run shows them all.
+- It first checks itself at 375 px on two made-up pictures: a long note that cannot fit, which it must report, and a short one, which it must not.
+- At the end it names the entries a run did not see. Some show only in one font (with Inter, or with CI's wider fallback), so an entry has been fixed when neither run sees it.
+
+### The course pictures were checked wider than learners see them
+
+With batch 2's first draft of that note (one line, `class="tick"`) put back, the suite did not list it: it drew each course picture straight into the page, 339 px wide on a 375 px phone. The course page draws a lab picture in the explorer card beside the lesson and an investigation in the next-step box of the review card, which are narrower:
+
+| Screen | Lab picture on the page | Lab picture in the suite | Investigation on the page | Investigation in the suite |
+| --- | --- | --- | --- | --- |
+| 375 px phone | 301 px | 339 px | 272 px | 339 px |
+| 320 px phone | 246 px | 284 px | 217 px | 284 px |
+| 1,280 px screen | 599 px | 1,072 px | 771 px | 1,072 px |
+
+Labels are fitted to the width of their picture, so the suite checked the course pictures 13 to 31% wider than a learner sees them on a phone, and 39 to 79% wider on a 1,280 px screen. It now draws each course picture in those containers. With the first draft put back, the note is listed at 301 px and the check fails; the merged note, in two lines, is not listed.
+
+### What the course page's widths show
+
+Drawn as wide as a learner sees them, 36 course pictures have something the suite did not report before, in one font or both. Below, a chart whose title changes with a control counts once, and so do its labels.
+
+- **At 375 px,** 12 Integrated Science pictures. Eleven list more labels (21), most of which were listed at 320 px before. In Mixing hot and cold water, "10 cm" is 8.3 px with Inter, under the 9 px floor; in Salt crystals from evaporation, a circle crosses "Na⁺" with CI's font.
+- **At 320 px,** 24 Integrated Science pictures, 7 Quantitative Reasoning charts, 3 Physics 1 and 1 Physics 2 diagrams:
+  - 32 labels crossed by a line, most of them numbers along the axis of the Quantitative Reasoning histograms, under the bars or the average line;
+  - 8 labels running off the picture, most of them axis names;
+  - 3 pairs of labels covering each other (a marker or an axis name on a number);
+  - the four step numbers of Energy from burning fuel under the 8 px floor;
+  - 44 labels listed under their picture that were not listed there before: axis names, the stages of Copying a recording, and, with Inter, the notes batch 2 split into two lines in Physics 1 labs 2 and 6.
+- **At 1,280 px,** nothing new.
+
+Fixing these is drawing work, beyond this check. The suite records each as waiting for a fix and fails on any other: the crossings in `KNOWN` (10 entries), the labels off the picture, covered or too small in a new list, `CRAMPED` (13 entries), and the listed labels in `LISTED` (72 entries, 27 before).
+
+### Earlier results
+
+The earlier records (`review/phone-graphs-20261203.md`, the batches of `review/accessibility-audit-20261204.md` and art batches 1 and 2 above) give the phone-graph suite's results for the course pictures: no label crossed or too small at 375 and 320 px. Those runs drew the pictures at the suite's wider sizes. At the course page's sizes the results hold at 1,280 px and, but for the two pictures above, at 375 px; at 320 px they do not.
+
+### How it was checked
+
+- **The phone-graph suite,** with Inter and with CI's fallback font: 1,711 pictures, 1,090 crossing checks and 450 scenes with no faint object, all passing, with the listing check's self-test first. Each entry of the three lists is seen in at least one of the two runs: with Inter, 64 of the 72 listed labels, 8 of the 10 crossings and 10 of the 13 cramped labels; with CI's font, 60, 9 and 6.
+- **Every course picture in the suite's states,** drawn both ways by a separate script that reports every finding without stopping: straight into the page, nothing beyond what the suite allowed before, in either font; in the course page's containers, the findings above.
+- **Batch 2's first draft,** drawn in the explorer card at 375 px: listed and not allowed by `LISTED`; the merged note: not listed.
+- `npm test`; Explain's build check (`build-math-voice.cjs --check`); `modules/ab01/dist/beta01/` unchanged.
+
+### Gaps
+
+- **The lists allow what main draws today; they do not make it right.** After the two fixes below, 35 pictures still need a drawing batch, all at 320 px: the Quantitative Reasoning histograms and the Integrated Science charts first.
+- **Which listed labels are acceptable is a judgement.** A long note listed under its picture is the fitter working as designed; an axis name listed there is a picture that does not fit. `LISTED` treats both as allowed until the drawing batch sorts them.
+- **The containers are copied into the suite.** If the course page changes its layout (the explorer card's width, the review card's padding), the suite will not follow it. A check that opens a lab on the real page and compares the two widths would close this; it is not written.
+- **The other pictures** (Coordinate Geometry, Explain, Think in Motion, Vectors, the matrix guide, Probability, Number Theory, Discrete Math) are checked on their own pages and were not affected.
+
+### The two pictures at 375 px, fixed
+
+- **Mixing hot and cold water.** Its 10 cm scale bar sat under the cups, between the names of the water. On a phone those names grow, and the bar's label shrank to make room: 8.3 px with Inter on a 375 px phone, under the 9 px floor. The bar now sits in the empty space at the top, between the second cup and the third. With the space under the cups free, the picture lists nothing under it at either phone width, in either font; before, it listed "100 g at 10 °C", "100 g at 50 °C" and, at 320 px, "measured: 29 °C / predicted: 30 °C".
+- **Salt crystals from evaporation.** In the key under the ions, "Na⁺", grown on a phone in CI's wider font, reached the chloride's circle. The two entries are now 70 units apart instead of 58 (sodium 4 units further left, chloride 8 units further right), and "Na⁺" stays clear at both phone widths in both fonts. At 320 px the right-hand view is still crowded (its name lies over the ions, on a halo); that belongs to the 320 px batch.
+- **The suite's lists** lose what these fixed: the crossing of "Na⁺" from `KNOWN` (now 9 entries), "10 cm" from `CRAMPED` (12) and the three labels of Mixing hot and cold water from `LISTED` (69).
+- **Before and after** at 375 px: `review/course-art-20261205/integrated-science-l20-investigation-375.webp` (Inter) and `integrated-science-l21-investigation-375.webp` (CI's font).
+- **Checked:** both pictures in the suite's states at 375, 320 and 1,280 px in both fonts, drawn in the course page's containers: no label crossed, off the picture, covering another or under the floor, and nothing listed but the long note of Salt crystals from evaporation (and, at 320 px with CI's font, its middle view's name, as before). The phone-graph suite with Inter and with CI's font: 1,711 pictures, 1,090 crossing checks, 450 scenes with no faint object, all passing; each entry of the three lists is seen in at least one run (with Inter 61 of the 69 listed labels, 8 of the 9 crossings, 9 of the 12 cramped labels; with CI's font 57, 8 and 6). `npm test`; `npm run version:activities` (0 changed); Explain's build check; the static build (317 files).

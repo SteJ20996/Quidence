@@ -1,3 +1,30 @@
+## 2026-12-05 · Art: the two course pictures that did not fit at 375 px
+
+- **What:**
+  - **Mixing hot and cold water** (Integrated Science lesson 20): the 10 cm scale bar moves from under the cups to the empty space at the top. Under the cups, the names of the water grown on a phone had shrunk its label to 8.3 px, under the 9 px floor; it is now 12 px, and the picture lists nothing under it on either phone.
+  - **Salt crystals from evaporation** (lesson 21): the key's two entries move apart, so "Na⁺" grown on a phone in CI's wider font no longer touches the chloride's circle.
+  - The phone-graph suite's lists lose the crossing and the small label these fixed, and the three listed labels of Mixing hot and cold water. Before and after at 375 px are in `review/course-art-20261205/`; the record is the last part of "The phone listing check" in `review/course-art-20261205.md`.
+- **Checked:**
+  - The phone-graph suite with Inter and without it (1,711 pictures, 1,090 crossing checks, 450 scenes with no faint object), with each entry of its lists seen in at least one run; the two pictures in every state the suite draws, at 375, 320 and 1,280 px in both fonts.
+  - `npm test`; Explain's build check; the static build.
+- **Not done:**
+  - 35 course pictures still have labels that do not fit at 320 px.
+
+## 2026-12-05 · Test: labels a phone lists under a picture
+
+- **What:**
+  - **A listing check** in the phone-graph suite. On a phone or a tablet, a label listed under a picture fails unless `LISTED` names it (the picture, the label word for word and, for one listed only at 320 px, that width). The suite reports all such labels together at the end and checks itself first on a made-up long note. In art batch 2, a note under Physics 1 lab 2 was listed in every state on a phone and no check reported it.
+  - **Course pictures at the width learners see.** The suite drew each course picture straight into the page: 339 px wide on a 375 px phone, where the course page draws a lab picture 301 px wide and an investigation 272 px (284 px against 246 and 217 at 320 px; 1,072 px against 599 and 771 on a 1,280 px screen). It now draws them in the course page's own containers. Without this, the listing check would not have caught batch 2's note.
+  - **Found at those widths:** 36 course pictures with labels crossed by a line, running off the picture, covering each other, too small or listed under the picture, almost all at 320 px (Quantitative Reasoning histograms, Integrated Science charts and scenes). At 375 px: "10 cm" in Mixing hot and cold water is 8.3 px with Inter, and a circle crosses "Na⁺" in Salt crystals from evaporation with CI's font. They are recorded in the suite as waiting for a fix (`KNOWN`, the new `CRAMPED`, `LISTED`); any other fails. Earlier results for the course pictures at 320 px were measured at the wider sizes and do not hold.
+  - The record is the last section of `review/course-art-20261205.md`.
+- **Checked:**
+  - The phone-graph suite with Inter and without it: 1,711 pictures, 1,090 crossing checks, 450 scenes with no faint object; each entry of `LISTED`, `KNOWN` and `CRAMPED` is seen in at least one of the two runs.
+  - Every course picture in the suite's states, drawn both ways and reported without stopping; batch 2's first-draft note, put back, is listed and reported.
+  - `npm test`; Explain's build check.
+- **Not done:**
+  - The 36 pictures are not fixed; the two at 375 px come first.
+  - The suite copies the course page's containers; it does not check them against the real page.
+
 ## 2026-12-05 · Art: the schematic diagrams, physics to textbook conventions
 
 - **What:**
