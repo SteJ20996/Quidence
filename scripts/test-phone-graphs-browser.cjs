@@ -1,6 +1,7 @@
 'use strict';
 // Course graphs on phones. Every lab graph and classroom drawing of the courses built on the shared engine is drawn
-// at its default settings and at each end of each control, at two phone widths and one desktop width. The other
+// at its default settings and at each end of each control, at two phone widths and one desktop width, in the
+// containers the course page draws them in. The other
 // pictures that opt in with data-fit-labels are checked on their pages as they first open. After
 // assets/graph-labels.js has fitted them, labels must be readable, stay inside the picture and not cover one another.
 // A long label that cannot grow is listed under the picture with a numbered marker; its text must not be lost.
@@ -19,17 +20,135 @@ const SUBJECTS=['linear','statistics','precalculus','game-theory','geometry','al
 // Smallest label sizes allowed, in screen pixels. Words need a little more room than numbers and single letters.
 // The tablet width is used for Vectors only.
 const LIMITS={375:{label:9,word:9.5},320:{label:8,word:9.5},768:{label:9.5,word:9.5},1280:{label:11,word:11}};
-// Labels still crossed by a line, each waiting for a decision recorded in the audit, as {where, text, line, width}
-// (patterns for the picture's title, the label and the line's colour; width if only at one width). Any other crossing
-// fails. The fourth batch left none, in the course labs too.
-const KNOWN=[];
-// Labels a phone may take out of a picture and list under it, as {where, text, width} (patterns for the picture's
-// title and the listed label; width if only at one width). Each was seen on main when this list was made and is a
-// long note, a long name or a formula that does not fit at 12 px. Any other label listed under a picture on a phone or
-// a tablet fails: in art batch 2 a note under Physics 1 lab 2's cart was listed in every state on a phone, and no
-// check reported it (review/course-art-20261205.md). Some show only in one font (with Inter or with CI's wider
-// fallback); an entry seen in neither has been fixed and can go.
-const LISTED=[];
+// A picture's title or a label matches an entry's string word for word, or its pattern.
+const same=(p,s)=>p instanceof RegExp?p.test(s):p===s;
+// Labels still crossed by a line, each waiting for a fix, as {where, text, line, width} (patterns for the picture's
+// title, the label and the line's colour; width if only at one width). Any other crossing fails. The fourth batch
+// left none, but the course pictures were then drawn wider than the course page draws them (339 px wide on a 375 px
+// phone, not 301). Drawn as wide as a learner sees them, the course pictures below cross labels on the narrower
+// phone, and one at 375 px with CI's fallback font (review/course-art-20261205.md, "The phone listing check").
+const KNOWN=[
+ // Quantitative Reasoning: numbers along the axis crossed by the bars or by the average line.
+ {where:/ in "Where the first of \d+ special cards lies in \d+"$/,text:/^\d+$/,line:/^(rect #8b70d0|path #b4441f)$/,width:320},
+ {where:/ in "When HH and HT first appear"$/,text:/^\d+$/,line:/^path #(b4441f|6542c0)$/,width:320},
+ {where:/ in "How many of \d+ people draw their own name"$/,text:/^1$/,line:/^path #b4441f$/,width:320},
+ {where:/ in "Reaching 20 points before 0, at \d+% a round"$/,text:/^[05]$/,line:/^path #6542c0$/,width:320},
+ // Integrated Science.
+ {where:/ in "Watching the Moon each evening"$/,text:/^south(east|west)$/,line:/^path #9fb6cf$/,width:320},
+ {where:/ in "Air crossing a mountain range"$/,text:/^(cloud base [\d.]+ km|crest −5 °C)$/,line:/^(circle|path) #263c5b$/,width:320},
+ {where:/ in "Punnett square and counted offspring"$/,text:/^(25%|\d+ of 20 \(\d+%\)|p)$/,line:/^rect #52647b$/,width:320},
+ {where:/ in "Pulse after exercise"$/,text:/^(exercise|Ⓐ)$/,line:/^path #6542c0$/,width:320},
+ {where:/ in "Magnetic stripes and seafloor age"$/,text:/^8$/,line:/^path #6542c0$/,width:320},
+ {where:/ in "Salt crystals from evaporation"$/,text:/^Na⁺$/,line:/^circle #263c5b$/,width:375},
+];
+// Labels that do not fit in a course picture as wide as the course page draws it, each waiting for a fix, as
+// {title, kind, text, width}: kind 'outside' for a label running off the picture, 'over' for two labels covering each
+// other ("one / other") and 'small' for a label under the smallest size. Found together with KNOWN's
+// crossings; any other fails.
+const CRAMPED=[
+ // Integrated Science.
+ {title:'Carbon dioxide at Mauna Loa',kind:'outside',text:'Carbon dioxide (ppm)',width:320},
+ {title:'How the rate grows with temperature',kind:'outside',text:'Rate (× rate at 25 °C, 1 mol/L)',width:320},
+ {title:'Island foxes over 40 years',kind:'outside',text:'Foxes',width:320},
+ {title:'Surface area for each unit of volume',kind:'outside',text:'Surface area ÷ volume (per µm)',width:320},
+ {title:'Watching the Moon each evening',kind:'outside',text:'Ⓑ',width:320},
+ {title:'Energy from burning fuel',kind:'small',text:/^[1-4]$/,width:320},
+ {title:'Mixing hot and cold water',kind:'small',text:'10 cm',width:375},
+ // Quantitative Reasoning.
+ {title:'Long-run growth for each share staked',kind:'outside',text:'Growth per round',width:320},
+ {title:'Long-run growth for each share staked',kind:'outside',text:'Share of your points staked each round (%)',width:320},
+ {title:'Long-run growth for each share staked',kind:'over',text:/^-0\.\d+ \/ Growth per round$/,width:320},
+ {title:'Points per trader for each spread',kind:'outside',text:'Half-spread: how far each price is from 50',width:320},
+ {title:/^How many of \d+ people draw their own name$/,kind:'over',text:'4 / Ⓐ',width:320},
+ {title:'Where the first of 4 special cards lies in 52',kind:'over',text:'25 / Ⓐ',width:320},
+];
+// Labels a phone may take out of a picture and list under it, as {title, text, width}: the picture's title, the
+// listed label word for word (its lines joined by " / ") and, for one listed only on the narrower phone, that width.
+// Any other label listed under a picture on a phone or a tablet fails: in art batch 2 a note under Physics 1 lab 2's
+// cart was listed in every state on a phone, and no check reported it (review/course-art-20261205.md). The list is
+// what main listed on 2026-12-05 in either font, with the course pictures as wide as the course page draws them:
+// long notes, names and formulas that do not fit at 12 px. A label listed at 375 px in either font is allowed at both
+// phone widths. On the narrower phone, axis names and labels of a few charts and scenes are listed too; they wait for
+// the same fix as KNOWN's and CRAMPED's. Some show only in one font (with Inter or with CI's wider fallback); an entry
+// seen in neither has been fixed and can go.
+const LISTED=[
+ // Integrated Science.
+ {title:'Photosynthesis: mass before and after',text:'10 C₆H₁₂O₆ · 1,800 u'},
+ {title:'Photosynthesis: mass before and after',text:'1 C₆H₁₂O₆ · 180 u',width:320},
+ {title:'Photosynthesis: mass before and after',text:'60 H₂O · 1,080 u',width:320},
+ {title:'Photosynthesis: mass before and after',text:'60 CO₂ · 2,640 u',width:320},
+ {title:'Photosynthesis: mass before and after',text:'60 O₂ · 1,920 u',width:320},
+ {title:'Measuring onion skin cells',text:'Field width: / 0.45 mm at 400×'},
+ {title:'Measuring onion skin cells',text:'Cells across it: / about 9'},
+ {title:'Measuring onion skin cells',text:'Cell width: / 0.45 ÷ 9 = 0.05 mm'},
+ {title:'Measuring onion skin cells',text:'at 400×: about 0.45 mm across',width:320},
+ {title:'Heating crushed ice',text:'100 g of ice, 150 W reaching it'},
+ {title:'Heating crushed ice',text:'With an adult. Wear goggles: / the hot plate stays hot.'},
+ {title:'Heating crushed ice',text:'Stir; record every 30 s.',width:320},
+ {title:'Heating crushed ice',text:'melting: about 4 minutes',width:320},
+ {title:'Heating crushed ice',text:'minutes',width:320},
+ {title:'Mass before and after a reaction',text:'228.4 g / open: 0.2 g lighter after'},
+ {title:'Mass before and after a reaction',text:'capped: no change'},
+ {title:'Mass before and after a reaction',text:'open: 0.2 g lighter after'},
+ {title:'A toy car hits a cup',text:'30 cm / 20 cm / 10 cm'},
+ {title:'A toy car hits a cup',text:'car 7.5 cm, cup 9 cm tall'},
+ {title:'Dots that match their background',text:'Scatter 50 dark and 50 light dots on each sheet. / Pick dots for 10 s, then count what is left.'},
+ {title:'Dots that match their background',text:'Scatter 50 dark and 50 light dots on each sheet.'},
+ {title:'Copying a recording',text:'each analog copy adds noise; each digital copy is exact'},
+ {title:'Copying a recording',text:'original',width:320},
+ {title:'Copying a recording',text:'copy 1',width:320},
+ {title:'Copying a recording',text:'copy 2',width:320},
+ {title:'Copying a recording',text:'copy 3',width:320},
+ {title:'Copying a recording',text:'Analog: play it aloud and record again',width:320},
+ {title:'Pulse after exercise',text:'two fingers on the wrist, / below the thumb'},
+ {title:'Pulse after exercise',text:'exercise',width:320},
+ {title:'Energy from burning fuel',text:'Weigh the candle: 14.6 g / Heat 100 g of water / Water: 20 °C → 40 °C / Cool, weigh again: 14.0 g'},
+ {title:'Energy from burning fuel',text:'100 g × 4.18 × 20 °C = 8.4 kJ / 0.6 g of wax: 14 kJ per gram / The lab: 44.4 kJ/g for octane. / Most of the heat missed the can.'},
+ {title:'Energy from burning fuel',text:'14.0 g / on a 0.1 g scale'},
+ {title:'Energy from burning fuel',text:'Weigh the candle: 14.6 g'},
+ {title:'Energy from burning fuel',text:'Heat 100 g of water',width:320},
+ {title:'Energy from burning fuel',text:'Water: 20 °C → 40 °C'},
+ {title:'Energy from burning fuel',text:'Cool, weigh again: 14.0 g'},
+ {title:'Mixing hot and cold water',text:'100 g at 10 °C'},
+ {title:'Mixing hot and cold water',text:'100 g at 50 °C'},
+ {title:'Mixing hot and cold water',text:'measured: 29 °C / predicted: 30 °C',width:320},
+ {title:'Salt crystals from evaporation',text:'A 1 mm edge: about 3.5 million ions in a row'},
+ {title:'Salt crystals from evaporation',text:'crystals: cubes 1–3 mm',width:320},
+ {title:'Glow sticks in hot and cold water',text:'same kind of glow stick: soaked 5 minutes, then activated together'},
+ {title:'Glow sticks in hot and cold water',text:'brighter, but fades sooner'},
+ {title:'Glow sticks in hot and cold water',text:'hot tap water, about 50 °C',width:320},
+ {title:'Dark and bright surfaces under a lamp',text:'°C, example readings'},
+ {title:'Dark and bright surfaces under a lamp',text:'black paper / same distance from the bulb'},
+ {title:'Dark and bright surfaces under a lamp',text:'white paper'},
+ {title:'Breath in red cabbage juice',text:'after a minute of breath'},
+ {title:'Breath in red cabbage juice',text:'breath: about 4% CO₂, 100 times the air'},
+ {title:'Breath in red cabbage juice',text:'pH 2 / pH 4 / pH 6 / pH 7 / pH 8 / pH 10 / pH 12',width:320},
+ {title:'Particles of water',text:'H₂O / 2 hydrogen, 1 oxygen',width:320},
+ {title:'Two DNA sequences from a shared ancestor',text:'first 100 of 1,000 positions · differences highlighted',width:320},
+ {title:'A balloon on a bottle',text:'balloon about 5 cm across',width:320},
+ {title:'A balloon on a bottle',text:'hot water, about 60 °C',width:320},
+ {title:'Watching the Moon each evening',text:'one hour after sunset, facing south, 34° N',width:320},
+ {title:'Watching the Moon each evening',text:'angles to scale; the Moon drawn 12 times larger',width:320},
+ {title:'Coin tosses for a cross',text:'compare with ¼ : ½ : ¼, that is 10 : 20 : 10',width:320},
+ {title:'Coin tosses for a cross',text:'parent 1’s coin',width:320},
+ {title:'Surface area for each unit of volume',text:'Surface area ÷ volume (per µm)'},
+ {title:'Punnett square and counted offspring',text:'first parent Pp',width:320},
+ // Quantitative Reasoning.
+ {title:'How far off 4,000 simulated estimates were',text:'exact / how many times too small or too big (worst cases at the ends)'},
+ {title:/^How many of \d+ people draw their own name$/,text:'people who draw their own name',width:320},
+ {title:/^Where the first of \d+ special cards lies in \d+$/,text:'position of the first special card',width:320},
+ {title:/^Who wins when \d+ players take turns$/,text:'players, in the order they try',width:320},
+ {title:/^Reaching 20 points before 0, at \d+% a round$/,text:'Points at the start',width:320},
+ {title:'When HH and HT first appear',text:'Flip on which the pattern first appears',width:320},
+ // Physics 1.
+ {title:'Horizontal forces on one cart',text:'East is positive. / Vertical forces balance and are not drawn.',width:320},
+ {title:'Before and after two carts latch',text:'Before latching · east →',width:320},
+ {title:'Pressure at depth and displaced liquid',text:'ρ = 1000 kg/m³ / Gauge pressure excludes air pressure',width:320},
+ {title:'Pressure at depth and displaced liquid',text:'ρ = 800 kg/m³ / Gauge pressure excludes air pressure',width:320},
+ {title:'Pressure at depth and displaced liquid',text:'ρ = 1200 kg/m³ / Gauge pressure excludes air pressure',width:320},
+ // Physics 2.
+ {title:'Magnetic force and a separate flux loop',text:'Separate loop: |Φ| = BA',width:320},
+];
 // Vectors: the key its record is saved under (modules/ab01/dist/app.js), endpoints to drag to (along the axes, next
 // to the origin, in each corner and in between) and coefficient pairs (short and long vectors, every direction; with
 // u = (2, 1) and v = (1, 3), the last seven zoom the plane out to reach 7, 8, 9, 10, 11, 12 and 13).
@@ -205,26 +324,29 @@ async function vectors(page,origin,width,result){
  }
  await page.evaluate(()=>localStorage.clear());
 }
-// The labels listed under a picture that LISTED does not allow there; seen counts the ones it does.
-function unlistedIn(g,where,width,seen){
- return g.listed.filter(text=>{const i=LISTED.findIndex(k=>k.where.test(where)&&k.text.test(text)&&(!k.width||k.width===width));if(i>=0&&seen)seen[i]=(seen[i]||0)+1;return i<0;});
+// The labels listed under a picture that LISTED does not allow there, their lines joined by " / "; seen counts the
+// ones it does.
+function unlistedIn(g,width,seen){
+ return g.listed.map(t=>t.replace(/\n/g,' / ')).filter(text=>{const i=LISTED.findIndex(k=>same(k.title,g.title)&&same(k.text,text)&&(!k.width||k.width===width));if(i>=0&&seen)seen[i]=(seen[i]||0)+1;return i<0;});
 }
 function check(g,where,width,result){
  const limit=LIMITS[width];
- assert.deepEqual(g.over,[],where+' has labels covering one another');
- assert.deepEqual(g.outside,[],where+' has labels outside the picture');
+ // The labels of a kind that CRAMPED does not allow in this picture at this width; seen counts the ones it does.
+ const cramped=(kind,texts)=>texts.filter(text=>{const i=CRAMPED.findIndex(k=>k.kind===kind&&same(k.title,g.title)&&same(k.text,text)&&(!k.width||k.width===width));if(i>=0)result.cramped[i]=(result.cramped[i]||0)+1;return i<0;});
+ assert.deepEqual(cramped('over',g.over),[],where+' has labels covering one another');
+ assert.deepEqual(cramped('outside',g.outside),[],where+' has labels outside the picture');
  assert.deepEqual(g.lost,[],where+' hid a label without listing it');
- for(const l of g.labels){const word=/[A-Za-z]{3}/.test(l.s);assert.ok(l.px>=(word?limit.word:limit.label)-0.05,where+': "'+l.s+'" is '+l.px.toFixed(1)+' px');}
+ for(const l of g.labels){const word=/[A-Za-z]{3}/.test(l.s);if(l.px<(word?limit.word:limit.label)-0.05&&cramped('small',[l.s]).length)assert.fail(where+': "'+l.s+'" is '+l.px.toFixed(1)+' px');}
  if(width===1280)assert.equal(g.notes,0,where+' lists labels on a wide screen');
  // On a phone or a tablet, only the labels in LISTED may be listed under the picture. The others are gathered and
  // reported together at the end, so that one run shows them all.
- for(const text of unlistedIn(g,where,width,result.listedSeen))result.unlisted.push('"'+text.replace(/\n/g,' / ')+'" in '+where);
+ for(const text of unlistedIn(g,width,result.listedSeen))result.unlisted.push('"'+text+'" in '+where);
  result.graphs++;result.noted+=g.notes?1:0;
 }
 async function main(){
  const server=createServer();await new Promise(r=>server.listen(0,'127.0.0.1',r));const origin='http://127.0.0.1:'+server.address().port;
  const browser=await chromium.launch({executablePath:process.env.QUIDENCE_BROWSER_EXECUTABLE,args:['--no-sandbox']});
- const result={graphs:0,noted:0,errors:[],crossingChecks:0,known:{},areaSpots:{},listedSeen:{},unlisted:[]};
+ const result={graphs:0,noted:0,errors:[],crossingChecks:0,known:{},areaSpots:{},listedSeen:{},unlisted:[],cramped:{}};
  try{
   for(const width of [375,320,1280]){
    // Phones of these widths draw two device pixels per CSS pixel; the ink of a label is measured at that density.
@@ -234,12 +356,18 @@ async function main(){
     await page.goto(origin+'/courses/'+course+'/');await page.waitForFunction(()=>window.QuidenceCourseGraphs&&window.QuidenceCourseContent&&window.QuidenceGraphLabels);
     const count=await page.evaluate(()=>{
      const C=window.QuidenceCourseContent,G=window.QuidenceCourseGraphs,host=document.createElement('div');host.id='phone-graphs';
-     (document.querySelector('main')||document.body).appendChild(host);let html='';
+     (document.querySelector('main')||document.body).appendChild(host);let labs='',investigations='';
      C.LESSONS.forEach((l,i)=>{const states=[JSON.parse(JSON.stringify(l.defaults))];
       for(const c of l.controls||[])if(Number.isFinite(c.min)&&Number.isFinite(c.max))for(const end of [c.min,c.max])states.push({...JSON.parse(JSON.stringify(l.defaults)),[c.name]:end});
-      for(const s of states){try{html+='<div class="lab-graphs">'+G.lab(C.MODULE,i,s).graph+'</div>';}catch(e){/* a state the lab does not draw */}}
-      html+=G.investigation(C.MODULE,i)||'';});
-     host.innerHTML=html;return host.querySelectorAll('svg.course-model-graph').length;});
+      for(const s of states){try{labs+='<div class="lab-graphs">'+G.lab(C.MODULE,i,s).graph+'</div>';}catch(e){/* a state the lab does not draw */}}
+      investigations+=G.investigation(C.MODULE,i)||'';});
+     // Each picture in the container the course page draws it in, so it is as wide as a learner sees it: a lab
+     // picture in the explorer card beside the lesson (301 px on a 375 px phone, 599 px on a 1,280 px screen), an
+     // investigation in the next-step box of the review card (272 px and 771 px). Drawn straight into the page they
+     // were 339 px and 1,072 px wide.
+     host.innerHTML='<section class="learning-grid"><article class="card lesson-copy"><p>Lesson</p></article><article class="card explorer">'+labs+'</article></section>'+
+      '<section class="card review"><div class="next-step-note">'+investigations+'</div></section>';
+     return host.querySelectorAll('svg.course-model-graph').length;});
     assert.ok(count>0,course+' draws graphs');
     // The fitter runs on the next animation frame after the graphs are added.
     await page.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(()=>setTimeout(r,50)))));
@@ -386,19 +514,22 @@ async function main(){
     (document.querySelector('main')||document.body).appendChild(host);});
    await settle(page);
    const pictures=await page.evaluate(inspect,'#listed-self svg');
-   assert.deepEqual(pictures.map(g=>unlistedIn(g,'self-test at 375 px: '+g.title,375)),[['A made-up note far too long to fit across this picture at twelve pixels on a phone'],[]],'the listing check reports exactly the long note');
+   assert.deepEqual(pictures.map(g=>unlistedIn(g,375)),[['A made-up note far too long to fit across this picture at twelve pixels on a phone'],[]],'the listing check reports exactly the long note');
    await ctx.close();}
   assert.deepEqual(result.errors,[]);
   // Labels listed under a picture that LISTED does not allow, each once with the first picture it was seen in.
   const firstSeen=[...new Map(result.unlisted.map(u=>[u.replace(/ in .*/,'')+' '+u.replace(/.* at (\d+) px.*/,'$1'),u])).values()];
   for(const u of firstSeen)console.error('Listed under a picture and not in LISTED: '+u);
   assert.deepEqual(firstSeen,[],'labels listed under a picture on a phone that LISTED does not allow ('+result.unlisted.length+' in all)');
-  result.listed=LISTED.map((k,i)=>({text:String(k.text),where:String(k.where).slice(1,40),seen:result.listedSeen[i]||0}));delete result.listedSeen;delete result.unlisted;
-  for(const k of result.listed)if(!k.seen)console.error('A listed label was not seen in this font: '+k.text+' in '+k.where);
+  const notSeen=LISTED.filter((k,i)=>!result.listedSeen[i]);result.listed={allowed:LISTED.length,seen:LISTED.length-notSeen.length};delete result.listedSeen;delete result.unlisted;
+  for(const k of notSeen)console.error('A label LISTED allows was not listed in this font: "'+k.text+'" in '+k.title);
   // How often each known crossing was seen. Some show only in one font (with Inter or with the wider fallback, as in
   // CI); an entry seen in neither has been fixed and can go.
   result.known=KNOWN.map((k,i)=>({text:String(k.text),where:String(k.where).slice(1,40),seen:result.known[i]||0}));
   for(const k of result.known)if(!k.seen)console.error('A known crossing was not seen in this font: '+k.text+' in '+k.where);
+  // How often each label CRAMPED allows was seen, in the same way.
+  result.cramped=CRAMPED.map((k,i)=>({kind:k.kind,text:String(k.text),title:String(k.title),seen:result.cramped[i]||0}));
+  for(const k of result.cramped)if(!k.seen)console.error('A cramped label was not seen in this font: '+k.kind+' '+k.text+' in '+k.title);
   console.log(JSON.stringify(result));
  }finally{await browser.close();server.close();}
 }
