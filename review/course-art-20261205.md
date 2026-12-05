@@ -204,7 +204,7 @@ The earlier records (`review/phone-graphs-20261203.md`, the batches of `review/a
 
 ### How it was checked
 
-- **The phone-graph suite,** with Inter and with CI's fallback font: RESULT.
+- **The phone-graph suite,** with Inter and with CI's fallback font: 1,711 pictures, 1,090 crossing checks and 450 scenes with no faint object, all passing, with the listing check's self-test first. Each entry of the three lists is seen in at least one of the two runs: with Inter, 64 of the 72 listed labels, 8 of the 10 crossings and 10 of the 13 cramped labels; with CI's font, 60, 9 and 6.
 - **Every course picture in the suite's states,** drawn both ways by a separate script that reports every finding without stopping: straight into the page, nothing beyond what the suite allowed before, in either font; in the course page's containers, the findings above.
 - **Batch 2's first draft,** drawn in the explorer card at 375 px: listed and not allowed by `LISTED`; the merged note: not listed.
 - `npm test`; Explain's build check (`build-math-voice.cjs --check`); `modules/ab01/dist/beta01/` unchanged.
