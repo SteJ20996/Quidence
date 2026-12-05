@@ -144,9 +144,9 @@ The descriptions say what changed where it matters to a reader: the lens is "a r
 ### How batch 2 was checked
 
 - **The 20 diagrams, every state.** Each of the 20 drawn in the 134 states of the survey (defaults, each numeric control at both ends, each choice of a select control) and in 26 further states, most with two or more controls at their ends (see the gaps below), at 1,280 px in a 600 px column and at 375 px, in CI's fallback font: 320 renders, with no label crossed by a line, no label under 4.5:1 and no faint object.
-- **The phone-graph suite,** with Inter and with CI's fallback font: 1,711 pictures and 1,090 crossing checks, all passing, with the new self-test first. That run was before the two notes were split into lines; it is running again on these files. The object check read 450 scene groups (123 after batch 1), since the physics diagrams now draw their objects in scenes.
+- **The phone-graph suite,** with Inter and with CI's fallback font: 1,711 pictures and 1,090 crossing checks, all passing, with the new self-test first. Run again in both fonts after the two notes were split into lines: the same counts, all passing. The object check read 450 scene groups (123 after batch 1), since the physics diagrams now draw their objects in scenes.
 - **Lists under each picture on a phone.** In those 160 states at 375 px, one diagram lists a label under the picture: Integrated Science lab 6 with ten molecules ("10 C₆H₁₂O₆ · 1,800 u"), as on main. On main, Physics 1 lab 6 did too (above).
-- **The 20 other browser suites CI runs,** in CI's fallback font: running at this commit; the next commit records them.
+- **The 20 other browser suites CI runs,** in CI's fallback font, with the final files: all pass.
 - `npm test`; `npm run version:activities` (0 changed); Explain's build check (`build-math-voice.cjs --check`); the static build (317 files); `modules/ab01/dist/beta01/` unchanged.
 
 ### Gaps in batch 2
