@@ -14,7 +14,11 @@
 // (review/course-art-20261205.md).
 const assert=require('node:assert/strict');
 const {chromium}=require('playwright'),{createServer}=require('../backend/server.cjs'),{lowContrastText,labelsCrossedByLines,faintObjects}=require('./accessibility-audit.cjs');
-const COURSES=['integrated-science','quantitative','physics-1','physics-2'];
+// The course pages that draw their pictures with the course graphs and fit their labels. Pre-Algebra, Algebra I and II,
+// Basic Logic and Geometry were not drawn here until the shared axes' titles moved: Algebra I and II draw on the same
+// axes (M.cartesian), and Algebra II's chart failed with nothing reporting it (review/course-art-20261205.md, "The
+// shared axes' titles at 320 px, fixed").
+const COURSES=['integrated-science','quantitative','physics-1','physics-2','pre-algebra','algebra-1','algebra-2','basic-logic','geometry'];
 const PAGES=['/courses/coordinate-geometry/','/explain/','/modules/ad01/dist/think/','/modules/ab01/dist/vectors.html','/courses/probability/','/courses/number-theory/','/courses/discrete-math/'];
 const SUBJECTS=['linear','statistics','precalculus','game-theory','geometry','algebra-2'];
 // Smallest label sizes allowed, in screen pixels. Words need a little more room than numbers and single letters.
@@ -41,17 +45,8 @@ const KNOWN=[
 // crossings; any other fails.
 const CRAMPED=[
  // Integrated Science.
- {title:'Carbon dioxide at Mauna Loa',kind:'outside',text:'Carbon dioxide (ppm)',width:320},
- {title:'How the rate grows with temperature',kind:'outside',text:'Rate (× rate at 25 °C, 1 mol/L)',width:320},
- {title:'Island foxes over 40 years',kind:'outside',text:'Foxes',width:320},
- {title:'Surface area for each unit of volume',kind:'outside',text:'Surface area ÷ volume (per µm)',width:320},
  {title:'Watching the Moon each evening',kind:'outside',text:'Ⓑ',width:320},
  {title:'Energy from burning fuel',kind:'small',text:/^[1-4]$/,width:320},
- // Quantitative Reasoning.
- {title:'Long-run growth for each share staked',kind:'outside',text:'Growth per round',width:320},
- {title:'Long-run growth for each share staked',kind:'outside',text:'Share of your points staked each round (%)',width:320},
- {title:'Long-run growth for each share staked',kind:'over',text:/^-0\.\d+ \/ Growth per round$/,width:320},
- {title:'Points per trader for each spread',kind:'outside',text:'Half-spread: how far each price is from 50',width:320},
 ];
 // Labels a phone may take out of a picture and list under it, as {title, text, width}: the picture's title, the
 // listed label word for word (its lines joined by " / ") and, for one listed only on the narrower phone, that width.
@@ -119,7 +114,6 @@ const LISTED=[
  {title:'Watching the Moon each evening',text:'angles to scale; the Moon drawn 12 times larger',width:320},
  {title:'Coin tosses for a cross',text:'compare with ¼ : ½ : ¼, that is 10 : 20 : 10',width:320},
  {title:'Coin tosses for a cross',text:'parent 1’s coin',width:320},
- {title:'Surface area for each unit of volume',text:'Surface area ÷ volume (per µm)'},
  {title:'Punnett square and counted offspring',text:'first parent Pp',width:320},
  // Quantitative Reasoning.
  {title:'How far off 4,000 simulated estimates were',text:'exact / how many times too small or too big (worst cases at the ends)'},

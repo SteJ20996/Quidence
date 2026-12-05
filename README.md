@@ -1,3 +1,20 @@
+## 2026-12-05 · 美術：共用座標軸的軸名在 320 px
+
+- **內容：**
+  - 共用座標軸（`M.cartesian`）畫了 Algebra I、II、Integrated Science、Quantitative Reasoning、Physics 1、2 的 26 張圖。原本 y 軸名沿左邊直立，320 px 手機上長的軸名會跑出圖外或壓到數字。現在改成橫寫在軸的上方，跟 Quantitative Reasoning 的折線圖一樣。Integrated Science 第 8 課「有隨機」的那個畫面用自己的座標軸，畫法相同，也一起改。
+  - Quantitative Reasoning 兩個 x 軸名縮短（「Share staked each round (%)」、「Half-spread (distance from 50)」）；Algebra II 的數量軸改成每 50 一格；物理圖把原本留給直立軸名的左邊空白收回來。
+  - 桌機上所有共用座標軸的圖都會變：y 軸名改站在軸的上方。
+  - 手機圖表測試加畫 Pre-Algebra、Algebra I、Algebra II、Basic Logic、Geometry。Algebra II 那張圖在 375 和 320 px 都有問題，之前沒有任何檢查報出來。
+  - 前後對照在 `review/course-art-20261205/shared-axes-*`；紀錄在 `review/course-art-20261205.md`「The phone listing check」的最後一段。
+- **檢查：**
+  - 每張共用座標軸的圖和第 8 課的島嶼圖，在每種數值狀態和每個選項下，用兩種字型在 375、320、1,280 px 各畫一次：沒有被線穿過、跑出圖外、互相壓到、太小或被移到圖下的標籤。同一套檢查在 main 上會報出上面那些問題。
+  - 手機圖表測試裝了 Inter 和沒裝 Inter 各跑一次（1,810 張圖、1,105 次交叉檢查、450 個場景沒有太淡的物件），清單每一條至少在其中一次出現；Quantitative Reasoning、主題、活動的瀏覽器測試。
+  - `npm test`；Explain 的建置檢查；靜態建置。
+- **還沒做：**
+  - 測試只調數值控制項；要從選項才走得到的狀態裡，其他圖還有 26 處（Inter）和 36 處（CI 的字型）問題。
+  - 舊的 Introductory Physics 頁面（`courses/physics/`）沒有載入標籤調整程式。
+  - Integrated Science 在 320 px 還有五處交叉和兩個放不下的標籤。
+
 ## 2026-12-05 · 美術：Quantitative Reasoning 的長條圖和折線圖在 320 px
 
 - **內容：**

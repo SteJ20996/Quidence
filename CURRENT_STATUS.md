@@ -1,3 +1,20 @@
+## 2026-12-05 · Art: the shared axes' titles at 320 px
+
+- **What:**
+  - The shared axes (`M.cartesian`) draw 26 charts in Algebra I and II, Integrated Science, Quantitative Reasoning and Physics 1 and 2. Their y title was turned up the left side; on a 320 px phone a long one ran off the picture or over the numbers. It now reads across, over the top of the axis, as in the Quantitative Reasoning line charts. Integrated Science lesson 8's view with chance draws its own axes the same way and gets the same change.
+  - Two Quantitative Reasoning x titles are shorter ("Share staked each round (%)", "Half-spread (distance from 50)"); Algebra II's amount axis is numbered in fifties; the physics charts give back the margin the turned title needed.
+  - On a desktop every chart on the shared axes changes: its y title stands over the axis.
+  - The phone-graph suite now also draws Pre-Algebra, Algebra I, Algebra II, Basic Logic and Geometry. Algebra II's chart failed at 375 and 320 px with nothing reporting it.
+  - Before and after are in `review/course-art-20261205/shared-axes-*`; the record is the last part of "The phone listing check" in `review/course-art-20261205.md`.
+- **Checked:**
+  - Every chart on the shared axes, and the islands chart, in every state and every choice, at 375, 320 and 1,280 px in both fonts: nothing crossed, off the picture, covered, too small or listed. On main the same survey reports the problems above.
+  - The phone-graph suite with Inter and without it (1,810 pictures, 1,105 crossing checks, 450 scenes with no faint object), with each entry of its lists seen in at least one run; the Quantitative Reasoning, themes and activity browser suites.
+  - `npm test`; Explain's build check; the static build.
+- **Not done:**
+  - The suite tries numeric controls only; states reached through a choice hold 26 findings with Inter and 36 with CI's font in other pictures.
+  - The older Introductory Physics page (`courses/physics/`) does not load the label fitter.
+  - Integrated Science still has five crossings and two cramped labels at 320 px.
+
 ## 2026-12-05 · Art: the Quantitative Reasoning bar and line charts at 320 px
 
 - **What:**

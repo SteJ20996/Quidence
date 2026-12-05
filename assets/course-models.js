@@ -7,7 +7,7 @@ let serial=0;
 // screen (data-gl-halo, assets/graph-labels.js). A taller picture gives its height (the counts tree needs 322).
 function graphic(title,description,body,{height=300}={}){const id='model-'+(++serial);return`<figure class="graph-figure"><svg class="calculus-graph course-model-graph" viewBox="0 0 520 ${height}" data-gl-halo="#fcfbff" role="img" aria-labelledby="${id}-t ${id}-d"><title id="${id}-t">${esc(title)}</title><desc id="${id}-d">${esc(description)}</desc>${body}</svg><figcaption>${esc(description)}</figcaption></figure>`;}
 function table(title,headers,rows,note,kind){return`<figure class="graph-figure"><div class="table-wrap"><table class="summary-table${kind?' '+kind:''}"><caption>${esc(title)}</caption><thead><tr>${headers.map(x=>`<th scope="col">${esc(x)}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map((x,i)=>`<${i?'td':'th scope="row"'}>${x&&typeof x==='object'?x.html:esc(x)}</${i?'td':'th'}>`).join('')}</tr>`).join('')}</tbody></table></div>${note?`<figcaption>${esc(note)}</figcaption>`:''}</figure>`;}
-function cartesian(title,series,{xmin=0,xmax=12,ymin=0,ymax=12,xlabel='x',ylabel='y',point,left=70,ylabelX=12,xticks,yticks}={}){
+function cartesian(title,series,{xmin=0,xmax=12,ymin=0,ymax=12,xlabel='x',ylabel='y',point,left=70,xticks,yticks}={}){
  const px=x=>left+(x-xmin)/(xmax-xmin)*(470-left),py=y=>240-(y-ymin)/(ymax-ymin)*195,clip='model-clip-'+(++serial);
  let b=`<defs><clipPath id="${clip}"><rect x="${left}" y="45" width="${470-left}" height="195"/></clipPath></defs>`;
  const ticks=(lo,hi)=>{const step=(hi-lo)/4;let values=Array.from({length:5},(_,i)=>lo+step*i);if(lo<0&&hi>0&&!values.some(x=>Math.abs(x)<1e-9)){values=values.filter((x,i)=>i===0||i===4||Math.abs(x)>step*.6);values.push(0);}return values.sort((a,b)=>a-b);};
@@ -18,7 +18,10 @@ function cartesian(title,series,{xmin=0,xmax=12,ymin=0,ymax=12,xlabel='x',ylabel
  if(xmin<0&&xmax>0)b+=`<path data-zero-axis="x" d="M${px(0)} 45V240" stroke="#8391a5"/>`;
  series.forEach((s,j)=>{let d='',previous=null;for(let i=0;i<=240;i++){const x=xmin+(xmax-xmin)*i/240,y=s.fn(x);if(y===null||!Number.isFinite(y)){previous=null;continue;}const split=s.gap!==undefined&&previous!==null&&(previous-s.gap)*(x-s.gap)<=0;d+=(previous===null||split?'M':'L')+fmt(px(x))+' '+fmt(py(y))+' ';previous=x;}b+=`<path d="${d}" clip-path="url(#${clip})" fill="none" stroke="${s.color||(j?'#087f76':'#6542c0')}" stroke-width="${s.width||3}" ${(s.dash??(j?'7 4':''))?`stroke-dasharray="${s.dash??'7 4'}"`:''}/>`;});
  if(point&&point.every(Number.isFinite)&&point[0]>=xmin&&point[0]<=xmax&&point[1]>=ymin&&point[1]<=ymax)b+=`<circle cx="${px(point[0])}" cy="${py(point[1])}" r="5" fill="#a84324"/>`;
- b+=`<text x="270" y="291" text-anchor="middle" class="axis-label">${esc(xlabel)}</text><text x="${ylabelX}" y="145" transform="rotate(-90 ${ylabelX} 145)" text-anchor="middle" class="axis-label">${esc(ylabel)}</text>`;
+ // The y axis's title reads across, over the top of the axis, as in Quantitative Reasoning's line charts. Turned up the
+ // side, it had no room on a phone between the picture's edge and the numbers, and a long one was taller than the
+ // picture: on a 320 px phone the picture is 246 px wide and 142 px tall.
+ b+=`<text x="270" y="291" text-anchor="middle" class="axis-label">${esc(xlabel)}</text><text x="${left+6}" y="28" class="axis-label">${esc(ylabel)}</text>`;
  return '<div class="course-model-legend">'+series.map((s,j)=>'<span>'+(s.prefix??(j?'Dashed: ':'Solid: '))+esc(s.label)+'</span>').join('')+'</div>'+graphic(title,title+'. '+series.map(s=>s.label).join('; ')+'. Axes: '+xlabel+', '+ylabel+'.',b);
 }
 const market=shift=>({price:6+shift/2,quantity:6+shift/2});
@@ -47,7 +50,7 @@ function model(course,index,s){
  if(course==='algebra-2'){
   if(index===0){graph=cartesian('A cubic with three factors',[{label:`y = (x + 1)(x − 1)(x − ${s.r})`,fn:x=>(x+1)*(x-1)*(x-s.r)}],{xmin:-3,xmax:5,ymin:-20,ymax:20});readout=`Zeros: −1, 1, ${s.r}`;formula='Each distinct linear factor contributes a zero; distant outputs can lie outside the window.';}
   if(index===1){const k=s.k;graph=table('Original rational expression',['Input','(x² − k²)/(x − k)'],[k-1,k,k+1].map(x=>[x,x===k?'Undefined':x+k]),`k = ${k}. Cancellation is valid only when x ≠ k.`);readout=`Simplified rule: x + ${k}, for x ≠ ${k}`;formula=`(x² − ${k*k})/(x − ${k}) = x + ${k}, x ≠ ${k}`;}
-  if(index===2){graph=cartesian('Repeated percentage change',[{label:`y = 100(${s.factor})ᵗ`,fn:t=>100*s.factor**t}],{xmin:0,xmax:4,ymin:0,ymax:250,xlabel:'Time (periods)',ylabel:'Amount'});readout=`Factor ${s.factor} · At t = 2: ${fmt(100*s.factor**2)}`;formula=`Amount after t periods = 100 × ${s.factor}ᵗ`;}
+  if(index===2){graph=cartesian('Repeated percentage change',[{label:`y = 100(${s.factor})ᵗ`,fn:t=>100*s.factor**t}],{xmin:0,xmax:4,ymin:0,ymax:250,yticks:[0,50,100,150,200,250],xlabel:'Time (periods)',ylabel:'Amount'});readout=`Factor ${s.factor} · At t = 2: ${fmt(100*s.factor**2)}`;formula=`Amount after t periods = 100 × ${s.factor}ᵗ`;}
   if(index===3){graph=table('Powers and inverse questions',['Exponent x',`${s.base}ˣ`],[0,1,2,3,4].map(x=>[x,s.base**x]),'Read a power from left to right; a logarithm asks for the exponent from the positive output.');readout=`log base ${s.base} of ${s.base**3} = 3`;formula=`log_b(y) = x means bˣ = y, with b > 0, b ≠ 1, y > 0.`;}
  }
  if(course==='basic-logic'){
