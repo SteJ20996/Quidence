@@ -28,11 +28,6 @@ const same=(p,s)=>p instanceof RegExp?p.test(s):p===s;
 // phone, not 301). Drawn as wide as a learner sees them, the course pictures below cross labels on the narrower
 // phone (review/course-art-20261205.md, "The phone listing check").
 const KNOWN=[
- // Quantitative Reasoning: numbers along the axis crossed by the bars or by the average line.
- {where:/ in "Where the first of \d+ special cards lies in \d+"$/,text:/^\d+$/,line:/^(rect #8b70d0|path #b4441f)$/,width:320},
- {where:/ in "When HH and HT first appear"$/,text:/^\d+$/,line:/^path #(b4441f|6542c0)$/,width:320},
- {where:/ in "How many of \d+ people draw their own name"$/,text:/^1$/,line:/^path #b4441f$/,width:320},
- {where:/ in "Reaching 20 points before 0, at \d+% a round"$/,text:/^[05]$/,line:/^path #6542c0$/,width:320},
  // Integrated Science.
  {where:/ in "Watching the Moon each evening"$/,text:/^south(east|west)$/,line:/^path #9fb6cf$/,width:320},
  {where:/ in "Air crossing a mountain range"$/,text:/^(cloud base [\d.]+ km|crest −5 °C)$/,line:/^(circle|path) #263c5b$/,width:320},
@@ -57,8 +52,6 @@ const CRAMPED=[
  {title:'Long-run growth for each share staked',kind:'outside',text:'Share of your points staked each round (%)',width:320},
  {title:'Long-run growth for each share staked',kind:'over',text:/^-0\.\d+ \/ Growth per round$/,width:320},
  {title:'Points per trader for each spread',kind:'outside',text:'Half-spread: how far each price is from 50',width:320},
- {title:/^How many of \d+ people draw their own name$/,kind:'over',text:'4 / Ⓐ',width:320},
- {title:'Where the first of 4 special cards lies in 52',kind:'over',text:'25 / Ⓐ',width:320},
 ];
 // Labels a phone may take out of a picture and list under it, as {title, text, width}: the picture's title, the
 // listed label word for word (its lines joined by " / ") and, for one listed only on the narrower phone, that width.
@@ -130,11 +123,6 @@ const LISTED=[
  {title:'Punnett square and counted offspring',text:'first parent Pp',width:320},
  // Quantitative Reasoning.
  {title:'How far off 4,000 simulated estimates were',text:'exact / how many times too small or too big (worst cases at the ends)'},
- {title:/^How many of \d+ people draw their own name$/,text:'people who draw their own name',width:320},
- {title:/^Where the first of \d+ special cards lies in \d+$/,text:'position of the first special card',width:320},
- {title:/^Who wins when \d+ players take turns$/,text:'players, in the order they try',width:320},
- {title:/^Reaching 20 points before 0, at \d+% a round$/,text:'Points at the start',width:320},
- {title:'When HH and HT first appear',text:'Flip on which the pattern first appears',width:320},
  // Physics 1.
  {title:'Horizontal forces on one cart',text:'East is positive. / Vertical forces balance and are not drawn.',width:320},
  {title:'Before and after two carts latch',text:'Before latching · east →',width:320},

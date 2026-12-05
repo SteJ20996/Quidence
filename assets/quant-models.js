@@ -54,14 +54,17 @@ function matches(n){const f=[1];for(let i=1;i<=n;i++)f[i]=f[i-1]*i;const p=[];fo
 // Different faces showing on n fair dice, by stepping through the dice one at a time.
 function faces(n){let p=[1,0,0,0,0,0,0];for(let i=0;i<n;i++){const q=new Array(7).fill(0);for(let d=0;d<=6;d++){if(!p[d])continue;q[d]+=p[d]*d/6;if(d<6)q[d+1]+=p[d]*(6-d)/6;}p=q;}return p;}
 const mean=p=>p.reduce((s,x,k)=>s+k*x,0);
+// The numbers under the bars hang from the axis (data-gl-hang, data-gl-tick): on a phone they grow downwards and only
+// slide along it, so they never grow up into the bars or the dashed line. The picture is 320 units tall, so that the
+// axis title under them has room at 12 px on a 320 px phone.
 function bars(title,description,p,labels,{marker,markerLabel,level,levelLabel,xlabel}){
  const top=Math.max(...p,level||0),n=p.length,w=420/n,X=k=>60+k*w,Y=x=>240-x/top*170;
  let b=`<path d="M60 240H480" stroke="#8391a5"/>`;
- p.forEach((x,k)=>{b+=`<rect x="${(X(k)+w*0.12).toFixed(1)}" y="${Y(x).toFixed(1)}" width="${(w*0.76).toFixed(1)}" height="${(240-Y(x)).toFixed(1)}" fill="#6542c0" fill-opacity=".75"/>`;if(labels[k]!=='')b+=`<text x="${(X(k)+w/2).toFixed(1)}" y="258" text-anchor="middle" font-size="12" fill="#52647b">${esc(labels[k])}</text>`;});
+ p.forEach((x,k)=>{b+=`<rect x="${(X(k)+w*0.12).toFixed(1)}" y="${Y(x).toFixed(1)}" width="${(w*0.76).toFixed(1)}" height="${(240-Y(x)).toFixed(1)}" fill="#6542c0" fill-opacity=".75"/>`;if(labels[k]!=='')b+=`<text x="${(X(k)+w/2).toFixed(1)}" y="258" text-anchor="middle" font-size="12" fill="#52647b" data-gl-hang="" data-gl-tick="">${esc(labels[k])}</text>`;});
  if(marker!==undefined){const x=60+(marker+0.5)*w;b+=`<path d="M${x.toFixed(1)} 52V240" stroke="#b4441f" stroke-width="2" stroke-dasharray="6 4"/><text x="${Math.min(470,Math.max(70,x)).toFixed(1)}" y="44" text-anchor="middle" font-size="12" fill="#b4441f">${esc(markerLabel)}</text>`;}
  if(level!==undefined)b+=`<path d="M60 ${Y(level).toFixed(1)}H480" stroke="#b4441f" stroke-width="2" stroke-dasharray="6 4"/><text x="480" y="${(Y(level)-6).toFixed(1)}" text-anchor="end" font-size="12" fill="#b4441f">${esc(levelLabel)}</text>`;
- b+=`<text x="270" y="286" text-anchor="middle" font-size="12" fill="#52647b">${esc(xlabel)}</text>`;
- return M.graphic(title,description,b);
+ b+=`<text x="270" y="300" text-anchor="middle" font-size="12" fill="#52647b">${esc(xlabel)}</text>`;
+ return M.graphic(title,description,b,{height:320});
 }
 
 // Lesson 6. A shuffled pile of N cards with K special ones. The first special card is at position j with chance
@@ -99,19 +102,20 @@ function bold(p,T){const f=new Array(T+1).fill(0);f[T]=1;for(let it=0;it<20000;i
 function lines(title,description,series,{xmin,xmax,ymin,ymax,xticks,yticks,xlabel,ylabel,marker,yfmt=y=>fmt(y)}){
  const left=70,X=x=>left+(x-xmin)/(xmax-xmin)*(470-left),Y=y=>240-(y-ymin)/(ymax-ymin)*195;
  // The grid and the axes come first, so the numbers are drawn over them. The numbers are ticks (data-gl-tick): on a
- // phone each only slides along its axis (assets/graph-labels.js).
+ // phone each only slides along its axis (assets/graph-labels.js). Those under the x axis hang from it (data-gl-hang):
+ // they grow downwards, clear of the lines that run along the axis. As in bars(), the picture is 320 units tall.
  let b='';for(const x of xticks)b+=`<path d="M${X(x).toFixed(1)} 45V240" stroke="#e4e8ef"/>`;
  for(const y of yticks)b+=`<path d="M${left} ${Y(y).toFixed(1)}H470" stroke="#e4e8ef"/>`;
  b+=`<path d="M${left} 45V240H470" fill="none" stroke="#8391a5"/>`;
- for(const x of xticks)b+=`<text x="${X(x).toFixed(1)}" y="258" text-anchor="middle" font-size="12" fill="#52647b" data-gl-tick="">${esc(fmt(x))}</text>`;
+ for(const x of xticks)b+=`<text x="${X(x).toFixed(1)}" y="258" text-anchor="middle" font-size="12" fill="#52647b" data-gl-hang="" data-gl-tick="">${esc(fmt(x))}</text>`;
  for(const y of yticks)b+=`<text x="${left-8}" y="${(Y(y)+4).toFixed(1)}" text-anchor="end" font-size="12" fill="#52647b" data-gl-tick="">${esc(yfmt(y))}</text>`;
  for(const s of series){const pts=s.data.filter(([,y])=>Number.isFinite(y));b+=`<path d="${pts.map(([x,y],i)=>(i?'L':'M')+X(x).toFixed(1)+' '+Y(y).toFixed(1)).join(' ')}" fill="none" stroke="${s.color}" stroke-width="${s.width||2.5}"${s.dash?` stroke-dasharray="${s.dash}"`:''}/>`;if(s.dots)for(const[x,y]of pts)b+=`<circle cx="${X(x).toFixed(1)}" cy="${Y(y).toFixed(1)}" r="2.6" fill="${s.color}"/>`;}
  if(marker)b+=`<circle cx="${X(marker[0]).toFixed(1)}" cy="${Y(marker[1]).toFixed(1)}" r="5.5" fill="#a84324"/>`;
  // The y axis's title reads across, over the top of the axis, high enough that grown to 12 px on a phone its letters
  // stay above the top number's: turned up the side, a 12 px title has no room on a phone between the picture's edge
  // and the numbers, which keep their places.
- b+=`<text x="270" y="286" text-anchor="middle" font-size="12" fill="#52647b">${esc(xlabel)}</text><text x="${left+6}" y="28" font-size="12" fill="#52647b">${esc(ylabel)}</text>`;
- return '<div class="course-model-legend">'+series.map(s=>'<span>'+esc(s.prefix)+esc(s.label)+'</span>').join('')+'</div>'+M.graphic(title,description,b);
+ b+=`<text x="270" y="300" text-anchor="middle" font-size="12" fill="#52647b">${esc(xlabel)}</text><text x="${left+6}" y="28" font-size="12" fill="#52647b">${esc(ylabel)}</text>`;
+ return '<div class="course-model-legend">'+series.map(s=>'<span>'+esc(s.prefix)+esc(s.label)+'</span>').join('')+'</div>'+M.graphic(title,description,b,{height:320});
 }
 
 // Lesson 10. Each round you stake a share f of your points; you win b times the stake with chance p, or lose the stake.
@@ -192,7 +196,7 @@ function model(index,s){
    formula:`The ${K} special cards cut the other ${N-K} cards into ${K+1} gaps. By symmetry every gap has the same average size, (N − K) ÷ (K + 1), so the first special card is on average at (N − K) ÷ (K + 1) + 1 = (N + 1) ÷ (K + 1).`,
    note:'Every order of the cards is equally likely. The chances are counted exactly.'};}
  if(index===6){const d=Number(s.odds),k=s.players,p=1/d,v=turns(p,k);
-  return{graph:bars(`Who wins when ${k} players take turns`,`Exact chances that each of ${k} players is the first to succeed, taking turns, when each try succeeds with chance 1 in ${d}. The dashed line marks a fair share, 1 in ${k}.`,v,v.map((_,i)=>'Player '+(i+1)),{level:1/k,levelLabel:'fair share',xlabel:'players, in the order they try'}),
+  return{graph:bars(`Who wins when ${k} players take turns`,`Exact chances that each of ${k} players is the first to succeed, taking turns, when each try succeeds with chance 1 in ${d}. The dashed line marks a fair share, 1 in ${k}.`,v,v.map((_,i)=>String(i+1)),{level:1/k,levelLabel:'fair share',xlabel:'players, in the order they try'}),
    readout:`Each try succeeds with chance 1 in ${d}: ${k} players, taking turns · Player 1 wins with chance ${(100*v[0]).toFixed(1)}%, player ${k} with ${(100*v[k-1]).toFixed(1)}% (a fair share is ${(100/k).toFixed(1)}%) · Expected tries until the first success: ${d} · To see ${d===2?'both sides of a coin':`all ${d} faces of a fair ${d}-sided die`} takes ${fmt(collect(d))} tries on average`,
    formula:`Condition on the first round. Either someone succeeds in it, or all ${k} fail, with chance (1 − p)^${k}, and the game starts again. So P(player 1 wins) = p + (1 − p)^${k} × P(player 1 wins), which gives p ÷ (1 − (1 − p)^${k}).`,
    note:'Each try is independent and has the same chance. The chances are exact. The expected wait E for one success solves E = 1 + (1 − p) × E, so E = 1 ÷ p.'};}

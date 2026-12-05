@@ -1,3 +1,18 @@
+## 2026-12-05 · Art: the Quantitative Reasoning bar and line charts at 320 px
+
+- **What:**
+  - Five Quantitative Reasoning labs (lessons 5, 6, 7, 9 and 11) draw their chart with `bars()` or `lines()` in `assets/quant-models.js`. On a 320 px phone the numbers under the x axis, grown to 12 px, reached up into the bars, the dashed line and the lines along the axis, and the axis title was listed under the picture. The numbers now hang from the axis: they grow downwards and only slide along it. The pictures are 320 units tall instead of 300, so the axis title fits under the grown numbers.
+  - Lesson 7's labels "Player 1" to "Player 6", staggered over the bars on a phone, are now 1 to 6 at every width; the axis title already reads "players, in the order they try".
+  - The line charts were fixed with the bar charts: the cause was the same, and the suite recorded them together.
+  - On a desktop the charts are about 23 px taller, with more space between the numbers and the axis title.
+  - The phone-graph suite's lists lose the four crossings, the two covered markers and the five listed axis titles this fixed. Before and after at 320 px are in `review/course-art-20261205/`; the record is the last part of "The phone listing check" in `review/course-art-20261205.md`.
+- **Checked:**
+  - The five charts in every state the suite draws, at 375, 320 and 1,280 px in both fonts: nothing crossed, off the picture, covered, too small or listed. The same check on main reports the problems, so it does see these charts.
+  - The phone-graph suite with Inter and without it (1,711 pictures, 1,090 crossing checks, 450 scenes with no faint object), with each entry of its lists seen in at least one run; the Quantitative Reasoning and themes browser suites.
+  - `npm test`; Explain's build check; the static build.
+- **Not done:**
+  - Two Quantitative Reasoning charts on the shared axes (Long-run growth, Points per trader) and the Integrated Science charts and scenes still have labels that do not fit at 320 px.
+
 ## 2026-12-05 · Art: the two course pictures that did not fit at 375 px
 
 - **What:**
