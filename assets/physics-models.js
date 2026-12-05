@@ -21,15 +21,23 @@
       note: 'A position–time graph, not a map of a hill. Only one constant-velocity segment is modeled.'
     };
     if (index === 1) {
-      const center = 260, length = 13, arrow = (end, y, color, label) => {
-        const direction = end < center ? -1 : 1;
-        return '<path d="M' + center + ' ' + y + 'H' + end + 'm' + (-direction * 9) + ' -6L' + end + ' ' + y + 'l' + (-direction * 9) + ' 6" fill="none" stroke="' + color + '" stroke-width="3"/><text x="260" y="' + (y - 18) + '" text-anchor="middle" class="axis-label">' + label + '</text>';
+      // A cart on hatched ground, with its horizontal forces drawn from the middle of its body, as physics books
+      // draw them, at 13 units per N. Each force is named beside its arrow's end in two short lines, its name above
+      // and its size below, so that a 12 N label still fits beside the arrow on a phone. The note under the cart is in
+      // two lines, each of which fits the width at a phone's 12 px.
+      const A = M.art, x = 260, y = 105, length = 13;
+      const named = (end, direction, color, word, size) => {
+        // A short arrow (1 N) gets a smaller head, so that some of its shaft still shows.
+        const at = direction > 0 ? Math.max(end, 300) + 8 : Math.min(end, 220) - 8, anchor = direction > 0 ? 'start' : 'end', k = Math.min(1, Math.abs(end - x) / 24), hx = fmt(-direction * 11 * k), hy = fmt(7 * k);
+        return '<path d="M' + x + ' ' + y + 'H' + end + 'M' + end + ' ' + y + 'l' + hx + ' -' + hy + 'M' + end + ' ' + y + 'l' + hx + ' ' + hy + '" fill="none" stroke="' + color + '" stroke-width="3.5" stroke-linecap="round"/>' +
+          '<text x="' + at + '" y="' + (y - 5) + '" text-anchor="' + anchor + '" class="tick" fill="' + color + '">' + word + '</text><text x="' + at + '" y="' + (y + 17) + '" text-anchor="' + anchor + '" class="tick" fill="' + color + '">' + size + ' N</text>';
       };
-      let body = '<rect x="233" y="124" width="54" height="46" rx="5" fill="#f1edf9" stroke="#6542c0"/><text x="260" y="151" text-anchor="middle" class="axis-label">' + s.mass + ' kg</text>';
-      if (s.push) body += arrow(center + s.push * length, 88, '#087f76', 'Applied force ' + s.push + ' N east');
-      if (s.resistance) body += arrow(center - s.resistance * length, 216, '#a84324', 'Opposing force ' + s.resistance + ' N west');
+      let body = A.scene(A.ground(70, 450, 141) + A.cart(x, 141, 76, 44, 10)) + '<text x="260" y="73" text-anchor="middle" class="tick">Cart, ' + s.mass + ' kg</text>';
+      if (s.push) body += named(x + s.push * length, 1, '#087f76', 'applied', s.push);
+      if (s.resistance) body += named(x - s.resistance * length, -1, '#a84324', 'opposing', s.resistance);
+      body += '<circle cx="' + x + '" cy="' + y + '" r="4.5" fill="#263c5b"/><text x="260" y="182" text-anchor="middle" font-size="14" fill="#263c5b">East is positive.</text><text x="260" y="204" text-anchor="middle" font-size="14" fill="#263c5b">Vertical forces balance and are not drawn.</text>';
       return {
-        graph: M.graphic('Horizontal forces on one cart', 'Horizontal forces only. Arrow lengths use the same scale: ' + s.push + ' N east and ' + s.resistance + ' N west. Vertical forces balance and are omitted.', body),
+        graph: M.graphic('Horizontal forces on one cart', 'Horizontal forces only, drawn from the middle of the cart. Arrow lengths use the same scale: ' + s.push + ' N east and ' + s.resistance + ' N west. Vertical forces balance and are omitted.', body, {height: 220}),
         readout: 'Net force ' + v.net + ' N · Acceleration ' + fmt(v.acceleration) + ' m/s²',
         formula: 'Fnet = ' + s.push + ' − ' + s.resistance + ' = ' + v.net + ' N; a = Fnet/m.',
         note: 'Ideal independently controlled horizontal forces. The opposing force is specified, not automatically calculated as friction. East is positive; initial velocity is unspecified.'

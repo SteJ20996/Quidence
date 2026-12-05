@@ -351,6 +351,17 @@ async function main(){
     <rect x="60" y="0" width="10" height="10" fill="#eeeeee" style="display:none"/></g></svg>`);
    const faint=(await page.evaluate(faintObjects,{})).map(s=>s.replace(/^t: <(\w+)>.*/,'$1'));
    assert.deepEqual(faint,['rect','circle','path','circle'],'the object check reports exactly the four faint shapes');await ctx.close();}
+  // The crossing check on a made-up picture: it reports a label on a line and a label on a circle's outline covered by a
+  // white disc of the same size (the outer half of the outline shows), and passes a label on a line hidden under a
+  // white rectangle and one on an outline hidden under a larger disc.
+  {const ctx=await browser.newContext(),page=await ctx.newPage();
+   await page.setContent(`<svg viewBox="0 0 200 100" width="400" height="200"><title>t</title>
+    <path d="M0 26H60" stroke="#263c5b" stroke-width="2"/><text x="30" y="30" text-anchor="middle" font-size="12">HA</text>
+    <path d="M70 26H130" stroke="#263c5b" stroke-width="2"/><rect x="80" y="15" width="40" height="25" fill="#ffffff"/><text x="100" y="30" text-anchor="middle" font-size="12">HB</text>
+    <circle cx="30" cy="75" r="15" fill="none" stroke="#263c5b" stroke-width="3"/><circle cx="30" cy="75" r="15" fill="#ffffff"/><text x="45" y="79" text-anchor="middle" font-size="12">HC</text>
+    <circle cx="120" cy="75" r="15" fill="none" stroke="#263c5b" stroke-width="3"/><circle cx="120" cy="75" r="18" fill="#ffffff"/><text x="135" y="79" text-anchor="middle" font-size="12">HD</text></svg>`);
+   const crossed=(await page.evaluate(labelsCrossedByLines,{})).map(c=>c.text).sort();
+   assert.deepEqual(crossed,['HA','HC'],'the crossing check reports exactly the label on a line and the one on a half-covered outline');await ctx.close();}
   assert.deepEqual(result.errors,[]);
   // How often each known crossing was seen. Some show only in one font (with Inter or with the wider fallback, as in
   // CI); an entry seen in neither has been fixed and can go.

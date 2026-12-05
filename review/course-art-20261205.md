@@ -1,6 +1,6 @@
-# Course pictures redrawn: art batch 1 · 2026-12-05
+# Course pictures redrawn: art batches 1 and 2 · 2026-12-05
 
-The repository owner asked for the art of the course pictures to be improved, starting with the illustrations of the course labs. This record covers the survey, the owner's choices and the first of two batches: the 19 pictures that show real things, redrawn in one style, with a new automated check that every drawn object can be seen.
+The repository owner asked for the art of the course pictures to be improved, starting with the illustrations of the course labs. This record covers the survey, the owner's choices and both batches: first the 19 pictures that show real things, redrawn in one style, with a new automated check that every drawn object can be seen; then the 20 schematic diagrams (see [Art batch 2](#art-batch-2-the-diagrams)).
 
 ## The survey
 
@@ -83,7 +83,7 @@ The phone-graph suite runs it on every course picture it draws, at 375, 320 and 
 - **Charts and diagrams.** Only shapes inside a scene are read. The 20 diagrams of the second batch are not marked yet, and the charts never will be.
 - **Gradients and patterns** are not measured: a shape filled with one passes only by its outline.
 
-**A gap found in the crossing check.** On a phone, lab 3's "crest" label at 4 km sat on the edge of the cloud, and `labelsCrossedByLines()` did not report it. The cloud is drawn as stroked circles covered by white circles, so only the outer half of each outline shows; the check treats a line under a later opaque shape as hidden and missed the half that shows. The drawing was changed (the cloud stays 16 units under the crest, and the crest label has a halo); the check was not. A union of shapes drawn this way can still hide a crossing from it.
+**A gap found in the crossing check.** On a phone, lab 3's "crest" label at 4 km sat on the edge of the cloud, and `labelsCrossedByLines()` did not report it. The cloud is drawn as stroked circles covered by white circles, so only the outer half of each outline shows; the check treats a line under a later opaque shape as hidden and missed the half that shows. The drawing was changed (the cloud stays 16 units under the crest, and the crest label has a halo). The check was fixed in batch 2 (below).
 
 ## How it was checked
 
@@ -93,10 +93,68 @@ The phone-graph suite runs it on every course picture it draws, at 375, 320 and 
 - **The 20 other browser suites** CI runs, in CI's fallback font, the static build, Explain's build check and the activity version check (no asset changed its version): all pass.
 - **By eye:** each picture at desktop and phone widths, before and after.
 
-## Gaps
+## Gaps in batch 1
 
 - **No teacher or illustrator has looked at these.** The style was chosen from a comparison page and drawn in code. Whether a student recognises a forearm, a ring stand or a foam cup more easily now is a judgement, not a measurement.
-- **Two styles side by side for now.** Until the second batch, the schematic diagrams (the physics labs and nine Integrated Science labs) are in the old style, so a course can show both.
 - **Phones.** The scenes shrink to about two-thirds of their size. Small parts (the car on the ramp, the bubbles, the crystals) are small; the inset helps only in lesson 9.
 - **Dark appearances.** The pictures stay on light paper in all four appearances (`themes.css` does not restyle them), so they read the same everywhere, but they are bright cards on a dark page. That was so before this batch.
-- **The crossing check's blind spot** for outlines drawn as covered circles, described above, is still open.
+
+## Art batch 2: the diagrams
+
+The second batch is the 20 schematic diagrams. Drawn in the defaults, with each numeric control at both ends (the states the phone-graph suite draws) and with each choice of a select control (134 states, 268 renders at 1,280 and 375 px), main had no crossed label, no label under 4.5:1 and no faint object, so the work was the drawing, not the checks. A closer look sorted the 20 into three kinds:
+- **Physics drawn to textbook conventions (9):** Physics 1 labs 2, 3, 4 and 6; Physics 2 labs 1, 2, 3, 4 and 5. Physics 1 lab 2's drawing is also lesson 2 of the earlier four-lesson Physics course (`assets/physics-models.js`), which changes with it.
+- **Things in style A (2):** Integrated Science labs 10 (Earth and the Moon) and 20 (thermometers).
+- **Data and models, left as they are but for defects (9):** Integrated Science labs 6 (mass bars), 7 (magnetic stripes and an age graph), 13 (energy bars), 15 (DNA letters), 16 (a Punnett square), 19 (bond-energy bars) and 21 (Bohr models); Quantitative Reasoning lab 8 (a counts tree); Physics 2 lab 7 (energy bars). Their purple and teal mean data or a model, which style A keeps. Drawing them as objects would not make them clearer. Lab 7's strip of seafloor gained an ink edge; lab 19 had a defect, below.
+
+### The kit, extended
+
+`M.art` gained a hatched `ground(x1, x2, y)`, the textbook mark for a fixed surface, and a `cart(x, y, w, h, r, inside)` with wheels, whose body holds a label written on it. `assets/physics-foundation-models.js` gained four helpers: an arrowhead `head()`, used by `arrow()`, which gives an arrow shorter than 22 units a smaller head (a 1 N force at 10 units per N was all head and no shaft; the cart in Physics 1 lab 2 does the same); a dimension line `dim()` with a tick across each end; `charge()`, a small sphere, light red if positive, light blue if negative and grey if neutral, with its sign drawn in ink; and `signed()`, a true minus sign for negative numbers. The physical objects in each diagram (carts, ground, tank, probe, block, rod and ball, charges, wire loop, lens) are in a `scene()`, so the object check now reads them; arrows, rays, wires and labels stay outside it.
+
+### What changed in each diagram
+
+| Diagram | Before | Now |
+| --- | --- | --- |
+| Physics 1 lab 2 (and Physics lesson 2): forces on a cart | A purple box; the applied force floating above it and the opposing force below it, each under a sentence | A cart with wheels on hatched ground; both forces drawn from the middle of its body along one line, at 13 units per N as before, and named beside their ends ("applied" over "6 N"); under the cart, "East is positive" and that vertical forces are not drawn, in two lines. The picture is 220 units tall instead of 300 |
+| Physics 1 lab 3: two carts latch | Purple boxes on a grey line | Carts with wheels on a hatched track; the velocity arrows above each cart, at 14 units per m/s as before; after, the two carts touching with the latch between them, and one line giving the joined mass and velocity |
+| Physics 1 lab 4: torque about a fixed axis | A dashed circle, a purple dot, and labels with values spread round the picture | Top view of a rod from an axle to a steel ball, the force from the ball's edge, and a curved arrow for the counterclockwise sense. The parts are named by their symbols (F, r, m, fixed axis) and the values given in two lines under them. Radius 150 units per m (was 105) and force 10 units per N (was 8), so that the drawing fills the picture |
+| Physics 1 lab 6: pressure and buoyancy | A teal box with a probe dot and a purple box | An open glass tank with water, its surface marked; the probe on a tube, its depth shown by a dimension line and now drawn to scale; a steel block with its buoyant force; the density and the note on gauge pressure in two lines under the tank |
+| Physics 2 lab 1: heat into a sample | A purple box | The same energy-flow layout, the sample a metal block outlined in ink; the picture 240 units tall instead of 300 |
+| Physics 2 lab 2: field and force on a probe | The field arrow floating 80 units above the probe and the force arrow 45 units above it | Charges as small spheres with their signs; the field arrow just above the probe and the force arrow starting at its edge; r as a dimension line. The picture is 260 units tall instead of 300 |
+| Physics 2 lab 3: series or parallel | Purple boxes for resistors; grey wires | US circuit symbols: zigzag resistors, a cell whose longer plate is positive, ink wires, and dots at the two junctions of the parallel circuit |
+| Physics 2 lab 4: magnetic force and a loop | A purple dot on a cross, its arrows over the crosses | A positive charge as a sphere between the crosses, its v and F arrows passing between them; the loop as an ink wire |
+| Physics 2 lab 5: lens | A vertical line for the lens, red focal dots and no rays, at 2 units per cm | A ray diagram: a biconvex glass lens, both focal points, and the three principal rays from the tip of the object meeting at the tip of the image, at 4 units per cm across (heights still 20 per cm). The rays stop at the image, so the space beside it stays free for its label. An image under 16 units tall is drawn as a line with a dot at its tip, since an arrowhead would be larger than it |
+| Integrated Science lab 10: the Moon's phase | Earth with no outline; the Moons edged in grey | Earth and both Moons outlined in ink |
+| Integrated Science lab 20: mixing | White tubes with red, blue and rust columns | The kit's thermometers, outlined in ink, with a red column and bulb in all four, since the liquid is the same in each; which is hot and which cold is in the names and readings |
+| Integrated Science lab 7: seafloor stripes | A grey edge on the strip of seafloor | An ink edge |
+| Integrated Science lab 19: bond energy | Names to the left of the bars | Names above the bars (see below) |
+
+The descriptions say what changed where it matters to a reader: the lens is "a ray diagram" at 4 pixels per cm; the cart's forces are "drawn from the middle of the cart"; the torque and field descriptions give their new scales and say where the arrows start; the circuit's says which plate is positive and that dots mark the junctions; the tank's says the depth is to scale. Before-and-after images of all 13 changed diagrams, three of them in a second state, are in `review/course-art-20261205/` (the README lists them).
+
+### Found while redrawing
+
+- **Physics 1 lab 6 measured depth from below the surface.** The probe was drawn 85 + 65h units down the picture while the liquid's top was at 65: 65 units per metre, but from a level 20 units under the surface drawn. The description called the whole picture "not to scale". The probe is now 65 units per metre under the surface drawn, and the description says the depth is to scale (the tank and the block are not).
+- **Integrated Science lab 19's names ran into its bars on a phone.** "bonds broken (in)" grows to 12 px on a 375 px phone and is wider than the space left of the bars, so the label fitter moved it over the purple bar. Neither check reported it: the crossing check reads lines, not filled bars, and the contrast check passed it. The names are now above the bars, and the bars are longer, with room for the longest value beside its bar at 12 px.
+- **Physics 1 lab 6's note was listed under the picture on a phone.** "ρ = 1000 kg/m³ · Gauge pressure excludes air pressure" is wider than the picture at a phone's 12 px, so on a 375 px phone the fitter took it out of the picture and listed it underneath, in 7 of the 9 states drawn. The density and the note are now two lines, each of which fits. My first draft of Physics 1 lab 2 made the same mistake with its one-line note under the cart, in every state; the lists under the pictures, compared with main's, caught it.
+- **Integrated Science lab 6's table header** "Before" breaks inside the word on a 375 px phone ("Befor / e"). It is in the table under the picture, not the picture, and is left for a later fix.
+
+### The crossing check's blind spot, fixed
+
+`labelsCrossedByLines()` decides whether the stretch of a line under a label shows by testing points on the line's centre: a point inside a later opaque shape is hidden. An outline drawn as a stroked circle and then covered by a white circle of the same size (batch 1's cloud in lab 3) has its centre on the white circle's edge, which counts as inside, so the whole outline counted as hidden although its outer half shows. The check now also tests points near either edge of the stroke (0.8 of its half width out), and the stretch shows if any of them is uncovered. The phone-graph suite runs it first on a made-up picture and checks that it reports exactly a label on a line and a label on a half-covered circle, and passes a label on a line under a white rectangle and one on a circle under a larger disc. Main's check reports only the first; this one reports both.
+
+### How batch 2 was checked
+
+- **The 20 diagrams, every state.** Each of the 20 drawn in the 134 states of the survey (defaults, each numeric control at both ends, each choice of a select control) and in 26 further states, most with two or more controls at their ends (see the gaps below), at 1,280 px in a 600 px column and at 375 px, in CI's fallback font: 320 renders, with no label crossed by a line, no label under 4.5:1 and no faint object.
+- **The phone-graph suite,** with Inter and with CI's fallback font: 1,711 pictures and 1,090 crossing checks, all passing, with the new self-test first. That run was before the two notes were split into lines; it is running again on these files. The object check read 450 scene groups (123 after batch 1), since the physics diagrams now draw their objects in scenes.
+- **Lists under each picture on a phone.** In those 160 states at 375 px, one diagram lists a label under the picture: Integrated Science lab 6 with ten molecules ("10 C₆H₁₂O₆ · 1,800 u"), as on main. On main, Physics 1 lab 6 did too (above).
+- **The 20 other browser suites CI runs,** in CI's fallback font: running at this commit; the next commit records them.
+- `npm test`; `npm run version:activities` (0 changed); Explain's build check (`build-math-voice.cjs --check`); the static build (317 files); `modules/ab01/dist/beta01/` unchanged.
+
+### Gaps in batch 2
+
+- **No teacher or illustrator has looked at these.** The conventions are a textbook's, but which details a student needs (a curved arrow for torque, the latch between the carts) is a judgement.
+- **A small image near the lens.** With a 5 cm focal length and the object at 60 cm, the image is 0.18 cm tall and 5.5 cm from the lens: 4 units tall, 22 units from it, with the rays bunched. That is the true geometry at one scale. An enlarged inset of the image would show it better; none is drawn.
+- **The field arrow** is drawn just above the probe, not at its centre, so that it does not lie on the force arrow. Some books draw both from the point.
+- **Physics 2 lab 1 changed little.** It is a heat-flow schematic. A heater or a thermometer would add what the model leaves out (heat loss, a temperature scale), so only the sample was redrawn.
+- **States the suite does not draw.** It draws one control at a time at its ends. The redrawn diagrams were also drawn in 26 further states, most with two or more controls at their ends (for example a −4 μC probe 0.2 m from the source, a 12 N push against 6 N, the lens at each pair of extremes): all clean. Other combinations were not drawn.
+- **The object check** reads only what is in a scene. Arrows, rays and wires are outside it and are checked for crossing and contrast only.
+
