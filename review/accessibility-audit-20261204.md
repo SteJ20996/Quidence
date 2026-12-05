@@ -1,4 +1,4 @@
-# Accessibility audit and the first three batches of fixes · 2026-12-04
+# Accessibility audit and the first four batches of fixes · 2026-12-04
 
 The landmark and skip-link work of 2026-12-04 ran every axe-core rule on the homepage only; the other 38 pages were checked for landmarks alone. This audit checked all 39 public pages with every rule, in all four appearances. This note records:
 - how the pages were checked;
@@ -7,6 +7,7 @@ The landmark and skip-link work of 2026-12-04 ran every axe-core rule on the hom
 - the shared check that now guards these rules in the browser tests;
 - the second batch: labels crossed by lines, and the check that now finds them;
 - the third batch: the crossings the second left on Think in Motion and Vectors, and what checking every state of those pictures found;
+- the fourth batch (2026-12-05): the course labs, Vectors' zoomed-out planes and the names of short vectors;
 - what remains, including what the checks cannot see.
 
 ## How the pages were checked
@@ -184,7 +185,7 @@ As the second batch left them; the third batch fixed all but the course labs. Th
   - in a wider font, the first task's u passes the "1" under the x axis.
 
   The fitter moves labels away from other labels but not from lines, so a vector set by the task's numbers can run through them. *Corrected in the third batch:* this record said tasks 2 and 6. They are the third and seventh tasks: u = (2, 1) with v = (−1, 2), and u = (1, 2) with v = (2, 4).
-- **The course labs** are not held to the check yet. A scan during this batch found 125 crossed labels there at 375 and 320 px, counted once per picture, label and line: Integrated Science 70, Quantitative 36, Physics 1 10, Physics 2 9.
+- **The course labs** are not held to the check yet. A scan during this batch found 125 crossed labels there at 375 and 320 px, counted once per picture, label and line: Integrated Science 70, Quantitative 36, Physics 1 10, Physics 2 9. *Corrected in the fourth batch:* counted once per picture and label, in both fonts, they were 138, in 32 pictures; five of them were crossed at 1,280 px too.
 
 ## The third batch: Think in Motion and Vectors
 
@@ -213,7 +214,7 @@ Fixed without a choice:
   - at 320 px its numbers are drawn 6.1 to 7.8 px when it reaches 7 to 10 (68 of the 169 pairs), and 9.7 px with Inter when it reaches 12; at 375 px, 7.5 to 11.2 px when it reaches 8 to 10 (46 pairs);
   - when the plane reaches an odd number above 10 (a = b = −3, for example), it numbers every second line counting from that odd end, so no number is drawn on either axis, and the grid lines fall on odd values (12 pairs).
 
-  Both were there before. Fixing them means choosing how many numbers a phone shows, so they wait for a decision. The test checks these states for crossings, names and arrowheads, but not the size of their numbers.
+  Both were there before. Fixing them means choosing how many numbers a phone shows, so they wait for a decision. The test checks these states for crossings, names and arrowheads, but not the size of their numbers. *Fixed in the fourth batch.*
 
 ### How it was checked
 
@@ -221,7 +222,7 @@ Fixed without a choice:
 - **Every state a learner can drag or set:** each of the 13 × 13 endpoints of the three tasks with a handle, and each of the 13 × 13 coefficient pairs of task 6, at 320 and 375 px with Inter and without, at 768 px with Inter and at 1,280 px without (4,056 pictures):
   - No label is crossed, nothing is listed under a plane and nothing runs off it. 46 pictures needed the last resort and a halo.
   - Of their 10,116 names, 9,987 are 12 px or more and 127 are 9.5 to 12 px, nearly all of them "your vector" ending near the left or right side of a phone's plane, most at 320 px without Inter. At 320 px without Inter, where the learner's vector ends next to the target in the top right corner, "w (5, 5)" is drawn 8.3 px (a = 1.5, b = 1) and "au + bv" 9 px (a = 2.5, b = 0.5); neither is a word, so the test lets them go to 8 px there.
-  - **Names on arrowheads, at 320 and 375 px only:** in 9 of the 46 pictures the name's halo lies over the edge of an arrowhead beside it: "your vector" in the fourth task at (1, 1), and at (1, 0) at 375 px; "au + bv" at a = 0, b = 0.5. The arrowheads still show which way they point. The test lists these as known (the fourth batch); any other name on an arrowhead fails it.
+  - **Names on arrowheads, at 320 and 375 px only:** in 9 of the 46 pictures the name's halo lies over the edge of an arrowhead beside it: "your vector" in the fourth task at (1, 1), and at (1, 0) at 375 px; "au + bv" at a = 0, b = 0.5. The arrowheads still show which way they point. The test lists these as known (the fourth batch); any other name on an arrowhead fails it. *Fixed in the fourth batch.*
 - **Think in Motion** at all 101 steps of its slider, in both stages, at 375, 320 and 1,280 px, in both fonts: no label crossed, "t (min)" 12 px or more, nothing listed under the picture.
 - **Clicks** on drawn grid points at 320, 375, 768, 1,024 and 1,280 px set those points.
 - **Boxes that still touch:** the boxes of the "−1" under the x axis and the "−1" beside the y axis touch near the origin, and on a wide screen so do those of the "2" beside the y axis and the name "v" in task 3. They overlap by less than the 15 % the fitter and the test allow; the letters do not touch.
@@ -232,11 +233,121 @@ The phone-graph suite now also runs, at 375, 320 and 1,280 px, and for Vectors a
 
 The list of known crossings is now empty: any crossing fails. A run checks 1,683 pictures and makes 1,050 crossing checks (222 before); it passes with Inter and without. The names on arrowheads listed as known were met five times with Inter ("your vector" three times, "au + bv" twice) and four times without.
 
+## The fourth batch: the course labs, zoomed-out planes and short vectors' names
+
+The three things the third batch left were shown to the owner on a third comparison page, also not kept in the repository. Before it was made:
+- the course labs were scanned again at 320, 375 and 1,280 px, with Inter and without;
+- the numbers of Vectors' sixth task were measured at each of its seven zoomed-out ranges, at five phone widths;
+- the four tasks with a handle were drawn in every state at 320 and 375 px with Inter (1,352 pictures).
+
+### What the scan found
+
+At 320 and 375 px, in either font, 138 labels in 32 course-lab pictures were crossed by a line. Each is counted once per picture and label over all the states drawn (each lesson's defaults, each slider at both ends, each investigation). Five of them were crossed at 1,280 px too. By kind:
+- 60 notes in illustrations (Integrated Science 55, Physics 1 5), such as "in water" beside a beaker or "exercise" over the stretch of a pulse curve it names (the first decision);
+- 44 words and numbers in boxes and on carts, too wide for them at 12 px;
+- 23 numbers along an axis and ticks;
+- 10 circled markers, whose halo was 90 % opaque: the check does not count such a halo;
+- 1 cross for a magnetic field into the screen, drawn as the character "×".
+
+### The decisions
+
+The owner chose the recommended option for each.
+
+1. **Course labs: a halo for a note a line crosses, where it was drawn.** On a phone the fitter grows a note to 12 px, and it reaches the beaker's wall or the curve. Moving such notes was tried on 10 pictures. In 2 a note then seemed to name something else ("in water" over "cabbage juice", and "exercise" above the frame, away from its stretch of time), and 4 notes found no clear place anyway. A halo does not change what a note points at.
+   - Every course picture now names the colour behind it (`data-gl-halo="#fcfbff"` on the svg, from `graphic()` in `assets/course-models.js`). After fitting, the fitter gives each label whose box a line runs through a halo in that colour, a quarter of its font size wide, so the lines drawn before it go under it near its letters.
+   - It counts the same strokes and thin bars as the crossing check, faint grids included. A label drawn on a shape of its own (a badge, a holder) does not count that shape's outline.
+   - The cost: a line still shows in the gaps between letters, and a note over a curve hides a short stretch of it.
+2. **Vectors: fewer numbers on a zoomed-out plane, each at 12 px.** The sixth task zooms the plane out to reach a long vector, as far as 13. Every grid line kept its number, so on a phone the fitter shrank them all together: to 6.1 px at 320 px when the plane reached 10.
+   - Each number now has a level (`data-gl-thin`): 0 on every grid line, 1 on every second, 2 on every fourth, counted from 0. Where one of them cannot keep 12 px, the picture is fitted again without level 0, then without level 1. The highest level used still leaves at least two numbers on each side of the origin.
+   - The widths are measured in the page's font. A number is shown every:
+
+     | The plane reaches | 320 px | 375 px | 768 px and 1,280 px |
+     |---|---|---|---|
+     | 7 | 2 units | 1 unit | 1 unit |
+     | 8, 9 or 10 | 2 | 2 | 1 |
+     | 11 | 2 | 2 | 2 |
+     | 12 | 4 with Inter, 2 without | 2 | 2 |
+     | 13 | 4 | 2 | 2 |
+
+     Past 10 the grid lines are 2 units apart, so there every 2 units is every line. Every number is 12 px, and each axis has at least six. The comparison page, which estimated the widths, expected every 4 units from 10 up at 320 px.
+3. **Vectors: a short vector's name stays next to its own arrow.** The third batch's last resort put 5 names over another arrow's head and 6 on their own arrow's shaft under a halo, in the 1,352 drag pictures at phone widths with Inter.
+   - A name never lies on its own arrow, and is never nearer another arrow than its own by more than a quarter of its font size (`data-gl-own`, a selector for its arrow). Only where it goes as any other label would, the last resort, may it break this.
+   - Where none of its places is clear of all its lines, it tries them again clear of the arrows, the axes' arrowheads, the target and the handle only (`data-gl-soft`). There it may cross an axis, under its halo, and cover one number on an axis, which is then left out (`data-gl-yield` on the numbers, `data-gl-yielded` on the one left out).
+   - Next it tries places further out, 1.2, 1.8 and 2.4 font sizes beyond its point (`data-gl-far`), clear of all its lines.
+   - Then, as in the third batch, it tries its places clear of arrowheads, the target and the handle only: first where it covers no number, then where it covers one. Last, it goes where any other label would.
+
+   A name never makes more than one number give way. Only the names of arrows do this; the numbers and the target's label are placed as before.
+
+### Fixed without a choice
+
+- **Words in boxes.** A box is drawn to hold its words at 12 px on a phone:
+  - Quantitative, lesson 8 (a positive test, in counts): the boxes are 64 units tall and at least 110 wide, with the word over the number, each drawn on its box (`data-gl-within`) so that it grows only as far as it stays inside; the branches are drawn first; the picture is 322 units tall.
+  - Physics 1, lesson 3: each cart is 110 units wide, with its label drawn on it the same way.
+  - Integrated Science, lesson 12 (copying a recording): each file shows two numbers, one a line ("0.00," over "0.25 …"; four on two lines before), in a box 64 units tall; the picture is 312 units tall.
+- **Numbers along an axis.** The minutes under the graphs of Integrated Science's pulse after exercise (lesson 17) and dark and bright surfaces under a lamp (lesson 23) hang from the axis (`data-gl-hang`), as the time numbers on Think in Motion do. On Quantitative's line graphs the numbers are ticks (`data-gl-tick`): on a phone each only slides along its axis, and other labels no longer push it onto the axis.
+- **Circled markers** have an opaque halo in the picture's colour, a quarter of their size wide: at least 2.75 px on a phone.
+- **The magnetic field's crosses** (Physics 2, lesson 4) are drawn as two strokes each: they are part of the drawing, not labels.
+- **Lines drawn after a label** went over its halo. They are now drawn before it: the counts tree's branches; the grid and axes of Quantitative's line graphs; the bowls under their labels (Integrated Science, lesson 5); the drawings under the dish's and the crystals' labels and scale bars (lesson 21); the rays from the bulb under the sheets' labels (lesson 23).
+- **Vectors at a range of 11 or 13.** Past 10 the plane drew a grid line every 2 units counting from the odd end, and a number only on even values, so neither axis had a number. The grid lines and numbers are now counted from 0.
+
+### Changed from the comparison page
+
+- **A light label gets no halo.** The contrast check measures a label with a halo against its halo. A white numeral on a badge, or a label in a night sky, would fail it there. A label too light to read on the picture's colour (4.5:1, or 3:1 for large text and for a symbol with no letter or digit) now gets no halo; the pictures where such a label was crossed were redrawn (below).
+- **The other 22 pictures.** The page tried the halo on 10 of the 32 pictures. In the rest, and in some of the 10, a halo was not the right fix: a label's letters reached another label or ran out of its box, a line was drawn after it, the label was light, or a halo would have hidden part of the data. These pictures were redrawn instead:
+  - Integrated Science, investigations:
+    - lesson 2 (heating crushed ice): bare minutes under the axis, with "minutes" under them. At 320 px "minutes" moves over the end of the axis, under the curve (`data-gl-spots`), where the safety note under the picture leaves it no room.
+    - lesson 5 (a balloon on a bottle): the note on the particles sits between the bottles and the scale bar; the picture is 322 units tall.
+    - lesson 10 (the Moon each evening): the directions sit further under their ticks, and "east" and "west" start at the picture's edges.
+    - lesson 11 (dots that match their background): each sheet's name is over it and its count under it; the steps sit lower; the picture is 306 units tall.
+    - lesson 19 (energy from burning fuel): the scale's display is 11 units to the right.
+    - lesson 21 (salt crystals from evaporation): the key sits further under the scale bar.
+  - Integrated Science, labs:
+    - lesson 5 (particles of a substance): each letter is drawn on its atom, and the notes under a molecule are a line every 30 units.
+    - lesson 7 (seafloor age): the age axis is on the left edge.
+    - lesson 13 (energy at each level of a food chain): each level's name and energy on a line over its bar.
+    - lesson 16 (a Punnett square and counted offspring): each bar's name and share on two lines over it.
+    - lesson 18 (a species' band on a mountain): the heights left of the mountain, the key under it; the picture is 330 units tall.
+    - lesson 20 (temperatures before and after mixing): each reading beside its thermometer, the energy moved on a line under the names; the picture is 330 units tall.
+    - lesson 21 (making an ionic compound): "1 electron each" on two lines.
+  - Physics 1, lesson 6: "Probe" and "h = … m" on two lines.
+  - Physics 2:
+    - lesson 1: "Heat in" over its value;
+    - lesson 2: the probe's circle has a radius of 14 units (12 before) and is drawn just before its sign;
+    - lesson 4: the loop is drawn round the middle row of crosses, and its area label sits between the loop and the bottom row.
+  - Quantitative, line graphs: the y axis's title reads across, over the top of the axis. Turned up the side, at 12 px it had no room between the picture's edge and the numbers.
+- **Measured thresholds** for the numbers on a zoomed-out plane (the second decision, above).
+- **One number, not two.** Checking every drag state in the wider font found "your vector" covering two numbers on the y axis at 320 px (tasks 2, 4 and 5, the endpoint at (4, 6)). The stage that keeps clear of arrowheads only had no limit. It now lets a name cover one number, as the earlier stage does.
+
+### What the own-arrow rule cost
+
+Against main, over the 1,352 drag pictures at 320 and 375 px in each font:
+- **With Inter,** 7 names are smaller and none larger, all at 320 px: "your vector" at (−4, 6) in tasks 2, 4 and 5 (12 to 10.4 px); in task 4, "your vector" at (1, 2) (9.7 px), and u at (4, 2) and (6, 3) (10.4) and at (5, 2) (11.2). The smallest name is 9.7 px, as before.
+- **In the wider font,** 7 are smaller and 5 larger. Smaller, all at 320 px: "your vector" at (−4, 6) and (5, 6) in tasks 2, 4 and 5 (12 to 9.7 px), and u in task 4 at (5, 2) (10.4). Larger, back to 12 px: at 320 px, "your vector" at (−5, −6) in tasks 2, 4 and 5 and "au + bv" at a = 0.5, b = 0; at 375 px, "your vector" at (1, 1) in task 4. The smallest is 8.3 px, as before.
+- **Numbers left out:** one number in each of 12 pictures with Inter and 18 in the wider font; the comparison page expected 12 with Inter. On wider screens, 4 at 768 px and 2 at 1,280 px.
+- **What it bought:** no name lies on its own arrow (6 pictures with Inter and 18 without, before), over an arrowhead (5 and 4) or nearer another arrow (77 and 87). Pictures where a name has a halo: 7 with Inter and 13 without (14 and 26 before).
+
+### How it was checked
+
+- **The course labs,** as the phone-graph suite draws them: 259 pictures at each width (Integrated Science 124, Quantitative 48, Physics 1 44, Physics 2 43), at 375, 320 and 1,280 px, with Inter and without. No label is crossed; no number hung under an axis rises into it; every label passes the contrast check against what is behind it.
+  - **Halos:** with Inter, the fitter gave 722 labels a halo at 375 px, 786 at 320 px and 48 at 1,280 px (602, 269 and 51 in the wider font). A line runs through the letters of few of them: 12 at 375 px, 18 at 320 px and 3 at 1,280 px with Inter (13, 19 and 3 in the wider font), counted with the halos taken off. They are the notes the first decision is about, such as "in water", "exercise" and "melting: about 4 minutes", with the lens's "Image" and "Object" and the torque's "r = 0.5 m". For the rest a line reaches the box but not the letters, most often a grid line or an axis beside a number; there the halo can hide only what passes within an eighth of the font size of a letter.
+- **Vectors:** the 4,056 drag pictures of the third batch again (each 13 × 13 endpoint of the three tasks with a handle, and each of the 13 × 13 coefficient pairs of task 6, at 320 and 375 px in both fonts, at 768 px with Inter and at 1,280 px without):
+  - no label is crossed, and no name lies over an arrowhead, on its own arrow or nearer another arrow;
+  - no name makes more than one number give way;
+  - on the 516 zoomed-out pictures every number is 12 px, and each axis has at least six, evenly spaced and on grid lines. Before, at 320 and 375 px with Inter, 120 of the 148 zoomed-out pictures with numbers drew them under 12 px, and 24 drew none.
+- **The phone-graph suite** now also:
+  - checks the course labs for crossings at its three widths, with an empty list of known crossings, and checks that no number hung under an axis rises into it;
+  - draws seven more coefficient pairs in Vectors, whose planes reach 7 to 13, and checks there that on a phone every number is 12 px, each axis has at least four, and they are evenly spaced on grid lines;
+  - checks every Vectors state it draws for a name on its own arrow, a name nearer another arrow, and a name that makes more than one number give way. The list of names known to lie on an arrowhead is gone: any fails the test.
+
+  A run checks 1,711 pictures and makes 1,090 crossing checks (1,683 and 1,050 before); it passes with Inter and without.
+- **Before and after:** one image per picture in `review/accessibility-batch4-20261205/`, each drawn in the state, width and font where most of its labels were crossed: main on the left, its crossed labels ringed in red, and this batch on the right. The folder's README lists them.
+
 ## What remains
 
-- **The fourth batch,** waiting for the owner's choices: the course labs (125 crossed labels at phone widths), Vectors' zoomed-out planes (numbers drawn small, or not at all, on a phone), and the names of short vectors that lie over the edge of an arrowhead on a phone (9 of the 4,056 drag pictures).
+- **The course-lab illustrations.** The arms, beakers and heaters are drawn as before. The owner asked for them to be redrawn, in a batch of their own after this one; the same checks run again afterwards.
+- **Halos.** A line still shows in the gaps between a haloed label's letters, and a label over a curve hides a short stretch of it. No one with low vision has looked at them.
 - **What the check cannot see:**
-  - **Shapes drawn after the text.** A line drawn across a label is not its background, so the contrast check passes it. The separate crossing check (second batch) covers the pictures listed there, not the course labs.
+  - **Shapes drawn after the text.** A line drawn across a label is not its background, so the contrast check passes it. The separate crossing check (second batch) covers the pictures listed there and, since the fourth batch, the course labs.
   - **Arrowheads.** The crossing check reads strokes, not markers, so a label over an arrowhead passes it. The Vectors test checks its names against arrowheads; other pictures with arrowheads are not checked. A one-off look during the third batch, at the course labs as the phone-graph suite draws them, at the other pictures it checks as they open, at Explain's six subjects and at the Matrix guide's seven steps, at 375, 320 and 1,280 px, found no label over an arrowhead. States reached with a slider, and pages outside the suite (Cross-disciplinary, Algorithms, the cartoon map), were not looked at.
   - **Text over a photograph** has no single background colour and is not judged.
   - **Hover and focus colours** are not checked.

@@ -14,7 +14,8 @@ function diagram(track,index,s,v){
  if(track==='physics-1'&&index===2){
   title='Before and after two carts latch';description='Schematic positions, not a time simulation. East is right. Velocity arrows share a scale of 14 pixels per m/s; zero velocity has no arrow.';
   b=text(260,25,'Before latching · east →')+line(55,130,465,130,'#8391a5');
-  for(const [x,m,speed,label]of [[140,s.massA,s.speedA,'A'],[375,s.massB,s.speedB,'B']])b+=box(x-35,95,70,35)+text(x,118,label+' · '+m+' kg')+arrow(x,75,x+14*speed,75)+text(x,52,speed+' m/s');
+  // Each cart is 110 units wide, so that its label fits on it at 12 px on a phone (data-gl-within keeps it inside).
+  for(const [x,m,speed,label]of [[140,s.massA,s.speedA,'A'],[375,s.massB,s.speedB,'B']])b+=box(x-55,95,110,35).replace('/>',' data-gl-within=""/>')+text(x,118,label+' · '+m+' kg')+arrow(x,75,x+14*speed,75)+text(x,52,speed+' m/s');
   b+=text(260,165,'After latching')+box(205,205,110,36)+text(260,229,(s.massA+s.massB)+' kg')+arrow(260,185,260+14*v.velocity,185,'#087f76')+text(260,275,'Joined velocity: '+fmt(v.velocity)+' m/s');
  }else if(track==='physics-1'&&index===3){
   title='Radius and perpendicular force about a fixed axis';description='Top view. Radius uses 105 pixels per m; force arrows use 8 pixels per N. A rightward radius and upward tangential force give counterclockwise torque.';
@@ -22,14 +23,14 @@ function diagram(track,index,s,v){
   b=text(260,25,'Counterclockwise torque is positive')+`<circle cx="180" cy="145" r="${105*s.radius}" fill="none" stroke="#c5cedb" stroke-dasharray="5 5"/>`+line(180,145,x,145,'#8391a5')+`<circle cx="180" cy="145" r="5" fill="#263c5b"/><circle cx="${x}" cy="145" r="10" fill="#6542c0"/>`+arrow(x,145,x,145-8*s.force,'#087f76')+text(x+65,110,'F = '+s.force+' N')+text((180+x)/2,175,'r = '+s.radius+' m')+text(180,222,'Fixed axis')+text(365,222,'m = '+s.mass+' kg')+text(260,266,'I = '+fmt(v.inertia)+' kg·m² · τ = '+fmt(v.torque)+' N·m');
  }else if(track==='physics-1'&&index===5){
   title='Pressure at depth and displaced liquid';description='Schematic, not to scale. The pressure probe and fully submerged object are separate; object depth is not controlled. No weight or net force is specified.';
-  b=box(80,65,360,170,'#e0f1f4')+text(260,48,'Liquid surface')+`<circle cx="135" cy="${85+65*s.depth}" r="5" fill="#6542c0"/>`+line(135,65,135,85+65*s.depth,'#8391a5')+text(205,120,'Probe: h = '+s.depth+' m')+box(320,165,65,40)+arrow(352,165,352,130,'#087f76')+text(350,115,'Buoyancy ↑')+text(350,225,s.volume+' L displaced')+text(260,270,'ρ = '+s.density+' kg/m³ · Gauge pressure excludes air pressure');
+  b=box(80,65,360,170,'#e0f1f4')+text(260,48,'Liquid surface')+`<circle cx="135" cy="${85+65*s.depth}" r="5" fill="#6542c0"/>`+line(135,65,135,85+65*s.depth,'#8391a5')+`<text x="147" y="108" font-size="14" fill="#263c5b">Probe</text><text x="147" y="136" font-size="14" fill="#263c5b">h = ${esc(s.depth)} m</text>`+box(320,165,65,40)+arrow(352,165,352,130,'#087f76')+text(350,115,'Buoyancy ↑')+text(350,225,s.volume+' L displaced')+text(260,270,'ρ = '+s.density+' kg/m³ · Gauge pressure excludes air pressure');
  }else if(track==='physics-2'&&index===0){
   title='Heat transferred into a sample';description='Energy-flow schematic, not a temperature or geometry scale. Heat enters a sample with no phase change, work, or loss; all readouts describe this ideal model.';
-  b=box(235,100,175,100)+text(322,137,'Sample: '+s.mass+' kg')+text(322,169,'20°C → '+fmt(v.final)+'°C')+arrow(80,148,228,148,'#a84324')+text(145,122,'Heat in: '+fmt(v.heat)+' J')+text(260,245,'c = '+s.capacity+' J/(kg·K) · ΔT = '+s.change+' K');
+  b=box(235,100,175,100)+text(322,137,'Sample: '+s.mass+' kg')+text(322,169,'20°C → '+fmt(v.final)+'°C')+arrow(80,148,228,148,'#a84324')+text(145,98,'Heat in')+text(145,126,fmt(v.heat)+' J')+text(260,245,'c = '+s.capacity+' J/(kg·K) · ΔT = '+s.change+' K');
  }else if(track==='physics-2'&&index===1){
   title='Source field and force on a signed probe';description='Distance is drawn at 300 pixels per m. Direction arrows are schematic and not magnitude scales. The source is held fixed externally; probe response does not move it.';
   const x=100+300*s.distance;
-  b=text(260,27,'Right is positive')+`<circle cx="100" cy="145" r="16" fill="#e6e0f5" stroke="#6542c0"/><circle cx="${x}" cy="145" r="12" fill="#d2ece8" stroke="#087f76"/>`+text(100,150,'+')+text(x,150,s.charge>0?'+':s.charge<0?'−':'0')+text(100,189,'Source: +2 μC')+text(x,214,'Probe: '+s.charge+' μC')+line(100,240,x,240,'#8391a5')+text((100+x)/2,265,'r = '+s.distance+' m')+arrow(x,65,x+65,65)+text(x+30,48,'E →')+(s.charge===0?text(x,110,'F = 0'):arrow(x,100,x+Math.sign(s.charge)*65,100,'#087f76')+text(x,125,s.charge>0?'Force →':'← Force'));
+  b=text(260,27,'Right is positive')+`<circle cx="100" cy="145" r="16" fill="#e6e0f5" stroke="#6542c0"/>`+text(100,150,'+')+`<circle cx="${x}" cy="145" r="14" fill="#d2ece8" stroke="#087f76"/>`+text(x,150,s.charge>0?'+':s.charge<0?'−':'0')+text(100,189,'Source: +2 μC')+text(x,214,'Probe: '+s.charge+' μC')+line(100,240,x,240,'#8391a5')+text((100+x)/2,265,'r = '+s.distance+' m')+arrow(x,65,x+65,65)+text(x+30,48,'E →')+(s.charge===0?text(x,110,'F = 0'):arrow(x,100,x+Math.sign(s.charge)*65,100,'#087f76')+text(x,90,s.charge>0?'Force →':'← Force'));
  }else if(track==='physics-2'&&index===2){
   title='Series or parallel circuit';description='Circuit symbols are schematic, not to scale. Connected ideal wires and a constant-voltage source form a closed circuit. Parallel branches share both nodes.';
   b=text(260,25,s.arrangement==='series'?'Series · same current in both resistors':'Parallel · same voltage across both branches')+line(80,105,80,140,'#8391a5')+line(80,160,80,215,'#8391a5')+line(62,140,98,140,'#263c5b')+line(69,160,91,160,'#263c5b')+text(45,118,'+')+text(42,187,s.voltage+' V');
@@ -38,8 +39,11 @@ function diagram(track,index,s,v){
  }else if(track==='physics-2'&&index===3){
   title='Magnetic force and a separate flux loop';description='Two separate schematics, not to scale. Crosses indicate field into the screen. A positive charge moves right, with force upward. Loop flux is shown as magnitude; its field is perpendicular.';
   b=text(260,25,'Two distinct models · B = '+s.field+' T');
-  for(const x of [85,145,205,310,370,430])for(const y of [90,160,230])b+=text(x,y,'×','#8391a5');
-  b=`<path d="M260 55V250" stroke="#c5cedb"/>`+b+`<circle cx="145" cy="165" r="9" fill="#6542c0"/>`+arrow(145,165,220,165)+arrow(145,165,145,100,'#087f76')+text(205,145,'v →')+text(179,115,'F ↑')+box(305,110,130,85,'none')+text(370,215,'A = '+s.area+' m²')+text(140,277,'Positive charge: qvB')+text(380,277,'Separate loop: |Φ| = BA');
+  // Crosses for a field into the screen, drawn as strokes: part of the drawing, not labels. The loop is drawn round the
+  // middle row of crosses on its side, so its wire passes between crosses, not through them. Its area label sits
+  // between the loop and the bottom row of crosses, with room for its 12 px size on a phone.
+  for(const x of [85,145,205,310,370,430])for(const y of [85,155,225])b+=`<path d="M${x-6} ${y-6}L${x+6} ${y+6}M${x+6} ${y-6}L${x-6} ${y+6}" stroke="#8391a5" stroke-width="2"/>`;
+  b=`<path d="M260 55V250" stroke="#c5cedb"/>`+b+`<circle cx="145" cy="165" r="9" fill="#6542c0"/>`+arrow(145,165,220,165)+arrow(145,165,145,100,'#087f76')+text(205,145,'v →')+text(179,115,'F ↑')+box(290,105,160,85,'none')+text(370,215,'A = '+s.area+' m²')+text(140,277,'Positive charge: qvB')+text(380,277,'Separate loop: |Φ| = BA');
  }else if(track==='physics-2'&&index===6){
   title='Photon energy compared with a work-function barrier';description='Energy bars share a scale of 35 pixels per eV and start at zero. At threshold, emission is possible with zero maximum kinetic energy. This schematic does not show electron trajectories.';
   b=line(80,245,440,245,'#8391a5')+box(125,245-35*v.energy,70,35*v.energy)+box(320,245-35*s.work,70,35*s.work,'#d2ece8')+text(160,270,'Photon: '+fmt(v.energy)+' eV')+text(355,270,'Barrier: '+s.work+' eV')+text(260,25,v.emits?'Emission possible · Kmax = '+fmt(v.kinetic)+' eV':'Below threshold · no emission');

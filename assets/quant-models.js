@@ -76,16 +76,19 @@ const collect=d=>{let s=0;for(let i=1;i<=d;i++)s+=d/i;return s;};
 
 // Lesson 8. Expected counts in 100,000 people.
 function bayes(base,sens,fpos){const N=100000,have=Math.round(N*base/100),not=N-have,tp=have*sens/100,fp=not*fpos/100;return{N,have,not,tp,fn:have-tp,fp,tn:not-fp,posterior:tp/(tp+fp),lr:sens/fpos,priorOdds:have/not};}
+// The boxes are 64 units tall and at least 110 wide, room for a word over a number at 12 px on a phone (22 units), each
+// word drawn on its box (data-gl-within) so that it grows only as far as it stays inside; the picture is 322 units tall.
 function tree(v){
- const n=x=>Math.round(x).toLocaleString('en-US'),box=(x,y,w,label,count,fill)=>`<rect x="${x}" y="${y}" width="${w}" height="40" rx="6" fill="${fill}" stroke="#8391a5"/><text x="${x+w/2}" y="${y+17}" text-anchor="middle" font-size="11" fill="#263c5b">${esc(label)}</text><text x="${x+w/2}" y="${y+33}" text-anchor="middle" font-size="13" font-weight="700" fill="#263c5b">${esc(count)}</text>`,line=(x1,y1,x2,y2)=>`<path d="M${x1} ${y1}L${x2} ${y2}" stroke="#8391a5"/>`;
- let b=box(200,8,120,'Everyone',n(v.N),'#f1f4f8');
- b+=line(260,48,130,80)+line(260,48,390,80)+box(70,80,120,'Have it',n(v.have),'#ece6f8')+box(330,80,120,'Do not',n(v.not),'#f1f4f8');
- b+=line(130,120,70,152)+line(130,120,190,152)+line(390,120,330,152)+line(390,120,450,152);
- b+=box(20,152,100,'Positive',n(v.tp),'#dcd3f3')+box(140,152,100,'Negative',n(v.fn),'#f7f8fa')+box(280,152,100,'Positive',n(v.fp),'#f6dfd6')+box(400,152,100,'Negative',n(v.tn),'#f7f8fa');
+ const n=x=>Math.round(x).toLocaleString('en-US'),box=(x,y,w,label,count,fill)=>`<rect x="${x}" y="${y}" width="${w}" height="64" rx="6" fill="${fill}" stroke="#8391a5" data-gl-within=""/><text x="${x+w/2}" y="${y+24}" text-anchor="middle" font-size="11" fill="#263c5b">${esc(label)}</text><text x="${x+w/2}" y="${y+56}" text-anchor="middle" font-size="13" font-weight="700" fill="#263c5b">${esc(count)}</text>`,line=(x1,y1,x2,y2)=>`<path d="M${x1} ${y1}L${x2} ${y2}" stroke="#8391a5"/>`;
+ // The branches first, so that the boxes and their words are drawn over them.
+ let b=line(260,68,130,84)+line(260,68,390,84)+line(130,148,70,164)+line(130,148,190,164)+line(390,148,330,164)+line(390,148,450,164);
+ b+=box(200,4,120,'Everyone',n(v.N),'#f1f4f8');
+ b+=box(70,84,120,'Have it',n(v.have),'#ece6f8')+box(330,84,120,'Do not',n(v.not),'#f1f4f8');
+ b+=box(15,164,110,'Positive',n(v.tp),'#dcd3f3')+box(135,164,110,'Negative',n(v.fn),'#f7f8fa')+box(275,164,110,'Positive',n(v.fp),'#f6dfd6')+box(395,164,110,'Negative',n(v.tn),'#f7f8fa');
  const total=v.tp+v.fp,W=440,a=total?W*v.tp/total:0;
- b+=`<text x="40" y="222" font-size="12" fill="#263c5b">All ${esc(n(total))} positive results</text><rect x="40" y="230" width="${a.toFixed(1)}" height="22" fill="#6542c0" fill-opacity=".8"/><rect x="${(40+a).toFixed(1)}" y="230" width="${(W-a).toFixed(1)}" height="22" fill="#b4441f" fill-opacity=".55"/>`;
- b+=`<text x="40" y="272" font-size="12" fill="#6542c0">Have it: ${esc(n(v.tp))}</text><text x="480" y="272" text-anchor="end" font-size="12" fill="#a03c1b">Do not: ${esc(n(v.fp))}</text>`;
- return M.graphic('A positive test, in counts',`Of ${n(v.N)} people, ${n(v.have)} have the condition and ${n(v.tp)} of them test positive; ${n(v.fp)} of the ${n(v.not)} without it also test positive. Of all ${n(total)} positive results, ${n(v.tp)} come from people who have it.`,b);
+ b+=`<text x="40" y="255" font-size="12" fill="#263c5b">All ${esc(n(total))} positive results</text><rect x="40" y="266" width="${a.toFixed(1)}" height="18" fill="#6542c0" fill-opacity=".8"/><rect x="${(40+a).toFixed(1)}" y="266" width="${(W-a).toFixed(1)}" height="18" fill="#b4441f" fill-opacity=".55"/>`;
+ b+=`<text x="40" y="311" font-size="12" fill="#6542c0">Have it: ${esc(n(v.tp))}</text><text x="480" y="311" text-anchor="end" font-size="12" fill="#a03c1b">Do not: ${esc(n(v.fp))}</text>`;
+ return M.graphic('A positive test, in counts',`Of ${n(v.N)} people, ${n(v.have)} have the condition and ${n(v.tp)} of them test positive; ${n(v.fp)} of the ${n(v.not)} without it also test positive. Of all ${n(total)} positive results, ${n(v.tp)} come from people who have it.`,b,{height:322});
 }
 
 // Lesson 9. Each round you win 1 point with chance p or lose 1. Starting with b points, play until 0 or T.
@@ -95,12 +98,19 @@ function ruin(p,b,T){const q=1-p;if(Math.abs(p-q)<1e-12)return{reach:b/T,rounds:
 function bold(p,T){const f=new Array(T+1).fill(0);f[T]=1;for(let it=0;it<20000;it++){let change=0;for(let x=1;x<T;x++){const s=Math.min(x,T-x),v=p*f[x+s]+(1-p)*f[x-s];change=Math.max(change,Math.abs(v-f[x]));f[x]=v;}if(change<1e-15)break;}return f;}
 function lines(title,description,series,{xmin,xmax,ymin,ymax,xticks,yticks,xlabel,ylabel,marker,yfmt=y=>fmt(y)}){
  const left=70,X=x=>left+(x-xmin)/(xmax-xmin)*(470-left),Y=y=>240-(y-ymin)/(ymax-ymin)*195;
- let b='';for(const x of xticks)b+=`<path d="M${X(x).toFixed(1)} 45V240" stroke="#e4e8ef"/><text x="${X(x).toFixed(1)}" y="258" text-anchor="middle" font-size="12" fill="#52647b">${esc(fmt(x))}</text>`;
- for(const y of yticks)b+=`<path d="M${left} ${Y(y).toFixed(1)}H470" stroke="#e4e8ef"/><text x="${left-8}" y="${(Y(y)+4).toFixed(1)}" text-anchor="end" font-size="12" fill="#52647b">${esc(yfmt(y))}</text>`;
+ // The grid and the axes come first, so the numbers are drawn over them. The numbers are ticks (data-gl-tick): on a
+ // phone each only slides along its axis (assets/graph-labels.js).
+ let b='';for(const x of xticks)b+=`<path d="M${X(x).toFixed(1)} 45V240" stroke="#e4e8ef"/>`;
+ for(const y of yticks)b+=`<path d="M${left} ${Y(y).toFixed(1)}H470" stroke="#e4e8ef"/>`;
  b+=`<path d="M${left} 45V240H470" fill="none" stroke="#8391a5"/>`;
+ for(const x of xticks)b+=`<text x="${X(x).toFixed(1)}" y="258" text-anchor="middle" font-size="12" fill="#52647b" data-gl-tick="">${esc(fmt(x))}</text>`;
+ for(const y of yticks)b+=`<text x="${left-8}" y="${(Y(y)+4).toFixed(1)}" text-anchor="end" font-size="12" fill="#52647b" data-gl-tick="">${esc(yfmt(y))}</text>`;
  for(const s of series){const pts=s.data.filter(([,y])=>Number.isFinite(y));b+=`<path d="${pts.map(([x,y],i)=>(i?'L':'M')+X(x).toFixed(1)+' '+Y(y).toFixed(1)).join(' ')}" fill="none" stroke="${s.color}" stroke-width="${s.width||2.5}"${s.dash?` stroke-dasharray="${s.dash}"`:''}/>`;if(s.dots)for(const[x,y]of pts)b+=`<circle cx="${X(x).toFixed(1)}" cy="${Y(y).toFixed(1)}" r="2.6" fill="${s.color}"/>`;}
  if(marker)b+=`<circle cx="${X(marker[0]).toFixed(1)}" cy="${Y(marker[1]).toFixed(1)}" r="5.5" fill="#a84324"/>`;
- b+=`<text x="270" y="286" text-anchor="middle" font-size="12" fill="#52647b">${esc(xlabel)}</text><text x="20" y="145" transform="rotate(-90 20 145)" text-anchor="middle" font-size="12" fill="#52647b">${esc(ylabel)}</text>`;
+ // The y axis's title reads across, over the top of the axis, high enough that grown to 12 px on a phone its letters
+ // stay above the top number's: turned up the side, a 12 px title has no room on a phone between the picture's edge
+ // and the numbers, which keep their places.
+ b+=`<text x="270" y="286" text-anchor="middle" font-size="12" fill="#52647b">${esc(xlabel)}</text><text x="${left+6}" y="28" font-size="12" fill="#52647b">${esc(ylabel)}</text>`;
  return '<div class="course-model-legend">'+series.map(s=>'<span>'+esc(s.prefix)+esc(s.label)+'</span>').join('')+'</div>'+M.graphic(title,description,b);
 }
 

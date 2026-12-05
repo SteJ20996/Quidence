@@ -1,3 +1,27 @@
+## 2026-12-05 · Accessibility: the fourth batch, course labs and Vectors' zoomed-out planes
+
+- **What:**
+  - **The owner's three choices,** made from a third comparison page:
+    - in the course labs, a label a line runs through keeps its place and gets a halo in the picture's colour (`data-gl-halo` on every course picture; the last pass of `assets/graph-labels.js`). A label too light to read on that colour gets none;
+    - where Vectors zooms its plane out and the numbers cannot all keep 12 px, it numbers every second grid line, then every fourth, counted from 0, keeping at least two numbers each side of the origin (`data-gl-thin`);
+    - a short vector's name stays next to its own arrow: never on it, never nearer another arrow (`data-gl-own`). Where no place is clear, it may cross an axis under its halo and cover one number, which is left out (`data-gl-soft`, `data-gl-yield`), then tries places further out (`data-gl-far`).
+  - **Fixed without a choice:** boxes and carts hold their words at 12 px; minutes under an axis hang from it, and Quantitative's line graphs mark their numbers as ticks; circled markers have an opaque halo; the magnetic field's crosses are strokes; lines drawn after a label are drawn first; at a range of 11 or 13 Vectors counts its grid from 0, so both axes have numbers again.
+  - **Changed from the page:**
+    - the 22 pictures besides the 10 the page tried were done the same way, and where a halo was not the right fix (letters reaching another label or out of their box, a light label, a halo that would hide part of the data), the picture was redrawn;
+    - the numbers' thresholds are measured in the page's font: at 320 px a number every 2 units up to a range of 11, every 4 at 13, and at 12 with Inter;
+    - a name makes at most one number give way in every stage: in a wider font at 320 px, "your vector" had covered two.
+  - **The phone-graph suite** checks the course labs for crossings (259 pictures at each of 375, 320 and 1,280 px); Vectors at seven more coefficient pairs, reaching 7 to 13 (numbers 12 px, at least four an axis, evenly spaced on grid lines); and every Vectors state for a name on its own arrow, nearer another arrow, or making more than one number give way. The list of names known to lie on an arrowhead is gone. A run checks 1,711 pictures and makes 1,090 crossing checks.
+  - **Before and after** for each of the 32 course-lab pictures that had a crossed label: `review/accessibility-batch4-20261205/`.
+- **Checked:**
+  - `npm test`; the phone-graph suite with Inter and without it; the 20 other browser suites CI runs; the static build and Explain's build check.
+  - Every Vectors drag state again (4,056 pictures): no label crossed, no name over an arrowhead, on its own arrow or nearer another arrow. On the 516 zoomed-out pictures every number is 12 px.
+  - What the own-arrow rule cost: with Inter 7 names are smaller, none larger; without Inter 7 smaller and 5 larger. The smallest name is unchanged (9.7 and 8.3 px). One number is left out in 12 phone pictures with Inter and 18 without.
+  - What the halos cover: with Inter at 375 px, 722 course-lab labels get one, but a line runs through the letters of only 12 (the illustration notes, the lens's "Image" and "Object", the torque's radii); for the rest a line reaches the label's box, mostly a grid line beside a number.
+- **Not done:**
+  - The course-lab illustrations (arms, beakers, heaters) are drawn as before; the owner asked for a batch to redraw them, after which the same checks run again.
+  - A halo leaves a line visible between letters, and a label over a curve hides a short stretch of it. No one with low vision has looked at the halos.
+  - Phones' own system fonts are not checked; the suites run with Inter and with CI's fallback.
+
 ## 2026-12-04 · Accessibility: the third batch, Think in Motion and Vectors
 
 - **What:**

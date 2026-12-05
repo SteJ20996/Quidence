@@ -4,11 +4,11 @@
 // pictures that opt in with data-fit-labels are checked on their pages as they first open. After
 // assets/graph-labels.js has fitted them, labels must be readable, stay inside the picture and not cover one another.
 // A long label that cannot grow is listed under the picture with a numbered marker; its text must not be lost.
-// No line may run through the letters of a label in those pictures, nor in the pictures that change as a learner
-// works: every subject of Explain with each control at its ends and in the new case, Think in Motion at every step of
-// its time slider, every task of Vectors (follow-up tasks, dragged endpoints and coefficients too) and every step of
-// the matrix guide (second and third batches of review/accessibility-audit-20261204.md). The course labs are not held
-// to that yet.
+// No line may run through the letters of a label in those pictures, in the course labs, nor in the pictures that
+// change as a learner works: every subject of Explain with each control at its ends and in the new case, Think in
+// Motion at every step of its time slider, every task of Vectors (follow-up tasks, dragged endpoints and coefficients
+// too) and every step of the matrix guide (second to fourth batches of review/accessibility-audit-20261204.md). A
+// label with a halo in the colour behind the picture counts as clear of the lines drawn before it.
 const assert=require('node:assert/strict');
 const {chromium}=require('playwright'),{createServer}=require('../backend/server.cjs'),{lowContrastText,labelsCrossedByLines}=require('./accessibility-audit.cjs');
 const COURSES=['integrated-science','quantitative','physics-1','physics-2'];
@@ -19,20 +19,14 @@ const SUBJECTS=['linear','statistics','precalculus','game-theory','geometry','al
 const LIMITS={375:{label:9,word:9.5},320:{label:8,word:9.5},768:{label:9.5,word:9.5},1280:{label:11,word:11}};
 // Labels still crossed by a line, each waiting for a decision recorded in the audit, as {where, text, line, width}
 // (patterns for the picture's title, the label and the line's colour; width if only at one width). Any other crossing
-// fails. The third batch left none.
+// fails. The fourth batch left none, in the course labs too.
 const KNOWN=[];
-// Vectors: names still lying on an arrowhead on a phone, waiting for a decision (the fourth batch of the audit), as
-// {where, text, widths}. A short vector among u, v and the numbers leaves its name no clear place; the name then has
-// a halo and lies over an arrowhead next to it. Any other name on an arrowhead fails.
-const KNOWN_HEADS=[
- {where:/v = \(−1, 2\)\. Your current endpoint is \(1, [01]\)\./,text:/^your vector$/,widths:[320,375]},
- {where:/v = \(1, 3\)\. Target w = \(5, 5\)\. Your current endpoint is \(0\.5, 1\.5\)\./,text:/^au \+ bv$/,widths:[320,375]},
-];
 // Vectors: the key its record is saved under (modules/ab01/dist/app.js), endpoints to drag to (along the axes, next
-// to the origin, in each corner and in between) and coefficient pairs (short and long vectors, every direction).
+// to the origin, in each corner and in between) and coefficient pairs (short and long vectors, every direction; with
+// u = (2, 1) and v = (1, 3), the last seven zoom the plane out to reach 7, 8, 9, 10, 11, 12 and 13).
 const VECTORS_KEY='aa01_2_beta01_draft_v1';
 const ENDPOINTS=[[0,6],[1,0],[1,1],[0,1],[-1,0],[6,0],[0,-6],[-6,-6],[6,6],[-6,6],[6,-6],[3,-2],[-3,4],[2,-5],[5,0]];
-const PAIRS=[[2,1],[0,0.5],[0.5,0],[2.5,0.5],[3,0.5],[1,1],[-3,-3],[3,3],[-3,3],[3,-3],[0,0]];
+const PAIRS=[[2,1],[0,0.5],[0.5,0],[2.5,0.5],[3,0.5],[1,1],[-3,-3],[3,3],[-3,3],[3,-3],[0,0],[-3,0],[-2,3],[-2,-2],[3,2],[1,3],[-2,-3],[2.5,3]];
 const settle=page=>page.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(()=>setTimeout(r,50)))));
 async function noCrossings(page,selector,where,width,result){
  const found=await page.evaluate(labelsCrossedByLines,{selector});
@@ -82,18 +76,21 @@ function inspect(selector){
   const over=[];for(let i=0;i<T.length;i++)for(let j=i+1;j<T.length;j++){const a=T[i],b=T[j],w=Math.min(a.x1,b.x1)-Math.max(a.x0,b.x0),h=Math.min(a.y1,b.y1)-Math.max(a.y0,b.y0);if(w>1&&h>1&&w*h>0.15*Math.min((a.x1-a.x0)*(a.y1-a.y0),(b.x1-b.x0)*(b.y1-b.y0)))over.push(a.s+' / '+b.s);}
   const outside=T.filter(t=>t.x0<v.x-1||t.x1>v.x+v.width+1||t.y0<v.y-1||t.y1>v.y+v.height+1).map(t=>t.s);
   // Every hidden label must appear, word for word, in the list under its picture, except one the drawing leaves out
-  // on a small picture (data-gl-hide-below: it repeats what the picture shows).
+  // on a small picture (data-gl-hide-below: it repeats what the picture shows), a number thinned out along its axis
+  // (data-gl-thin) and a number that gave way to an arrow's name (data-gl-yielded). The Vectors checks count the
+  // numbers each axis keeps (vectorPlane).
   const list=svg.parentElement.querySelector(':scope > ol.graph-notes'),listed=list?list.textContent:'';
-  const hidden=[...svg.querySelectorAll('text[data-gl]')].filter(t=>getComputedStyle(t).display==='none'&&!t.hasAttribute('data-gl-hide-below')).map(t=>t.textContent.trim());
+  const hidden=[...svg.querySelectorAll('text[data-gl]')].filter(t=>getComputedStyle(t).display==='none'&&!t.matches('[data-gl-hide-below],[data-gl-thin],[data-gl-yielded]')).map(t=>t.textContent.trim());
   out.push({title:(svg.querySelector('title')||{}).textContent||svg.getAttribute('aria-label')||svg.id||'picture',labels:T.map(t=>({s:t.s,px:t.px})),over,outside,lost:hidden.filter(s=>!listed.includes(s)),notes:list?list.children.length:0});
  }
  return out;
 }
-// Vectors, in the page: the names of the arrows over an arrowhead, the vectors the description names and those named
-// in the picture, numbers under the x axis whose halos cut into it, whether the 0 at the origin shows and whether it
-// should (the plane drawn 286 px wide or more), and the endpoint the description gives.
+// Vectors, in the page: the names of the arrows over an arrowhead, on their own arrow or nearer another arrow, the
+// vectors the description names and those named in the picture, numbers under the x axis whose halos cut into it,
+// whether the 0 at the origin shows and whether it should (the plane drawn 286 px wide or more), the numbers along
+// each axis, and the endpoint the description gives.
 function vectorPlane(){
- const svg=document.getElementById('plane'),r=svg.getBoundingClientRect(),shown=t=>t.getBoundingClientRect().width>0&&getComputedStyle(t).display!=='none';
+ const svg=document.getElementById('plane'),r=svg.getBoundingClientRect(),k=svg.getScreenCTM().a,shown=t=>t.getBoundingClientRect().width>0&&getComputedStyle(t).display!=='none';
  const corners=t=>{const b=t.getBBox();return[[b.x,b.y],[b.x+b.width,b.y],[b.x+b.width,b.y+b.height],[b.x,b.y+b.height]];};
  // An arrowhead: its marker's shape, scaled by the arrow's stroke width, laid back from the arrow's end.
  const heads=[...svg.querySelectorAll('path[marker-end]')].map(p=>{const L=p.getTotalLength(),e=p.getPointAtLength(L),q=p.getPointAtLength(Math.max(0,L-0.5)),d=Math.hypot(e.x-q.x,e.y-q.y)||1,ux=(e.x-q.x)/d,uy=(e.y-q.y)/d;
@@ -103,6 +100,31 @@ function vectorPlane(){
  // Two convex shapes are apart when a line along one of their sides separates them.
  const apart=(a,b)=>[a,b].some(s=>s.some((p,i)=>{const q=s[(i+1)%s.length],nx=q[1]-p[1],ny=p[0]-q[0],pa=a.map(([x,y])=>x*nx+y*ny),pb=b.map(([x,y])=>x*nx+y*ny);return Math.max(...pa)<=Math.min(...pb)||Math.max(...pb)<=Math.min(...pa);}));
  const names=[...svg.querySelectorAll('text[data-gl-clear]')].filter(shown),label=svg.getAttribute('aria-label');
+ // How far a name's box is from an arrow: from its shaft, less half the shaft's width, and from its head; 0 when they
+ // meet. A name lies on its own arrow (data-gl-own) at 0, and nearer another arrow when that one is closer by more
+ // than a quarter of the name's font size (the fourth batch of the audit).
+ const arrows=[...svg.querySelectorAll('path[marker-end]')];
+ const toBox=(b,x,y)=>Math.hypot(Math.max(b.x-x,0,x-b.x-b.width),Math.max(b.y-y,0,y-b.y-b.height));
+ const gap=(t,p)=>{const b=t.getBBox(),h=heads[arrows.indexOf(p)];if(!apart(corners(t),h))return 0;
+  const L=p.getTotalLength(),n=Math.max(1,Math.ceil(L/2)),hw=parseFloat(getComputedStyle(p).strokeWidth)/2;let d=Infinity;
+  for(let i=0;i<=n;i++){const q=p.getPointAtLength(L*i/n);d=Math.min(d,toBox(b,q.x,q.y)-hw);}
+  for(let i=0;i<3;i++){const [px,py]=h[i],[qx,qy]=h[(i+1)%3];for(let j=0;j<4;j++)d=Math.min(d,toBox(b,px+(qx-px)*j/4,py+(qy-py)*j/4));}
+  return Math.max(0,d);};
+ const own=[],nearer=[];
+ for(const t of names){const mine=t.hasAttribute('data-gl-own')&&svg.querySelector(t.getAttribute('data-gl-own'));if(!mine)continue;
+  const d=gap(t,mine),quarter=parseFloat(getComputedStyle(t).fontSize)/4;if(!d)own.push(t.textContent.trim());
+  for(const p of arrows)if(p!==mine&&gap(t,p)<d-quarter)nearer.push(t.textContent.trim()+' nearer '+p.id);}
+ // The numbers along each axis as drawn (on a phone they may slide along it): those shown and those left out to make
+ // room for a name (data-gl-yielded) count. They sit on grid lines, the same steps out either side of the origin.
+ const drawnAt=(t,key)=>parseFloat(t.dataset.gl?JSON.parse(t.dataset.gl)[key]:t.getAttribute(key));
+ const grid=[...svg.querySelectorAll('path')].map(p=>/^M([\d.]+) 36 V444 M36 ([\d.]+) H444$/.exec(p.getAttribute('d')||'')).filter(Boolean);
+ const axis=(key,at,lines,shift)=>{const all=[...svg.querySelectorAll('text')].filter(t=>/^[−-]?\d+$/.test(t.textContent.trim())&&String(t.dataset.gl?JSON.parse(t.dataset.gl)[key==='x'?'y':'x']:t.getAttribute(key==='x'?'y':'x'))===at);
+  const kept=all.filter(t=>shown(t)||t.hasAttribute('data-gl-yielded')),v=kept.map(t=>Number(t.textContent.trim().replace('−','-')));
+  const pos=v.filter(n=>n>0).sort((a,b)=>a-b),neg=v.filter(n=>n<0).map(n=>-n).sort((a,b)=>a-b),step=pos[0];
+  return{count:kept.length,even:pos.length===neg.length&&[pos,neg].every(s=>s.every((n,i)=>n===step*(i+1))),
+   onGrid:kept.every(t=>lines.some(g=>Math.abs(g-(drawnAt(t,key)-shift))<0.01)),
+   px:Math.min(...all.filter(shown).map(t=>parseFloat(getComputedStyle(t).fontSize)*k))};};
+ const axes={x:axis('x','262',grid.map(m=>+m[1]),0),y:axis('y','230',grid.map(m=>+m[2]),4)};
  // A number under the x axis (drawn at y 262): the top of its digits (0.72 of its size) and its halo (3 units) stay
  // under the axis line (y 240, 1.6 wide).
  const cut=[...svg.querySelectorAll('text')].filter(t=>shown(t)&&/^[−-]?\d+$/.test(t.textContent.trim())&&(t.dataset.gl?JSON.parse(t.dataset.gl).y:t.getAttribute('y'))==='262')
@@ -112,24 +134,33 @@ function vectorPlane(){
  const along=[...svg.querySelectorAll('text')].filter(t=>/^[−-]?\d+$/.test(t.textContent.trim())&&(t.dataset.gl?JSON.parse(t.dataset.gl).y:t.getAttribute('y'))==='262').map(t=>Math.abs(Number(t.textContent.trim().replace('−','-'))));
  return{zoomed:!along.length||Math.max(...along)>6,heads:names.filter(t=>heads.some(h=>!apart(h,corners(t)))).map(t=>t.textContent.trim()),
   said:[...label.matchAll(/(?:^|\. )([uv]) = \(/g)].map(m=>m[1]).sort(),drawn:names.map(t=>t.textContent.trim()).filter(s=>/^[uv]$/.test(s)).sort(),
-  cut,label,zero:!!zero&&getComputedStyle(zero).display!=='none',zeroWanted:w>=286,plane:+w.toFixed(1),endpoint:e?[e[1],e[2]].map(s=>Number(s.replace('−','-'))):null};
+  own,nearer,axes,cut,label,yielded:[...svg.querySelectorAll('text[data-gl-yielded]')].map(t=>t.textContent.trim()),zero:!!zero&&getComputedStyle(zero).display!=='none',zeroWanted:w>=286,plane:+w.toFixed(1),endpoint:e?[e[1],e[2]].map(s=>Number(s.replace('−','-'))):null};
 }
 // Vectors: every task as it opens, the tasks with an endpoint to drag at each of ENDPOINTS (clicked on its drawn grid
 // point, which must put the endpoint there), the coefficient task at each of PAIRS and the follow-up tasks (opened
-// from a saved record). In each: no line through a label, no name over an arrowhead, no label listed under the
-// picture, the names drawn are those the description gives, the numbers under the x axis leave it whole, and the 0
-// at the origin shows unless the plane is drawn narrower than 286 px (third batch of the audit).
+// from a saved record). In each: no line through a label, no name over an arrowhead, on its own arrow or nearer
+// another arrow, no label listed under the picture, at most one number left out to make room for a name, the names
+// drawn are those the description gives, the numbers under the x axis leave it whole, the 0 at the origin shows
+// unless the plane is drawn narrower than 286 px (third batch of the audit), and the numbers on each axis sit on grid
+// lines, evenly out from the origin. A zoomed-out plane (a long vector in the coefficient task) keeps its numbers at
+// 12 px or more and at least four on each axis, thinned to every second or fourth grid line where needed (fourth
+// batch).
 async function vectors(page,origin,width,result){
  const look=async where=>{
   await settle(page);where+=' at '+width+' px';
   await noCrossings(page,'#plane',where,width,result);
   const p=await page.evaluate(vectorPlane),[g]=await page.evaluate(inspect,'#plane');
-  // On a phone, the numbers of a zoomed-out plane (a long vector in a coefficient task) are still drawn small or
-  // not at all: the fourth batch of the audit. Their size is not checked there; everything else is.
-  const small=p.zoomed&&width<700;if(small)result.vectorZoomed=(result.vectorZoomed||0)+1;
-  check(g,where,width,result,small?l=>/^[−-]?\d+$/.test(l.s):null);assert.equal(g.notes,0,where+' lists labels under the plane');
-  const heads=p.heads.filter(n=>{const i=KNOWN_HEADS.findIndex(k=>k.where.test(p.label)&&k.text.test(n)&&(!k.widths||k.widths.includes(width)));if(i>=0)result.knownHeads[i]=(result.knownHeads[i]||0)+1;return i<0;});
-  assert.deepEqual(heads,[],where+': a name over an arrowhead');
+  check(g,where,width,result);assert.equal(g.notes,0,where+' lists labels under the plane');
+  assert.deepEqual(p.heads,[],where+': a name over an arrowhead');
+  assert.deepEqual(p.own,[],where+': a name on its own arrow');
+  assert.deepEqual(p.nearer,[],where+': a name nearer another arrow than its own');
+  assert.ok(p.yielded.length<=1,where+': more than one number gave way to a name '+JSON.stringify(p.yielded));
+  if(p.yielded.length)result.vectorYielded=(result.vectorYielded||0)+1;
+  for(const [name,a] of Object.entries(p.axes)){
+   assert.ok(a.even&&a.onGrid,where+': the numbers on the '+name+' axis '+JSON.stringify(a));
+   if(p.zoomed)assert.ok(a.count>=4&&a.px>=12-0.05,where+': the numbers on the zoomed-out '+name+' axis '+JSON.stringify(a));
+  }
+  if(p.zoomed)result.vectorZoomed=(result.vectorZoomed||0)+1;
   assert.deepEqual(p.said,p.drawn,where+': the description names other vectors than the picture');
   assert.deepEqual(p.cut,[],where+': a number cuts into the x axis');
   assert.equal(p.zero,p.zeroWanted,where+': the 0 at the origin on a '+p.plane+' px plane');
@@ -165,20 +196,19 @@ async function vectors(page,origin,width,result){
  }
  await page.evaluate(()=>localStorage.clear());
 }
-// skip: labels whose size is not checked in this picture (none if not given).
-function check(g,where,width,result,skip){
+function check(g,where,width,result){
  const limit=LIMITS[width];
  assert.deepEqual(g.over,[],where+' has labels covering one another');
  assert.deepEqual(g.outside,[],where+' has labels outside the picture');
  assert.deepEqual(g.lost,[],where+' hid a label without listing it');
- for(const l of g.labels){if(skip&&skip(l))continue;const word=/[A-Za-z]{3}/.test(l.s);assert.ok(l.px>=(word?limit.word:limit.label)-0.05,where+': "'+l.s+'" is '+l.px.toFixed(1)+' px');}
+ for(const l of g.labels){const word=/[A-Za-z]{3}/.test(l.s);assert.ok(l.px>=(word?limit.word:limit.label)-0.05,where+': "'+l.s+'" is '+l.px.toFixed(1)+' px');}
  if(width===1280)assert.equal(g.notes,0,where+' lists labels on a wide screen');
  result.graphs++;result.noted+=g.notes?1:0;
 }
 async function main(){
  const server=createServer();await new Promise(r=>server.listen(0,'127.0.0.1',r));const origin='http://127.0.0.1:'+server.address().port;
  const browser=await chromium.launch({executablePath:process.env.QUIDENCE_BROWSER_EXECUTABLE,args:['--no-sandbox']});
- const result={graphs:0,noted:0,errors:[],crossingChecks:0,known:{},knownHeads:{},areaSpots:{}};
+ const result={graphs:0,noted:0,errors:[],crossingChecks:0,known:{},areaSpots:{}};
  try{
   for(const width of [375,320,1280]){
    // Phones of these widths draw two device pixels per CSS pixel; the ink of a label is measured at that density.
@@ -202,6 +232,9 @@ async function main(){
      const where=course+' at '+width+' px: '+g.title;
      check(g,where,width,result);
     }
+    // No line runs through a label, and the numbers hung under an axis stay below it (fourth batch).
+    await noCrossings(page,'#phone-graphs svg.course-model-graph',course,width,result);
+    assert.deepEqual(await page.evaluate(risenHangers,'#phone-graphs svg.course-model-graph'),[],course+' at '+width+' px: a number under an axis rose into it');
     // Every label is readable against what is drawn behind it, in every state drawn (WCAG 1.4.3).
     assert.deepEqual((await lowContrastText(page,'#phone-graphs')).map(x=>`"${x.text}" ${x.ratio} < ${x.need}: ${x.fg} on ${x.bg}`),[],course+' at '+width+' px: label contrast');
     await page.evaluate(()=>document.getElementById('phone-graphs').remove());
@@ -306,8 +339,6 @@ async function main(){
   // CI); an entry seen in neither has been fixed and can go.
   result.known=KNOWN.map((k,i)=>({text:String(k.text),where:String(k.where).slice(1,40),seen:result.known[i]||0}));
   for(const k of result.known)if(!k.seen)console.error('A known crossing was not seen in this font: '+k.text+' in '+k.where);
-  result.knownHeads=KNOWN_HEADS.map((k,i)=>({text:String(k.text),where:String(k.where).slice(1,60),seen:result.knownHeads[i]||0}));
-  for(const k of result.knownHeads)if(!k.seen)console.error('A known name on an arrowhead was not seen in this font: '+k.text+' in '+k.where);
   console.log(JSON.stringify(result));
  }finally{await browser.close();server.close();}
 }
