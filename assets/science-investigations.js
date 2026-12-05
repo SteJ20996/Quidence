@@ -11,8 +11,11 @@ const INK='#263c5b',MUTED='#52647b',LINE='#8391a5',TEAL='#087f76',PURPLE='#6542c
 // Red words are a little darker than red shapes, so they read at 4.5:1 on the page.
 const RED_TEXT='#bf3a3a';
 const f1=n=>Number(n.toFixed(1));
-// A label with mid is centred on y, as a reading in its display.
-const text=(x,y,t,o={})=>`<text x="${f1(x)}" y="${f1(y)}" font-size="${o.size||13}" ${o.anchor?`text-anchor="${o.anchor}"`:''} ${o.mid?'dominant-baseline="central"':''} ${o.bold?'font-weight="700"':''} fill="${o.fill||INK}">${esc(t)}</text>`;
+// A label with mid is centred on y, as a reading in its display. A number with hang is a tick hung under an axis: on a
+// phone it grows downwards, away from the axis, and only slides along it (data-gl-hang, data-gl-tick). A label with
+// spots names other places for itself, tried when it cannot stay where it is drawn (data-gl-spots,
+// assets/graph-labels.js).
+const text=(x,y,t,o={})=>`<text x="${f1(x)}" y="${f1(y)}" font-size="${o.size||13}" ${o.anchor?`text-anchor="${o.anchor}"`:''} ${o.mid?'dominant-baseline="central"':''} ${o.bold?'font-weight="700"':''} ${o.hang?'data-gl-hang="" data-gl-tick=""':''} ${o.spots?`data-gl-spots="${esc(o.spots)}"`:''} fill="${o.fill||INK}">${esc(t)}</text>`;
 // The disc is the number's badge: on a phone it grows with the number (assets/graph-labels.js).
 const step=(n,x,y,t)=>`<circle cx="${x}" cy="${y-4}" r="9" fill="${TEAL}" data-gl-badge=""/>${text(x,y,String(n),{anchor:'middle',fill:'#ffffff',bold:true,size:12})}${text(x+15,y,t,{size:12})}`;
 const arrow=(x1,y1,x2,y2,c=PURPLE)=>{const a=Math.atan2(y2-y1,x2-x1),h=8;return`<path d="M${f1(x1)} ${f1(y1)}L${f1(x2)} ${f1(y2)}" stroke="${c}" stroke-width="2.5"/><path d="M${f1(x2)} ${f1(y2)}L${f1(x2-h*Math.cos(a-0.45))} ${f1(y2-h*Math.sin(a-0.45))}M${f1(x2)} ${f1(y2)}L${f1(x2-h*Math.cos(a+0.45))} ${f1(y2-h*Math.sin(a+0.45))}" stroke="${c}" stroke-width="2.5"/>`;};
@@ -65,7 +68,11 @@ const DRAWINGS={
   const gx=262,gw=228,gy=222,gh=170,X=t=>gx+t/360*gw,Y=T=>gy-(T+10)/50*gh;
   b+=`<path d="M${gx} ${gy}H${gx+gw}M${gx} ${gy}V${gy-gh}" stroke="${LINE}"/>`;
   for(const T of[-10,0,20,40])b+=`<path d="M${gx-4} ${f1(Y(T))}h4" stroke="${LINE}"/>`+text(gx-7,Y(T)+4,T+' °C',{anchor:'end',size:11,fill:MUTED});
-  for(const m of[0,2,4,6])b+=`<path d="M${f1(X(m*60))} ${gy}v4" stroke="${LINE}"/>`+text(X(m*60),gy+16,m+' min',{anchor:'middle',size:11,fill:MUTED});
+  // Bare minutes under the axis and its name under them: "0 min 2 min 4 min 6 min", grown to 12 px on a phone, run
+  // together. On a phone the name moves over the end of the axis, under the curve, if the safety note below it leaves
+  // no room.
+  for(const m of[0,2,4,6])b+=`<path d="M${f1(X(m*60))} ${gy}v4" stroke="${LINE}"/>`+text(X(m*60),gy+16,String(m),{anchor:'middle',size:11,fill:MUTED,hang:true});
+  b+=text(gx+gw,gy+30,'minutes',{anchor:'end',size:11,fill:MUTED,spots:`${gx+gw} ${gy-6} end`});
   let d='';for(let s=0;s<=348;s+=3)d+=(s?'L':'M')+f1(X(s))+' '+f1(Y(heatingCurve(s)));b+=`<path d="${d}" fill="none" stroke="${PURPLE}" stroke-width="3"/>`;
   b+=text(X(125),Y(0)-8,'melting: about 4 minutes',{anchor:'middle',size:11,fill:PURPLE})+text(gx+4,gy-gh-8,'100 g of ice, 150 W reaching it',{size:11,fill:MUTED});
   b+=text(262,280,'With an adult. Wear goggles:',{size:12,fill:RED_TEXT})+text(262,295,'the hot plate stays hot.',{size:12,fill:RED_TEXT});
@@ -79,14 +86,15 @@ const DRAWINGS={
    s+=`<path d="M${x-w/2} ${floor-0.5*k}V${top+6*k}q0-${2.5*k} ${(w-neck)/2} -${3.5*k}V${top}h${neck}v${2.5*k}q${(w-neck)/2} ${1*k} ${(w-neck)/2} ${3.5*k}V${floor-0.5*k}z" fill="#ffffff" fill-opacity=".55" stroke="${INK}" stroke-width="2"/>`;
    s+=hot?`<circle cx="${x}" cy="${top-2.5*k}" r="${2.5*k}" fill="${PURPLE}" opacity=".85"/>`:`<path d="M${x-neck/2} ${top}q${neck/2} ${1.5*k} ${neck} 0" fill="${PURPLE}" opacity=".85"/>`;
    s+=`<path d="M${x-neck/2-2} ${top}h${neck+4}" stroke="${INK}" stroke-width="3"/>`;
-   s+=text(x,floor+18,hot?'hot water, about 60 °C':'ice water, about 0 °C',{anchor:'middle',size:12,fill:hot?RED_TEXT:'#2f6ea8'});
    const pts=[[x-8,floor-16*k],[x+9,floor-12*k],[x-6,floor-8*k],[x+8,floor-4*k],[x-9,floor-19*k]],len=hot?13:6;
    for(const[i,[px,py]]of pts.entries()){const a=i*1.3;s+=`<circle cx="${px}" cy="${f1(py)}" r="3.5" fill="${TEAL}"/><path d="M${px} ${f1(py)}l${f1(len*Math.cos(a))} ${f1(len*Math.sin(a))}" stroke="${TEAL}" stroke-width="2"/>`;}
-   return s;};
+   return s+text(x,floor+18,hot?'hot water, about 60 °C':'ice water, about 0 °C',{anchor:'middle',size:12,fill:hot?RED_TEXT:'#2f6ea8'});};
   b+=setup(130,true)+setup(390,false);
+  // On a phone the two bowl labels fill the bottom row, so the note on the particles sits between the bottles and the
+  // scale bar under the labels.
   b+=text(130,28,'balloon about 5 cm across',{anchor:'middle',size:12,fill:PURPLE})+text(390,62,'pulled into the neck',{anchor:'middle',size:12,fill:PURPLE});
-  b+=scaleBar(225,292,10*k,'10 cm')+text(260,262,'air particles enlarged',{anchor:'middle',size:11,fill:MUTED});
-  return['A balloon on a bottle','To scale, with a 10 cm scale bar; the air particles are enlarged. A 500 mL bottle 21 cm tall with a balloon over its mouth, in a bowl of water. In hot water at about 60 °C the air expands by about 14%, about 70 mL, enough to fill the balloon to about 5 cm across; the particles have long motion arrows. In ice water the air shrinks by about 7% and the balloon is pulled into the neck; the arrows are short.',b];},
+  b+=text(260,150,'air particles',{anchor:'middle',size:11,fill:MUTED})+text(260,178,'enlarged',{anchor:'middle',size:11,fill:MUTED})+scaleBar(225,312,10*k,'10 cm');
+  return['A balloon on a bottle','To scale, with a 10 cm scale bar; the air particles are enlarged. A 500 mL bottle 21 cm tall with a balloon over its mouth, in a bowl of water. In hot water at about 60 °C the air expands by about 14%, about 70 mL, enough to fill the balloon to about 5 cm across; the particles have long motion arrows. In ice water the air shrinks by about 7% and the balloon is pulled into the neck; the arrows are short.',b,{height:322}];},
  6:()=>{let b='';
   // At 8 px per cm: kitchen scales with 18 cm platforms, and 500 mL soda bottles 22 cm tall and 6.5 cm wide holding
   // 200 mL of water. Readings are examples: about 27 g of bottle and cap, 200 g of water and half a 3.2 g tablet.
@@ -121,7 +129,10 @@ const DRAWINGS={
   // 2.6 px per degree. The Moon is about 0.5° across, which would be 1.3 px; it is drawn 12 times larger.
   const k=2.6,cx=260,hz=230,X=az=>cx+az*k,Y=alt=>hz-alt*k;
   b+=`<rect x="0" y="0" width="520" height="300" fill="#22314d"/><rect x="0" y="${hz}" width="520" height="${300-hz}" fill="#1b2638"/><path d="M${X(70)} ${hz}H520" stroke="#e8a35c" stroke-width="5" opacity=".6"/>`;
-  for(const[az,l]of[[-90,'east'],[-45,'southeast'],[0,'south'],[45,'southwest'],[90,'west']])b+=`<path d="M${f1(X(az))} ${hz}v6" stroke="#9fb6cf"/>`+text(X(az)+(az===-90?4:az===90?-4:0),hz+20,l,{anchor:az===-90?'start':az===90?'end':'middle',size:11,fill:'#d8deea'});
+  // The directions sit far enough under their short ticks that, grown to 12 px on a phone, their tall letters stay
+  // clear of them. East and west start at the picture's edges, so that on a phone they keep apart from southeast and
+  // southwest.
+  for(const[az,l]of[[-90,'east'],[-45,'southeast'],[0,'south'],[45,'southwest'],[90,'west']])b+=`<path d="M${f1(X(az))} ${hz}v4" stroke="#9fb6cf"/>`+text(az===-90?4:az===90?516:X(az),hz+24,l,{anchor:az===-90?'start':az===90?'end':'middle',size:11,fill:'#d8deea'});
   for(const alt of[20,40,60])b+=`<path d="M0 ${f1(Y(alt))}H520" stroke="#3a4a66" stroke-dasharray="3 5"/>`+text(4,Y(alt)-3,alt+'° up',{size:11,fill:'#9fb6cf'});
   for(const day of[3,5,7,9,11]){const v=moonSky(day),x=X(v.azimuth),y=Y(v.altitude),r=7.8,rx=r*Math.abs(1-2*v.lit),gib=v.lit>.5;
    // Lit toward the Sun, which has set in the west (right).
@@ -131,14 +142,18 @@ const DRAWINGS={
  11:()=>{let b='';
   // At 8 px per cm: two letter-size sheets (27.9 by 21.6 cm) and hole-punch dots 6.4 mm across. Each sheet started with
   // 50 dots of each color; the counts left are an example.
-  const k=8,w=27.9*k,h=21.6*k,sheet=(x,dark,keepDark,keepLight)=>{let s=`<rect x="${x}" y="30" width="${f1(w)}" height="${f1(h)}" rx="3" fill="${dark?'#2e3440':'#efe6cf'}" stroke="${MUTED}"/>`;const r=seeded(dark?3:8);
-   const dot=isDark=>{const px=x+8+r()*(w-16),py=38+r()*(h-16);return`<circle cx="${f1(px)}" cy="${f1(py)}" r="${f1(0.32*k)}" fill="${isDark?'#3b3f47':'#f6f1e2'}" stroke="${isDark?'#14161a':'#b9ad8a'}"/>`;};
+  const k=8,w=27.9*k,h=21.6*k,sheet=(x,dark,keepDark,keepLight)=>{let s=`<rect x="${x}" y="32" width="${f1(w)}" height="${f1(h)}" rx="3" fill="${dark?'#2e3440':'#efe6cf'}" stroke="${MUTED}"/>`;const r=seeded(dark?3:8);
+   const dot=isDark=>{const px=x+8+r()*(w-16),py=40+r()*(h-16);return`<circle cx="${f1(px)}" cy="${f1(py)}" r="${f1(0.32*k)}" fill="${isDark?'#3b3f47':'#f6f1e2'}" stroke="${isDark?'#14161a':'#b9ad8a'}"/>`;};
    for(let i=0;i<keepDark;i++)s+=dot(true);for(let i=0;i<keepLight;i++)s+=dot(false);return s;};
   b+=sheet(16,true,44,11)+sheet(16+w+22,false,13,45);
-  b+=text(16+w/2,224,'dark sheet: 44 dark, 11 light',{anchor:'middle',size:12})+text(38+w*1.5,224,'light sheet: 13 dark, 45 light',{anchor:'middle',size:12});
-  b+=step(1,26,252,'Scatter 50 dark and 50 light dots on each sheet.')+step(2,26,276,'Pick dots for 10 s, then count what is left.');
+  // Each sheet's name over it and what is left under it: on one line, at 12 px on a phone, they are wider than a sheet.
+  b+=text(16+w/2,24,'dark sheet',{anchor:'middle',size:12})+text(38+w*1.5,24,'light sheet',{anchor:'middle',size:12});
+  b+=text(16+w/2,226,'44 dark, 11 light',{anchor:'middle',size:12})+text(38+w*1.5,226,'13 dark, 45 light',{anchor:'middle',size:12});
+  // The steps sit low enough that, listed under the picture on a phone, their marker fits beside the first badge, under
+  // the dark sheet's count grown to 12 px; the picture is 306 units tall, so the second badge still has room to grow.
+  b+=step(1,26,262,'Scatter 50 dark and 50 light dots on each sheet.')+step(2,26,288,'Pick dots for 10 s, then count what is left.');
   b+=scaleBar(400,268,10*k,'10 cm');
-  return['Dots that match their background','To scale, with a 10 cm scale bar. Two letter-size sheets, one dark and one light, each started with 50 dark and 50 light hole-punch dots 6.4 mm across. After a partner picks dots for 10 seconds, the dark sheet has 44 dark and 11 light dots left, and the light sheet 13 dark and 45 light: the dots that match the sheet survive. The counts are an example.',b];},
+  return['Dots that match their background','To scale, with a 10 cm scale bar. Two letter-size sheets, one dark and one light, each started with 50 dark and 50 light hole-punch dots 6.4 mm across. After a partner picks dots for 10 seconds, the dark sheet has 44 dark and 11 light dots left, and the light sheet 13 dark and 45 light: the dots that match the sheet survive. The counts are an example.',b,{height:306}];},
  12:()=>{let b='';
   // Phones drawn at true proportions (7 by 15 cm, at 3 px per cm). The waves are graphs of the sound, not objects.
   const k=3,wave=(x,y,noise)=>{let d=`M${x} ${y}`;for(let i=1;i<=60;i++){const t=i/60,n=noise*Math.sin(i*7.3)*Math.cos(i*3.1);d+=`L${f1(x+t*55)} ${f1(y-14*Math.sin(t*4*Math.PI)+n*10)}`;}return`<path d="${d}" fill="none" stroke="${PURPLE}" stroke-width="2"/>`;};
@@ -146,9 +161,10 @@ const DRAWINGS={
   b+=text(20,36,'Analog: play it aloud and record again',{bold:true,size:13});
   for(let i=0;i<4;i++){const x=20+i*125;b+=phone(x,54)+wave(x+30,76,i*0.9);if(i<3)b+=arrow(x+92,76,x+118,76,LINE);b+=text(x+50,122,['original','copy 1','copy 2','copy 3'][i],{anchor:'middle',size:12,fill:MUTED});}
   b+=text(20,170,'Digital: copy the file of numbers',{bold:true,size:13});
-  for(let i=0;i<4;i++){const x=20+i*125;b+=`<rect x="${x}" y="186" width="96" height="44" rx="5" fill="#eef4fb" stroke="${LINE}"/>`+text(x+48,205,'0.00, 0.25,',{anchor:'middle',size:11})+text(x+48,221,'0.48, 0.68 …',{anchor:'middle',size:11});if(i<3)b+=arrow(x+100,208,x+122,208,LINE);b+=text(x+48,250,['original','copy 1','copy 2','copy 3'][i],{anchor:'middle',size:12,fill:MUTED});}
-  b+=text(260,284,'each analog copy adds noise; each digital copy is exact',{anchor:'middle',size:12,fill:MUTED});
-  return['Copying a recording','A diagram, not a scene: the phones are drawn at true proportions, and the waves are graphs of the sound. Top: a sound recorded on a phone, played aloud and recorded again three times; the wave gets noisier with each copy. Bottom: the same recording stored as numbers and copied three times; every copy holds the same numbers.',b];},
+  // One number a line, the lines 30 units apart: on a phone, at 12 px, two numbers on a line are wider than the file.
+  for(let i=0;i<4;i++){const x=20+i*125;b+=`<rect x="${x}" y="184" width="96" height="64" rx="5" fill="#eef4fb" stroke="${LINE}"/>`+text(x+48,206,'0.00,',{anchor:'middle',size:11})+text(x+48,236,'0.25 …',{anchor:'middle',size:11});if(i<3)b+=arrow(x+100,216,x+122,216,LINE);b+=text(x+48,268,['original','copy 1','copy 2','copy 3'][i],{anchor:'middle',size:12,fill:MUTED});}
+  b+=text(260,300,'each analog copy adds noise; each digital copy is exact',{anchor:'middle',size:12,fill:MUTED});
+  return['Copying a recording','A diagram, not a scene: the phones are drawn at true proportions, and the waves are graphs of the sound. Top: a sound recorded on a phone, played aloud and recorded again three times; the wave gets noisier with each copy. Bottom: the same recording stored as numbers and copied three times; every copy holds the same numbers.',b,{height:312}];},
  16:()=>{let b='';
   // At 24 px per cm: quarters 2.43 cm across and a 3 by 5 inch card (12.7 by 7.6 cm).
   const k=24,coin=(x,y,l)=>`<circle cx="${x}" cy="${y}" r="${f1(1.215*k)}" fill="#d8d8d8" stroke="#9a9a9a" stroke-width="2"/>`+text(x,y+7,l,{anchor:'middle',bold:true,size:20,fill:'#444b55'});
@@ -176,7 +192,7 @@ const DRAWINGS={
   const gx=268,gw=222,gy=226,gh=170,X=m=>gx+m/8*gw,Y=bpm=>gy-(bpm-60)/80*gh,data=[[0,72],[1,72],[2,128],[3,104],[4,90],[5,82],[6,76],[7,73],[8,72]];
   b+=`<path d="M${gx} ${gy}H${gx+gw}M${gx} ${gy}V${gy-gh}" stroke="${LINE}"/>`;
   for(const v of[60,80,100,120,140])b+=`<path d="M${gx-4} ${f1(Y(v))}h4" stroke="${LINE}"/>`+text(gx-7,Y(v)+4,String(v),{anchor:'end',size:11,fill:MUTED});
-  for(const m of[0,2,4,6,8])b+=`<path d="M${f1(X(m))} ${gy}v4" stroke="${LINE}"/>`+text(X(m),gy+16,String(m),{anchor:'middle',size:11,fill:MUTED});
+  for(const m of[0,2,4,6,8])b+=`<path d="M${f1(X(m))} ${gy}v4" stroke="${LINE}"/>`+text(X(m),gy+16,String(m),{anchor:'middle',size:11,fill:MUTED,hang:true});
   b+=`<rect x="${f1(X(1))}" y="${gy-gh}" width="${f1(X(2)-X(1))}" height="${gh}" fill="${PURPLE}" opacity=".08"/>`+text(X(1.5),gy-gh+14,'exercise',{anchor:'middle',size:11,fill:PURPLE});
   b+=`<path d="${data.map(([m,v],i)=>(i?'L':'M')+f1(X(m))+' '+f1(Y(v))).join('')}" fill="none" stroke="${PURPLE}" stroke-width="3"/><path d="M${gx} ${f1(Y(72))}H${gx+gw}" stroke="${TEAL}" stroke-dasharray="5 4"/>`;
   b+=text(gx+gw,Y(72)+16,'resting, about 72',{anchor:'end',size:11,fill:TEAL})+text(gx+4,gy-gh-8,'beats per minute',{size:11,fill:MUTED})+text(gx+gw,gy+30,'minutes',{anchor:'end',size:11,fill:MUTED});
@@ -195,7 +211,7 @@ const DRAWINGS={
   b+=`<rect x="${cx+5}" y="${h(36.5)}" width="5" height="${30*k}" rx="2" fill="#ffffff" stroke="${LINE}"/><circle cx="${cx+7.5}" cy="${h(6.5)}" r="4" fill="${RED}"/><path d="M${cx+7.5} ${h(6.5)}V${h(21)}" stroke="${RED}" stroke-width="2"/>`;
   b+=text(cx+16,h(32),'thermometer',{size:11,fill:MUTED})+text(cx+22,h(15),'can',{size:11,fill:MUTED})+text(cx+22,h(7.6),'100 g water',{size:11,fill:MUTED})+text(cx+22,h(2),'tea light',{size:11,fill:MUTED});
   // The scale, with the same candle on it, put out and cooled. Its display holds the reading (data-gl-within).
-  const sx=215;b+=`<rect x="${sx-9*k}" y="${h(3)}" width="${18*k}" height="${3*k}" rx="4" fill="${MUTED}"/><rect x="${sx-7*k}" y="${h(2.8)}" width="${14*k}" height="${2.6*k}" rx="2" fill="#e9f3ea" data-gl-within=""/>`+text(sx,h(1.5),'14.0 g',{anchor:'middle',mid:true,bold:true,size:11,fill:'#1d5c2e'});
+  const sx=226;b+=`<rect x="${sx-9*k}" y="${h(3)}" width="${18*k}" height="${3*k}" rx="4" fill="${MUTED}"/><rect x="${sx-7*k}" y="${h(2.8)}" width="${14*k}" height="${2.6*k}" rx="2" fill="#e9f3ea" data-gl-within=""/>`+text(sx,h(1.5),'14.0 g',{anchor:'middle',mid:true,bold:true,size:11,fill:'#1d5c2e'});
   b+=tealight(sx,h(3),false)+text(sx,278,'on a 0.1 g scale',{anchor:'middle',size:11,fill:MUTED});
   b+=step(1,282,52,'Weigh the candle: 14.6 g')+step(2,282,80,'Heat 100 g of water')+step(3,282,108,'Water: 20 °C → 40 °C')+step(4,282,136,'Cool, weigh again: 14.0 g');
   b+=text(282,172,'100 g × 4.18 × 20 °C = 8.4 kJ',{size:11})+text(282,190,'0.6 g of wax: 14 kJ per gram',{size:11})+text(282,208,'The lab: 44.4 kJ/g for octane.',{size:11,fill:MUTED})+text(282,226,'Most of the heat missed the can.',{size:11,fill:MUTED});
@@ -224,19 +240,22 @@ const DRAWINGS={
   const rnd=seeded(21);
   b+=`<circle cx="92" cy="150" r="70" fill="#eef2f6" stroke="${INK}" stroke-width="2"/><circle cx="92" cy="150" r="64" fill="none" stroke="${LINE}"/>`;
   for(let i=0;i<46;i++){const a=rnd()*2*Math.PI,d=40+rnd()*22,s=1.4*(1+rnd()*2);b+=`<rect x="${f1(92+d*Math.cos(a)-s/2)}" y="${f1(150+d*Math.sin(a)-s/2)}" width="${f1(s)}" height="${f1(s)}" fill="#ffffff" stroke="${MUTED}" stroke-width=".6"/>`;}
-  b+=text(92,64,'dish, 10 cm across',{anchor:'middle',size:11,fill:MUTED})+scaleBar(57,250,70,'5 cm');
   // The box on the dish is the middle view's area at the dish's scale: 164 by 134 px at 20 px per mm is 8.2 by 6.7 mm.
   b+=`<rect x="136" y="166" width="11.5" height="9.4" fill="none" stroke="${PURPLE}" stroke-width="1.5"/><path d="M147.5 166L196 88M147.5 175.4L196 222" stroke="${PURPLE}" stroke-dasharray="3 3"/>`;
   b+=`<rect x="196" y="88" width="164" height="134" fill="#f7f9fb" stroke="${LINE}"/>`;
   const cube=(x,y,mm)=>{const s=mm*20;let c=`<rect x="${x}" y="${y}" width="${s}" height="${s}" fill="#ffffff" stroke="${MUTED}" stroke-width="1.5"/>`;for(let j=1;j<4;j++){const m=s*j/8;c+=`<rect x="${f1(x+m)}" y="${f1(y+m)}" width="${f1(s-2*m)}" height="${f1(s-2*m)}" fill="none" stroke="#c3cbd8"/>`;}return c;};
   b+=cube(206,98,2.8)+cube(272,104,1.2)+cube(300,140,2)+cube(222,168,1.4)+cube(262,184,0.9);
-  b+=text(278,80,'crystals: cubes 1–3 mm',{anchor:'middle',size:11,fill:MUTED})+scaleBar(250,250,20,'1 mm');
   // The ions are far too small to mark on the middle view: they are enlarged five million times more.
   b+=`<circle cx="340" cy="160" r="2" fill="${PURPLE}"/><path d="M340 160L380 88M340 160L380 222" stroke="${PURPLE}" stroke-dasharray="3 3"/>`;
   b+=`<rect x="380" y="88" width="132" height="134" fill="#f7f9fb" stroke="${LINE}"/>`;
   const sp=28.2;for(let i=0;i<4;i++)for(let j=0;j<4;j++){const na=(i+j)%2===0,x=403+i*sp,y=113+j*sp;b+=`<circle cx="${f1(x)}" cy="${f1(y)}" r="${na?10.2:18.1}" fill="${na?PURPLE:TEAL}" fill-opacity="${na?1:.75}"/>`;}
+  // The labels and scale bars come after the drawing, so a label grown on a phone lies over its lines.
+  b+=text(92,64,'dish, 10 cm across',{anchor:'middle',size:11,fill:MUTED})+scaleBar(57,250,70,'5 cm');
+  b+=text(278,80,'crystals: cubes 1–3 mm',{anchor:'middle',size:11,fill:MUTED})+scaleBar(250,250,20,'1 mm');
   b+=text(446,80,'ions 0.28 nm apart',{anchor:'middle',size:11,fill:MUTED})+scaleBar(421,250,50,'0.5 nm');
-  b+=`<circle cx="392" cy="266" r="6" fill="${PURPLE}"/>`+text(402,270,'Na⁺',{size:11})+`<circle cx="450" cy="266" r="8" fill="${TEAL}" fill-opacity=".75"/>`+text(462,270,'Cl⁻',{size:11});
+  // The key sits far enough under the scale bar that the bar's label keeps clear of it on a phone, and so stays under
+  // the ions rather than being pushed up into their frame.
+  b+=`<circle cx="392" cy="270" r="6" fill="${PURPLE}"/>`+text(402,274,'Na⁺',{size:11})+`<circle cx="450" cy="270" r="8" fill="${TEAL}" fill-opacity=".75"/>`+text(462,274,'Cl⁻',{size:11});
   b+=text(196,292,'A 1 mm edge: about 3.5 million ions in a row',{size:11});
   return['Salt crystals from evaporation','To scale at three magnifications, each with its own scale bar. Left: a dish 10 cm across after the salt water has evaporated, with crystals 1–3 mm across. Middle: the crystals enlarged, square with stepped faces. Right: sodium ions (radius 0.102 nm) and chloride ions (0.181 nm) in one layer of halite, 0.282 nm apart, so that a 1 mm edge holds about 3.5 million ions in a row. The cubic stacking of the ions makes the cubic crystals.',b];},
  22:()=>{let b='';
@@ -261,14 +280,15 @@ const DRAWINGS={
   b+=`<rect x="10" y="${desk-2*k}" width="${15*k}" height="${2*k}" rx="3" fill="${MUTED}"/><path d="M40 ${desk-2*k}V${desk-45*k}L${bx} ${desk-38*k}" fill="none" stroke="${MUTED}" stroke-width="5"/>`;
   b+=`<path d="M${bx-5*k} ${desk-32*k}L${bx-2*k} ${desk-38*k}h${4*k}L${bx+5*k} ${desk-32*k}z" fill="${INK}"/><circle cx="${bx}" cy="${desk-30*k}" r="${2*k}" fill="#ffe08a" stroke="#d9a22b"/>`;
   const sheet=(x0,fill,label)=>`<rect x="${x0}" y="${desk-6}" width="${21.6*k}" height="4" fill="${fill}" stroke="${INK}"/><circle cx="${f1(x0+10.8*k)}" cy="${desk-1}" r="2" fill="${RED}"/>`+text(x0+10.8*k,desk+18,label,{anchor:'middle',size:11,fill:MUTED});
-  b+=sheet(bx-1*k-21.6*k,INK,'black paper')+sheet(bx+1*k,'#ffffff','white paper');
+  // The rays from the bulb come before the sheets' labels, so a label grown on a phone lies over them.
   b+=`<path d="M${bx} ${desk-28*k}L${bx-11.8*k} ${desk-7}M${bx} ${desk-28*k}L${bx+11.8*k} ${desk-7}" stroke="#d9a22b" stroke-dasharray="4 4"/>`;
+  b+=sheet(bx-1*k-21.6*k,INK,'black paper')+sheet(bx+1*k,'#ffffff','white paper');
   b+=text(132,desk+36,'same distance from the bulb',{anchor:'middle',size:11,fill:MUTED})+scaleBar(20,288,10*k,'10 cm');
   // Example readings: from 22 °C, black paper rising toward 31 °C and white toward 25 °C.
   const gx=320,gw=180,gy=200,gh=150,X=m=>gx+m/10*gw,Y=t=>gy-(t-20)/12*gh,curve=rise=>Array.from({length:11},(_,m)=>[m,22+rise*(1-Math.exp(-m/4))]);
   b+=`<path d="M${gx} ${gy}H${gx+gw}M${gx} ${gy}V${gy-gh}" stroke="${LINE}"/>`;
   for(const t of[20,24,28,32])b+=`<path d="M${gx-4} ${f1(Y(t))}h4" stroke="${LINE}"/>`+text(gx-7,Y(t)+4,String(t),{anchor:'end',size:11,fill:MUTED});
-  for(const m of[0,5,10])b+=`<path d="M${f1(X(m))} ${gy}v4" stroke="${LINE}"/>`+text(X(m),gy+16,String(m),{anchor:'middle',size:11,fill:MUTED});
+  for(const m of[0,5,10])b+=`<path d="M${f1(X(m))} ${gy}v4" stroke="${LINE}"/>`+text(X(m),gy+16,String(m),{anchor:'middle',size:11,fill:MUTED,hang:true});
   for(const[rise,color,label]of[[9.8,INK,'black'],[3.3,TEAL,'white']]){const d=curve(rise);b+=`<path d="${d.map(([m,t],i)=>(i?'L':'M')+f1(X(m))+' '+f1(Y(t))).join('')}" fill="none" stroke="${color}" stroke-width="2.5"/>`+d.map(([m,t])=>`<circle cx="${f1(X(m))}" cy="${f1(Y(t))}" r="2.5" fill="${color}"/>`).join('')+text(gx+gw-2,Y(d[10][1])-8,label,{anchor:'end',size:11,fill:color});}
   b+=text(gx,gy-gh-10,'°C, example readings',{size:11,fill:MUTED})+text(gx+gw,gy+32,'minutes',{anchor:'end',size:11,fill:MUTED});
   return['Dark and bright surfaces under a lamp','To scale, with a 10 cm scale bar. A desk lamp with its bulb 30 cm above the desk, between a sheet of black paper and a sheet of white paper, each laid over a thermometer, so the bulb is the same distance from both. Example readings every minute for 10 minutes: the thermometer under black paper rises from 22 °C to about 31 °C, the one under white paper to about 25 °C. A bulb that runs hot shows the difference best; an LED bulb warms both less.',b];},
@@ -290,8 +310,8 @@ const DRAWINGS={
 };
 function figure(lesson){
  const draw=DRAWINGS[lesson];if(!draw)return'';
- const[title,description,body]=draw();
- return`<div class="investigation-figure">${M.graphic(title,description,body)}</div>`;
+ const[title,description,body,options]=draw();
+ return`<div class="investigation-figure">${M.graphic(title,description,body,options)}</div>`;
 }
 const api={figure,heatingCurve,moonSky,HEAT,SKY,LESSONS:Object.keys(DRAWINGS).map(Number)};
 if(typeof module==='object'&&module.exports)module.exports=api;else root.QuidenceScienceInvestigations=api;

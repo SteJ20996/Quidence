@@ -30,11 +30,18 @@ let svg=`<svg class="plane" id="plane" viewBox="0 0 480 480" data-fit-labels="" 
 // is left out while the plane is drawn narrower than on a 360 px phone: there it has no room between the axes and the
 // first numbers, which still show where 0 is (data-gl-hide-below).
 const halo=' paint-order="stroke" stroke="#fafcff" stroke-width="6" stroke-linejoin="round"';let numbers='',names='';
-const tick=limit>10?2:1;for(let n=-limit;n<=limit;n+=tick){svg+=`<path d="M${X(n)} 36 V444 M36 ${Y(n)} H444" stroke="#e4eaf3" stroke-width="1"/>`;if(n!==0&&n%tick===0)numbers+=`<text x="${X(n)}" y="${Y(0)+22}" text-anchor="middle" fill="#627389" font-size="12"${halo}>${n}</text><text x="${X(0)-10}" y="${Y(n)+4}" text-anchor="end" fill="#627389" font-size="12"${halo}>${n}</text>`;}
+// The grid lines and numbers are counted from 0 outwards, every unit, or every second unit once the plane reaches past
+// 10. On a zoomed-out plane the numbers may be thinned (data-gl-thin): where they cannot keep 12 px, every second grid
+// line is numbered, then every fourth, always keeping at least two numbers each side of the origin. A number gives way
+// to an arrow's name with no other place near its arrow (data-gl-yield).
+const tick=limit>10?2:1,lines=Math.floor(limit/tick),level=i=>i%4===0?2:i%2===0?1:0;
+const most=limit>6?[2,1,0].find(l=>Array.from({length:lines},(_,i)=>i+1).filter(i=>level(i)>=l).length>=2):0;
+const thin=n=>limit>6?` data-gl-thin="${Math.min(level(Math.abs(n)/tick),most)}"`:'';
+for(let n=-lines*tick;n<=limit;n+=tick){svg+=`<path d="M${X(n)} 36 V444 M36 ${Y(n)} H444" stroke="#e4eaf3" stroke-width="1"/>`;if(n!==0)numbers+=`<text x="${X(n)}" y="${Y(0)+22}" text-anchor="middle" fill="#627389" font-size="12" data-gl-yield${thin(n)}${halo}>${n}</text><text x="${X(0)-10}" y="${Y(n)+4}" text-anchor="end" fill="#627389" font-size="12" data-gl-yield${thin(n)}${halo}>${n}</text>`;}
 numbers+=`<text x="226" y="259" font-size="12" fill="#516882" data-gl-hide-below="286"${halo}>0</text>`;
 // The x axis runs a little past the last grid line, so its arrowhead stays clear of the last number on a phone, where
 // the numbers grow.
-svg+=`<path class="axes" d="M36 240H459 M240 444V27" stroke="#91a3ba" stroke-width="1.6"/><path class="axes" d="M453 235L459 240L453 245 M235 33L240 27L245 33" fill="none" stroke="#91a3ba"/><text x="463" y="260" font-size="14" fill="#516882">x</text><text x="255" y="28" font-size="14" fill="#516882">y</text>`;
+svg+=`<path class="axes" d="M36 240H459 M240 444V27" stroke="#91a3ba" stroke-width="1.6"/><path class="axes axis-tips" d="M453 235L459 240L453 245 M235 33L240 27L245 33" fill="none" stroke="#91a3ba"/><text x="463" y="260" font-size="14" fill="#516882">x</text><text x="255" y="28" font-size="14" fill="#516882">y</text>`;
 if(t.dependent)svg+=`<path d="M${X(-limit/2)} ${Y(-limit)}L${X(limit/2)} ${Y(limit)}" stroke="#087e73" stroke-width="20" opacity=".07"/><text x="45" y="63" fill="#087e73" font-size="14">y = 2x</text>`;
 // The names of the arrows and the target's label keep clear of the arrows, the axes, the target and the handle
 // (data-gl-clear). Where no place around their point is clear, they keep clear of the arrowheads, the target and the
@@ -44,17 +51,22 @@ if(t.dependent)svg+=`<path d="M${X(-limit/2)} ${Y(-limit)}L${X(limit/2)} ${Y(lim
 // from the point, g units clear of it, then further out by 0.6 of the font size; first the places that lie the way
 // the arrow points (for the target, away from the origin). A place is given partly in font sizes: 0.36em down
 // centres a line of text on a point, 0.97em down puts the top of its box there, 0.24em up its bottom.
-const CLEAR='path[marker-end], .axes, .target, #dragpoint';
+// An arrow's name stays near its own arrow (data-gl-own: never on it, never nearer another arrow). Where none of its
+// places is clear, it tries them again clear of the arrows, the axes' arrowheads, the target and the handle only
+// (data-gl-soft): it may cross an axis, under its halo, and cover one number, which is then left out (data-gl-yield).
+// Then it tries places further out, 1.2, 1.8 and 2.4 font sizes beyond its point (data-gl-far), before the last resort.
+const CLEAR='path[marker-end], .axes, .target, #dragpoint',SOFT='path[marker-end], .axis-tips, .target, #dragpoint';
 const em=(u,e)=>`${+u.toFixed(2)}${e<0?'-':'+'}${Math.abs(+e.toFixed(3))}em`;
 const PLACES=[[1,0,'start',1,0,0.36],[1,0.6,'start',1,0,0.97],[1,-0.6,'start',1,0,-0.24],[-1,0,'end',-1,0,0.36],[-1,0.6,'end',-1,0,0.97],[-1,-0.6,'end',-1,0,-0.24],
  [0,-1,'middle',0,-1,-0.24],[0.6,-1,'start',0,-1,-0.24],[-0.6,-1,'end',0,-1,-0.24],[0,1,'middle',0,1,0.97],[0.6,1,'start',0,1,0.97],[-0.6,1,'end',0,1,0.97]];
-function around(x,y,g,dx,dy){const order=PLACES.slice().sort((p,q)=>(q[0]*dx+q[1]*dy)/Math.hypot(q[0],q[1])-(p[0]*dx+p[1]*dy)/Math.hypot(p[0],p[1]));
- return [0,0.6].flatMap(out=>order.map(([,,anchor,gx,gy,e])=>`${em(x+gx*g,gx*out)} ${em(y+gy*g,gy*out+e)} ${anchor}`)).join('; ');}
+function around(x,y,g,dx,dy,outs=[0,0.6]){const order=PLACES.slice().sort((p,q)=>(q[0]*dx+q[1]*dy)/Math.hypot(q[0],q[1])-(p[0]*dx+p[1]*dy)/Math.hypot(p[0],p[1]));
+ return outs.flatMap(out=>order.map(([,,anchor,gx,gy,e])=>`${em(x+gx*g,gx*out)} ${em(y+gy*g,gy*out+e)} ${anchor}`)).join('; ');}
 function arrow(a,b,marker,color,label,dash=false,handle=false){if(a[0]===b[0]&&a[1]===b[1])return;const x0=X(a[0]),y0=Y(a[1]),x1=X(b[0]),y1=Y(b[1]),len=Math.hypot(x1-x0,y1-y0);
- svg+=`<path d="M${x0} ${y0}L${x1} ${y1}" stroke="${color}" stroke-width="3" ${dash?'stroke-dasharray="6 5"':''} marker-end="url(#${marker})"/>`;
+ svg+=`<path id="arrow-${marker}" d="M${x0} ${y0}L${x1} ${y1}" stroke="${color}" stroke-width="3" ${dash?'stroke-dasharray="6 5"':''} marker-end="url(#${marker})"/>`;
  // The handle on the learner's arrow (radius 10, with its stroke 11.5) needs a wider berth than an arrowhead.
  const g=handle?13:5,off=handle?12:10;
- names+=`<text x="${x1+off}" y="${y1-off}" font-size="15" font-weight="600" fill="${color}" data-gl-clear="${CLEAR}" data-gl-halo="#fafcff" data-gl-spots="${around(x1,y1,g,(x1-x0)/len,(y1-y0)/len)}">${escape(label)}</text>`;}
+ const dx=(x1-x0)/len,dy=(y1-y0)/len;
+ names+=`<text x="${x1+off}" y="${y1-off}" font-size="15" font-weight="600" fill="${color}" data-gl-clear="${CLEAR}" data-gl-soft="${SOFT}" data-gl-own="#arrow-${marker}" data-gl-halo="#fafcff" data-gl-spots="${around(x1,y1,g,dx,dy)}" data-gl-far="${around(x1,y1,g,dx,dy,[1.2,1.8,2.4])}">${escape(label)}</text>`;}
 const start=t.start||[0,0];if(t.u)arrow(start,t.start?start.map((n,i)=>n+t.u[i]):t.u,'u-tip','#087e73',uName);if(t.v)arrow(t.chain?t.u:[0,0],t.chain?t.u.map((n,i)=>n+t.v[i]):t.v,'v-tip','#3658d4','v');
 if(t.start){svg+=`<circle cx="${X(start[0])}" cy="${Y(start[1])}" r="4" fill="#142236"/><text x="${X(start[0])-10}" y="${Y(start[1])-10}" text-anchor="end" font-size="13" fill="#52657d">start</text>`;}
 if(t.target){svg+=`<circle class="target" cx="${X(t.target[0])}" cy="${Y(t.target[1])}" r="10" fill="#fff" stroke="#142236" stroke-width="2"/><path d="M${X(t.target[0])-5} ${Y(t.target[1])}h10 M${X(t.target[0])} ${Y(t.target[1])-5}v10" stroke="#142236"/><text x="${X(t.target[0])+14}" y="${Y(t.target[1])-14}" font-size="14" fill="#142236" data-gl-clear="${CLEAR}" data-gl-halo="#fafcff" data-gl-spots="${around(X(t.target[0]),Y(t.target[1]),13,...[t.target[0],-t.target[1]].map(n=>n/Math.hypot(...t.target)))}">w ${coord(t.target)}</text>`;}
