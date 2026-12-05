@@ -344,7 +344,7 @@ Against main, over the 1,352 drag pictures at 320 and 375 px in each font:
 
 ## What remains
 
-- **The course-lab illustrations.** The arms, beakers and heaters are drawn as before. The owner asked for them to be redrawn, in a batch of their own after this one; the same checks run again afterwards.
+- **The course-lab illustrations.** The first art batch (2026-12-05, [course-art-20261205.md](course-art-20261205.md)) redrew the 19 pictures of real things and passed the same checks afterwards. It added a check that every drawn object reaches 3:1 against the paper by its outline or its fill (WCAG 1.4.11), `faintObjects()` in `scripts/accessibility-audit.cjs`, which the phone-graph suite runs on every course picture. The 20 schematic diagrams are the second art batch. That record also notes a blind spot of the crossing check: an outline drawn as stroked shapes covered by white ones counts as hidden, though its outer half shows.
 - **Halos.** A line still shows in the gaps between a haloed label's letters, and a label over a curve hides a short stretch of it. No one with low vision has looked at them.
 - **What the check cannot see:**
   - **Shapes drawn after the text.** A line drawn across a label is not its background, so the contrast check passes it. The separate crossing check (second batch) covers the pictures listed there and, since the fourth batch, the course labs.
