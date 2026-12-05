@@ -317,6 +317,62 @@ function labelsCrossedByLines(options){
   return out;
 }
 
+// Objects in a drawn scene that are too faint to see, WCAG 2.2 success criterion 1.4.11: a shape needed to make out
+// a thing must reach 3:1 against what is under it. Course pictures mark the drawn part of a picture with data-scene
+// (assets/course-models.js, scene()) and the color under it with data-ground (default #fcfbff, the paper of a
+// picture). A shape passes when its outline (at least 1 unit wide) or its fill reaches 3:1 against the ground, with
+// its opacity and its ancestors' taken into account. Exempt: shapes marked data-tint, or inside a group marked so
+// (the contents of an outlined bottle, a highlight, a texture, a glow: the outline around them carries the object),
+// shapes that paint nothing, and shapes that are not displayed. An open path's fill counts only if one was given to it
+// or to a group around it. Options: selector (the pictures, default every svg),
+// min (default 3), ground (default '#fcfbff'). Returns one line per faint shape.
+function faintObjects(options){
+  const {selector='svg',min=3,ground:paper='#fcfbff'}=options||{};
+  const ctx=document.createElement('canvas').getContext('2d',{willReadFrequently:true});
+  const parse=value=>{
+    const m=/^rgba?\(([^)]*)\)$/.exec(value||'');
+    if(m){const v=m[1].split(/[\s,/]+/).filter(Boolean).map(parseFloat);return [v[0],v[1],v[2],v.length>3?v[3]:1];}
+    if(!value||value==='none'||!CSS.supports('color',value))return null;
+    ctx.clearRect(0,0,1,1);ctx.fillStyle='#000';ctx.fillStyle=value;ctx.fillRect(0,0,1,1);const d=ctx.getImageData(0,0,1,1).data;
+    return [d[0],d[1],d[2],d[3]/255];
+  };
+  const linear=v=>{v/=255;return v<=.04045?v/12.92:((v+.055)/1.055)**2.4;};
+  const luminance=c=>.2126*linear(c[0])+.7152*linear(c[1])+.0722*linear(c[2]);
+  const contrast=(a,b)=>{const x=luminance(a),y=luminance(b);return (Math.max(x,y)+.05)/(Math.min(x,y)+.05);};
+  const over=(top,alpha,bottom)=>bottom.map((v,i)=>i<3?top[i]*alpha+v*(1-alpha):1);
+  const hex=c=>c?'#'+c.slice(0,3).map(v=>Math.round(v).toString(16).padStart(2,'0')).join(''):'none';
+  const out=[];
+  for(const svg of document.querySelectorAll(selector)){
+    const name=(svg.querySelector('title')?.textContent||svg.getAttribute('aria-label')||'picture').trim();
+    for(const scene of svg.querySelectorAll('[data-scene]')){
+      for(const shape of scene.querySelectorAll('path,rect,circle,ellipse,polygon,polyline,line')){
+        if(shape.closest('[data-tint]')&&scene.contains(shape.closest('[data-tint]')))continue;
+        if(shape.closest('defs,clipPath,mask,marker,pattern,symbol'))continue;
+        const style=getComputedStyle(shape);
+        if(style.display==='none'||style.visibility==='hidden')continue;
+        let alpha=1;for(let e=shape;e&&e!==svg.parentNode;e=e.parentNode)if(e.nodeType===1)alpha*=parseFloat(getComputedStyle(e).opacity);
+        if(!alpha)continue;
+        const ground=parse(shape.closest('[data-ground]')?.getAttribute('data-ground')||paper);
+        // An open path paints no fill, even the default black one, unless it was given a fill on purpose; and a path or
+        // polyline less than a unit across has no area to fill.
+        let area=shape.tagName!=='line';
+        if(area&&(shape.tagName==='path'||shape.tagName==='polyline')){
+          const box=shape.getBBox();let given=false;for(let e=shape;e&&e!==svg;e=e.parentNode)if(e.hasAttribute('fill')||e.style.fill){given=true;break;}
+          area=box.width>=1&&box.height>=1&&(given||/z/i.test(shape.getAttribute('d')||''));
+        }
+        const fill=area?parse(style.fill):null,stroke=parse(style.stroke),width=parseFloat(style.strokeWidth)||0;
+        const pattern=area&&style.fill.startsWith('url');
+        if(!pattern&&!(fill&&fill[3])&&!(stroke&&stroke[3]&&width))continue;
+        const ratio=(c,o)=>c?contrast(over(c,c[3]*o*alpha,ground),ground):0;
+        const byFill=ratio(fill,parseFloat(style.fillOpacity)),byStroke=width>=1?ratio(stroke,parseFloat(style.strokeOpacity)):0;
+        if(Math.max(byFill,byStroke)>=min)continue;
+        out.push(`${name}: <${shape.tagName}> fill ${pattern?'a gradient or pattern':hex(fill)+' '+byFill.toFixed(2)+':1'}, stroke ${hex(stroke)}${stroke&&width?' '+width+' wide':''} ${byStroke.toFixed(2)}:1 on ${hex(ground)}`);
+      }
+    }
+  }
+  return out;
+}
+
 // Parts of the page that scroll but cannot be reached with the keyboard (WCAG 2.1.1). An element that scrolls by
 // more than 13px (axe-core's threshold) must be in the tab order itself or contain something that is; otherwise a
 // keyboard user cannot scroll it. Whether an element is in the tab order is read from its markup, not from the
@@ -429,4 +485,4 @@ async function pageProblems(page,{ignore=''}={}){
   return [...contrast,...(await page.evaluate(unreachableScrollRegions)).map(x=>'keyboard cannot scroll: '+x),...(await page.evaluate(namedGenericElements)).map(x=>'name not allowed: '+x),
     ...(await page.evaluate(skippedHeadingLevels)).map(x=>'heading skips a level: '+x),...(await page.evaluate(emptyTableHeaders))];
 }
-module.exports={textContrast,labelsCrossedByLines,renderedContrast,unreachableScrollRegions,namedGenericElements,skippedHeadingLevels,emptyTableHeaders,lowContrastText,lowestContrast,pageProblems};
+module.exports={textContrast,labelsCrossedByLines,faintObjects,renderedContrast,unreachableScrollRegions,namedGenericElements,skippedHeadingLevels,emptyTableHeaders,lowContrastText,lowestContrast,pageProblems};

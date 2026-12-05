@@ -32,19 +32,34 @@ function rainShadow(temperature,dewPoint,height){
  return{base,cloud,crest,far,farDew};
 }
 function warming(co2){const doublings=Math.log2(co2/CO2.base);return{doublings,forcing:CO2.forcing*doublings,warming:CO2.warming*doublings,times:co2/CO2.base};}
-// A cross-section of the coast, the range and the far side, with the cloud on the windward slope.
+// A cross-section of the coast, the range and the far side. The cloud forms in the air over the windward slope, from
+// the cloud base up to the crest: it is drawn before the mountain, so the mountain hides the part that would be inside
+// the rock, and it is clipped at the cloud base. Its puffs shrink toward the crest and stay 16 units below it, as a
+// phone may push the crest's label down there, and the rain falls from it onto the slope. Where a cloud forms, the wet
+// windward slope is drawn green and the dry far side tan; with no cloud both are bare rock.
+let cloudSerial=0;
 function mountain(s,v){
  const X0=60,X1=460,crestX=260,ground=250,kmPx=45,top=ground-s.height*kmPx,y=h=>ground-h*kmPx,slopeX=(h,side)=>side<0?X0+(crestX-X0)*h/s.height:X1-(X1-crestX)*h/s.height;
- let b=`<path d="M20 ${ground}H500" stroke="#8391a5"/><path d="M${X0} ${ground}L${crestX} ${top}L${X1} ${ground}Z" fill="#d9e4cf" stroke="#5b7a52" stroke-width="2"/>`;
+ const A=M.art,surface=x=>x<=crestX?ground-(ground-top)*(x-X0)/(crestX-X0):top+(ground-top)*(x-crestX)/(X1-crestX);
+ let sc=`<path d="M20 ${ground}H${X0}V${ground+6}H20Z" ${A.tint('sea')}/><path d="M20 ${ground}H${X0}" stroke="#3e6aa0" stroke-width="2"/>`;
+ if(v.cloud){const cy=y(v.base),x1=slopeX(v.base,-1),clip='cloud-'+(++cloudSerial),puffs=[];
+  for(let x=x1+8;x<crestX-4;){const r=Math.min(26,(surface(x)-top-16)/1.9);if(r<4)break;puffs.push([x,surface(x)-0.9*r,r]);x+=Math.max(4,r*0.8);}
+  if(!puffs.length)puffs.push([x1+6,surface(x1+6)-4.5,5]);
+  const circles=extra=>puffs.map(([x,cyc,r])=>`<circle cx="${x.toFixed(1)}" cy="${cyc.toFixed(1)}" r="${r.toFixed(1)}" ${extra}/>`).join('');
+  sc+=`<defs><clipPath id="${clip}"><rect x="0" y="0" width="520" height="${cy.toFixed(1)}"/></clipPath></defs><g clip-path="url(#${clip})">${circles(`fill="#ffffff" stroke="${A.INK}" stroke-width="3"`)}${circles('fill="#ffffff" data-tint=""')}</g>`;
+  // Rain falling from the cloud onto the slope under it.
+  for(let x=x1+10;x<x1+(crestX-x1)*0.65;x+=14){const g=surface(x);sc+=`<path d="M${x.toFixed(1)} ${(g-15).toFixed(1)}l-3 11" stroke="#3e6aa0" stroke-width="2" stroke-linecap="round"/>`;}}
+ sc+=`<path d="M${X0} ${ground}L${crestX} ${top}V${ground}Z" ${A.tint(v.cloud?'grass':'rock')}/><path d="M${crestX} ${top}L${X1} ${ground}H${crestX}Z" ${A.tint(v.cloud?'sand':'rock')}/>`;
+ sc+=`<path d="M${X0} ${ground}L${crestX} ${top}L${X1} ${ground}" fill="none" stroke="${A.INK}" stroke-width="2" stroke-linejoin="round"/>`;
+ let b=`<path d="M20 ${ground}H500" stroke="#8391a5"/>`+A.scene(sc);
  b+=`<path d="M30 52h60" stroke="#087f76" stroke-width="2.5"/><path d="M84 47l8 5-8 5" fill="none" stroke="#087f76" stroke-width="2.5"/><text x="30" y="40" class="tick">wind from the Pacific</text>`;
- if(v.cloud){const cy=y(v.base),x1=slopeX(v.base,-1);
-  b+=`<path d="M${x1} ${cy}L${crestX} ${top}L${crestX} ${cy}Z" fill="#c9d3e6" opacity=".9"/><path d="M40 ${cy}H${crestX}" stroke="#6542c0" stroke-dasharray="6 4"/>`;
-  for(let i=0;i<5;i++){const x=x1+10+i*((crestX-x1-20)/4),yy=y(v.base)+8;if(yy<ground)b+=`<path d="M${x} ${yy}l-4 10" stroke="#3e6aa0" stroke-width="2"/>`;}
+ if(v.cloud){const cy=y(v.base);
+  b+=`<path d="M40 ${cy}H${crestX}" stroke="#6542c0" stroke-dasharray="6 4"/>`;
   // The label goes on top, with a halo, so the cloud never hides it.
   b+=`<text x="44" y="${cy-6}" class="tick" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">cloud base ${fmt(v.base)} km</text>`;}
  const label=(x,yy,t)=>`<text x="${x}" y="${yy}" text-anchor="middle" font-size="14" fill="#263c5b">${esc(t)}</text>`;
- b+=label(X0,ground+22,'coast '+fmt(s.temperature)+' °C')+label(crestX,top-10,'crest '+fmt(v.crest)+' °C')+label(X1,ground+22,'far side '+fmt(v.far)+' °C');
- return M.graphic('Air crossing a mountain range',`A ${s.height} km range. Air reaches the crest at ${fmt(v.crest)} °C and the far side at ${fmt(v.far)} °C.${v.cloud?` A cloud forms above ${fmt(v.base)} km on the windward slope.`:' No cloud forms.'} Heights are to scale; widths are not.`,b);
+ b+=label(X0,ground+22,'coast '+fmt(s.temperature)+' °C')+label(crestX,top-10,'crest '+fmt(v.crest)+' °C').replace('<text ','<text stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke" ')+label(X1,ground+22,'far side '+fmt(v.far)+' °C');
+ return M.graphic('Air crossing a mountain range',`A ${s.height} km range. Air reaches the crest at ${fmt(v.crest)} °C and the far side at ${fmt(v.far)} °C.${v.cloud?` A cloud forms above ${fmt(v.base)} km over the windward slope and rain falls there: that slope is drawn green and the dry far side tan.`:' No cloud forms.'} Heights are to scale; widths are not.`,b);
 }
 // Grade 7. Substances at sea-level pressure (CRC Handbook): molar mass in atomic mass units, melting and boiling points
 // in °C. Carbon dioxide has no liquid state at this pressure: it turns from solid to gas at −78.5 °C.
@@ -77,25 +92,25 @@ const MOLECULES={
 const ATOM_STYLE={H:{r:10,fill:'#f4f6f8',text:'#263c5b'},C:{r:14,fill:'#3d4852',text:'#ffffff'},O:{r:15,fill:'#d43d3d',text:'#ffffff'}};
 let boxSerial=0;
 function particleBox(key,v){
- const L=24,T=34,S=220,clip='particle-box-'+(++boxSerial),rand=seeded(7+key.length),dot=(x,y)=>`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="9" fill="#087f76" opacity=".85"/>`;
+ const L=24,T=34,S=220,clip='particle-box-'+(++boxSerial),rand=seeded(7+key.length),dot=(x,y)=>`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="9" fill="#087f76" fill-opacity=".85" stroke="${M.art.INK}" stroke-width="1"/>`;
  const arrow=(x,y,len,a)=>{const x2=x+len*Math.cos(a),y2=y+len*Math.sin(a);return`<path d="M${x.toFixed(1)} ${y.toFixed(1)}L${x2.toFixed(1)} ${y2.toFixed(1)}" stroke="#6542c0" stroke-width="2"/><circle cx="${x2.toFixed(1)}" cy="${y2.toFixed(1)}" r="2.5" fill="#6542c0"/>`;};
  // One arrow scale for every state: the arrangement shows the state, the arrow length shows the typical speed.
  const scale=.03,grid=(x0,x1,y0,y1,jitter)=>{let b='';for(let x=x0;x<=x1;x+=30)for(let y=y0;y<=y1;y+=30){const px=x+(rand()-.5)*jitter,py=y+(rand()-.5)*jitter;b+=dot(px,py)+arrow(px,py,v.speed*scale,rand()*2*Math.PI);}return b;};
  const gas=(n,y0,y1)=>{let b='';for(let i=0;i<n;i++){const px=L+20+rand()*(S-40),py=y0+rand()*(y1-y0);b+=dot(px,py)+arrow(px,py,v.speed*scale,rand()*2*Math.PI);}return b;};
- let b=`<defs><clipPath id="${clip}"><rect x="${L}" y="${T}" width="${S}" height="${S}" rx="8"/></clipPath></defs><rect x="${L}" y="${T}" width="${S}" height="${S}" rx="8" fill="#ffffff" stroke="#8391a5"/><g clip-path="url(#${clip})">`;
+ let b=`<defs><clipPath id="${clip}"><rect x="${L}" y="${T}" width="${S}" height="${S}" rx="8"/></clipPath></defs><rect x="${L}" y="${T}" width="${S}" height="${S}" rx="8" ${M.art.paint('#ffffff')}/><g clip-path="url(#${clip})">`;
  if(v.state==='solid')b+=grid(L+20,L+200,T+20,T+200,0);
  else if(v.state==='liquid')b+=grid(L+20,L+200,T+80,T+200,12);
  else if(v.state==='gas')b+=gas(9,T+20,T+S-20);
  else if(v.state==='melting')b+=grid(L+20,L+80,T+80,T+200,0)+grid(L+110,L+200,T+80,T+200,12);
  else b+=grid(L+20,L+200,T+140,T+200,12)+gas(4,T+20,T+100);
- return b+`</g><text x="${L+S/2}" y="${T+S+22}" text-anchor="middle" class="tick">${esc(v.state==='melting'?'melting: solid and liquid':v.state==='boiling'?'boiling: liquid and gas':v.state)}</text>`;
+ return M.art.scene(b+'</g>')+`<text x="${L+S/2}" y="${T+S+22}" text-anchor="middle" class="tick">${esc(v.state==='melting'?'melting: solid and liquid':v.state==='boiling'?'boiling: liquid and gas':v.state)}</text>`;
 }
 function molecule(key,cx,cy){
  const m=MOLECULES[key],k=1.3,P=a=>[cx+a[1]*k,cy+a[2]*k];let b='';
  for(const[i,j]of m.bonds){const[a,c]=[P(m.atoms[i]),P(m.atoms[j])];b+=`<path d="M${a[0]} ${a[1]}L${c[0]} ${c[1]}" stroke="#52647b" stroke-width="4"/>`;}
  // Each letter is drawn on its atom (data-gl-within), so on a phone it grows only as far as it stays inside it.
- for(const atom of m.atoms){const[x,y]=P(atom),st=ATOM_STYLE[atom[0]];b+=`<circle cx="${x}" cy="${y}" r="${st.r*k}" fill="${st.fill}" stroke="#52647b" stroke-width="1.5" data-gl-within=""/><text x="${x}" y="${y+5}" text-anchor="middle" font-size="14" font-weight="700" fill="${st.text}">${atom[0]}</text>`;}
- return b;
+ for(const atom of m.atoms){const[x,y]=P(atom),st=ATOM_STYLE[atom[0]];b+=`<circle cx="${x}" cy="${y}" r="${st.r*k}" fill="${st.fill}" stroke="${M.art.INK}" stroke-width="1.5" data-gl-within=""/><text x="${x}" y="${y+5}" text-anchor="middle" font-size="14" font-weight="700" fill="${st.text}">${atom[0]}</text>`;}
+ return M.art.scene(b);
 }
 // Reactions, with rounded atomic masses: hydrogen 1, carbon 12, oxygen 16.
 const AMU={H:1,C:12,O:16};
@@ -343,10 +358,13 @@ function uphill(warming,peak,low,width){
 // the top right a tall mountain's slope runs through it. The picture is 330 units tall.
 function mountainBand(s,v){
  const base=250,kmPx=46,X0=72,X1=480,cx=(X0+X1)/2,y=z=>base-z*kmPx,half=z=>(X1-X0)/2*(1-z/s.peak),top=y(s.peak);
- const band=(z1,z2,fill,op)=>{const a=Math.min(z1,s.peak),c=Math.min(z2,s.peak);if(a>=c)return'';return`<path d="M${cx-half(a)} ${y(a)}L${cx-half(c)} ${y(c)}L${cx+half(c)} ${y(c)}L${cx+half(a)} ${y(a)}Z" fill="${fill}" opacity="${op}"/>`;};
- let b=`<path d="M${X0} ${base}L${cx} ${top}L${X1} ${base}Z" fill="#e7ebf2" stroke="#5b7a52" stroke-width="2"/>`;
- b+=band(s.low,s.low+s.width,'#9db8d6',.8)+band(v.z1,v.z2,'#087f76',.55);
+ const band=(z1,z2,paint)=>{const a=Math.min(z1,s.peak),c=Math.min(z2,s.peak);if(a>=c)return'';return`<path d="M${cx-half(a)} ${y(a)}L${cx-half(c)} ${y(c)}L${cx+half(c)} ${y(c)}L${cx+half(a)} ${y(a)}Z" ${paint}/>`;};
+ // Today's band is a tint between its dashed edges; the band after warming has an outline of its own, as it may
+ // overlap today's.
+ let b=`<path d="M${X0} ${base}L${cx} ${top}L${X1} ${base}Z" ${M.art.paint('rock')}/>`;
+ b+=band(s.low,s.low+s.width,'fill="#9db8d6" opacity=".8" data-tint=""')+band(v.z1,v.z2,'fill="#087f76" fill-opacity=".55" stroke="#087f76" stroke-width="1.5" stroke-linejoin="round"');
  b+=`<path d="M${cx-half(s.low)} ${y(s.low)}H${cx+half(s.low)}M${cx-half(Math.min(s.low+s.width,s.peak))} ${y(Math.min(s.low+s.width,s.peak))}H${cx+half(Math.min(s.low+s.width,s.peak))}" stroke="#3e6aa0" stroke-dasharray="5 4"/>`;
+ b=M.art.scene(b);
  for(const z of[1,2,3,4])if(z<=s.peak)b+=`<path d="M${X0-6} ${y(z)}h6" stroke="#8391a5"/><text x="${X0-10}" y="${y(z)+4}" text-anchor="end" font-size="12" fill="#52647b">${z} km</text>`;
  b+=`<text x="${cx}" y="284" text-anchor="middle" font-size="13" fill="#3e6aa0">dashed: band today</text><text x="${cx}" y="314" text-anchor="middle" font-size="13" fill="#087f76">green: band after ${fmt(s.warming)} °C</text>`;
  return M.graphic('A species’ band on a mountain',`A ${fmt(s.peak)} km mountain. Today the species lives from ${fmt(s.low)} to ${fmt(s.low+s.width)} km. After ${fmt(s.warming)} °C of warming the band moves up ${fmt(1000*v.shift)} m${v.gone?' and passes the summit':''}; ${fmt(100*v.share)}% of today’s area is left.`,b,{height:330});

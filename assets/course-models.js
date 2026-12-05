@@ -97,5 +97,49 @@ function model(course,index,s){
  if(!graph)throw new Error('Unknown course model: '+course+' / '+index);
  return{graph,readout,formula,note};
 }
-const api={model,cartesian,graphic,table,midpointElasticity,unitRatio};if(typeof module==='object'&&module.exports)module.exports=api;else root.QuidenceCourseModels=api;
+// Things drawn in course pictures share one style, chosen by the owner from a comparison of two (the art batches,
+// review/course-art-20261205.md). Every object is outlined in ink 2 units wide (1–1.5 for small parts) and filled with a
+// light tint of its material: the outline gives it 3:1 or more against the picture (WCAG 1.4.11), so the tint can be as
+// light as the material is. Purple and teal stay for data and notes, not for things. A shape inside an outlined object
+// whose colour is not needed to see it (contents, a highlight, a texture, a glow) is marked data-tint. The drawn part of
+// a picture is wrapped in scene(); the phone-graph suite checks that every shape in it not marked data-tint has an
+// outline or a fill of 3:1 or more against the ground under it (data-ground on the scene, else #fcfbff).
+const r1=n=>Number(n.toFixed(1));
+const ART_INK='#263c5b';
+const MATERIAL={
+ glass:'#eaf2f9',glassEdge:'#4f6a88',water:'#cfe3f3',waterTop:'#8fb4d6',hotWater:'#f8dcd0',ice:'#ffffff',iceEdge:'#8fb0cf',
+ metal:'#d6dde6',steel:'#9aa6b6',dark:'#3c4a5c',plastic:'#e6eaf0',panel:'#f6f8fb',paper:'#ffffff',card:'#fffdf6',
+ wood:'#ecd9b6',woodDark:'#c9a46c',skin:'#f3d3b6',skinLine:'#d9a982',nail:'#fbe9dc',red:'#d64545',rubber:'#f0a33a',
+ window:'#d8e9f6',tyre:'#2f3a48',hub:'#c9d2dd',ruler:'#f4e3a6',label:'#d5e0ec',wax:'#fbf7ec',tin:'#cfd6df',
+ flame:'#f2a43a',flameEdge:'#c4661f',flameCore:'#ffe08a',flameBase:'#7ea6ea',lcd:'#e9f3ea',lcdText:'#1d5c2e',
+ foam:'#fbfaf5',screen:'#d8e9f6',bulb:'#ffe9a8',rock:'#e4ddd0',grass:'#dbe7cf',snow:'#ffffff',sand:'#f1e4c6',sea:'#cfe3f3'
+};
+const material=m=>MATERIAL[m]??m;
+// An outlined object: its material's fill, the ink outline.
+const paint=(m,{w=2,edge=ART_INK}={})=>`fill="${material(m)}" stroke="${edge}" stroke-width="${w}" stroke-linejoin="round"`;
+// A colour inside an outlined object, not needed to see it.
+const tint=(m,extra='')=>`fill="${material(m)}" data-tint=""${extra?' '+extra:''}`;
+const scene=(body,ground)=>`<g data-scene=""${ground?` data-ground="${ground}"`:''}>${body}</g>`;
+// Glass: the tint behind what the vessel holds, then its outline in front, with one highlight.
+const glassBack=d=>`<path d="${d}" ${tint('glass')}/>`;
+const glassFront=(d,highlight)=>`<path d="${d}" fill="none" stroke="${ART_INK}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>`+(highlight?`<path d="${highlight}" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" opacity=".9" data-tint=""/>`:'');
+// A thermometer leaning ang degrees from its bulb at (x, y), len cm long at k px per cm, its red column col cm high.
+function thermometer(x,y,len,ang,k,col){const w=Math.max(4,0.75*k),top=y-len*k;let g=`<g transform="rotate(${ang} ${r1(x)} ${r1(y)})">`;
+ g+=`<rect x="${r1(x-w/2)}" y="${r1(top)}" width="${r1(w)}" height="${r1(len*k)}" rx="${r1(w/2)}" ${paint('paper',{w:1.4})}/>`;
+ g+=`<rect x="${r1(x-w*0.18)}" y="${r1(y-col*k)}" width="${r1(Math.max(1.2,w*0.36))}" height="${r1(col*k)}" ${tint('red')}/>`;
+ if(k>=5)for(let c=3;c<len-1;c+=2)g+=`<path d="M${r1(x+w*0.12)} ${r1(y-c*k)}h${r1(w*0.38)}" stroke="${ART_INK}" stroke-width=".8" data-tint=""/>`;
+ return g+`<circle cx="${r1(x)}" cy="${r1(y)}" r="${r1(Math.max(3,w*0.78))}" ${paint('red',{w:1.4})}/></g>`;}
+// A glass stirring rod, leaning the same way.
+const rod=(x,y,len,ang,k)=>{const w=Math.max(3,0.55*k);return`<g transform="rotate(${ang} ${r1(x)} ${r1(y)})"><rect x="${r1(x-w/2)}" y="${r1(y-len*k)}" width="${r1(w)}" height="${r1(len*k)}" rx="${r1(w/2)}" ${paint('#f2f7fc',{w:1.3})}/></g>`;};
+// A thick round-ended bar along a path (a lamp's arm, a microscope's arm): a stroke of the material inside a wider one
+// of ink. A finger or thumb is one in skin, so it stays apart from the hand under it.
+const band=(d,w,m,cap='round')=>`<path d="${d}" fill="none" stroke="${ART_INK}" stroke-width="${r1(w+3.2)}" stroke-linecap="${cap}" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="${material(m)}" stroke-width="${r1(w)}" stroke-linecap="${cap}" stroke-linejoin="round" data-tint=""/>`;
+const limb=(d,w)=>band(d,w,'skin');
+const nail=(x,y,deg)=>`<ellipse cx="${r1(x)}" cy="${r1(y)}" rx="3.4" ry="2.6" transform="rotate(${deg} ${r1(x)} ${r1(y)})" ${tint('nail',`stroke="${MATERIAL.skinLine}" stroke-width=".8"`)}/>`;
+// A candle flame h px tall standing at (x, y): outlined, with its yellow core and blue base inside.
+const flame=(x,y,h)=>{const w=h*0.42;return`<path d="M${r1(x)} ${r1(y)}c-${r1(w)} -${r1(h*0.27)} -${r1(w*0.86)} -${r1(h*0.62)} 0 -${r1(h)}c${r1(w*0.86)} ${r1(h*0.38)} ${r1(w)} ${r1(h*0.73)} 0 ${r1(h)}z" ${paint('flame',{w:1,edge:MATERIAL.flameEdge})}/><path d="M${r1(x)} ${r1(y-1)}c-${r1(w*0.48)} -${r1(h*0.13)} -${r1(w*0.43)} -${r1(h*0.33)} 0 -${r1(h*0.54)}c${r1(w*0.43)} ${r1(h*0.21)} ${r1(w*0.48)} ${r1(h*0.4)} 0 ${r1(h*0.54)}z" ${tint('flameCore')}/><ellipse cx="${r1(x)}" cy="${r1(y-h*0.04)}" rx="${r1(w*0.33)}" ry="${r1(h*0.08)}" ${tint('flameBase')}/>`;};
+// A digital display: it holds its reading (data-gl-within) and sits inside the scale or device drawn around it.
+const display=(x,y,w,h)=>`<rect x="${r1(x)}" y="${r1(y)}" width="${r1(w)}" height="${r1(h)}" rx="2" ${tint('lcd')} data-gl-within=""/>`;
+const art={INK:ART_INK,MATERIAL,material,paint,tint,scene,glassBack,glassFront,thermometer,rod,band,limb,nail,flame,display};
+const api={model,cartesian,graphic,table,midpointElasticity,unitRatio,art};if(typeof module==='object'&&module.exports)module.exports=api;else root.QuidenceCourseModels=api;
 })(typeof window==='undefined'?globalThis:window);
