@@ -90,7 +90,7 @@ The phone-graph suite runs it on every course picture it draws, at 375, 320 and 
 - **Unit tests** (`npm test`): all pass, including the investigation tests that every label fits in a wide typeface and that the pictures contain no images, links or outside resources.
 - **The phone-graph suite** with Inter and with CI's fallback font: no label crossed, every label at 4.5:1 or more, no faint object, and the self-test of the object check passes. The run draws 1,711 pictures and makes 1,090 crossing checks, as before this batch.
 - **Every redrawn picture** in the states the suite does not draw (lab 3 at 0.5 km and at 4 km with a 20 °C dew point; lab 5 at each phase and for ethanol; lab 18 at three warmings), at 1,280 and 375 px: no label crossed, none under 4.5:1, no faint object. The number of labels moved into the list under a picture on a phone is the same as before for every picture and state.
-- **The other browser suites** CI runs, the static build and the activity version check: see the pull request.
+- **The 20 other browser suites** CI runs, in CI's fallback font, the static build, Explain's build check and the activity version check (no asset changed its version): all pass.
 - **By eye:** each picture at desktop and phone widths, before and after.
 
 ## Gaps
