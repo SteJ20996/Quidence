@@ -1,3 +1,20 @@
+## 2026-12-05 · Art: the 19 pictures of real things redrawn in one style
+
+- **What:**
+  - **The owner's three choices,** made from a comparison page of two styles and of the physics conventions: style A, an ink outline round every object and a light tint of its material, with purple and teal kept for data, models and notes; physics diagrams to textbook conventions; and two batches, first the 19 pictures of real things, then the 20 schematic diagrams.
+  - **A shared drawing kit,** `M.art` in `assets/course-models.js`: one ink, 42 material colours, outlined and tinted shapes, glass, a thermometer, a stirring rod, arms and fingers, a candle flame, a digital display, and `scene()`, which marks the drawn part of a picture.
+  - **Redrawn:** the 16 Integrated Science investigations and Integrated Science labs 3, 5 and 18, at the same sizes and scales. Among them: a forearm and fingers for the pulse, a ring stand and tea light, a hot plate, phones and files, a toy car with an inset three times larger (at true scale it is 16 units long, about 11 px on a phone), bubbles for escaping gas.
+  - **Found while redrawing:** lab 3 drew its cloud inside the mountain, with the rain falling through the rock. The cloud is now in the air over the windward slope, with rain on that slope, which is drawn green, and the dry far side tan. The balloon and a bottle cap had been drawn in the colours of data; they are now in their materials.
+  - **An object check,** `faintObjects()` in `scripts/accessibility-audit.cjs`: every shape in a scene must reach 3:1 against the paper by its outline or its fill (WCAG 1.4.11). The phone-graph suite runs it on every course picture at its three widths, and first on a made-up scene, so that a check that passes everything would fail.
+  - **Before and after** for all 19: `review/course-art-20261205/`. The record is `review/course-art-20261205.md`.
+- **Checked:**
+  - `npm test`; the phone-graph suite with Inter and without it (1,711 pictures, 1,090 crossing checks, 123 scenes with no faint object); the 20 other browser suites CI runs; the static build and Explain's build check.
+  - Every redrawn picture in the lab states the suite does not draw, at 1,280 and 375 px: no label crossed or under 4.5:1, no faint object, and the same labels listed under each picture on a phone as before.
+- **Not done:**
+  - The 20 schematic diagrams (the physics labs and nine Integrated Science labs) are the second batch; until then a course can show both styles.
+  - No teacher or illustrator has looked at the pictures; whether students recognise the objects more easily is not measured.
+  - The object check compares a shape with the declared ground, not with what is under it, and takes `data-tint` on trust. The crossing check misses a label on an outline drawn as stroked circles covered by white ones; the drawing avoids it, the check does not.
+
 ## 2026-12-05 · Accessibility: the fourth batch, course labs and Vectors' zoomed-out planes
 
 - **What:**

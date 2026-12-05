@@ -8,9 +8,11 @@
 // change as a learner works: every subject of Explain with each control at its ends and in the new case, Think in
 // Motion at every step of its time slider, every task of Vectors (follow-up tasks, dragged endpoints and coefficients
 // too) and every step of the matrix guide (second to fourth batches of review/accessibility-audit-20261204.md). A
-// label with a halo in the colour behind the picture counts as clear of the lines drawn before it.
+// label with a halo in the colour behind the picture counts as clear of the lines drawn before it. In the course
+// pictures, every object drawn in a scene must reach 3:1 against the paper by its outline or its fill
+// (review/course-art-20261205.md).
 const assert=require('node:assert/strict');
-const {chromium}=require('playwright'),{createServer}=require('../backend/server.cjs'),{lowContrastText,labelsCrossedByLines}=require('./accessibility-audit.cjs');
+const {chromium}=require('playwright'),{createServer}=require('../backend/server.cjs'),{lowContrastText,labelsCrossedByLines,faintObjects}=require('./accessibility-audit.cjs');
 const COURSES=['integrated-science','quantitative','physics-1','physics-2'];
 const PAGES=['/courses/coordinate-geometry/','/explain/','/modules/ad01/dist/think/','/modules/ab01/dist/vectors.html','/courses/probability/','/courses/number-theory/','/courses/discrete-math/'];
 const SUBJECTS=['linear','statistics','precalculus','game-theory','geometry','algebra-2'];
@@ -237,6 +239,9 @@ async function main(){
     assert.deepEqual(await page.evaluate(risenHangers,'#phone-graphs svg.course-model-graph'),[],course+' at '+width+' px: a number under an axis rose into it');
     // Every label is readable against what is drawn behind it, in every state drawn (WCAG 1.4.3).
     assert.deepEqual((await lowContrastText(page,'#phone-graphs')).map(x=>`"${x.text}" ${x.ratio} < ${x.need}: ${x.fg} on ${x.bg}`),[],course+' at '+width+' px: label contrast');
+    // Every object drawn in a scene stands out from what is under it, by its outline or its fill (WCAG 1.4.11; art batch 1).
+    const faint=await page.evaluate(faintObjects,{selector:'#phone-graphs svg.course-model-graph'});
+    assert.deepEqual(faint,[],course+' at '+width+' px: faint objects');result.scenes=(result.scenes||0)+await page.evaluate(()=>document.querySelectorAll('#phone-graphs [data-scene]').length);
     await page.evaluate(()=>document.getElementById('phone-graphs').remove());
    }
    // Pictures on their own pages, as the page first opens (the first lab or lesson opened where there is one).
@@ -334,6 +339,18 @@ async function main(){
      assert.equal(r.out,false,key+' step '+(i+1)+': the current box '+r.node+' is off screen');assert.ok(r.min>=11-0.05,key+': flowchart text at '+r.min.toFixed(1)+' px');result.algorithmSteps=(result.algorithmSteps||0)+1;}
    }
    await ctx.close();}
+  // The object check itself, on a made-up scene, so that a check that passes everything cannot go unnoticed: it reports
+  // a pale fill with no outline, a dark dot made faint by opacity, a pale open line and a dark dot on a dark sheet, and
+  // passes an outlined shape, tinted ones, a light dot on that dark sheet and a hidden shape.
+  {const ctx=await browser.newContext(),page=await ctx.newPage();
+   await page.setContent(`<svg viewBox="0 0 100 100"><title>t</title><g data-scene="">
+    <rect x="0" y="0" width="10" height="10" fill="#d8d8d8"/><rect x="10" y="0" width="10" height="10" fill="#d8d8d8" stroke="#263c5b" stroke-width="2"/>
+    <rect x="20" y="0" width="10" height="10" fill="#d8d8d8" data-tint=""/><g data-tint=""><circle cx="5" cy="50" r="4" fill="#eee"/></g>
+    <circle cx="50" cy="50" r="4" fill="#263c5b" opacity=".2"/><path d="M0 90H100" stroke="#bbbbbb" stroke-width="3"/>
+    <g data-ground="#2e3440"><circle cx="70" cy="70" r="4" fill="#3b3f47" stroke="#14161a"/><circle cx="80" cy="70" r="4" fill="#e9ecf1"/></g>
+    <rect x="60" y="0" width="10" height="10" fill="#eeeeee" style="display:none"/></g></svg>`);
+   const faint=(await page.evaluate(faintObjects,{})).map(s=>s.replace(/^t: <(\w+)>.*/,'$1'));
+   assert.deepEqual(faint,['rect','circle','path','circle'],'the object check reports exactly the four faint shapes');await ctx.close();}
   assert.deepEqual(result.errors,[]);
   // How often each known crossing was seen. Some show only in one font (with Inter or with the wider fallback, as in
   // CI); an entry seen in neither has been fixed and can go.

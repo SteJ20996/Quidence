@@ -12,7 +12,7 @@ Sixteen of the twenty-four lessons end with a hands-on investigation for a class
 | 2 Heating ice | Heating crushed ice on a hot plate | A 250 mL beaker (7 by 9.5 cm), a 30 cm thermometer, an 18 cm hot plate, ice pieces about 1.5 cm; the graph computed for 100 g of ice from −10 °C with 150 W reaching it: about 4 minutes flat at 0 °C |
 | 5 Particles in motion | A balloon on a bottle in hot and ice water | A 500 mL bottle 21 by 6.5 cm in a 22 cm bowl. Air warmed from 20 °C to 60 °C grows about 14% (about 70 mL), a ball about 5 cm across; cooled to 0 °C it shrinks about 7%. The air particles are enlarged, and the drawing says so. |
 | 6 Atoms in living things | Half an antacid tablet in a capped soda bottle on a scale | 500 mL soda bottles 22 cm tall on 18 cm scales; example readings of 228.6 g, and 228.4 g after the open bottle loses carbon dioxide |
-| 9 Speed and crashes | A toy car down a ramp into a cup | A 1 m ramp at 10, 20 and 30 cm, a 7.5 cm toy car, a 9 cm paper cup and a meter stick |
+| 9 Speed and crashes | A toy car down a ramp into a cup | A 1 m ramp at 10, 20 and 30 cm, a 7.5 cm toy car, a 9 cm paper cup and a meter stick. At this scale the car is 16 units long, about 11 px on a phone, so an inset shows the car and cup three times larger, with its own 5 cm scale bar (since 2026-12-05) |
 | 10 Moon phases | Watching the evening Moon | Angles to scale: the Moon's altitude and direction one hour after sunset at 34° N near an equinox, computed for days 3–11. The Moon's disc, 0.5° across, would be 1.3 px, so it is drawn 12 times larger, and the drawing says so. |
 | 11 Natural selection | Picking paper dots off dark and light sheets | Letter-size sheets and 6.4 mm hole-punch dots, 50 of each color per sheet; example counts left |
 | 12 Listening with waves | Copying a recording | A diagram, not a scene: phones at true proportions (7 by 15 cm); the waves are graphs of sound |
@@ -26,6 +26,8 @@ Sixteen of the twenty-four lessons end with a hands-on investigation for a class
 | 24 Ocean acidification | Breathing through a straw into red cabbage juice | Clear 9 oz cups 9.5 cm tall (7.5 cm across the top, 5 cm at the bottom) filled to 6 cm, and a 19.7 cm straw. The color key from pH 2 to 12 is a guide, not to scale; cabbage colors vary |
 
 Every drawing has a scale bar or axes in real units, and its description says whether it is to scale and what is enlarged. Sizes are typical values for common classroom equipment, not measurements of one product.
+
+**Update, 2026-12-05.** All sixteen drawings were redrawn in the course pictures' shared style, an ink outline round every object and a light tint of its material, with the same sizes and scales. What changed in each, and the check that every drawn object stands out at 3:1, are in [course-art-20261205.md](course-art-20261205.md).
 
 **A finding from drawing to scale.** Lesson 6 first suggested a sealed zip-top bag. Working out the sizes showed a problem with that design. Half a tablet makes over 0.1 L of carbon dioxide, and a whole one about 0.3 L. The gas swells the bag, the bag pushes aside that much more air, and the air's buoyancy lowers the scale reading by about 0.1–0.4 g. Students would see a "sealed" bag lose mass. The investigation now uses half a tablet in a capped plastic soda bottle, which does not swell and is made to hold pressure; the lesson text explains why.
 
