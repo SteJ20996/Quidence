@@ -23,6 +23,13 @@ const LIMITS={375:{label:9,word:9.5},320:{label:8,word:9.5},768:{label:9.5,word:
 // (patterns for the picture's title, the label and the line's colour; width if only at one width). Any other crossing
 // fails. The fourth batch left none, in the course labs too.
 const KNOWN=[];
+// Labels a phone may take out of a picture and list under it, as {where, text, width} (patterns for the picture's
+// title and the listed label; width if only at one width). Each was seen on main when this list was made and is a
+// long note, a long name or a formula that does not fit at 12 px. Any other label listed under a picture on a phone or
+// a tablet fails: in art batch 2 a note under Physics 1 lab 2's cart was listed in every state on a phone, and no
+// check reported it (review/course-art-20261205.md). Some show only in one font (with Inter or with CI's wider
+// fallback); an entry seen in neither has been fixed and can go.
+const LISTED=[];
 // Vectors: the key its record is saved under (modules/ab01/dist/app.js), endpoints to drag to (along the axes, next
 // to the origin, in each corner and in between) and coefficient pairs (short and long vectors, every direction; with
 // u = (2, 1) and v = (1, 3), the last seven zoom the plane out to reach 7, 8, 9, 10, 11, 12 and 13).
@@ -83,7 +90,7 @@ function inspect(selector){
   // numbers each axis keeps (vectorPlane).
   const list=svg.parentElement.querySelector(':scope > ol.graph-notes'),listed=list?list.textContent:'';
   const hidden=[...svg.querySelectorAll('text[data-gl]')].filter(t=>getComputedStyle(t).display==='none'&&!t.matches('[data-gl-hide-below],[data-gl-thin],[data-gl-yielded]')).map(t=>t.textContent.trim());
-  out.push({title:(svg.querySelector('title')||{}).textContent||svg.getAttribute('aria-label')||svg.id||'picture',labels:T.map(t=>({s:t.s,px:t.px})),over,outside,lost:hidden.filter(s=>!listed.includes(s)),notes:list?list.children.length:0});
+  out.push({title:(svg.querySelector('title')||{}).textContent||svg.getAttribute('aria-label')||svg.id||'picture',labels:T.map(t=>({s:t.s,px:t.px})),over,outside,lost:hidden.filter(s=>!listed.includes(s)),notes:list?list.children.length:0,listed:list?[...list.children].map(li=>li.textContent):[]});
  }
  return out;
 }
@@ -198,6 +205,10 @@ async function vectors(page,origin,width,result){
  }
  await page.evaluate(()=>localStorage.clear());
 }
+// The labels listed under a picture that LISTED does not allow there; seen counts the ones it does.
+function unlistedIn(g,where,width,seen){
+ return g.listed.filter(text=>{const i=LISTED.findIndex(k=>k.where.test(where)&&k.text.test(text)&&(!k.width||k.width===width));if(i>=0&&seen)seen[i]=(seen[i]||0)+1;return i<0;});
+}
 function check(g,where,width,result){
  const limit=LIMITS[width];
  assert.deepEqual(g.over,[],where+' has labels covering one another');
@@ -205,12 +216,15 @@ function check(g,where,width,result){
  assert.deepEqual(g.lost,[],where+' hid a label without listing it');
  for(const l of g.labels){const word=/[A-Za-z]{3}/.test(l.s);assert.ok(l.px>=(word?limit.word:limit.label)-0.05,where+': "'+l.s+'" is '+l.px.toFixed(1)+' px');}
  if(width===1280)assert.equal(g.notes,0,where+' lists labels on a wide screen');
+ // On a phone or a tablet, only the labels in LISTED may be listed under the picture. The others are gathered and
+ // reported together at the end, so that one run shows them all.
+ for(const text of unlistedIn(g,where,width,result.listedSeen))result.unlisted.push('"'+text.replace(/\n/g,' / ')+'" in '+where);
  result.graphs++;result.noted+=g.notes?1:0;
 }
 async function main(){
  const server=createServer();await new Promise(r=>server.listen(0,'127.0.0.1',r));const origin='http://127.0.0.1:'+server.address().port;
  const browser=await chromium.launch({executablePath:process.env.QUIDENCE_BROWSER_EXECUTABLE,args:['--no-sandbox']});
- const result={graphs:0,noted:0,errors:[],crossingChecks:0,known:{},areaSpots:{}};
+ const result={graphs:0,noted:0,errors:[],crossingChecks:0,known:{},areaSpots:{},listedSeen:{},unlisted:[]};
  try{
   for(const width of [375,320,1280]){
    // Phones of these widths draw two device pixels per CSS pixel; the ink of a label is measured at that density.
@@ -362,7 +376,25 @@ async function main(){
     <circle cx="120" cy="75" r="15" fill="none" stroke="#263c5b" stroke-width="3"/><circle cx="120" cy="75" r="18" fill="#ffffff"/><text x="135" y="79" text-anchor="middle" font-size="12">HD</text></svg>`);
    const crossed=(await page.evaluate(labelsCrossedByLines,{})).map(c=>c.text).sort();
    assert.deepEqual(crossed,['HA','HC'],'the crossing check reports exactly the label on a line and the one on a half-covered outline');await ctx.close();}
+  // The listing check on two made-up course pictures on a 375 px phone: a note too long for the width at 12 px is
+  // listed under its picture and reported, and a short note stays in its picture.
+  {const ctx=await browser.newContext({viewport:{width:375,height:900},isMobile:true,hasTouch:true,deviceScaleFactor:2}),page=await ctx.newPage();
+   await page.goto(origin+'/courses/physics-1/');await page.waitForFunction(()=>window.QuidenceGraphLabels);
+   await page.evaluate(()=>{const host=document.createElement('div');host.id='listed-self';
+    host.innerHTML=['A made-up note far too long to fit across this picture at twelve pixels on a phone','Short note'].map((s,i)=>
+     `<div class="lab-graphs"><svg class="course-model-graph" viewBox="0 0 520 120"><title>Listing check ${i+1}</title><path d="M20 40H500" stroke="#263c5b" stroke-width="2"/><text x="260" y="90" text-anchor="middle" font-size="14" fill="#263c5b">${s}</text></svg></div>`).join('');
+    (document.querySelector('main')||document.body).appendChild(host);});
+   await settle(page);
+   const pictures=await page.evaluate(inspect,'#listed-self svg');
+   assert.deepEqual(pictures.map(g=>unlistedIn(g,'self-test at 375 px: '+g.title,375)),[['A made-up note far too long to fit across this picture at twelve pixels on a phone'],[]],'the listing check reports exactly the long note');
+   await ctx.close();}
   assert.deepEqual(result.errors,[]);
+  // Labels listed under a picture that LISTED does not allow, each once with the first picture it was seen in.
+  const firstSeen=[...new Map(result.unlisted.map(u=>[u.replace(/ in .*/,'')+' '+u.replace(/.* at (\d+) px.*/,'$1'),u])).values()];
+  for(const u of firstSeen)console.error('Listed under a picture and not in LISTED: '+u);
+  assert.deepEqual(firstSeen,[],'labels listed under a picture on a phone that LISTED does not allow ('+result.unlisted.length+' in all)');
+  result.listed=LISTED.map((k,i)=>({text:String(k.text),where:String(k.where).slice(1,40),seen:result.listedSeen[i]||0}));delete result.listedSeen;delete result.unlisted;
+  for(const k of result.listed)if(!k.seen)console.error('A listed label was not seen in this font: '+k.text+' in '+k.where);
   // How often each known crossing was seen. Some show only in one font (with Inter or with the wider fallback, as in
   // CI); an entry seen in neither has been fixed and can go.
   result.known=KNOWN.map((k,i)=>({text:String(k.text),where:String(k.where).slice(1,40),seen:result.known[i]||0}));
