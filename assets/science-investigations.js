@@ -332,7 +332,9 @@ const DRAWINGS={
   b+=arrow(250,150,320,150)+text(285,138,'pour both in',{anchor:'middle',size:11,fill:PURPLE});
   b+=text(70,270,'100 g at 50 °C',{anchor:'middle',size:12})+text(190,270,'100 g at 10 °C',{anchor:'middle',size:12})+text(400,270,'measured: 29 °C',{anchor:'middle',size:12});
   b+=text(400,286,'predicted: 30 °C',{anchor:'middle',size:12,fill:TEAL})+text(440,176,'two cups',{size:11,fill:MUTED})+text(440,190,'and a lid',{size:11,fill:MUTED});
-  b+=scaleBar(130,292,10*k,'10 cm');
+  // The scale bar sits in the empty space above the arrow: under the cups, the names of the water grown on a phone
+  // left its label no room to reach the smallest size.
+  b+=scaleBar(250,40,10*k,'10 cm');
   return['Mixing hot and cold water','To scale, with a 10 cm scale bar. Foam cups holding 100 g of hot tap water at 50 °C and 100 g of cold water at 10 °C, each with a thermometer, poured together into a third cup nested in a fourth, with a lid. The formula predicts 30 °C; an example measurement is 29 °C, a little lower because some heat goes into the cup and the room.',b];},
  21:()=>{let b='',s='';
   // Three views, each to its own scale. A glass dish 10 cm across at 1.4 px per mm, with crystals 1–3 mm across. The
@@ -357,8 +359,9 @@ const DRAWINGS={
   b+=text(278,80,'crystals: cubes 1–3 mm',{anchor:'middle',size:11,fill:MUTED})+scaleBar(250,250,20,'1 mm');
   b+=text(446,80,'ions 0.28 nm apart',{anchor:'middle',size:11,fill:MUTED})+scaleBar(421,250,50,'0.5 nm');
   // The key sits far enough under the scale bar that the bar's label keeps clear of it on a phone, and so stays under
-  // the ions rather than being pushed up into their frame.
-  b+=`<circle cx="392" cy="270" r="6" fill="${PURPLE}" stroke="${A.INK}" stroke-width="1"/>`+text(402,274,'Na⁺',{size:11})+`<circle cx="450" cy="270" r="8" fill="${TEAL}" fill-opacity=".75" stroke="${A.INK}" stroke-width="1"/>`+text(462,274,'Cl⁻',{size:11});
+  // the ions rather than being pushed up into their frame. Its two entries are far enough apart that "Na⁺", grown on a
+  // phone in a wide font, stays clear of the chloride's circle.
+  b+=`<circle cx="388" cy="270" r="6" fill="${PURPLE}" stroke="${A.INK}" stroke-width="1"/>`+text(398,274,'Na⁺',{size:11})+`<circle cx="458" cy="270" r="8" fill="${TEAL}" fill-opacity=".75" stroke="${A.INK}" stroke-width="1"/>`+text(470,274,'Cl⁻',{size:11});
   b+=text(196,292,'A 1 mm edge: about 3.5 million ions in a row',{size:11});
   return['Salt crystals from evaporation','To scale at three magnifications, each with its own scale bar. Left: a glass dish 10 cm across after the salt water has evaporated, with crystals 1–3 mm across. Middle: the crystals enlarged, square with stepped faces. Right: sodium ions (radius 0.102 nm) and chloride ions (0.181 nm) in one layer of halite, 0.282 nm apart, so that a 1 mm edge holds about 3.5 million ions in a row. The cubic stacking of the ions makes the cubic crystals.',b];},
  22:()=>{let b='',s='';

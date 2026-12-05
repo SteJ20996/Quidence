@@ -1,3 +1,15 @@
+## 2026-12-05 · Art: the two course pictures that did not fit at 375 px
+
+- **What:**
+  - **Mixing hot and cold water** (Integrated Science lesson 20): the 10 cm scale bar moves from under the cups to the empty space at the top. Under the cups, the names of the water grown on a phone had shrunk its label to 8.3 px, under the 9 px floor; it is now 12 px, and the picture lists nothing under it on either phone.
+  - **Salt crystals from evaporation** (lesson 21): the key's two entries move apart, so "Na⁺" grown on a phone in CI's wider font no longer touches the chloride's circle.
+  - The phone-graph suite's lists lose the crossing and the small label these fixed, and the three listed labels of Mixing hot and cold water. Before and after at 375 px are in `review/course-art-20261205/`; the record is the last part of "The phone listing check" in `review/course-art-20261205.md`.
+- **Checked:**
+  - The phone-graph suite with Inter and without it (1,711 pictures, 1,090 crossing checks, 450 scenes with no faint object), with each entry of its lists seen in at least one run; the two pictures in every state the suite draws, at 375, 320 and 1,280 px in both fonts.
+  - `npm test`; Explain's build check; the static build.
+- **Not done:**
+  - 35 course pictures still have labels that do not fit at 320 px.
+
 ## 2026-12-05 · Test: labels a phone lists under a picture
 
 - **What:**

@@ -52,3 +52,12 @@ Drawn in their default state unless the line says otherwise.
 | [integrated-science-lab10-moon.webp](integrated-science-lab10-moon.webp) | Integrated Science lab 10: the Moon's phase |
 | [integrated-science-lab19-bond-bars.webp](integrated-science-lab19-bond-bars.webp) | Integrated Science lab 19: bond energy (names above the bars) |
 | [integrated-science-lab20-thermometers.webp](integrated-science-lab20-thermometers.webp) | Integrated Science lab 20: mixing |
+
+## The two pictures that did not fit at 375 px
+
+Drawn on a 375 px phone in the course page's next-step box (272 px wide), two device pixels to a CSS pixel; left main before the fix, right after, with what each lists under it (`review/course-art-20261205.md`, "The two pictures at 375 px, fixed").
+
+| Image | Picture |
+|---|---|
+| [integrated-science-l20-investigation-375.webp](integrated-science-l20-investigation-375.webp) | Lesson 20: mixing hot and cold water, with Inter. The scale bar moves to the top; its label reaches 12 px and nothing is listed under the picture. |
+| [integrated-science-l21-investigation-375.webp](integrated-science-l21-investigation-375.webp) | Lesson 21: salt crystals, with CI's fallback font. The key's entries move apart; "Na⁺" no longer touches the chloride's circle. |

@@ -26,7 +26,7 @@ const same=(p,s)=>p instanceof RegExp?p.test(s):p===s;
 // title, the label and the line's colour; width if only at one width). Any other crossing fails. The fourth batch
 // left none, but the course pictures were then drawn wider than the course page draws them (339 px wide on a 375 px
 // phone, not 301). Drawn as wide as a learner sees them, the course pictures below cross labels on the narrower
-// phone, and one at 375 px with CI's fallback font (review/course-art-20261205.md, "The phone listing check").
+// phone (review/course-art-20261205.md, "The phone listing check").
 const KNOWN=[
  // Quantitative Reasoning: numbers along the axis crossed by the bars or by the average line.
  {where:/ in "Where the first of \d+ special cards lies in \d+"$/,text:/^\d+$/,line:/^(rect #8b70d0|path #b4441f)$/,width:320},
@@ -39,7 +39,6 @@ const KNOWN=[
  {where:/ in "Punnett square and counted offspring"$/,text:/^(25%|\d+ of 20 \(\d+%\)|p)$/,line:/^rect #52647b$/,width:320},
  {where:/ in "Pulse after exercise"$/,text:/^(exercise|Ⓐ)$/,line:/^path #6542c0$/,width:320},
  {where:/ in "Magnetic stripes and seafloor age"$/,text:/^8$/,line:/^path #6542c0$/,width:320},
- {where:/ in "Salt crystals from evaporation"$/,text:/^Na⁺$/,line:/^circle #263c5b$/,width:375},
 ];
 // Labels that do not fit in a course picture as wide as the course page draws it, each waiting for a fix, as
 // {title, kind, text, width}: kind 'outside' for a label running off the picture, 'over' for two labels covering each
@@ -53,7 +52,6 @@ const CRAMPED=[
  {title:'Surface area for each unit of volume',kind:'outside',text:'Surface area ÷ volume (per µm)',width:320},
  {title:'Watching the Moon each evening',kind:'outside',text:'Ⓑ',width:320},
  {title:'Energy from burning fuel',kind:'small',text:/^[1-4]$/,width:320},
- {title:'Mixing hot and cold water',kind:'small',text:'10 cm',width:375},
  // Quantitative Reasoning.
  {title:'Long-run growth for each share staked',kind:'outside',text:'Growth per round',width:320},
  {title:'Long-run growth for each share staked',kind:'outside',text:'Share of your points staked each round (%)',width:320},
@@ -109,9 +107,6 @@ const LISTED=[
  {title:'Energy from burning fuel',text:'Heat 100 g of water',width:320},
  {title:'Energy from burning fuel',text:'Water: 20 °C → 40 °C'},
  {title:'Energy from burning fuel',text:'Cool, weigh again: 14.0 g'},
- {title:'Mixing hot and cold water',text:'100 g at 10 °C'},
- {title:'Mixing hot and cold water',text:'100 g at 50 °C'},
- {title:'Mixing hot and cold water',text:'measured: 29 °C / predicted: 30 °C',width:320},
  {title:'Salt crystals from evaporation',text:'A 1 mm edge: about 3.5 million ions in a row'},
  {title:'Salt crystals from evaporation',text:'crystals: cubes 1–3 mm',width:320},
  {title:'Glow sticks in hot and cold water',text:'same kind of glow stick: soaked 5 minutes, then activated together'},
