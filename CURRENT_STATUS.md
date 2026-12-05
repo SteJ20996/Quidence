@@ -9,9 +9,9 @@
   - **The crossing check's blind spot, fixed:** `labelsCrossedByLines()` also tests points near either edge of a stroke, so a label on an outline half covered by a white shape is reported. The phone-graph suite checks this first on a made-up picture.
   - **Before and after** for the 13 changed diagrams, three also in a second state: `review/course-art-20261205/`. The record is the batch 2 section of `review/course-art-20261205.md`.
 - **Checked:**
-  - `npm test`; the phone-graph suite with Inter and without it (1,711 pictures, 1,090 crossing checks, 450 scenes with no faint object), before the last two notes were split into lines and running again since; the static build and Explain's build check.
+  - `npm test`; the phone-graph suite with Inter and without it (1,711 pictures, 1,090 crossing checks, 450 scenes with no faint object), run again after the last change; the static build and Explain's build check.
   - The 20 diagrams in 160 states at 1,280 and 375 px: no label crossed or under 4.5:1, no faint object; on a phone only Integrated Science lab 6 lists a label under the picture in one state, as on main.
-  - The 20 other browser suites CI runs: running at this commit.
+  - The 20 other browser suites CI runs, in CI's fallback font: all pass.
 - **Not done:**
   - No teacher or illustrator has looked at the diagrams.
   - A small image near the lens (5 cm lens, object at 60 cm) is 4 units tall among bunched rays; no enlarged inset is drawn.
