@@ -301,11 +301,14 @@ function labelsCrossedByLines(options){
         const m=inverse.multiply(l.m),pt=(x,y)=>[m.a*x+m.c*y+m.e,m.b*x+m.d*y+m.f],hw=l.half*scaleOf(m);
         const covers=solids.filter(o=>l.x.compareDocumentPosition(o.x)&Node.DOCUMENT_POSITION_FOLLOWING&&o.x.compareDocumentPosition(t)&Node.DOCUMENT_POSITION_FOLLOWING);
         // Whether the stretch of the line from fraction u0 to u1 shows: some point on it inside its clip paths that
-        // no shape covers.
+        // no shape covers. The points are on its centre line and near either edge of its stroke, since a shape drawn
+        // over the line along its centre (a white disc over a circle's outline) still leaves the outer half showing.
         const clips=l.clips||(l.clips=clipsOf(l.x));
-        const shows=(px,py,qx,qy,u0,u1)=>!covers.length&&!clips.length||Array.from({length:9},(_,i)=>u0+(u1-u0)*i/8).some(u=>{
-          const p=new DOMPoint(px+(qx-px)*u,py+(qy-py)*u).matrixTransform(tm);
-          return clips.every(f=>f(p))&&!covers.some(o=>o.x.isPointInFill(p.matrixTransform(o.inverse)));});
+        const shows=(px,py,qx,qy,u0,u1)=>{if(!covers.length&&!clips.length)return true;
+          const d=Math.hypot(qx-px,qy-py)||1,nx=-(qy-py)/d*hw*.8,ny=(qx-px)/d*hw*.8;
+          return Array.from({length:9},(_,i)=>u0+(u1-u0)*i/8).some(u=>[0,1,-1].some(side=>{
+            const p=new DOMPoint(px+(qx-px)*u+side*nx,py+(qy-py)*u+side*ny).matrixTransform(tm);
+            return clips.every(f=>f(p))&&!covers.some(o=>o.x.isPointInFill(p.matrixTransform(o.inverse)));}));};
         const hit=partsOf(l).some(([ax,ay,bx,by])=>{const [px,py]=pt(ax,ay),[qx,qy]=pt(bx,by);
           return boxes.some(([x0,y0,x1,y1])=>{
             const cx=(x0+x1)/2,cy=(y0+y1)/2,X0=Math.min(x0+inset,cx),X1=Math.max(x1-inset,cx),Y0=Math.min(y0+inset,cy),Y1=Math.max(y1-inset,cy);

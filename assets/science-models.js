@@ -143,11 +143,11 @@ function seafloor(rate,distance){
  return{kmPerMyr,age,known,normal:known?NORMAL.some(([a,b])=>age>=a&&age<b):null,lastFlip:0.78*kmPerMyr};
 }
 function stripes(s,v){
- const X=km=>260+km*1.1,top=36,h=46;let b=`<rect x="${X(-200)}" y="${top}" width="440" height="${h}" fill="#ffffff" stroke="#8391a5"/>`;
+ const X=km=>260+km*1.1,top=36,h=46;let b=`<rect x="${X(-200)}" y="${top}" width="440" height="${h}" fill="#ffffff"/>`;
  const edge=Math.min(200,STRIPE_LIMIT*v.kmPerMyr);
  if(edge<200)for(const sign of[-1,1]){const a=X(sign*edge),c=X(sign*200);b+=`<rect x="${Math.min(a,c)}" y="${top}" width="${Math.abs(c-a)}" height="${h}" fill="#e7ebf2"/>`;}
  for(const[a,c]of NORMAL)for(const sign of[-1,1]){const k0=Math.min(200,a*v.kmPerMyr),k1=Math.min(200,c*v.kmPerMyr);if(k1>k0){const x0=X(sign*k0),x1=X(sign*k1);b+=`<rect x="${Math.min(x0,x1)}" y="${top}" width="${Math.abs(x1-x0)}" height="${h}" fill="#263c5b"/>`;}}
- b+=`<path d="M${X(0)} ${top-8}V${top+h+8}" stroke="#d64545" stroke-width="2.5"/><text x="${X(0)}" y="${top-12}" text-anchor="middle" font-size="13" fill="#bf3a3a">ridge</text>`;
+ b+=`<rect x="${X(-200)}" y="${top}" width="440" height="${h}" fill="none" stroke="${M.art.INK}" stroke-width="2"/><path d="M${X(0)} ${top-8}V${top+h+8}" stroke="#d64545" stroke-width="2.5"/><text x="${X(0)}" y="${top-12}" text-anchor="middle" font-size="13" fill="#bf3a3a">ridge</text>`;
  b+=`<path d="M${X(s.distance)} ${top+h+4}l-6 10h12z" fill="#6542c0"/>`;
  // Age against distance on both sides, up to 10 million years. The age axis is on the left edge: at the ridge, a slow
  // spreading rate's steep line would run through its numbers.
@@ -227,7 +227,7 @@ function phaseDisc(v,cx,cy,R){
  else if(v.lit>.999)lit=`<circle cx="${cx}" cy="${cy}" r="${R}" fill="#f4f1d0"/>`;
  else if(v.waxing)lit=`<path d="M${top}A${R} ${R} 0 0 1 ${bottom}A${rx.toFixed(2)} ${R} 0 0 ${gibbous?1:0} ${top}Z" fill="#f4f1d0"/>`;
  else lit=`<path d="M${top}A${R} ${R} 0 0 0 ${bottom}A${rx.toFixed(2)} ${R} 0 0 ${gibbous?0:1} ${top}Z" fill="#f4f1d0"/>`;
- return`<circle cx="${cx}" cy="${cy}" r="${R}" fill="#3d4852"/>${lit}<circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="#52647b"/>`;
+ return`<circle cx="${cx}" cy="${cy}" r="${R}" fill="#3d4852"/>${lit}<circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="${M.art.INK}" stroke-width="2"/>`;
 }
 function moonView(s,v){
  const ex=170,ey=150,orbit=95,a=Math.PI+v.angle,mx=ex+orbit*Math.cos(a),my=ey-orbit*Math.sin(a);
@@ -236,10 +236,12 @@ function moonView(s,v){
  b+=`<text x="14" y="50" font-size="13" fill="#9a6a00">sunlight</text>`;
  b+=`<circle cx="${ex}" cy="${ey}" r="${orbit}" fill="none" stroke="#c3cbd8" stroke-dasharray="5 5"/>`;
  // Earth and Moon, each lit on the side facing the Sun (the left).
- b+=`<circle cx="${ex}" cy="${ey}" r="24" fill="#2f5d8a"/><path d="M${ex} ${ey-24}A24 24 0 0 0 ${ex} ${ey+24}Z" fill="#7fb3e0"/><text x="${ex}" y="${ey+44}" text-anchor="middle" font-size="13" fill="#263c5b">Earth</text>`;
- b+=`<circle cx="${mx.toFixed(1)}" cy="${my.toFixed(1)}" r="11" fill="#3d4852"/><path d="M${mx.toFixed(1)} ${(my-11).toFixed(1)}A11 11 0 0 0 ${mx.toFixed(1)} ${(my+11).toFixed(1)}Z" fill="#f4f1d0"/><circle cx="${mx.toFixed(1)}" cy="${my.toFixed(1)}" r="11" fill="none" stroke="#52647b"/>`;
+ // Earth and the Moon, each lit on the side facing the Sun (the left), outlined in ink. The night sides are tints:
+ // the outline is what shows each body against the page.
+ const mxs=mx.toFixed(1),mys=my.toFixed(1);
+ b+=M.art.scene(`<circle cx="${ex}" cy="${ey}" r="24" fill="#2f5d8a" data-tint=""/><path d="M${ex} ${ey-24}A24 24 0 0 0 ${ex} ${ey+24}Z" fill="#9cc5e8" data-tint=""/><circle cx="${ex}" cy="${ey}" r="24" fill="none" stroke="${M.art.INK}" stroke-width="2"/><circle cx="${mxs}" cy="${mys}" r="11" fill="#3d4852" data-tint=""/><path d="M${mxs} ${(my-11).toFixed(1)}A11 11 0 0 0 ${mxs} ${(my+11).toFixed(1)}Z" fill="#f4f1d0" data-tint=""/><circle cx="${mxs}" cy="${mys}" r="11" fill="none" stroke="${M.art.INK}" stroke-width="1.5"/>`)+`<text x="${ex}" y="${ey+44}" text-anchor="middle" font-size="13" fill="#263c5b">Earth</text>`;
  b+=`<text x="${ex}" y="30" text-anchor="middle" font-size="13" fill="#52647b">seen from above the North Pole</text>`;
- b+=phaseDisc(v,410,130,62)+`<text x="410" y="222" text-anchor="middle" font-size="15" font-weight="700" fill="#263c5b">${esc(v.name)}</text><text x="410" y="242" text-anchor="middle" font-size="13" fill="#52647b">seen from Earth: ${Math.round(100*v.lit)}% lit</text>`;
+ b+=M.art.scene(phaseDisc(v,410,130,62).replace(/fill="#(3d4852|f4f1d0)"/g,'$& data-tint=""'))+`<text x="410" y="222" text-anchor="middle" font-size="15" font-weight="700" fill="#263c5b">${esc(v.name)}</text><text x="410" y="242" text-anchor="middle" font-size="13" fill="#52647b">seen from Earth: ${Math.round(100*v.lit)}% lit</text>`;
  return M.graphic('The Moon’s phase',`Day ${fmt(s.day)} after new moon: ${v.name}, ${Math.round(100*v.lit)}% of the face we see is lit. Left: the Sun, Earth and the Moon seen from above the North Pole, not to scale. Right: the Moon as seen from the Northern Hemisphere.`,b);
 }
 // Natural selection on fur color: the better-matched color leaves (1 + advantage) times as many young.
@@ -386,10 +388,12 @@ function combustion(key,grams){
  const energy=mol*f.heat;
  return{...f,M,mol,o2:mol*o2*mO2,co2:mol*co2*mCO2,h2o:mol*h2o*mH2O,energy,perGram:f.heat/M,perMJ:co2*mCO2/f.heat*1000,broken,formed,bondEstimate:formed-broken};
 }
+// Each bar is named above its left end, so that on a phone the name has the width of the picture and does not run into
+// the bar; the longest bar leaves room for its value beside it at 12 px.
 function bondBars(v){
- const max=Math.max(v.formed,v.broken),W=330,x0=150,bar=(y,val,label,color)=>`<rect x="${x0}" y="${y}" width="${(W*val/max).toFixed(1)}" height="30" fill="${color}" opacity=".85"/><text x="${x0-10}" y="${y+20}" text-anchor="end" font-size="13" fill="#263c5b">${esc(label)}</text><text x="${(x0+W*val/max+6).toFixed(1)}" y="${y+20}" font-size="13" fill="#263c5b">${esc(fmt(val)+' kJ')}</text>`;
+ const max=Math.max(v.formed,v.broken),W=350,x0=40,bar=(y,val,label,color)=>`<text x="${x0}" y="${y-8}" font-size="13" fill="#263c5b">${esc(label)}</text><rect x="${x0}" y="${y}" width="${(W*val/max).toFixed(1)}" height="28" fill="${color}" opacity=".85"/><text x="${(x0+W*val/max+6).toFixed(1)}" y="${y+19}" font-size="13" fill="#263c5b">${esc(fmt(val)+' kJ')}</text>`;
  return M.graphic(`Bond energy for one mole of ${v.name.toLowerCase()}`,`Breaking the bonds in one mole of ${v.name.toLowerCase()} and its oxygen takes about ${fmt(v.broken)} kJ; forming the bonds in the carbon dioxide and water releases about ${fmt(v.formed)} kJ, so about ${fmt(v.bondEstimate)} kJ is released. Measured: ${fmt(v.heat)} kJ.`,
-  `<text x="260" y="40" text-anchor="middle" font-size="13" fill="#52647b">average bond energies, one mole of fuel</text>`+bar(70,v.broken,'bonds broken (in)','#6542c0')+bar(130,v.formed,'bonds formed (out)','#087f76')+bar(190,v.bondEstimate,'released overall','#b4441f')+`<text x="260" y="262" text-anchor="middle" font-size="13" fill="#52647b">measured energy released: ${esc(fmt(v.heat))} kJ per mole</text>`);
+  `<text x="260" y="40" text-anchor="middle" font-size="13" fill="#52647b">average bond energies, one mole of fuel</text>`+bar(80,v.broken,'bonds broken (in)','#6542c0')+bar(142,v.formed,'bonds formed (out)','#087f76')+bar(204,v.bondEstimate,'released overall','#b4441f')+`<text x="260" y="262" text-anchor="middle" font-size="13" fill="#52647b">measured energy released: ${esc(fmt(v.heat))} kJ per mole</text>`);
 }
 // Mixing: specific heats in J/(g·°C) (OpenStax College Physics, table 14.1).
 const SPECIFIC={water:4.18,aluminum:0.90,iron:0.45};
@@ -402,12 +406,12 @@ function mixing(object,hotMass,hotTemp,coldMass,coldTemp){
 // energy moved is a line of its own under the names (the picture is 330 units tall). The thermometers stand where
 // their names, as wide as "hot aluminum" in a wider font, keep about 18 units apart.
 function thermometers(s,v){
- const base=240,top=50,H=base-top,Y=t=>base-t/100*H,tube=(x,t,label,color)=>`<rect x="${x-7}" y="${top-6}" width="14" height="${H+12}" rx="7" fill="#ffffff" stroke="#52647b"/><circle cx="${x}" cy="${base+12}" r="11" fill="${color}"/><rect x="${x-3}" y="${Y(t).toFixed(1)}" width="6" height="${(base+6-Y(t)).toFixed(1)}" fill="${color}"/><text x="${x}" y="${base+40}" text-anchor="middle" font-size="12" fill="#263c5b">${esc(label)}</text>`,
+ const base=240,top=50,H=base-top,Y=t=>base-t/100*H,tube=(x,t,label)=>M.art.scene(`<rect x="${x-7}" y="${top-6}" width="14" height="${H+12}" rx="7" ${M.art.paint('paper',{w:1.6})}/><rect x="${x-3}" y="${Y(t).toFixed(1)}" width="6" height="${(base+6-Y(t)).toFixed(1)}" ${M.art.tint('red')}/><circle cx="${x}" cy="${base+12}" r="11" ${M.art.paint('red',{w:1.6})}/>`)+`<text x="${x}" y="${base+40}" text-anchor="middle" font-size="12" fill="#263c5b">${esc(label)}</text>`,
   reading=(x,t,anchor='start')=>`<text x="${x}" y="${(Y(t)+4).toFixed(1)}"${anchor==='start'?'':` text-anchor="${anchor}"`} font-size="12" fill="#263c5b">${esc(fmt(t)+' °C')}</text>`;
  let b='';for(const t of[0,20,40,60,80,100])b+=`<path d="M48 ${Y(t)}h10" stroke="#8391a5"/><text x="44" y="${Y(t)+4}" text-anchor="end" font-size="11" fill="#52647b">${t}</text>`;
  b+=`<text x="157" y="28" text-anchor="middle" font-size="13" fill="#52647b">before</text><text x="422" y="28" text-anchor="middle" font-size="13" fill="#52647b">after mixing</text>`;
- b+=tube(81,s.hotTemp,s.object==='water'?'hot water':'hot '+s.object,'#d64545')+reading(95,s.hotTemp)+tube(233,s.coldTemp,'cold water','#2f6ea8')+reading(247,s.coldTemp);
- b+=tube(368,v.final,'hot sample','#b4441f')+tube(476,v.final,'water','#b4441f')+reading(422,v.final,'middle');
+ b+=tube(81,s.hotTemp,s.object==='water'?'hot water':'hot '+s.object)+reading(95,s.hotTemp)+tube(233,s.coldTemp,'cold water')+reading(247,s.coldTemp);
+ b+=tube(368,v.final,'hot sample')+tube(476,v.final,'water')+reading(422,v.final,'middle');
  b+=`<text x="260" y="316" text-anchor="middle" font-size="12" fill="#6542c0">${esc(fmt(v.energy/1000)+' kJ moved, hot → cold')}</text>`;
  return M.graphic('Temperatures before and after mixing',`Before: the hot sample at ${s.hotTemp} °C and the water at ${s.coldTemp} °C. After: both at ${fmt(v.final)} °C. About ${fmt(v.energy/1000)} kJ moved from the hot sample to the water.`,b,{height:330});
 }

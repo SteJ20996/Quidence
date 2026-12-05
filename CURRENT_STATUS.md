@@ -1,3 +1,23 @@
+## 2026-12-05 · Art: the schematic diagrams, physics to textbook conventions
+
+- **What:**
+  - **Physics, nine diagrams:** Physics 1 labs 2, 3, 4 and 6 and Physics 2 labs 1 to 5. Carts with wheels on hatched ground, both forces drawn from the middle of the cart; a torque drawing with a rod, an axle, a ball and a curved arrow for the sense; an open tank with the probe's depth as a dimension line; charges as small spheres with their signs; circuit symbols (zigzag resistors, a cell, junction dots); and a ray diagram for the lens, with a biconvex lens, both focal points and the three principal rays meeting at the image. Physics 1 lab 2's drawing is also lesson 2 of the earlier Physics course and changed with it.
+  - **Style A on two more:** Integrated Science labs 10 (Earth and the Moon, outlined in ink) and 20 (four thermometers from the kit). Lab 7's seafloor strip gained an ink edge.
+  - **Left as data and models:** Integrated Science labs 6, 13, 15, 16, 19 and 21, Quantitative Reasoning lab 8 and Physics 2 lab 7, whose purple and teal mean data or a model.
+  - **The kit:** `M.art.ground()` and `M.art.cart()`; in the physics diagrams an arrowhead that shrinks on a short arrow, a dimension line, a charge and a true minus sign.
+  - **Found while redrawing:** Physics 1 lab 6 measured the probe's depth from 20 units under the surface drawn; it is now measured from the surface and the description says the depth is to scale. Its note under the tank was too wide for a 375 px phone and was listed under the picture; it is now two lines. Integrated Science lab 19's names ran into its bars on a 375 px phone, with neither check reporting it; the names are now above the bars.
+  - **The crossing check's blind spot, fixed:** `labelsCrossedByLines()` also tests points near either edge of a stroke, so a label on an outline half covered by a white shape is reported. The phone-graph suite checks this first on a made-up picture.
+  - **Before and after** for the 13 changed diagrams, three also in a second state: `review/course-art-20261205/`. The record is the batch 2 section of `review/course-art-20261205.md`.
+- **Checked:**
+  - `npm test`; the phone-graph suite with Inter and without it (1,711 pictures, 1,090 crossing checks, 450 scenes with no faint object), before the last two notes were split into lines and running again since; the static build and Explain's build check.
+  - The 20 diagrams in 160 states at 1,280 and 375 px: no label crossed or under 4.5:1, no faint object; on a phone only Integrated Science lab 6 lists a label under the picture in one state, as on main.
+  - The 20 other browser suites CI runs: running at this commit.
+- **Not done:**
+  - No teacher or illustrator has looked at the diagrams.
+  - A small image near the lens (5 cm lens, object at 60 cm) is 4 units tall among bunched rays; no enlarged inset is drawn.
+  - Integrated Science lab 6's table header breaks inside "Before" on a 375 px phone; it is in the table under the picture and is left for a later fix.
+  - The suite draws one control at a time at its ends; 26 further states of the redrawn diagrams were drawn by hand, other combinations were not.
+
 ## 2026-12-05 · Art: the 19 pictures of real things redrawn in one style
 
 - **What:**
@@ -11,9 +31,9 @@
   - `npm test`; the phone-graph suite with Inter and without it (1,711 pictures, 1,090 crossing checks, 123 scenes with no faint object); the 20 other browser suites CI runs; the static build and Explain's build check.
   - Every redrawn picture in the lab states the suite does not draw, at 1,280 and 375 px: no label crossed or under 4.5:1, no faint object, and the same labels listed under each picture on a phone as before.
 - **Not done:**
-  - The 20 schematic diagrams (the physics labs and nine Integrated Science labs) are the second batch; until then a course can show both styles.
+  - The 20 schematic diagrams (the physics labs and nine Integrated Science labs) are the second batch, above.
   - No teacher or illustrator has looked at the pictures; whether students recognise the objects more easily is not measured.
-  - The object check compares a shape with the declared ground, not with what is under it, and takes `data-tint` on trust. The crossing check misses a label on an outline drawn as stroked circles covered by white ones; the drawing avoids it, the check does not.
+  - The object check compares a shape with the declared ground, not with what is under it, and takes `data-tint` on trust. The crossing check missed a label on an outline drawn as stroked circles covered by white ones; the second batch fixed the check.
 
 ## 2026-12-05 · Accessibility: the fourth batch, course labs and Vectors' zoomed-out planes
 

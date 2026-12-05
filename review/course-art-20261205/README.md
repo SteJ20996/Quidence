@@ -1,8 +1,10 @@
-# Art batch 1: course pictures before and after · 2026-12-05
+# Art batches 1 and 2: course pictures before and after · 2026-12-05
 
-One image for each of the 19 pictures redrawn in the first art batch (`review/course-art-20261205.md`). Each is drawn at a desktop width, in a 600 px column, two device pixels to a CSS pixel, with Inter, and scaled to 800 px a side:
+One image for each of the 19 pictures redrawn in the first art batch and the 13 diagrams changed in the second, three of them also in a second state (`review/course-art-20261205.md`). Each is drawn at a desktop width, in a 600 px column, two device pixels to a CSS pixel, with Inter, and scaled to 800 px a side:
 - **left:** main before the batch;
 - **right:** this batch, in the same state.
+
+## Batch 1: pictures of real things
 
 The labs are drawn in their default state, except lab 18, which is drawn after 3 °C of warming so that the band's move shows.
 
@@ -27,3 +29,26 @@ The labs are drawn in their default state, except lab 18, which is drawn after 3
 | [integrated-science-l03-lab.webp](integrated-science-l03-lab.webp) | Lab 3: air over a mountain (the cloud moved out of the rock) |
 | [integrated-science-l05-lab.webp](integrated-science-l05-lab.webp) | Lab 5: particles of water at 25 °C |
 | [integrated-science-l18-lab.webp](integrated-science-l18-lab.webp) | Lab 18: a species' band on a mountain after 3 °C of warming |
+
+## Batch 2: diagrams
+
+Drawn in their default state unless the line says otherwise.
+
+| Image | Diagram |
+|---|---|
+| [physics-1-lab02-cart-forces.webp](physics-1-lab02-cart-forces.webp) | Physics 1 lab 2 (and Physics lesson 2): forces on a cart |
+| [physics-1-lab03-carts-latch.webp](physics-1-lab03-carts-latch.webp) | Physics 1 lab 3: two carts latch |
+| [physics-1-lab04-torque.webp](physics-1-lab04-torque.webp) | Physics 1 lab 4: torque about a fixed axis |
+| [physics-1-lab06-pressure.webp](physics-1-lab06-pressure.webp) | Physics 1 lab 6: pressure and buoyancy (the probe's depth now measured from the surface drawn) |
+| [physics-2-lab01-heat.webp](physics-2-lab01-heat.webp) | Physics 2 lab 1: heat into a sample |
+| [physics-2-lab02-field.webp](physics-2-lab02-field.webp) | Physics 2 lab 2: field and force on a probe |
+| [physics-2-lab02-field-negative-near.webp](physics-2-lab02-field-negative-near.webp) | Physics 2 lab 2 with a −4 μC probe 0.2 m from the source, the force pointing back at the source |
+| [physics-2-lab03-circuit.webp](physics-2-lab03-circuit.webp) | Physics 2 lab 3: series or parallel |
+| [physics-2-lab04-magnetic.webp](physics-2-lab04-magnetic.webp) | Physics 2 lab 4: magnetic force and a loop |
+| [physics-2-lab05-lens.webp](physics-2-lab05-lens.webp) | Physics 2 lab 5: lens |
+| [physics-2-lab05-lens-large-image.webp](physics-2-lab05-lens-large-image.webp) | Physics 2 lab 5 with a 10 cm lens and the object at 15 cm: a large image |
+| [physics-2-lab05-lens-small-image.webp](physics-2-lab05-lens-small-image.webp) | Physics 2 lab 5 with a 5 cm lens and the object at 60 cm: a small image, drawn as a line with a dot |
+| [integrated-science-lab07-stripes.webp](integrated-science-lab07-stripes.webp) | Integrated Science lab 7: seafloor stripes (an ink edge) |
+| [integrated-science-lab10-moon.webp](integrated-science-lab10-moon.webp) | Integrated Science lab 10: the Moon's phase |
+| [integrated-science-lab19-bond-bars.webp](integrated-science-lab19-bond-bars.webp) | Integrated Science lab 19: bond energy (names above the bars) |
+| [integrated-science-lab20-thermometers.webp](integrated-science-lab20-thermometers.webp) | Integrated Science lab 20: mixing |

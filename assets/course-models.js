@@ -140,6 +140,15 @@ const nail=(x,y,deg)=>`<ellipse cx="${r1(x)}" cy="${r1(y)}" rx="3.4" ry="2.6" tr
 const flame=(x,y,h)=>{const w=h*0.42;return`<path d="M${r1(x)} ${r1(y)}c-${r1(w)} -${r1(h*0.27)} -${r1(w*0.86)} -${r1(h*0.62)} 0 -${r1(h)}c${r1(w*0.86)} ${r1(h*0.38)} ${r1(w)} ${r1(h*0.73)} 0 ${r1(h)}z" ${paint('flame',{w:1,edge:MATERIAL.flameEdge})}/><path d="M${r1(x)} ${r1(y-1)}c-${r1(w*0.48)} -${r1(h*0.13)} -${r1(w*0.43)} -${r1(h*0.33)} 0 -${r1(h*0.54)}c${r1(w*0.43)} ${r1(h*0.21)} ${r1(w*0.48)} ${r1(h*0.4)} 0 ${r1(h*0.54)}z" ${tint('flameCore')}/><ellipse cx="${r1(x)}" cy="${r1(y-h*0.04)}" rx="${r1(w*0.33)}" ry="${r1(h*0.08)}" ${tint('flameBase')}/>`;};
 // A digital display: it holds its reading (data-gl-within) and sits inside the scale or device drawn around it.
 const display=(x,y,w,h)=>`<rect x="${r1(x)}" y="${r1(y)}" width="${r1(w)}" height="${r1(h)}" rx="2" ${tint('lcd')} data-gl-within=""/>`;
-const art={INK:ART_INK,MATERIAL,material,paint,tint,scene,glassBack,glassFront,thermometer,rod,band,limb,nail,flame,display};
+// A fixed surface seen side-on, as physics books draw it: an ink line from x1 to x2 at y, hatched underneath.
+const ground=(x1,x2,y)=>{let h='';for(let x=x1+10;x<=x2;x+=12)h+=`M${r1(x)} ${r1(y)}l-7 8`;return`<path d="M${r1(x1)} ${r1(y)}H${r1(x2)}" stroke="${ART_INK}" stroke-width="2"/><path d="${h}" stroke="#8391a5" stroke-width="1.2" data-tint=""/>`;};
+// A cart standing on the ground at y, its body w wide and h tall centred on x, its two wheels of radius r touching the
+// ground and reaching 0.6 r up into the body. The body's middle, where physics books start the forces on it, is at
+// (x, y − 1.4 r − h/2). A label written on the body (inside) comes straight after it, so that the body holds it
+// (data-gl-within); it stays above the wheels if written at the body's middle.
+const cart=(x,y,w,h,r=9,inside='')=>{const top=y-1.4*r-h;let g=`<rect x="${r1(x-w/2)}" y="${r1(top)}" width="${r1(w)}" height="${r1(h)}" rx="5" ${paint('plastic')}${inside?' data-gl-within=""':''}/>`+inside;
+ for(const wx of [x-w*0.3,x+w*0.3])g+=`<circle cx="${r1(wx)}" cy="${r1(y-r)}" r="${r1(r)}" ${paint('tyre',{w:1.5})}/><circle cx="${r1(wx)}" cy="${r1(y-r)}" r="${r1(r*0.38)}" ${tint('hub')}/>`;
+ return g;};
+const art={INK:ART_INK,MATERIAL,material,paint,tint,scene,glassBack,glassFront,thermometer,rod,band,limb,nail,flame,display,ground,cart};
 const api={model,cartesian,graphic,table,midpointElasticity,unitRatio,art};if(typeof module==='object'&&module.exports)module.exports=api;else root.QuidenceCourseModels=api;
 })(typeof window==='undefined'?globalThis:window);
