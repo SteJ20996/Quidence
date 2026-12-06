@@ -6,6 +6,7 @@
   - The record is "Quantity letters, and a check that nothing is left undrawn" in `review/intuition-views-20261206.md`.
 - **Checked:**
   - Each check fails on a broken copy: the circuit question without its letters, an extra letter, a spaced counter "3 / 12" and a bare "√ 4" in a formula.
+  - Every browser suite CI runs (22), with Inter and without it.
   - `npm test`; Explain's build check; the static build.
 - **Not done:**
   - The checks look at slashes and root signs, not the division sign, and at the questions' data and check step, not the explore step's readouts.

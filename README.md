@@ -6,6 +6,7 @@
   - 紀錄在 `review/intuition-views-20261206.md` 的「Quantity letters, and a check that nothing is left undrawn」。
 - **檢查：**
   - 每條檢查都對故意弄壞的版本跑過、確實會報錯：拿掉電路題的字母、多列一個字母、在公式裡寫斜線計數「3 / 12」和裸根號「√ 4」。
+  - CI 跑的所有瀏覽器測試（22 個），裝了 Inter 和沒裝 Inter 各跑一次。
   - `npm test`；Explain 的建置檢查；靜態建置。
 - **還沒做：**
   - 檢查只看斜線和根號，不看 ÷；只看題目資料和「檢查」步驟，不看探索步驟的讀數。
