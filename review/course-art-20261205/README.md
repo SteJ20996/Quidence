@@ -61,3 +61,30 @@ Drawn on a 375 px phone in the course page's next-step box (272 px wide), two de
 |---|---|
 | [integrated-science-l20-investigation-375.webp](integrated-science-l20-investigation-375.webp) | Lesson 20: mixing hot and cold water, with Inter. The scale bar moves to the top; its label reaches 12 px and nothing is listed under the picture. |
 | [integrated-science-l21-investigation-375.webp](integrated-science-l21-investigation-375.webp) | Lesson 21: salt crystals, with CI's fallback font. The key's entries move apart; "Na⁺" no longer touches the chloride's circle. |
+
+## The Quantitative Reasoning bar and line charts at 320 px
+
+Drawn on a 320 px phone in the course page's explorer card (246 px wide) with Inter, two device pixels to a CSS pixel; left main before the fix, right after, with what each lists under it (`review/course-art-20261205.md`, "The Quantitative Reasoning bar and line charts at 320 px, fixed").
+
+| Image | Picture |
+|---|---|
+| [quantitative-lab05-name-draw-320.webp](quantitative-lab05-name-draw-320.webp) | Lesson 5: how many of 10 people draw their own name. The numbers hang under the axis, clear of the dashed line; the axis title stays in the picture. |
+| [quantitative-lab06-first-special-card-320.webp](quantitative-lab06-first-special-card-320.webp) | Lesson 6: where the first of 4 special cards lies in 52. The numbers no longer grow into the bars or the dashed line. |
+| [quantitative-lab07-taking-turns-320.webp](quantitative-lab07-taking-turns-320.webp) | Lesson 7: who wins when 6 players take turns. "Player 1" to "Player 6", staggered over the bars, become 1 to 6 in one row. |
+| [quantitative-lab09-reaching-20-320.webp](quantitative-lab09-reaching-20-320.webp) | Lesson 9: reaching 20 points at 40% a round. "0" and "5" no longer reach the line that runs along the bottom of the axis. |
+| [quantitative-lab11-hh-ht-320.webp](quantitative-lab11-hh-ht-320.webp) | Lesson 11: when HH and HT first appear. The numbers along the bottom no longer reach the two lines running along the axis, and stand apart from "0%". |
+
+## The shared axes' titles
+
+Left main before the fix, right after, with Inter, two device pixels to a CSS pixel: on a 320 px phone in the course page's explorer card (246 px wide), and on a 1,280 px screen scaled to 800 px wide (`review/course-art-20261205.md`, "The shared axes' titles at 320 px, fixed").
+
+| Image | Picture |
+|---|---|
+| [shared-axes-integrated-science-lab22-rate-320.webp](shared-axes-integrated-science-lab22-rate-320.webp) | Integrated Science lesson 22: the rate's long title, cut off at the picture's edge, reads across over the axis. |
+| [shared-axes-integrated-science-lab08-foxes-320.webp](shared-axes-integrated-science-lab08-foxes-320.webp) | Lesson 8: "Foxes" leaves the narrow margin by the numbers. |
+| [shared-axes-integrated-science-lab08-islands-320.webp](shared-axes-integrated-science-lab08-islands-320.webp) | Lesson 8, the view with chance, which draws its own axes: "Foxes" no longer lies over "1,000". |
+| [shared-axes-quantitative-lab10-growth-320.webp](shared-axes-quantitative-lab10-growth-320.webp) | Quantitative Reasoning lesson 10: the y title clear of the numbers; the shorter x title. |
+| [shared-axes-quantitative-lab12-spread-320.webp](shared-axes-quantitative-lab12-spread-320.webp) | Lesson 12: the y title over the axis; the shorter x title. |
+| [shared-axes-algebra-2-lab03-percentage-320.webp](shared-axes-algebra-2-lab03-percentage-320.webp) | Algebra II lesson 3: "Amount" off the numbers, and the axis numbered in fifties. |
+| [shared-axes-algebra-1-lab02-linear-1280.webp](shared-axes-algebra-1-lab02-linear-1280.webp) | Algebra I lesson 2 on a desktop: "y" stands over its axis. |
+| [shared-axes-physics-1-lab01-position-1280.webp](shared-axes-physics-1-lab01-position-1280.webp) | Physics 1 lesson 1 on a desktop: the title over the axis, and the margin the turned title needed taken back. |

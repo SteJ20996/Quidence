@@ -1,3 +1,35 @@
+## 2026-12-05 · 美術：共用座標軸的軸名在 320 px
+
+- **內容：**
+  - 共用座標軸（`M.cartesian`）畫了 Algebra I、II、Integrated Science、Quantitative Reasoning、Physics 1、2 的 26 張圖。原本 y 軸名沿左邊直立，320 px 手機上長的軸名會跑出圖外或壓到數字。現在改成橫寫在軸的上方，跟 Quantitative Reasoning 的折線圖一樣。Integrated Science 第 8 課「有隨機」的那個畫面用自己的座標軸，畫法相同，也一起改。
+  - Quantitative Reasoning 兩個 x 軸名縮短（「Share staked each round (%)」、「Half-spread (distance from 50)」）；Algebra II 的數量軸改成每 50 一格；物理圖把原本留給直立軸名的左邊空白收回來。
+  - 桌機上所有共用座標軸的圖都會變：y 軸名改站在軸的上方。
+  - 手機圖表測試加畫 Pre-Algebra、Algebra I、Algebra II、Basic Logic、Geometry。Algebra II 那張圖在 375 和 320 px 都有問題，之前沒有任何檢查報出來。
+  - 前後對照在 `review/course-art-20261205/shared-axes-*`；紀錄在 `review/course-art-20261205.md`「The phone listing check」的最後一段。
+- **檢查：**
+  - 每張共用座標軸的圖和第 8 課的島嶼圖，在每種數值狀態和每個選項下，用兩種字型在 375、320、1,280 px 各畫一次：沒有被線穿過、跑出圖外、互相壓到、太小或被移到圖下的標籤。同一套檢查在 main 上會報出上面那些問題。
+  - 手機圖表測試裝了 Inter 和沒裝 Inter 各跑一次（1,810 張圖、1,105 次交叉檢查、450 個場景沒有太淡的物件），清單每一條至少在其中一次出現；Quantitative Reasoning、主題、活動的瀏覽器測試。
+  - `npm test`；Explain 的建置檢查；靜態建置。
+- **還沒做：**
+  - 測試只調數值控制項；要從選項才走得到的狀態裡，其他圖還有 26 處（Inter）和 36 處（CI 的字型）問題。
+  - 舊的 Introductory Physics 頁面（`courses/physics/`）沒有載入標籤調整程式。
+  - Integrated Science 在 320 px 還有五處交叉和兩個放不下的標籤。
+
+## 2026-12-05 · 美術：Quantitative Reasoning 的長條圖和折線圖在 320 px
+
+- **內容：**
+  - Quantitative Reasoning 有五課（第 5、6、7、9、11 課）的圖是 `assets/quant-models.js` 的 `bars()` 或 `lines()` 畫的。在 320 px 手機上，x 軸下的數字放大到 12 px 時會往上長進長條、虛線和貼著軸的線，軸名也被移到圖下。現在這些數字掛在軸下：只往下長，只沿著軸滑動。圖的高度從 300 單位改成 320，放大後的數字下面放得下軸名。
+  - 第 7 課的「Player 1」到「Player 6」在手機上被錯開成兩排、壓在長條上，現在每種寬度都寫 1 到 6；軸名本來就是「players, in the order they try」。
+  - 折線圖跟長條圖一起修：原因相同，測試也把它們記在一起。
+  - 桌機上這幾張圖高了約 23 px，數字和軸名之間比較空。
+  - 手機圖表測試的清單拿掉這次修好的四處交叉、兩個被壓到的標記和五個被移到圖下的軸名。320 px 的前後對照在 `review/course-art-20261205/`；紀錄在 `review/course-art-20261205.md`「The phone listing check」的最後一段。
+- **檢查：**
+  - 這五張圖在測試畫的每種狀態下，用兩種字型在 375、320、1,280 px 各畫一次：沒有被線穿過、跑出圖外、互相壓到、太小或被移到圖下的標籤。同一套檢查在 main 上會報出這些問題，表示它確實檢查到這幾張圖。
+  - 手機圖表測試裝了 Inter 和沒裝 Inter 各跑一次（1,711 張圖、1,090 次交叉檢查、450 個場景沒有太淡的物件），清單每一條至少在其中一次出現；Quantitative Reasoning 和主題的瀏覽器測試。
+  - `npm test`；Explain 的建置檢查；靜態建置。
+- **還沒做：**
+  - Quantitative Reasoning 兩張用共用座標軸畫的圖（Long-run growth、Points per trader），以及 Integrated Science 的圖表和場景，在 320 px 仍有標籤放不下。
+
 ## 2026-12-05 · 美術：在 375 px 放不下的兩張課程圖
 
 - **內容：**

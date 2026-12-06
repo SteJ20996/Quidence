@@ -15,7 +15,7 @@
   function model(index, s) {
     const v = values(index, s);
     if (index === 0) return {
-      graph: M.cartesian('Position at constant velocity', [{label: 'x = ' + s.start + ' + (' + s.velocity + ')t', fn: t => s.start + s.velocity * t}], {xmin: 0, xmax: 4, ymin: -12, ymax: 24, yticks: [-12,-6,0,6,12,18,24], xlabel: 'Time (s)', ylabel: 'Position (m)', left: 110, ylabelX: 30}),
+      graph: M.cartesian('Position at constant velocity', [{label: 'x = ' + s.start + ' + (' + s.velocity + ')t', fn: t => s.start + s.velocity * t}], {xmin: 0, xmax: 4, ymin: -12, ymax: 24, yticks: [-12,-6,0,6,12,18,24], xlabel: 'Time (s)', ylabel: 'Position (m)', left: 90}),
       readout: 'At 4 s: position ' + v.end + ' m · Displacement ' + v.displacement + ' m · Distance ' + v.distance + ' m',
       formula: 'x = x₀ + vt; constant velocity ' + s.velocity + ' m/s gives a = 0 m/s².',
       note: 'A position–time graph, not a map of a hill. Only one constant-velocity segment is modeled.'
@@ -50,7 +50,7 @@
       note: 'Power and efficiency are constant in this example. “Other output” does not mean energy is destroyed.'
     };
     return {
-      graph: M.cartesian('A spatial snapshot of an ideal transverse wave', [{label: 'Displacement at one instant', fn: x => Math.sin(2 * Math.PI * x / v.wavelength)}], {xmin: 0, xmax: 12, ymin: -1.5, ymax: 1.5, xlabel: 'Position along medium (m)', ylabel: 'Displacement (cm)', left: 110, ylabelX: 30}),
+      graph: M.cartesian('A spatial snapshot of an ideal transverse wave', [{label: 'Displacement at one instant', fn: x => Math.sin(2 * Math.PI * x / v.wavelength)}], {xmin: 0, xmax: 12, ymin: -1.5, ymax: 1.5, xlabel: 'Position along medium (m)', ylabel: 'Displacement (cm)', left: 90}),
       readout: 'Speed ' + s.speed + ' m/s · Frequency ' + s.frequency + ' Hz · Wavelength ' + fmt(v.wavelength) + ' m · Period ' + fmt(v.period) + ' s',
       formula: 'v = fλ; λ = v/f; T = 1/f.',
       note: 'Ideal nondispersive model; amplitude is 1 cm. Frequency is supplied by the source, not inferred from a single spatial snapshot. No trigonometry is needed to answer the questions.'
