@@ -132,3 +132,24 @@ test('the three-views model matches the panel built from its corners: the views�
  // The claim's numbers and the transfer: 13² − 3² − 4² = 144 = 12².
  assert.ok(/6 m² of that wall/.test(m.claim.en)&&/3 m² of the floor/.test(m.claim.en));assert.equal(m.target,Math.sqrt(13**2-3**2-4**2));
 });
+
+test('every fraction and root sign written in a question is drawn; only units keep their slash',()=>{
+ const F=require('../assets/fractions.js');
+ // The text a learner reads: everything but the item's id, subject, group, course link and its own quantity letters.
+ const SKIP=new Set(['id','subject','group','course','quantities']);
+ const strings=(v,path,out=[])=>{if(typeof v==='string')out.push([path,v]);else if(Array.isArray(v))v.forEach((x,i)=>strings(x,path+'['+i+']',out));else if(v&&typeof v==='object')for(const[k,x]of Object.entries(v))if(!SKIP.has(k))strings(x,path+'.'+k,out);return out;};
+ // A unit written with letters keeps its slash (m/s, m/s², J/s). Any other slash, or a root sign, left as written is a miss.
+ const UNIT=/^(m\/s²?|J\/s)$/;
+ const misses=(s,letters)=>{const out=[];for(const p of F.pieces(s,false,letters)){
+  if(p.kind==='root')out.push(...misses(p.inner,letters));if(p.kind!=='text')continue;const t=p.text;
+  for(let i=0;i<t.length;i++){if(t[i]==='√')out.push(t.slice(i,i+14));if(t[i]!=='/')continue;
+   const word=t.slice(0,i).match(/[A-Za-z]*$/)[0]+'/'+t.slice(i+1).match(/^[A-Za-z²]*/)[0];if(!UNIT.test(word))out.push(t.slice(Math.max(0,i-14),i+14));}
+ }return out;};
+ const found=D.flatMap(x=>strings(x,x.id).flatMap(([path,s])=>misses(s,x.quantities||'').map(m=>path+': '+m)));
+ assert.deepEqual(found,[],'Write the fraction so it is drawn, or name its letters in the question\'s quantities.');
+ // Each named letter is needed: without it, a fraction the question writes would keep its slash.
+ for(const x of D.filter(x=>x.quantities)){
+  const names=x.quantities.split(' ');assert.match(x.quantities,/^[A-Za-z]( [A-Za-z])*$/,x.id);
+  for(const letter of names)assert.ok(strings(x,x.id).some(([,s])=>misses(s,names.filter(n=>n!==letter).join(' ')).length),x.id+' names '+letter+' but needs it in no fraction');
+ }
+});

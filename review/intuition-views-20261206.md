@@ -65,7 +65,7 @@ The homepage view now counts subjects and questions apart ("19 subjects · 20 qu
 - **The text is unchanged.** As with fractions, the drawn parts are empty elements whose look comes from data attributes; the written form stays in the page as hidden text, so copying, searching, screen readers, records and exports still get "√(6² + 8²)". The hidden text of a root stays in the line, so copying "√3 ≈ 1.73" gives no line breaks.
 - **The hook** is drawn, not a font glyph, so its top meets the bar in any font and at any height. It is an SVG used as a CSS mask in the text colour. The site's content security policy allows `data:` images. With forced colours it uses the system text colour.
 
-Formula boxes can mark their letters as quantities with `data-frac-letters`. One letter over another is then a fraction (V/R), where elsewhere it is read as a unit (N/m). Only the circuit question uses it, because the melting question's formula contains the unit J/s.
+A question names the letters that stand for its quantities (see "Quantity letters" below). One of them over another is then a fraction (V/R); any other letter over a letter is read as a unit (N/m, J/s) and keeps its slash.
 
 **Checked:**
 - `tests/fractions.test.cjs` has three new tests:
@@ -117,6 +117,29 @@ The pictures are in `review/intuition-views-20261206/` (its README lists them).
   - "heads/n" in a probability readout, whose numerator is a word.
   - "n/2" inside C(n, n/2), which sits in a numerator; fractions are not stacked inside fractions.
 
+## Quantity letters, and a check that nothing is left undrawn
+
+The renderer cannot tell V/R, a quantity over a quantity, from N/m, a unit. The first version of this change let a formula box mark every letter in it as a quantity. That had two faults:
+- it was all or nothing: the melting formula could not use it, because it also writes the unit J/s;
+- nothing reported a question that needed it and did not have it, so a new formula with V/R would keep its slash unnoticed.
+
+**Now:**
+- A question lists its quantity letters in its data, `quantities: 'V R N'` in `intuition/data.js`. The lab puts them on the whole question page (`data-frac-letters` on `#app`), so V/R is drawn the same way in the formula, the explanation and the answers.
+- `assets/fractions.js` takes that list: only those letters make one letter over another a fraction. A letter not listed keeps the unit reading, even in the same sentence (V/R stacked, J/s and N/m as written).
+- Only the circuit question needs it.
+
+**The checks:**
+- `tests/intuition.test.cjs` reads every text a learner sees in each question: claim, choices, control, explanation, formula, new case and its reason. Every slash must be part of a drawn fraction and every root sign part of a drawn root. The only slashes allowed to stay are the units m/s, m/s² and J/s. The test also fails if a question lists a letter that no fraction it writes needs.
+- The Intuition browser suite checks the same on each question's check step as the page draws it, and that the circuit formula draws V/R and R/N.
+- Each check was run against a broken copy and failed:
+  - the circuit question without its letters (both checks);
+  - an extra letter it does not use;
+  - a spaced counter "3 / 12" and a bare "√ 4" put into a formula.
+
+**Limits of the checks:**
+- They read the questions' data and the check step. The explore step's readouts are written in `intuition/lab.js`, and only the whole-page walk in this record looked at them.
+- They look at the slash and the root sign, not the division sign. A fraction written as "a ÷ b" would pass.
+
 ## What remains
 
 - **Copying a fraction:** the hidden text of a stacked fraction sits apart from the line, so copying a sentence with a fraction gives line breaks around it. This was already so before this change. A fraction with a root, inside a root (only in one contest geometry answer), does the same.
@@ -128,3 +151,4 @@ The pictures are in `review/intuition-views-20261206/` (its README lists them).
   - Prose computations keep their division sign ("16,700 ÷ 100 = 167 s", "√100 ÷ 2 = 5"), and so do the floor brackets in the algorithms question (⌊n ÷ 2⌋), as `review/algorithms-checks-20261110.md` chose.
 - **The geometry course page** links its Intuition Lab panel to the first Geometry question only.
 - The lab's drawings use small text on phones, the new one included.
+- **Readouts that separate values with a slash.** The melting question shows "Ice / water / boiled away (g)" over "100 / 0 / 0", and the Quantitative Reasoning question "Average wait: HH / HT" over "6 / 4 flips". They are lists, not fractions, but "100 / 0 / 0" reads like a division by zero and "6 / 4" like a ratio. A readout for each value would remove the doubt.

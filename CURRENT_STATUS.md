@@ -1,3 +1,16 @@
+## 2026-12-06 · Intuition Lab: quantity letters named in each question
+
+- **What:**
+  - The renderer cannot tell V/R, a quantity over a quantity, from N/m, a unit. A question now lists the letters that stand for its quantities in its data (`quantities: 'V R N'` in `intuition/data.js`). Only those letters make one letter over another a fraction (`assets/fractions.js`), and they apply to the whole question page, not only its formula box. Before, a formula box could only mark all of its letters at once, so the melting formula, which writes J/s, could not use it.
+  - A unit test reads every text a learner sees in each question and fails on any slash left outside a drawn fraction, or root sign left outside a drawn root, except the units m/s, m/s² and J/s. It also fails on a listed letter that no fraction needs. The Intuition browser suite checks each question's check step the same way as the page draws it.
+  - The record is "Quantity letters, and a check that nothing is left undrawn" in `review/intuition-views-20261206.md`.
+- **Checked:**
+  - Each check fails on a broken copy: the circuit question without its letters, an extra letter, a spaced counter "3 / 12" and a bare "√ 4" in a formula.
+  - `npm test`; Explain's build check; the static build.
+- **Not done:**
+  - The checks look at slashes and root signs, not the division sign, and at the questions' data and check step, not the explore step's readouts.
+  - Two readouts separate values with a slash ("100 / 0 / 0", "6 / 4 flips"), which can be read as division; a readout for each value would remove the doubt.
+
 ## 2026-12-06 · Intuition Lab: the three views; square roots with a bar
 
 - **What:**

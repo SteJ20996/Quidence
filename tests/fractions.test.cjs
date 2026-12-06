@@ -93,3 +93,15 @@ test('across the authored text of every subject, each root covers its own text a
  // Every written root sign is drawn.
  assert.ok(found>150&&found===signs,'root signs '+signs+', roots drawn '+found);
 });
+
+test('letters named as quantities make one letter over another a fraction; every other letter pair keeps its slash',()=>{
+ const found=(s,letters)=>F.find(s,letters).map(f=>f.text);
+ // A question that names V, R and N as quantities draws V/R and R/N.
+ assert.deepEqual(found('I_total = N(V/R) = N A     R_eq = R/N','V R N'),['V/R','R/N']);
+ // A letter not named stays a unit: J/s, N/m and m/s keep their slash even beside named letters.
+ for(const s of ['150 J/s × t','k = N/m','v = 10 m/s'])assert.deepEqual(found(s,'V R N'),[],s);
+ // Without names, one capital over another is a unit or a label (V/R, E/N); two lowercase letters stay fractions (a/d).
+ assert.deepEqual(found('V/R and E/N'),[]);assert.deepEqual(found('a/d'),['a/d']);
+ // true names every letter.
+ assert.deepEqual(found('V/R',true),['V/R']);
+});

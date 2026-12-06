@@ -44,6 +44,11 @@ for(const width of [320,768,1280]){
   if(d.id==='tosses'){assert.match(await p.locator('#readouts').textContent(),/^P\(exactly n\/2 heads\)0\.08P\(0\.4 ≤ heads\/n ≤ 0\.6\)0\.965Expected \|heads − n\/2\|3\.979$/);assert.equal(await p.locator('#variable-value').textContent(),'100');assert.equal(await p.locator('#plot rect[fill="#d77865"]').count(),2,'one bar for exactly half, plus its legend key');}
   if(d.id==='waves')assert.match(await p.locator('#plot').textContent(),/sin\(kx\)/);
   await p.locator('#to-check').click();if(d.id==='sphere')await p.locator('.detail-math summary').click();await layout(d.id+' check');
+  // Every fraction and root on the check step is drawn; only units written with letters keep their slash (m/s, J/s).
+  const undrawn=await p.locator('.stage').evaluate(stage=>{const out=[],walk=document.createTreeWalker(stage,NodeFilter.SHOW_TEXT);let n;while((n=walk.nextNode())){if(!/[/√]/.test(n.data)||n.parentElement.closest('.q-frac-src,input,textarea'))continue;if(!n.parentElement.getBoundingClientRect().width)continue;if(/[/√]/.test(n.data.replace(/\b(m\/s²?|J\/s)(?![A-Za-z])/g,'')))out.push(n.data.trim().slice(0,80));}return out;});
+  assert.deepEqual(undrawn,[],d.id+' check step: a slash or root left as written');
+  // The circuit question names V, R and N as quantities, so its formula's V/R and R/N are fractions.
+  if(d.id==='circuit')assert.deepEqual(await p.locator('.stage .formula .q-frac').evaluateAll(es=>es.map(e=>e.dataset.n+'/'+e.dataset.d)),['V/R','R/N']);
   // The explanation's fractions are drawn stacked while its text keeps the slash form.
   if(d.id==='tosses'){const fr=await p.locator('.stage .formula + p .q-frac').evaluateAll(es=>es.map(e=>[e.dataset.n,e.dataset.d,e.textContent]));assert.ok(fr.some(([n,dd,t])=>n==='n + 1'&&dd==='n + 2'&&t==='(n + 1)/(n + 2)'),JSON.stringify(fr));assert.equal(await p.locator('.stage .formula + p').textContent(),d.explain.en);}
   await p.locator('#numeric').fill('invalid');await p.locator('#numeric').press('Enter');assert.match(await p.locator('#answer-feedback').textContent(),/finite number/);

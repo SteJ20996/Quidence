@@ -74,9 +74,10 @@ const UNITS=new Set(['km','kg','cm','mm','ms','Wh','kW','kWh','mL','Hz','Pa','mi
 // Lowercase letter pairs that are a unit or a word rather than a fraction.
 const LETTER_PAIRS=new Set(['m/s','y/o','o/y','e/o','a/o']);
 // Every fraction in a string, outermost first, as {start, end, num, den, text}.
-// With letters set, as in a formula box where every letter is a quantity, one letter over another is a fraction (V/R).
+// letters names the single letters that stand for quantities, such as 'V R N' (true: every letter). One of them over
+// another is a fraction (V/R); any other letter over a letter is read as a unit (N/m, J/s) and keeps its slash.
 function find(s,letters){
- const out=[];
+ const out=[],quantity=x=>letters===true||typeof letters==='string'&&x.length===1&&letters.includes(x);
  for(let i=0;i<s.length;i++){
   if(s[i]!=='/')continue;
   if(s[i+1]==='/'||s[i-1]==='/')continue;
@@ -92,7 +93,7 @@ function find(s,letters){
   if(s[right.end]==='/'||s[left.start-1]==='/')continue;
   // Letters on both sides with nothing mathematical is how units and labels are written (m/s, N/m, E/N):
   // keep the slash, except for two lowercase letters such as a/d or v/f, which are fractions.
-  if(!left.math&&!right.math){const pair=left.text+'/'+right.text;if(!(letters&&/^[A-Za-z]\/[A-Za-z]$/.test(pair))&&(!/^[a-z]\/[a-z]$/.test(pair)||LETTER_PAIRS.has(pair)))continue;}
+  if(!left.math&&!right.math){const pair=left.text+'/'+right.text;if(!(quantity(left.text)&&quantity(right.text))&&(!/^[a-z]\/[a-z]$/.test(pair)||LETTER_PAIRS.has(pair)))continue;}
   // Spaced slashes join bigger terms, never bare counters such as “3 / 12”.
   if(spaced&&!(left.group||right.group))continue;
   // A minus sign before the numerator is not part of it and stays in front of the fraction.
@@ -184,8 +185,8 @@ function radical(doc,r,own,inFraction,letters){
  box.append(under);return box;
 }
 function draw(node){
- // Formula boxes marked data-frac-letters treat letters as quantities.
- const letters=!!node.parentElement.closest('[data-frac-letters]'),parts=pieces(node.data,false,letters);if(!parts.some(p=>p.kind!=='text'))return null;
+ // A question lists the letters that stand for its quantities in data-frac-letters.
+ const letters=node.parentElement.closest('[data-frac-letters]')?.getAttribute('data-frac-letters')||'',parts=pieces(node.data,false,letters);if(!parts.some(p=>p.kind!=='text'))return null;
  const doc=node.ownerDocument,run=doc.createElement('span');run.className='q-frac-run';run.setAttribute('data-no-translate','');
  for(const p of parts)run.append(p.kind==='text'?p.text:p.kind==='frac'?fraction(doc,p,true):radical(doc,p,true,false,letters));
  run.__source=node;node.replaceWith(run);runs.add(run);return run;
