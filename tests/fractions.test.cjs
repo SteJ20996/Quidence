@@ -48,3 +48,48 @@ test('across the authored text of every subject, no unit is drawn as a fraction 
  }}
  assert.ok(texts.size>9000&&found>1000,'texts '+texts.size+', fractions found: '+found);
 });
+
+// Square roots are drawn with a bar over what they cover, on screen only, by the same module.
+const root=s=>F.roots(s).map(r=>r.inner);
+const shape=s=>F.pieces(s,false).map(p=>p.kind==='text'?p.text:p.kind==='root'?'√['+shape(p.inner)+']':'['+F.pieces(p.num,true).map(q=>q.kind==='root'?'√['+q.inner+']':q.text).join('')+' over '+F.pieces(p.den,true).map(q=>q.kind==='root'?'√['+q.inner+']':q.text).join('')+']').join('');
+
+test('a root covers a bracketed group without its brackets, a whole number, or one letter with its marks',()=>{
+ const cases=[
+  ['√(L² + R² + F²), and',['L² + R² + F²']],['√3 ≈ 1.73',['3']],['√2, √3, √5.',['2','3','5']],['√462,400 = 680',['462,400']],['√0.25 = 0.5',['0.25']],
+  ['√n, so',['n']],['√x̄ and √σ²',['x̄','σ']],['√nₖ',['nₖ']],['2√2 × 3√2',['2','2']],['√((1 − 1/4)² + 4²)',['(1 − 1/4)² + 4²']],
+  // A number followed by a letter roots only the number; a bracket closes the root before its exponent.
+  ['y = √3x',['3']],['√6(6−u²)',['6']],['√(x)²',['x']],['√[a + b]',['a + b']],
+ ];
+ for(const [s,want]of cases)assert.deepEqual(root(s),want,s);
+ // A sign before a space, a word, an empty or unclosed bracket, or nothing stays as written.
+ for(const s of ['√ 2','√mean','√()','√(1 + 2','√','x√'])assert.deepEqual(F.roots(s),[],s);
+});
+
+test('roots and fractions nest: a fraction under a root, a root in a fraction, and no fraction inside a fraction',()=>{
+ const cases=[
+  ['σ/√n','[σ over √[n]]'],['1.4/√16','[1.4 over √[16]]'],['T = 2π√(m/k) here','T = 2π√[[m over k]] here'],['√3t/2 = 5','[√[3]t over 2] = 5'],
+  ['√(1 − h²/18)','√[1 − [h² over 18]]'],['√(9/16 + 27/16) = 3/2','√[[9 over 16] + [27 over 16]] = [3 over 2]'],
+  ['√((1 − 1/4)² + (√3 − √3/4)²) =','√[(1 − [1 over 4])² + (√[3] − [√[3] over 4])²] ='],
+  ['C(n, n/2) / √2ⁿ','[C(n, n/2) over √[2]ⁿ]'],['plain 2/3 and m/s','plain [2 over 3] and m/s'],
+ ];
+ for(const [s,want]of cases)assert.equal(shape(s),want,s);
+});
+
+test('across the authored text of every subject, each root covers its own text and stays within its sentence',()=>{
+ const fs=require('node:fs'),path=require('node:path'),rootDir=path.join(__dirname,'..'),texts=new Set();
+ const walk=v=>{if(typeof v==='string')texts.add(v);else if(Array.isArray(v))v.forEach(walk);else if(v&&typeof v==='object')Object.values(v).forEach(walk);};
+ global.window=globalThis;
+ for(const f of fs.readdirSync(path.join(rootDir,'assets')).filter(f=>/(bank|foundation|content|catalog|models)[^/]*\.js$/.test(f)&&!/-v\d+\.js$/.test(f)&&f!=='foundation-start.js'))walk(require(path.join(rootDir,'assets',f)));
+ for(const f of ['intuition/data.js','courses/contest-problems/geometry.js','courses/algorithms/core.js','content/probability/projects.cjs','content/discrete-math/projects.cjs','content/cross-disciplinary/projects.cjs','modules/ac01/dist/projects/content.js'])walk(require(path.join(rootDir,f)));
+ for(const f of ['courses/number-theory/data.json','courses/discrete-math/data.json','courses/probability/data.json','cross-disciplinary/data.json'])walk(JSON.parse(fs.readFileSync(path.join(rootDir,f),'utf8')));
+ let found=0,signs=0;
+ // Roots under a root are drawn inside it, so they are counted there.
+ const check=(s,top)=>{for(const r of F.roots(s)){
+  found++;assert.equal(s.slice(r.start,r.end),r.text);assert.ok(r.inner.trim()===r.inner&&r.inner.length,'root edge: '+r.text+' in '+top.slice(0,80));
+  // A root never reaches past the end of a sentence or across a line.
+  assert.ok(!/[.;:?!]\s|\n/.test(r.inner),'root runs on: '+r.text+' in '+top.slice(0,80));check(r.inner,top);
+ }};
+ for(const s of texts){if(!s.includes('√'))continue;signs+=[...s].filter(c=>c==='√').length;check(s,s);}
+ // Every written root sign is drawn.
+ assert.ok(found>150&&found===signs,'root signs '+signs+', roots drawn '+found);
+});

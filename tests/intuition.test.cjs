@@ -3,7 +3,7 @@ const test=require('node:test'),assert=require('node:assert/strict'),D=require('
 const d=id=>D.find(x=>x.id===id);
 const store=()=>{const values=new Map();return {values,getItem:k=>values.get(k)??null,setItem:(k,v)=>values.set(k,v),removeItem:k=>values.delete(k),keys:()=>[...values.keys()]};};
 function attempt(){return {id:'a',locale:'en',createdAt:'2026-10-24',value:3,draftPrediction:0,draftReason:'A larger circumference.',confidence:1,original:{choice:0,choiceText:'The middle band',question:d('sphere').claim.en,reason:'A larger circumference.',confidence:1,locale:'en'},observations:'Both areas match.',settings:[],transfer:'20',checks:[],reflection:'The ds factor matters.',final:2,completedAt:null,step:3};}
-test('all nineteen subjects have complete English text and finite slider states',()=>{assert.equal(D.length,19);assert.equal(new Set(D.map(x=>x.id)).size,19);for(const row of D){{for(const k of ['title','claim','options','control','explain','transfer','transferWhy']){assert.ok(row[k].en?.length,`${row.id} ${k}`);assert.deepEqual(Object.keys(row[k]),['en'],`${row.id} ${k} has English only`);}assert.equal(row.options.en.length,4);if(typeof row.formula==='object')assert.deepEqual(Object.keys(row.formula),['en']);}assert.ok(row.answer>=0&&row.answer<4);for(let v=row.range[0];v<=row.range[1]+1e-9;v+=row.range[2])assert.ok(calc(row,+v.toFixed(6)).every(Number.isFinite),`${row.id}: ${v}`);}});
+test('all twenty questions across nineteen subjects have complete English text and finite slider states',()=>{assert.equal(D.length,20);assert.equal(new Set(D.map(x=>x.id)).size,20);assert.equal(new Set(D.map(x=>x.subject)).size,19);for(const row of D){{for(const k of ['title','claim','options','control','explain','transfer','transferWhy']){assert.ok(row[k].en?.length,`${row.id} ${k}`);assert.deepEqual(Object.keys(row[k]),['en'],`${row.id} ${k} has English only`);}assert.equal(row.options.en.length,4);if(typeof row.formula==='object')assert.deepEqual(Object.keys(row.formula),['en']);}assert.ok(row.answer>=0&&row.answer<4);for(let v=row.range[0];v<=row.range[1]+1e-9;v+=row.range[2])assert.ok(calc(row,+v.toFixed(6)).every(Number.isFinite),`${row.id}: ${v}`);}});
 test('models agree with independently calculated counterexamples, boundaries and transfer values',()=>{assert.equal(calc(d('multiply'),.5)[2],4);assert.deepEqual(calc(d('plans'),6),[24,24,0]);assert.equal(calc(d('perimeter'),6)[2],36);assert.equal(calc(d('perimeter'),5)[2],35);assert.equal(calc(d('square'),.5)[2],-.25);assert.equal(calc(d('square'),-.5)[2],.75);assert.equal(calc(d('waves'),.5)[1],4);assert.deepEqual(calc(d('groups'),10),[36,74,10]);assert.deepEqual(calc(d('groups'),50),[60,50,50]);assert.deepEqual(calc(d('transforms'),2),[-1,2,-2,1]);assert.deepEqual(calc(d('transforms'),1),[-1,1,-1,1]);assert.deepEqual(calc(d('primes'),40),[40,1681,41]);for(let n=0;n<40;n++)assert.equal(calc(d('primes'),n)[2],0);assert.deepEqual(calc(d('choices'),3),[1,1]);assert.deepEqual(calc(d('apex'),1),[5,0,-10]);assert.equal(calc(d('apex'),1.2)[1],-2);assert.deepEqual(calc(d('circuit'),3),[4,3,1]);});
 test('HH and HT: the chances by flip n match every sequence of flips, and the averages are 6 and 4',()=>{
  const m=d('patterns');assert.equal(m.answer,1);assert.equal(m.group,'further');assert.equal(m.course,'courses/quantitative/');
@@ -107,4 +107,28 @@ test('the binary-search model matches searches actually run on sorted lists, and
  // Transfer: 4,095 = 2^12 − 1 needs 12 comparisons, and one more name needs 13.
  assert.equal(worst(4095),d.target);assert.equal(worst(4096),13);
  for(const s of ['7','10','1,024','20','⌊log₂ n⌋ + 1'])assert.ok(d.explain.en.includes(s),'explanation states '+s);
+});
+
+test('the three-views model matches the panel built from its corners: the views’ squares add to the panel’s square, never their sum',()=>{
+ const m=d('views');assert.equal(m.answer,1);assert.equal(m.subject,'Geometry');assert.equal(m.course,'courses/geometry/');
+ // Area of a polygon from its corners in a plane (shoelace), and the distance between two corners.
+ const area=pts=>Math.abs(pts.reduce((s,[a,b],i)=>{const [c,e]=pts[(i+1)%pts.length];return s+a*e-c*b;},0))/2,dist=(p,q)=>Math.hypot(p[0]-q[0],p[1]-q[1],p[2]-q[2]);
+ let most=0;
+ for(let i=0;i<=42;i++){const h=i/10;
+  // The 3 m square stands on its lowest corner at (5, 5, 0) with its diagonal (3√2 long) in the upright plane x = y pointing at the
+  // room's corner; its top corner is h up, and the other diagonal lies level, across that plane.
+  const run=Math.sqrt(18-h*h)/Math.SQRT2,low=[5,5,0],top=[5-run,5-run,h],mid=[(5+top[0])/2,(5+top[1])/2,h/2],sq=[low,[mid[0]+1.5,mid[1]-1.5,h/2],top,[mid[0]-1.5,mid[1]+1.5,h/2]];
+  for(let k=0;k<4;k++)assert.ok(Math.abs(dist(sq[k],sq[(k+1)%4])-3)<1e-9,'side at h = '+h);
+  assert.ok(Math.abs(dist(sq[0],sq[2])-dist(sq[1],sq[3]))<1e-9,'equal diagonals at h = '+h);
+  // It stays in the drawn room: 7 m along each wall and 4.8 m high.
+  for(const [x,y,z] of sq)assert.ok(x>=0&&x<=7&&y>=0&&y<=7&&z>=0&&z<=4.8,'inside the room at h = '+h);
+  const L=area(sq.map(([,y,z])=>[y,z])),R=area(sq.map(([x,,z])=>[x,z])),F=area(sq.map(([x,y])=>[x,y])),r=calc(m,h);
+  for(const [got,want] of [[r[1],L],[r[2],R],[r[3],F],[r[4],L+R+F]])assert.ok(Math.abs(got-want)<1e-9,'views at h = '+h);
+  assert.ok(Math.abs(r[5]-9)<1e-9&&Math.abs(L*L+R*R+F*F-81)<1e-9,'squares add to 81 at h = '+h);
+  // The sum lies between the area and √3 times it, and is never below the largest view.
+  assert.ok(r[4]>=9-1e-9&&r[4]<=9*Math.sqrt(3)+1e-9&&Math.max(L,R,F)<=9+1e-9);most=Math.max(most,r[4]);
+ }
+ assert.deepEqual(calc(m,4).map(x=>+x.toFixed(9)),[4,6,6,3,15,9]);assert.equal(+calc(m,0)[4].toFixed(9),9);assert.ok(most>15.5&&most<9*Math.sqrt(3));
+ // The claim's numbers and the transfer: 13² − 3² − 4² = 144 = 12².
+ assert.ok(/6 m² of that wall/.test(m.claim.en)&&/3 m² of the floor/.test(m.claim.en));assert.equal(m.target,Math.sqrt(13**2-3**2-4**2));
 });

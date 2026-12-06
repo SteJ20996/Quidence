@@ -1,8 +1,9 @@
 (function(root,factory){const api=factory(root);if(typeof module==='object'&&module.exports)module.exports=api;else root.QuidenceFractions=api;})(typeof window==='undefined'?globalThis:window,root=>{
 'use strict';
-// Draws written fractions such as 2/3, n/2, σ/√n and (n + 1)/(n + 2) stacked, on screen only.
-// Text, translations, answers, records and exports keep the slash; the slash form stays in the page
-// as visually hidden text, so copying, searching and screen readers still get “2/3”.
+// Draws written fractions such as 2/3, n/2, σ/√n and (n + 1)/(n + 2) stacked, and square roots such as √2 and
+// √(6² + 8²) with a bar over what they cover, on screen only.
+// Text, translations, answers, records and exports keep the written form; it stays in the page
+// as visually hidden text, so copying, searching and screen readers still get “2/3” and “√(6² + 8²)”.
 // Units such as km/h and m/s², words such as and/or, dates, paths and counters keep the slash.
 
 const SUP='⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻⁽⁾ⁿⁱᵃᵇᶜᵈᵉᶠᵍʰʲᵏˡᵐᵒᵖʳˢᵗᵘᵛʷˣʸᶻ',SUB='₀₁₂₃₄₅₆₇₈₉ₙₖᵢⱼₘₓ',GREEK='αβγδεζηθικλμνξπρστυφχψωΓΔΘΛΞΦΨΩ';// Σ and Π are sum and product signs, not letters.
@@ -73,7 +74,8 @@ const UNITS=new Set(['km','kg','cm','mm','ms','Wh','kW','kWh','mL','Hz','Pa','mi
 // Lowercase letter pairs that are a unit or a word rather than a fraction.
 const LETTER_PAIRS=new Set(['m/s','y/o','o/y','e/o','a/o']);
 // Every fraction in a string, outermost first, as {start, end, num, den, text}.
-function find(s){
+// With letters set, as in a formula box where every letter is a quantity, one letter over another is a fraction (V/R).
+function find(s,letters){
  const out=[];
  for(let i=0;i<s.length;i++){
   if(s[i]!=='/')continue;
@@ -90,7 +92,7 @@ function find(s){
   if(s[right.end]==='/'||s[left.start-1]==='/')continue;
   // Letters on both sides with nothing mathematical is how units and labels are written (m/s, N/m, E/N):
   // keep the slash, except for two lowercase letters such as a/d or v/f, which are fractions.
-  if(!left.math&&!right.math){const pair=left.text+'/'+right.text;if(!/^[a-z]\/[a-z]$/.test(pair)||LETTER_PAIRS.has(pair))continue;}
+  if(!left.math&&!right.math){const pair=left.text+'/'+right.text;if(!(letters&&/^[A-Za-z]\/[A-Za-z]$/.test(pair))&&(!/^[a-z]\/[a-z]$/.test(pair)||LETTER_PAIRS.has(pair)))continue;}
   // Spaced slashes join bigger terms, never bare counters such as “3 / 12”.
   if(spaced&&!(left.group||right.group))continue;
   // A minus sign before the numerator is not part of it and stays in front of the fraction.
@@ -101,34 +103,97 @@ function find(s){
  for(const f of out){const last=kept.at(-1);if(last&&f.start<last.end){if(f.end-f.start>last.end-last.start&&f.start>=last.start){kept[kept.length-1]=f;}continue;}kept.push(f);}
  return kept;
 }
+// Every square root in a string, as {start, end, inner, text}. The root sign covers a bracketed group, whose brackets
+// the bar replaces (√(6² + 8²)); a whole number, with thousands separators (√2, √462,400); or one letter with any
+// subscript or accent after it (√n, √x̄). A number followed by a letter, as in √3x, roots only the number.
+function roots(s){
+ const out=[];
+ for(let i=0;i<s.length;i++){
+  if(s[i]!=='√')continue;let j=i+1;
+  if(OPEN[s[j]]){
+   let depth=0,k=j;for(;k<s.length;k++){if(s[k]===s[j])depth++;else if(s[k]===OPEN[s[j]]){depth--;if(!depth)break;}}
+   if(k>=s.length||k===j+1)continue;out.push({start:i,end:k+1,inner:s.slice(j+1,k),text:s.slice(i,k+1)});i=k;continue;
+  }
+  if(isDigit(s[j])){
+   while(isDigit(s[j])||(s[j]==='.'||s[j]===',')&&isDigit(s[j+1])&&(s[j]==='.'||/^\d{3}(?!\d)/.test(s.slice(j+1))))j++;
+  }else if(isLatin(s[j])||isGreek(s[j])){
+   j++;while(SUB.includes(s[j]||'x')||(s[j]>='̀'&&s[j]<='ͯ'))j++;
+   // A word after the sign, as in “√mean”, is not one letter.
+   if(isLatin(s[j])||isGreek(s[j]))continue;
+  }else continue;
+  out.push({start:i,end:j,inner:s.slice(i+1,j),text:s.slice(i,j)});i=j-1;
+ }
+ return out;
+}
+// A string split into plain text, fractions and roots, outermost first: a fraction inside a root is drawn (√(m/k)),
+// and so is a root inside a fraction (σ/√n), but a fraction inside a fraction keeps its slash.
+function pieces(s,inFraction,letters){
+ const marks=[...(inFraction?[]:find(s,letters).map(f=>({...f,kind:'frac'}))),...roots(s).map(r=>({...r,kind:'root'}))];
+ marks.sort((a,b)=>a.start-b.start||b.end-a.end);const kept=[];
+ for(const m of marks){const last=kept.at(-1);if(last&&m.start<last.end)continue;kept.push(m);}
+ const out=[];let last=0;
+ for(const m of kept){if(m.start>last)out.push({kind:'text',text:s.slice(last,m.start)});out.push(m);last=m.end;}
+ if(last<s.length)out.push({kind:'text',text:s.slice(last)});
+ return out;
+}
 
 // ---- Browser drawing -------------------------------------------------------
 // Never drawn: form fields, charts, code, a learner's own words, and counters such as “2/4 responses”.
 const SKIP='input,textarea,select,option,script,style,noscript,svg,math,pre,code,blockquote,[contenteditable],[data-no-frac],.student-work,.f-quote,.f-answer-text,[data-progress],.area-count,[data-session],.q-frac-run';
-// The numerator and denominator are drawn from data attributes, so the page text keeps the slash form;
-// the empty alternative text keeps screen readers on that slash form.
+// Everything drawn comes from data attributes on empty elements, so the page text keeps the written form (2/3, √(m/k));
+// the empty alternative text keeps screen readers on that written form, which stays in the page as hidden text.
+// The root sign is a drawn hook whose top meets the bar over the radicand, so it fits any font and any height.
+const HOOK="url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 24' preserveAspectRatio='none'%3E%3Cg fill='none' stroke='%23000'%3E%3Cpath d='M.6 14.6 2.9 13.2' stroke-width='1.4'/%3E%3Cpath d='M2.6 12.9 6.1 22.9' stroke-width='2.4'/%3E%3Cpath d='M5.7 23.4 11.3.7H12' stroke-width='1.4'/%3E%3C/g%3E%3C/svg%3E\") 0 0/100% 100% no-repeat";
 const CSS='.q-frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.08;font-size:.88em;margin:0 .12em;position:relative;max-width:100%}'
- +'.q-frac::before{content:attr(data-n);content:attr(data-n) / "";display:block;padding:0 .2em .1em;border-bottom:.075em solid currentColor;white-space:normal;overflow-wrap:anywhere}'
- +'.q-frac::after{content:attr(data-d);content:attr(data-d) / "";display:block;padding:.1em .2em 0;white-space:normal;overflow-wrap:anywhere}'
- +'.q-frac-src{position:absolute;width:1px;height:1px;margin:-1px;padding:0;border:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}';
+ +'.q-frac::before,.q-frac-n{display:block;padding:0 .2em .1em;border-bottom:.075em solid currentColor;white-space:normal;overflow-wrap:anywhere}'
+ +'.q-frac::after,.q-frac-d{display:block;padding:.1em .2em 0;white-space:normal;overflow-wrap:anywhere}'
+ +'.q-frac::before{content:attr(data-n);content:attr(data-n) / ""}.q-frac::after{content:attr(data-d);content:attr(data-d) / ""}'
+ +'.q-frac.q-frac-x::before,.q-frac.q-frac-x::after{content:none}'
+ +'.q-t::before{content:attr(data-t);content:attr(data-t) / ""}'
+ +'.q-root{position:relative;display:inline-block;padding-left:.6em;margin:0 .05em;line-height:1.12;white-space:nowrap}'
+ +'.q-root::before{content:"";position:absolute;left:0;top:0;bottom:0;width:.62em;background:currentColor;-webkit-mask:'+HOOK+';mask:'+HOOK+';-webkit-print-color-adjust:exact;print-color-adjust:exact}'
+ +'.q-root-in{display:inline-block;border-top:.075em solid currentColor;padding:.1em .1em 0 .04em}'
+ +'@media (forced-colors:active){.q-root::before{forced-color-adjust:none;background:CanvasText}}'
+ +'.q-frac-src{position:absolute;width:1px;height:1px;margin:-1px;padding:0;border:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}'
+ // A root sits in the line, so its hidden text stays in the line too: copying “√3 ≈ 1.73” gives no line breaks.
+ +'.q-root>.q-frac-src{position:static;display:inline-block;vertical-align:baseline;margin:0 -1px 0 0}';
 function style(doc){if(doc.getElementById('q-frac-style'))return;const el=doc.createElement('style');el.id='q-frac-style';el.textContent=CSS;(doc.head||doc.documentElement).append(el);}
 const runs=new Set();
-function draw(node){
- const parts=find(node.data);if(!parts.length)return null;
- const doc=node.ownerDocument,run=doc.createElement('span');run.className='q-frac-run';run.setAttribute('data-no-translate','');
- let last=0;
- for(const f of parts){
-  if(f.start>last)run.append(node.data.slice(last,f.start));
-  const box=doc.createElement('span');box.className='q-frac';box.dataset.n=f.num;box.dataset.d=f.den;
-  const src=doc.createElement('span');src.className='q-frac-src';src.textContent=f.text;box.append(src);run.append(box);last=f.end;
+// A fraction or root keeps its written form as hidden text when it stands on its own; inside another, the outer one's does.
+function hidden(doc,box,text){const src=doc.createElement('span');src.className='q-frac-src';src.textContent=text;box.append(src);}
+function drawn(doc,list,inFraction,letters){
+ const frag=doc.createDocumentFragment();
+ for(const p of list){
+  if(p.kind==='text'){const t=doc.createElement('span');t.className='q-t';t.dataset.t=p.text;frag.append(t);}
+  else frag.append(p.kind==='frac'?fraction(doc,p,false):radical(doc,p,false,inFraction,letters));
  }
- if(last<node.data.length)run.append(node.data.slice(last));
+ return frag;
+}
+function fraction(doc,f,own){
+ const box=doc.createElement('span');box.className='q-frac';box.dataset.n=f.num;box.dataset.d=f.den;if(own)hidden(doc,box,f.text);
+ // A numerator or denominator with a root in it is drawn piece by piece; otherwise from its data attribute.
+ if(roots(f.num).length||roots(f.den).length){
+  box.classList.add('q-frac-x');
+  for(const [cls,part] of [['q-frac-n',f.num],['q-frac-d',f.den]]){const el=doc.createElement('span');el.className=cls;el.setAttribute('aria-hidden','true');el.append(drawn(doc,pieces(part,true),true));box.append(el);}
+ }
+ return box;
+}
+function radical(doc,r,own,inFraction,letters){
+ const box=doc.createElement('span');box.className='q-root';box.dataset.r=r.inner;if(own)hidden(doc,box,r.text);
+ const under=doc.createElement('span');under.className='q-root-in';under.setAttribute('aria-hidden','true');under.append(drawn(doc,pieces(r.inner,inFraction,letters),inFraction,letters));
+ box.append(under);return box;
+}
+function draw(node){
+ // Formula boxes marked data-frac-letters treat letters as quantities.
+ const letters=!!node.parentElement.closest('[data-frac-letters]'),parts=pieces(node.data,false,letters);if(!parts.some(p=>p.kind!=='text'))return null;
+ const doc=node.ownerDocument,run=doc.createElement('span');run.className='q-frac-run';run.setAttribute('data-no-translate','');
+ for(const p of parts)run.append(p.kind==='text'?p.text:p.kind==='frac'?fraction(doc,p,true):radical(doc,p,true,false,letters));
  run.__source=node;node.replaceWith(run);runs.add(run);return run;
 }
 function render(scope){
  const doc=scope?.ownerDocument||scope;if(!doc?.createTreeWalker||!scope)return 0;style(doc);
  const walker=doc.createTreeWalker(scope,4),nodes=[];let n;
- while((n=walker.nextNode()))if(n.data.includes('/')&&n.parentElement&&!n.parentElement.closest(SKIP))nodes.push(n);
+ while((n=walker.nextNode()))if((n.data.includes('/')||n.data.includes('√'))&&n.parentElement&&!n.parentElement.closest(SKIP))nodes.push(n);
  let count=0;for(const node of nodes)if(draw(node))count++;return count;
 }
 // Puts back the original text nodes, so that translation sees exactly what it wrote.
@@ -142,5 +207,5 @@ function start(){
  observer=new MutationObserver(()=>{if(!pending){pending=true;root.queueMicrotask(run);}});run();
 }
 if(root.document){if(root.document.readyState==='loading')root.document.addEventListener('DOMContentLoaded',start,{once:true});else start();}
-return{find,render,revert};
+return{find,roots,pieces,render,revert};
 });

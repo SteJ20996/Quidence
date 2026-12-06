@@ -33,7 +33,7 @@ const PAGES={
   '/checks/':{en:['Test your understanding','Choose an interactive model and explanation activity or continue with the original subject check.']},
   '/explain/':{en:['Math Voice Lab','Explore six mathematics models, explain your reasoning, and keep original responses with local recording and scripted follow-ups. This activity is English only.'],fixedLocale:'en'},
   '/cross-disciplinary/':{en:['Cross-disciplinary Projects','Work through problems that need several subjects at once, with animated models, checked answers and step-by-step reference proofs.'],sitemap:true},
-  '/intuition/':{en:['Intuition Lab','Test a mathematical hunch with interactive models, calculations and reflection across sixteen subjects.'],sitemap:true},
+  '/intuition/':{en:['Intuition Lab','Test a mathematical hunch with interactive models, calculations and reflection across nineteen subjects.'],sitemap:true},
   '/modules/ad01/dist/checks/':{en:['Calculus · Test your understanding','Choose a graph-based reasoning activity or the original four-problem Calculus check.']},
   '/modules/ad01/dist/think/':{en:['Calculus · Think in motion','Explore a claim about velocity and acceleration through graphs and your own explanation. This dialogue activity is English only.'],fixedLocale:'en'},
   '/modules/ac01/dist/projects/':{en:['Game Theory Projects and Cases','Explore food-truck choices, shared maintenance and a missed deadline with payoff models and evidence-based plans.'],sitemap:true},

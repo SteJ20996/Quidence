@@ -1,8 +1,8 @@
 (function(){'use strict';
 const home=document.getElementById('quidence-home'),host=document.getElementById('intuition-view');if(!home||!host)return;
-const D=window.IntuitionData,ids={multiply:'pre-algebra',plans:'algebra-1',perimeter:'geometry',fair:'coordinate-geometry',square:'algebra-2',cards:'basic-logic',waves:'af01',sphere:'ad01',groups:'ae01',tosses:'probability',halves:'algorithms',transforms:'ab01',primes:'number-theory',regions:'discrete-math',choices:'ac01',apex:'physics-1',circuit:'physics-2',melt:'integrated-science',patterns:'quantitative'};
+const D=window.IntuitionData,ids={multiply:'pre-algebra',plans:'algebra-1',perimeter:'geometry',views:'geometry',fair:'coordinate-geometry',square:'algebra-2',cards:'basic-logic',waves:'af01',sphere:'ad01',groups:'ae01',tosses:'probability',halves:'algorithms',transforms:'ab01',primes:'number-theory',regions:'discrete-math',choices:'ac01',apex:'physics-1',circuit:'physics-2',melt:'integrated-science',patterns:'quantitative'};
 const copy={
- en:{name:'Intuition Lab',eyebrow:'PREDICT · EXPLORE · CHECK · REVISIT',title:'Does your intuition hold up?',lead:'Start with a hunch. Give it a fair test.',note:'Your first guess is not scored. Use a model, a calculation or a proof to decide what holds—and when.',groups:['All subjects','School Mathematics','Further Mathematics','Science','Computer Science'],filterLabel:'Filter explorations',random:'Pick a question for me',count:'19 subjects · one question worth investigating in each',start:'Make a prediction',resume:'Continue exploring',time:'5–10 min',reason:'A good reason matters more than a lucky guess.',guide:'How an investigation works',kicker:'Field notes',noteTitle:'A note',records:'Your learning records stay in this browser.',
+ en:{name:'Intuition Lab',eyebrow:'PREDICT · EXPLORE · CHECK · REVISIT',title:'Does your intuition hold up?',lead:'Start with a hunch. Give it a fair test.',note:'Your first guess is not scored. Use a model, a calculation or a proof to decide what holds—and when.',groups:['All subjects','School Mathematics','Further Mathematics','Science','Computer Science'],filterLabel:'Filter explorations',random:'Pick a question for me',start:'Make a prediction',resume:'Continue exploring',time:'5–10 min',reason:'A good reason matters more than a lucky guess.',guide:'How an investigation works',kicker:'Field notes',noteTitle:'A note',records:'Your learning records stay in this browser.',
   steps:[['Predict','Choose an answer and give your reason. It is not scored.'],['Explore','Change the model and note what you see.'],['Check','Use the idea on a new value.'],['Revisit','Decide whether your first reason still holds.']],
   notes:{school:'Familiar rules worth a second look.',further:'Claims to test with models, data and proofs.',science:'Predictions about motion, circuits and heat.',cs:'How the work grows when the input grows.'}}};
 const GROUPS=['school','further','science','cs'];
@@ -13,10 +13,11 @@ function appearance(){const value=document.documentElement.dataset.uiTheme;retur
 function saved(){try{return JSON.parse(window.QuidenceStorage.getItem('quidence_intuition_v1')||'{}').activities||{};}catch{return {};}}
 function started(record){return Boolean((Array.isArray(record?.attempts)?record.attempts.at(-1):null)?.original);}
 function picture(d,lang,theme){
- const subject=ids[d.id];
- if(theme==='paper'&&window.QuidencePaperArt)return window.QuidencePaperArt.icon(subject);
- if(theme==='atlas'&&window.QuidenceAtlasArt)return window.QuidenceAtlasArt.icon(subject,'qi-atlas');
- const course=window.QuidenceCourseCatalog.COURSES[subject],special=['sphere','groups','transforms'].includes(d.id);
+ // Geometry has two questions; the second has its own drawing, so the two cards do not repeat one picture.
+ const subject=ids[d.id],art=d.id==='views'?'geometry-views':subject;
+ if(theme==='paper'&&window.QuidencePaperArt)return window.QuidencePaperArt.icon(art);
+ if(theme==='atlas'&&window.QuidenceAtlasArt)return window.QuidenceAtlasArt.icon(art,'qi-atlas');
+ const course=window.QuidenceCourseCatalog.COURSES[subject],special=['sphere','groups','transforms','views'].includes(d.id);
  return `<img src="assets/${special?'intuition-'+d.id+'.svg':'illustrations/'+course.illustration+'.svg'}" alt="" width="320" height="164" loading="lazy">`;
 }
 function card(d,lang,c,theme,progress){
@@ -30,8 +31,10 @@ function filters(c,theme,shown){
  // Paper Explorer reuses the category drawings already placed in its subject tabs.
  const drawing=group=>home.querySelector('#subject-categories [data-category="'+group+'"] .q-paper-category-icon svg')?.outerHTML;
  const icon=group=>theme==='paper'&&group!=='all'&&drawing(group)?'<span class="qi-filter-icon" aria-hidden="true">'+drawing(group)+'</span>':'';
- return `<div class="qi-filters" role="group" aria-label="${c.filterLabel}">${['all',...GROUPS].map((g,i)=>`<button type="button" data-intuition-filter="${g}" aria-pressed="${filter===g}">${icon(g)}<span>${c.groups[i]}</span></button>`).join('')}</div><p class="qi-count">${filter==='all'?c.count:(shown===1?'1 subject':shown+' subjects')+' shown · one question worth investigating in each'}</p>`;
+ return `<div class="qi-filters" role="group" aria-label="${c.filterLabel}">${['all',...GROUPS].map((g,i)=>`<button type="button" data-intuition-filter="${g}" aria-pressed="${filter===g}">${icon(g)}<span>${c.groups[i]}</span></button>`).join('')}</div><p class="qi-count">${count(shown,filter!=='all')}</p>`;
 }
+// Geometry has two questions, so subjects and questions are counted apart.
+function count(items,shown){const subjects=new Set(items.map(d=>d.subject)).size,questions=items.length;return (subjects===1?'1 subject':subjects+' subjects')+(shown?' shown':'')+' · '+(questions===1?'1 question':questions+' questions')+' worth investigating';}
 function grouped(items,render,c){
  return GROUPS.filter(g=>items.some(d=>d.group===g)).map(g=>`<section class="qi-group" data-intuition-group="${g}" aria-labelledby="qi-group-${g}"><div class="qi-group-heading"><h2 id="qi-group-${g}">${c.groups[GROUPS.indexOf(g)+1]}</h2><p>${c.notes[g]}</p></div><div class="qi-grid">${items.filter(d=>d.group===g).map(render).join('')}</div></section>`).join('');
 }
@@ -53,9 +56,9 @@ function render(){
  const random=D[Math.floor(Math.random()*D.length)],items=D.filter(d=>filter==='all'||d.group===filter),cardFor=d=>card(d,lang,c,theme,progress);
  host.dataset.qiTheme=theme;
  if(theme==='classic')host.innerHTML=intro(c)+guide(c,lang,random,theme)+`<div class="qi-main">${grouped(items,cardFor,c)}</div>`;
- else if(theme==='paper')host.innerHTML=`<div class="qi-layout">${intro(c)}<div class="qi-main">${filters(c,theme,items.length)}<div class="qi-grid">${items.map(cardFor).join('')}</div></div>${guide(c,lang,random,theme)}</div>`;
- else if(theme==='atlas')host.innerHTML=`<div class="qi-layout">${intro(c,'<div class="qi-intro-art" aria-hidden="true"></div>')}<div class="qi-main">${filters(c,theme,items.length)}${grouped(items,cardFor,c)}</div>${guide(c,lang,random,theme)}</div>`;
- else host.innerHTML=intro(c,`<a class="qi-random" href="intuition/#${random.id}">${c.random} ↗</a><div class="qi-intro-art" aria-hidden="true">${window.QuidenceStudioArt?.shapes()||''}</div>`)+filters(c,theme,items.length)+`<div class="qi-grid">${items.map(cardFor).join('')}</div>`;
+ else if(theme==='paper')host.innerHTML=`<div class="qi-layout">${intro(c)}<div class="qi-main">${filters(c,theme,items)}<div class="qi-grid">${items.map(cardFor).join('')}</div></div>${guide(c,lang,random,theme)}</div>`;
+ else if(theme==='atlas')host.innerHTML=`<div class="qi-layout">${intro(c,'<div class="qi-intro-art" aria-hidden="true"></div>')}<div class="qi-main">${filters(c,theme,items)}${grouped(items,cardFor,c)}</div>${guide(c,lang,random,theme)}</div>`;
+ else host.innerHTML=intro(c,`<a class="qi-random" href="intuition/#${random.id}">${c.random} ↗</a><div class="qi-intro-art" aria-hidden="true">${window.QuidenceStudioArt?.shapes()||''}</div>`)+filters(c,theme,items)+`<div class="qi-grid">${items.map(cardFor).join('')}</div>`;
  host.querySelectorAll('[data-intuition-filter]').forEach(b=>b.addEventListener('click',()=>{filter=b.dataset.intuitionFilter;render();host.querySelector('[data-intuition-filter="'+filter+'"]')?.focus();}));
 }
 render();document.addEventListener('quidence:theme',render);document.addEventListener('quidence:home-view',event=>{if(event.detail.view==='intuition')render();});window.addEventListener('pageshow',()=>{if(home.dataset.homeView==='intuition')render();});

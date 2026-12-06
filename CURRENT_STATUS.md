@@ -1,3 +1,22 @@
+## 2026-12-06 · Intuition Lab: the three views; square roots with a bar
+
+- **What:**
+  - A twentieth Intuition Lab question, "Add the three views. Get the area?" (Geometry, `views`). A flat panel in a room's corner covers 6 m² of each wall and 3 m² of the floor, seen straight on; its own area is 9 m², not 15, because L² + R² + F² = A². A slider raises the panel's top corner and the readouts show the sum moving while √(L² + R² + F²) stays 9; the new case is 3, 4 and 13 → 12. The scenario and numbers are our own; the idea came from a cartoon the owner shared.
+  - The homepage card has its own picture in all four appearances. Paper and Atlas used to draw each card with its subject's picture, so Geometry's two cards would have matched, and in Atlas they repeated three gradient ids. The view counts subjects and questions apart ("19 subjects · 20 questions").
+  - Every page that loads `assets/fractions.js` (76 pages) now draws a square root with a hook and a bar over what it covers: a bracketed group (whose brackets the bar replaces), a whole number or one letter. Fractions under a root and roots in a fraction are drawn too. As with fractions, the written text stays in the page for copying, search, screen readers and records.
+  - The Intuition Lab page was walked through in all its states. Equations in a formula box no longer run together or break in the middle on a phone; the Quantitative Reasoning and melting formulas, each written as one long sentence, are now separate parts. The Statistics question writes its rates and its formula as fractions, the Quantitative Reasoning formula's fractions are no longer written with ÷, and the circuit formula's V/R and R/N are drawn (`data-frac-letters`); the sphere's detail lines have room.
+  - The record is `review/intuition-views-20261206.md`; before and after pictures are in `review/intuition-views-20261206/`.
+- **Checked:**
+  - `tests/intuition.test.cjs` builds the panel from its corners at every slider value: its sides, that it stays in the room, the three views as polygon areas, their squares adding to 81 and the sum between 9 and 9√3. `tests/fractions.test.cjs` checks what a root covers, nesting, and that all 166 root signs written in the banks, course data and lab data are drawn.
+  - The lab's 20 questions through their four steps at 1,280 and 320 px (162 states): no page error, root left without a bar, fraction or root past its box, or sideways scroll. 109 authored sentences with roots in a 288 px and a 640 px column: none wider than its column.
+  - Every browser suite CI runs (22), with Inter and without it. The Quantitative Reasoning and melting formulas were rewritten after that run; the Intuition and English-only suites were run again after it, and the lab walked through again.
+  - `npm test`; Explain's build check; the static build.
+- **Not done:**
+  - Copying a sentence with a stacked fraction gives line breaks around it, as before.
+  - The circuit question writes subscripts with an underscore (I_total, R_eq); drawing them needs its own renderer.
+  - The Geometry course page links its Intuition Lab panel to the first Geometry question only.
+  - In the lab's drawing the symmetric view makes the panel look almost face-on, and its text is small on a phone.
+
 ## 2026-12-06 · Art: every choice on a phone
 
 - **What:**
