@@ -1,3 +1,70 @@
+## 2026-12-06 · Intuition Lab: only units keep a slash on the explore step
+
+- **What:**
+  - Three readout labels and two chart labels were fractions written with a slash that the renderer cannot stack. They are reworded so they need no fraction:
+    - waves: "Period / π" is now "Period as a multiple of π", the new case's own words; "Period / original" is now "Period as a multiple of sin x’s period";
+    - tosses: "P(0.4 ≤ heads/n ≤ 0.6)" is now "P(40%–60% heads)", as the chart's key already said; in the chart, "n/2 = 50" is now "half of n = 50" and "Exactly n/2 heads" is now "Exactly half heads".
+  - The values are unchanged, and "P(exactly n/2 heads)" keeps its stacked n/2.
+  - The Intuition browser suite no longer allows any slash on the explore step except the units m/s, m/s² and J/s.
+  - The record is "Labels reworded, so only units keep a slash" in `review/intuition-views-20261206.md`.
+- **Checked:**
+  - A scan of every question's explore step at both ends of the slider, drawing labels included: no slash outside units.
+  - The check fails on the old tosses readout label and on the old chart label.
+  - Every browser suite CI runs (22), with Inter and without it.
+  - `npm test`; Explain's build check; the static build.
+- **Not done:**
+  - On a 320 px phone the second waves label takes four lines.
+  - A drawing that needs a fraction has to say it in words; drawing a stacked fraction inside a picture would need its own code.
+
+## 2026-12-06 · Intuition Lab: one value to a readout
+
+- **What:**
+  - Two readouts held several values separated by slashes, which could be read as division ("100 / 0 / 0", "6 / 4 flips"); on a 320 px phone they also broke across two lines. The melting question now shows Ice (g), Water (g) and Boiled away (g) as three readouts on a row of their own, under Temperature and Energy in. The Quantitative Reasoning question shows "Average wait for HH (flips)" and "Average wait for HT (flips)", each under its pattern's chance. Water is worked out from the other two as shown, so the three always add to 100 g.
+  - The Statistics question's drawing wrote "10 / 90" under each bar, and its key "Group 1 / Group 2" had no colours. Each count now sits under its own segment, and the key shows each group's colour.
+  - The Intuition browser suite now checks the explore step's text, the drawing's labels included, at both ends of the slider, as it already did the check step: no slash outside a drawn fraction and no root sign outside a drawn root. The exceptions are the units, three readout labels it names ("Period / π", "Period / original", "heads/n") and "n/2" in a drawing's labels. This check found the groups drawing.
+  - The record is "One value to a readout" in `review/intuition-views-20261206.md`; pictures are in `review/intuition-views-20261206/`.
+- **Checked:**
+  - The Intuition browser suite, with Inter and without it. Each new check fails on a broken copy: the old "6 / 4 flips" readout, the old "10 / 90" counts in the groups drawing, "heads/n" taken off the allowed labels and "n/2" taken off the allowed drawing labels.
+  - Every browser suite CI runs (22), with Inter and without it.
+  - `npm test`; Explain's build check; the static build.
+- **Not done:**
+  - The three named readout labels keep their slash. Rewording would remove them ("Period as a multiple of π", "P(0.4n ≤ heads ≤ 0.6n)"), but it changes what learners read, so it is left for a decision. In the tosses row, "heads/n" sits beside a stacked n/2.
+  - The renderer draws page text only, so the tosses chart still writes "n/2 = 50" with a slash; the check allows n/2 in any drawing's labels.
+  - A group that starts a new row can leave an empty cell at the end of the row before it.
+
+## 2026-12-06 · Intuition Lab: quantity letters named in each question
+
+- **What:**
+  - The renderer cannot tell V/R, a quantity over a quantity, from N/m, a unit. A question now lists the letters that stand for its quantities in its data (`quantities: 'V R N'` in `intuition/data.js`). Only those letters make one letter over another a fraction (`assets/fractions.js`), and they apply to the whole question page, not only its formula box. Before, a formula box could only mark all of its letters at once, so the melting formula, which writes J/s, could not use it.
+  - A unit test reads every text a learner sees in each question and fails on any slash left outside a drawn fraction, or root sign left outside a drawn root, except the units m/s, m/s² and J/s. It also fails on a listed letter that no fraction needs. The Intuition browser suite checks each question's check step the same way as the page draws it.
+  - The record is "Quantity letters, and a check that nothing is left undrawn" in `review/intuition-views-20261206.md`.
+- **Checked:**
+  - Each check fails on a broken copy: the circuit question without its letters, an extra letter, a spaced counter "3 / 12" and a bare "√ 4" in a formula.
+  - Every browser suite CI runs (22), with Inter and without it.
+  - `npm test`; Explain's build check; the static build.
+- **Not done:**
+  - The checks look at slashes and root signs, not the division sign, and at the questions' data and check step, not the explore step's readouts.
+  - Two readouts separate values with a slash ("100 / 0 / 0", "6 / 4 flips"), which can be read as division; a readout for each value would remove the doubt.
+
+## 2026-12-06 · Intuition Lab: the three views; square roots with a bar
+
+- **What:**
+  - A twentieth Intuition Lab question, "Add the three views. Get the area?" (Geometry, `views`). A flat panel in a room's corner covers 6 m² of each wall and 3 m² of the floor, seen straight on; its own area is 9 m², not 15, because L² + R² + F² = A². A slider raises the panel's top corner and the readouts show the sum moving while √(L² + R² + F²) stays 9; the new case is 3, 4 and 13 → 12. The scenario and numbers are our own; the idea came from a cartoon the owner shared.
+  - The homepage card has its own picture in all four appearances. Paper and Atlas used to draw each card with its subject's picture, so Geometry's two cards would have matched, and in Atlas they repeated three gradient ids. The view counts subjects and questions apart ("19 subjects · 20 questions").
+  - Every page that loads `assets/fractions.js` (76 pages) now draws a square root with a hook and a bar over what it covers: a bracketed group (whose brackets the bar replaces), a whole number or one letter. Fractions under a root and roots in a fraction are drawn too. As with fractions, the written text stays in the page for copying, search, screen readers and records.
+  - The Intuition Lab page was walked through in all its states. Equations in a formula box no longer run together or break in the middle on a phone; the Quantitative Reasoning and melting formulas, each written as one long sentence, are now separate parts. The Statistics question writes its rates and its formula as fractions, the Quantitative Reasoning formula's fractions are no longer written with ÷, and the circuit formula's V/R and R/N are drawn (`data-frac-letters`); the sphere's detail lines have room.
+  - The record is `review/intuition-views-20261206.md`; before and after pictures are in `review/intuition-views-20261206/`.
+- **Checked:**
+  - `tests/intuition.test.cjs` builds the panel from its corners at every slider value: its sides, that it stays in the room, the three views as polygon areas, their squares adding to 81 and the sum between 9 and 9√3. `tests/fractions.test.cjs` checks what a root covers, nesting, and that all 166 root signs written in the banks, course data and lab data are drawn.
+  - The lab's 20 questions through their four steps at 1,280 and 320 px (162 states): no page error, root left without a bar, fraction or root past its box, or sideways scroll. 109 authored sentences with roots in a 288 px and a 640 px column: none wider than its column.
+  - Every browser suite CI runs (22), with Inter and without it. The Quantitative Reasoning and melting formulas were rewritten after that run; the Intuition and English-only suites were run again after it, and the lab walked through again.
+  - `npm test`; Explain's build check; the static build.
+- **Not done:**
+  - Copying a sentence with a stacked fraction gives line breaks around it, as before.
+  - The circuit question writes subscripts with an underscore (I_total, R_eq); drawing them needs its own renderer.
+  - The Geometry course page links its Intuition Lab panel to the first Geometry question only.
+  - In the lab's drawing the symmetric view makes the panel look almost face-on, and its text is small on a phone.
+
 ## 2026-12-06 · Art: every choice on a phone
 
 - **What:**

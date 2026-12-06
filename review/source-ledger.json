@@ -27880,11 +27880,11 @@
       "sourceFiles": [
         {
           "path": "intuition/data.js",
-          "sha256": "c0460bdc32e9953789870f28421b97030c8623c78accc705494224dccc1aa6ed"
+          "sha256": "e20f71e04ab38943b65e2619af46dbb8c33acb85b00dacd9bace61fd534eb9ee"
         },
         {
           "path": "intuition/math.js",
-          "sha256": "e9fa8920c717bb60ca06b1adbbe35d2758061951b3773ec805d1835becd977f8"
+          "sha256": "33c114df7d5a5762ac33d8086b18701fa40fc20e46b79545f9cf546d1c079315"
         }
       ],
       "sourceReview": {
@@ -27914,11 +27914,11 @@
       "sourceFiles": [
         {
           "path": "intuition/data.js",
-          "sha256": "c0460bdc32e9953789870f28421b97030c8623c78accc705494224dccc1aa6ed"
+          "sha256": "e20f71e04ab38943b65e2619af46dbb8c33acb85b00dacd9bace61fd534eb9ee"
         },
         {
           "path": "intuition/math.js",
-          "sha256": "e9fa8920c717bb60ca06b1adbbe35d2758061951b3773ec805d1835becd977f8"
+          "sha256": "33c114df7d5a5762ac33d8086b18701fa40fc20e46b79545f9cf546d1c079315"
         }
       ],
       "sourceReview": {
@@ -27948,11 +27948,11 @@
       "sourceFiles": [
         {
           "path": "intuition/data.js",
-          "sha256": "c0460bdc32e9953789870f28421b97030c8623c78accc705494224dccc1aa6ed"
+          "sha256": "e20f71e04ab38943b65e2619af46dbb8c33acb85b00dacd9bace61fd534eb9ee"
         },
         {
           "path": "intuition/math.js",
-          "sha256": "e9fa8920c717bb60ca06b1adbbe35d2758061951b3773ec805d1835becd977f8"
+          "sha256": "33c114df7d5a5762ac33d8086b18701fa40fc20e46b79545f9cf546d1c079315"
         }
       ],
       "sourceReview": {
@@ -27977,16 +27977,16 @@
       },
       "bankVersion": "intuition-v1",
       "availability": "active",
-      "fingerprint": "cc8a04c67bfecea817ea2fe4d0d2aa748f5c6c000108d3b595dc94a0e098bae1",
+      "fingerprint": "7866ff3d95d3195860ba432c1b628eb0286844c2a69cdb9248f1b131fd81d3ed",
       "fingerprintScope": "task definition excluding provenance label",
       "sourceFiles": [
         {
           "path": "intuition/data.js",
-          "sha256": "c0460bdc32e9953789870f28421b97030c8623c78accc705494224dccc1aa6ed"
+          "sha256": "e20f71e04ab38943b65e2619af46dbb8c33acb85b00dacd9bace61fd534eb9ee"
         },
         {
           "path": "intuition/math.js",
-          "sha256": "e9fa8920c717bb60ca06b1adbbe35d2758061951b3773ec805d1835becd977f8"
+          "sha256": "33c114df7d5a5762ac33d8086b18701fa40fc20e46b79545f9cf546d1c079315"
         }
       ],
       "sourceReview": {
@@ -28016,11 +28016,11 @@
       "sourceFiles": [
         {
           "path": "intuition/data.js",
-          "sha256": "c0460bdc32e9953789870f28421b97030c8623c78accc705494224dccc1aa6ed"
+          "sha256": "e20f71e04ab38943b65e2619af46dbb8c33acb85b00dacd9bace61fd534eb9ee"
         },
         {
           "path": "intuition/math.js",
-          "sha256": "e9fa8920c717bb60ca06b1adbbe35d2758061951b3773ec805d1835becd977f8"
+          "sha256": "33c114df7d5a5762ac33d8086b18701fa40fc20e46b79545f9cf546d1c079315"
         }
       ],
       "sourceReview": {
@@ -28050,11 +28050,11 @@
       "sourceFiles": [
         {
           "path": "intuition/data.js",
-          "sha256": "c0460bdc32e9953789870f28421b97030c8623c78accc705494224dccc1aa6ed"
+          "sha256": "e20f71e04ab38943b65e2619af46dbb8c33acb85b00dacd9bace61fd534eb9ee"
         },
         {
           "path": "intuition/math.js",
-          "sha256": "e9fa8920c717bb60ca06b1adbbe35d2758061951b3773ec805d1835becd977f8"
+          "sha256": "33c114df7d5a5762ac33d8086b18701fa40fc20e46b79545f9cf546d1c079315"
         }
       ],
       "sourceReview": {
@@ -28084,11 +28084,11 @@
       "sourceFiles": [
         {
           "path": "intuition/data.js",
-          "sha256": "c0460bdc32e9953789870f28421b97030c8623c78accc705494224dccc1aa6ed"
+          "sha256": "e20f71e04ab38943b65e2619af46dbb8c33acb85b00dacd9bace61fd534eb9ee"
         },
         {
           "path": "intuition/math.js",
-          "sha256": "e9fa8920c717bb60ca06b1adbbe35d2758061951b3773ec805d1835becd977f8"
+          "sha256": "33c114df7d5a5762ac33d8086b18701fa40fc20e46b79545f9cf546d1c079315"
         }
       ],
       "sourceReview": {
@@ -28118,11 +28118,11 @@
       "sourceFiles": [
         {
           "path": "intuition/data.js",
-          "sha256": "c0460bdc32e9953789870f28421b97030c8623c78accc705494224dccc1aa6ed"
+          "sha256": "e20f71e04ab38943b65e2619af46dbb8c33acb85b00dacd9bace61fd534eb9ee"
         },
         {
           "path": "intuition/math.js",
-          "sha256": "e9fa8920c717bb60ca06b1adbbe35d2758061951b3773ec805d1835becd977f8"
+          "sha256": "33c114df7d5a5762ac33d8086b18701fa40fc20e46b79545f9cf546d1c079315"
         }
       ],
       "sourceReview": {
@@ -28152,11 +28152,11 @@
       "sourceFiles": [
         {
           "path": "intuition/data.js",
-          "sha256": "c0460bdc32e9953789870f28421b97030c8623c78accc705494224dccc1aa6ed"
+          "sha256": "e20f71e04ab38943b65e2619af46dbb8c33acb85b00dacd9bace61fd534eb9ee"
         },
         {
           "path": "intuition/math.js",
-          "sha256": "e9fa8920c717bb60ca06b1adbbe35d2758061951b3773ec805d1835becd977f8"
+          "sha256": "33c114df7d5a5762ac33d8086b18701fa40fc20e46b79545f9cf546d1c079315"
         }
       ],
       "sourceReview": {
@@ -28186,11 +28186,11 @@
       "sourceFiles": [
         {
           "path": "intuition/data.js",
-          "sha256": "c0460bdc32e9953789870f28421b97030c8623c78accc705494224dccc1aa6ed"
+          "sha256": "e20f71e04ab38943b65e2619af46dbb8c33acb85b00dacd9bace61fd534eb9ee"
         },
         {
           "path": "intuition/math.js",
-          "sha256": "e9fa8920c717bb60ca06b1adbbe35d2758061951b3773ec805d1835becd977f8"
+          "sha256": "33c114df7d5a5762ac33d8086b18701fa40fc20e46b79545f9cf546d1c079315"
         }
       ],
       "sourceReview": {
@@ -28220,11 +28220,11 @@
       "sourceFiles": [
         {
           "path": "intuition/data.js",
-          "sha256": "c0460bdc32e9953789870f28421b97030c8623c78accc705494224dccc1aa6ed"
+          "sha256": "e20f71e04ab38943b65e2619af46dbb8c33acb85b00dacd9bace61fd534eb9ee"
         },
         {
           "path": "intuition/math.js",
-          "sha256": "e9fa8920c717bb60ca06b1adbbe35d2758061951b3773ec805d1835becd977f8"
+          "sha256": "33c114df7d5a5762ac33d8086b18701fa40fc20e46b79545f9cf546d1c079315"
         }
       ],
       "sourceReview": {
@@ -28254,11 +28254,45 @@
       "sourceFiles": [
         {
           "path": "intuition/data.js",
-          "sha256": "c0460bdc32e9953789870f28421b97030c8623c78accc705494224dccc1aa6ed"
+          "sha256": "e20f71e04ab38943b65e2619af46dbb8c33acb85b00dacd9bace61fd534eb9ee"
         },
         {
           "path": "intuition/math.js",
-          "sha256": "e9fa8920c717bb60ca06b1adbbe35d2758061951b3773ec805d1835becd977f8"
+          "sha256": "33c114df7d5a5762ac33d8086b18701fa40fc20e46b79545f9cf546d1c079315"
+        }
+      ],
+      "sourceReview": {
+        "status": "not-cleared",
+        "reviewer": null,
+        "evidence": [],
+        "next": "Compare wording, scene, data, solution and every diagram against known inspirations; document human edits and permissions where needed."
+      },
+      "mathematicsReview": {
+        "status": "not-human-certified",
+        "automatedReference": "tests/intuition.test.cjs"
+      },
+      "automatedReference": "tests/intuition.test.cjs"
+    },
+    {
+      "id": "intuition:geometry:views",
+      "family": "intuition",
+      "module": "geometry",
+      "taskId": "views",
+      "title": {
+        "en": "Add the three views. Get the area?"
+      },
+      "bankVersion": "intuition-v1",
+      "availability": "active",
+      "fingerprint": "aa8d51b1662dd989a5269fdbf078f7f8e7127d9ac5c05dfffa2f5ee969cdaf8a",
+      "fingerprintScope": "task definition excluding provenance label",
+      "sourceFiles": [
+        {
+          "path": "intuition/data.js",
+          "sha256": "e20f71e04ab38943b65e2619af46dbb8c33acb85b00dacd9bace61fd534eb9ee"
+        },
+        {
+          "path": "intuition/math.js",
+          "sha256": "33c114df7d5a5762ac33d8086b18701fa40fc20e46b79545f9cf546d1c079315"
         }
       ],
       "sourceReview": {
@@ -28283,16 +28317,16 @@
       },
       "bankVersion": "intuition-v1",
       "availability": "active",
-      "fingerprint": "0794765d31a8dfb53d75979d524378fb663736b262845ecb154461e7f8967dfb",
+      "fingerprint": "e171908abe6cf6fc0cf1dd72cee5d764e6e2e364fc77b48c6f582e152751288e",
       "fingerprintScope": "task definition excluding provenance label",
       "sourceFiles": [
         {
           "path": "intuition/data.js",
-          "sha256": "c0460bdc32e9953789870f28421b97030c8623c78accc705494224dccc1aa6ed"
+          "sha256": "e20f71e04ab38943b65e2619af46dbb8c33acb85b00dacd9bace61fd534eb9ee"
         },
         {
           "path": "intuition/math.js",
-          "sha256": "e9fa8920c717bb60ca06b1adbbe35d2758061951b3773ec805d1835becd977f8"
+          "sha256": "33c114df7d5a5762ac33d8086b18701fa40fc20e46b79545f9cf546d1c079315"
         }
       ],
       "sourceReview": {
@@ -28322,11 +28356,11 @@
       "sourceFiles": [
         {
           "path": "intuition/data.js",
-          "sha256": "c0460bdc32e9953789870f28421b97030c8623c78accc705494224dccc1aa6ed"
+          "sha256": "e20f71e04ab38943b65e2619af46dbb8c33acb85b00dacd9bace61fd534eb9ee"
         },
         {
           "path": "intuition/math.js",
-          "sha256": "e9fa8920c717bb60ca06b1adbbe35d2758061951b3773ec805d1835becd977f8"
+          "sha256": "33c114df7d5a5762ac33d8086b18701fa40fc20e46b79545f9cf546d1c079315"
         }
       ],
       "sourceReview": {
@@ -28356,11 +28390,11 @@
       "sourceFiles": [
         {
           "path": "intuition/data.js",
-          "sha256": "c0460bdc32e9953789870f28421b97030c8623c78accc705494224dccc1aa6ed"
+          "sha256": "e20f71e04ab38943b65e2619af46dbb8c33acb85b00dacd9bace61fd534eb9ee"
         },
         {
           "path": "intuition/math.js",
-          "sha256": "e9fa8920c717bb60ca06b1adbbe35d2758061951b3773ec805d1835becd977f8"
+          "sha256": "33c114df7d5a5762ac33d8086b18701fa40fc20e46b79545f9cf546d1c079315"
         }
       ],
       "sourceReview": {
@@ -28385,16 +28419,16 @@
       },
       "bankVersion": "intuition-v1",
       "availability": "active",
-      "fingerprint": "ce1960eb9e6360c0d63bd5d4f066d14a942df0b884f367cfd232eaa3d9a4c239",
+      "fingerprint": "4b88e1a73983933239c3d40b2ea88769a8fbe77d5abe33ab59fd43b49595e41c",
       "fingerprintScope": "task definition excluding provenance label",
       "sourceFiles": [
         {
           "path": "intuition/data.js",
-          "sha256": "c0460bdc32e9953789870f28421b97030c8623c78accc705494224dccc1aa6ed"
+          "sha256": "e20f71e04ab38943b65e2619af46dbb8c33acb85b00dacd9bace61fd534eb9ee"
         },
         {
           "path": "intuition/math.js",
-          "sha256": "e9fa8920c717bb60ca06b1adbbe35d2758061951b3773ec805d1835becd977f8"
+          "sha256": "33c114df7d5a5762ac33d8086b18701fa40fc20e46b79545f9cf546d1c079315"
         }
       ],
       "sourceReview": {
@@ -28424,11 +28458,11 @@
       "sourceFiles": [
         {
           "path": "intuition/data.js",
-          "sha256": "c0460bdc32e9953789870f28421b97030c8623c78accc705494224dccc1aa6ed"
+          "sha256": "e20f71e04ab38943b65e2619af46dbb8c33acb85b00dacd9bace61fd534eb9ee"
         },
         {
           "path": "intuition/math.js",
-          "sha256": "e9fa8920c717bb60ca06b1adbbe35d2758061951b3773ec805d1835becd977f8"
+          "sha256": "33c114df7d5a5762ac33d8086b18701fa40fc20e46b79545f9cf546d1c079315"
         }
       ],
       "sourceReview": {
@@ -28458,11 +28492,11 @@
       "sourceFiles": [
         {
           "path": "intuition/data.js",
-          "sha256": "c0460bdc32e9953789870f28421b97030c8623c78accc705494224dccc1aa6ed"
+          "sha256": "e20f71e04ab38943b65e2619af46dbb8c33acb85b00dacd9bace61fd534eb9ee"
         },
         {
           "path": "intuition/math.js",
-          "sha256": "e9fa8920c717bb60ca06b1adbbe35d2758061951b3773ec805d1835becd977f8"
+          "sha256": "33c114df7d5a5762ac33d8086b18701fa40fc20e46b79545f9cf546d1c079315"
         }
       ],
       "sourceReview": {
@@ -28487,16 +28521,16 @@
       },
       "bankVersion": "intuition-v1",
       "availability": "active",
-      "fingerprint": "dd0e3be6fcd9c049894df15ddad67af44ab029118876ee47f2453655c2874da5",
+      "fingerprint": "83376e6522a37f543a53161758264ae37020261fa0298ba80f8995391a724ee2",
       "fingerprintScope": "task definition excluding provenance label",
       "sourceFiles": [
         {
           "path": "intuition/data.js",
-          "sha256": "c0460bdc32e9953789870f28421b97030c8623c78accc705494224dccc1aa6ed"
+          "sha256": "e20f71e04ab38943b65e2619af46dbb8c33acb85b00dacd9bace61fd534eb9ee"
         },
         {
           "path": "intuition/math.js",
-          "sha256": "e9fa8920c717bb60ca06b1adbbe35d2758061951b3773ec805d1835becd977f8"
+          "sha256": "33c114df7d5a5762ac33d8086b18701fa40fc20e46b79545f9cf546d1c079315"
         }
       ],
       "sourceReview": {

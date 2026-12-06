@@ -13,7 +13,7 @@ let s=seed>>>0;const rnd=()=>{s=(s+0x6D2B79F5)>>>0;let t=s;t=Math.imul(t^t>>>15,
 const pick=a=>a[Math.floor(rnd()*a.length)];
 const pages=files().filter(f=>f.endsWith('.html')).map(f=>'/'+f.replace(/index\.html$/,''));
 const states=[...pages,'/?view=courses','/?view=map','/?view=intuition','/?view=projects',
- ...'multiply plans perimeter fair square cards waves sphere groups tosses transforms primes regions choices apex circuit melt patterns halves'.split(' ').map(id=>'/intuition/#'+id),
+ ...'multiply plans perimeter views fair square cards waves sphere groups tosses transforms primes regions choices apex circuit melt patterns halves'.split(' ').map(id=>'/intuition/#'+id),
  ...[1,2,3,4].map(n=>'/cross-disciplinary/?project=cross-p0'+n),
  ...['food-trucks','shared-printer','missed-deadline'].map(id=>'/modules/ac01/dist/projects/?activity='+id),
  ...'bfs binary-search bubble-sort dfs dijkstra euclid fewest-coins find-max greedy-change hanoi insertion-sort kruskal linear-search merge-sort quicksort subset-sum'.split(' ').map(id=>'/courses/algorithms/?algorithm='+id),
