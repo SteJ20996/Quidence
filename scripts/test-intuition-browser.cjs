@@ -23,9 +23,17 @@ for(const theme of ['classic','paper','atlas','studio']){
  for(const view of ['intuition','map','courses']){await p.locator('button[data-home-view="'+view+'"]').click();const bad=await p.locator('.qf-page-nav').evaluate(nav=>[...nav.children].filter(el=>el.getBoundingClientRect().width&&el.scrollWidth>el.clientWidth+2).map(el=>el.textContent.trim()));assert.deepEqual(bad,[],`${theme} narrow navigation`);assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);}
  await c.close();checks++;
 }
+// Slash forms the explore step keeps on purpose: two ratio labels among the waves readouts and the share of heads among
+// the tosses readouts. KEPT_DRAWN lists those allowed only in a drawing's labels, which the renderer does not draw: the
+// tosses chart's n/2. Any other slash or root sign on the explore step, units aside, fails the check.
+const KEPT=['Period / π','Period / original','heads/n'],KEPT_DRAWN=['n/2'];
 // Exercise every stage, including the narrowest supported phone.
 for(const width of [320,768,1280]){
  const c=await browser.newContext({viewport:{width,height:900}}),p=await c.newPage();p.on('pageerror',e=>errors.push(e.message));
+ // Slashes and root signs in the stage's text that the renderer left as written. Units keep their slash (m/s, J/s), and so
+ // does any text listed in kept; everything else written as a/b or √x should have been drawn as a fraction or a root. The
+ // renderer draws page text only, so a label inside a drawing (svg) may keep a slash only if it is listed in drawn.
+ const undrawn=(kept,drawn=[])=>p.locator('.stage').evaluate((stage,[kept,drawn])=>{const out=[],walk=document.createTreeWalker(stage,NodeFilter.SHOW_TEXT);let n;while((n=walk.nextNode())){if(!/[/√]/.test(n.data)||n.parentElement.closest('.q-frac-src,input,textarea'))continue;if(!n.parentElement.getBoundingClientRect().width)continue;let rest=n.data.replace(/\b(m\/s²?|J\/s)(?![A-Za-z])/g,'');for(const k of n.parentElement.closest('svg')?kept.concat(drawn):kept)rest=rest.split(k).join('');if(/[/√]/.test(rest))out.push(n.data.trim().slice(0,80));}return out;},[kept,drawn]);
  async function layout(where){
   const issues=await p.evaluate(()=>{const bad=[];if(document.documentElement.scrollWidth>innerWidth)bad.push('page overflow');for(const el of document.querySelectorAll('.stage,.evidence-panel,.lab-header,.readout,.choices,.comparison,.step-nav')){const r=el.getBoundingClientRect();if(r.width&&(r.left<-.5||r.right>innerWidth+.5))bad.push(el.className+' outside viewport');if(el.clientWidth&&el.scrollWidth>el.clientWidth+2)bad.push(el.className+' clipped content');}for(const svg of document.querySelectorAll('.plot svg,.detail-math svg'))for(const el of svg.children){if(el.tagName==='defs')continue;const b=el.getBBox(),v=svg.viewBox.baseVal;if(b.x<v.x-.5||b.x+b.width>v.x+v.width+.5||b.y<v.y-.5||b.y+b.height>v.y+v.height+.5)bad.push('clipped diagram element: '+el.tagName+' '+el.textContent);}return bad;});assert.deepEqual(issues,[],`${width} ${where}`);
   // The shared accessibility checks (scripts/accessibility-audit.cjs): contrast of the text and the diagram labels,
@@ -37,16 +45,31 @@ for(const width of [320,768,1280]){
   await p.goto(origin+'/intuition/?lang=en#'+d.id);await p.locator('#predict-form').waitFor();await layout(d.id+' predict');
   await p.locator('#predict-form button[type="submit"]').click();assert.ok((await p.locator('#prediction-error').textContent()).trim());
   await p.locator('#predict-form input[name="prediction"][value="3"]').check();await p.locator('#reason').fill('Original reason — do not translate.');await p.locator('#predict-form button[type="submit"]').click();
-  const countBefore=await p.locator('#settings-count').textContent();await p.locator('#variable').press('Home');await layout(d.id+' explore minimum');await p.locator('#variable').press('End');await p.locator('#observations').click();assert.notEqual(await p.locator('#settings-count').textContent(),countBefore);await layout(d.id+' explore');
+  const countBefore=await p.locator('#settings-count').textContent();await p.locator('#variable').press('Home');await layout(d.id+' explore minimum');assert.deepEqual(await undrawn(KEPT,KEPT_DRAWN),[],d.id+' explore step at the minimum: a slash or root left as written');await p.locator('#variable').press('End');await p.locator('#observations').click();assert.notEqual(await p.locator('#settings-count').textContent(),countBefore);await layout(d.id+' explore');
+  assert.deepEqual(await undrawn(KEPT,KEPT_DRAWN),[],d.id+' explore step: a slash or root left as written');
   if(d.id==='circuit')assert.match(await p.locator('#readouts').textContent(),/I per branch/);
-  if(d.id==='melt')assert.match(await p.locator('#readouts').textContent(),/Ice \/ water \/ boiled away/);
-  if(d.id==='patterns')assert.match(await p.locator('#readouts').textContent(),/Average wait: HH \/ HT/);
+  // One value to a readout. Values that belong together share a row: the three masses of the melting water, the two
+  // average waits under the two chances they go with.
+  if(d.id==='melt'||d.id==='patterns'){
+   const cells=await p.locator('#readouts .readout').evaluateAll(es=>es.map(e=>({label:e.firstChild.textContent,value:e.querySelector('strong').textContent,top:Math.round(e.offsetTop),left:Math.round(e.offsetLeft)})));
+   const same=(i,j,k)=>assert.equal(cells[i][k],cells[j][k],`${d.id} readouts ${i} and ${j}: ${k}`);
+   if(d.id==='melt'){
+    assert.deepEqual(cells.map(c=>c.label),['Temperature (°C)','Energy in (kJ)','Ice (g)','Water (g)','Boiled away (g)']);
+    assert.equal(cells.slice(2).reduce((a,c)=>a+Number(c.value),0),100,'ice, water and boiled away add up to the 100 g');
+    same(2,3,'top');same(3,4,'top');same(0,2,'left');assert.ok(cells[2].top>cells[0].top,'the masses start a row of their own');
+   }else{
+    assert.deepEqual(cells.map(c=>c.label),['HH has appeared by flip n','HT has appeared by flip n','Average wait for HH (flips)','Average wait for HT (flips)']);
+    assert.deepEqual(cells.slice(2).map(c=>c.value),['6','4']);
+    same(0,2,'left');same(1,3,'left');same(2,3,'top');assert.ok(cells[2].top>cells[0].top,'each wait sits under its pattern');
+   }
+  }
+  // The groups drawing writes each count under its own segment, and its key shows the two colours.
+  if(d.id==='groups')assert.deepEqual(await p.locator('#plot text').allTextContents(),['A','B','90','10','10','90','Group 1','Group 2']);
   if(d.id==='tosses'){assert.match(await p.locator('#readouts').textContent(),/^P\(exactly n\/2 heads\)0\.08P\(0\.4 ≤ heads\/n ≤ 0\.6\)0\.965Expected \|heads − n\/2\|3\.979$/);assert.equal(await p.locator('#variable-value').textContent(),'100');assert.equal(await p.locator('#plot rect[fill="#d77865"]').count(),2,'one bar for exactly half, plus its legend key');}
   if(d.id==='waves')assert.match(await p.locator('#plot').textContent(),/sin\(kx\)/);
   await p.locator('#to-check').click();if(d.id==='sphere')await p.locator('.detail-math summary').click();await layout(d.id+' check');
   // Every fraction and root on the check step is drawn; only units written with letters keep their slash (m/s, J/s).
-  const undrawn=await p.locator('.stage').evaluate(stage=>{const out=[],walk=document.createTreeWalker(stage,NodeFilter.SHOW_TEXT);let n;while((n=walk.nextNode())){if(!/[/√]/.test(n.data)||n.parentElement.closest('.q-frac-src,input,textarea'))continue;if(!n.parentElement.getBoundingClientRect().width)continue;if(/[/√]/.test(n.data.replace(/\b(m\/s²?|J\/s)(?![A-Za-z])/g,'')))out.push(n.data.trim().slice(0,80));}return out;});
-  assert.deepEqual(undrawn,[],d.id+' check step: a slash or root left as written');
+  assert.deepEqual(await undrawn([]),[],d.id+' check step: a slash or root left as written');
   // The circuit question names V, R and N as quantities, so its formula's V/R and R/N are fractions.
   if(d.id==='circuit')assert.deepEqual(await p.locator('.stage .formula .q-frac').evaluateAll(es=>es.map(e=>e.dataset.n+'/'+e.dataset.d)),['V/R','R/N']);
   // The explanation's fractions are drawn stacked while its text keeps the slash form.

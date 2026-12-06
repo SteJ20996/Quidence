@@ -1,3 +1,19 @@
+## 2026-12-06 · Intuition Lab: one value to a readout
+
+- **What:**
+  - Two readouts held several values separated by slashes, which could be read as division ("100 / 0 / 0", "6 / 4 flips"); on a 320 px phone they also broke across two lines. The melting question now shows Ice (g), Water (g) and Boiled away (g) as three readouts on a row of their own, under Temperature and Energy in. The Quantitative Reasoning question shows "Average wait for HH (flips)" and "Average wait for HT (flips)", each under its pattern's chance. Water is worked out from the other two as shown, so the three always add to 100 g.
+  - The Statistics question's drawing wrote "10 / 90" under each bar, and its key "Group 1 / Group 2" had no colours. Each count now sits under its own segment, and the key shows each group's colour.
+  - The Intuition browser suite now checks the explore step's text, the drawing's labels included, at both ends of the slider, as it already did the check step: no slash outside a drawn fraction and no root sign outside a drawn root. The exceptions are the units, three readout labels it names ("Period / π", "Period / original", "heads/n") and "n/2" in a drawing's labels. This check found the groups drawing.
+  - The record is "One value to a readout" in `review/intuition-views-20261206.md`; pictures are in `review/intuition-views-20261206/`.
+- **Checked:**
+  - The Intuition browser suite, with Inter and without it. Each new check fails on a broken copy: the old "6 / 4 flips" readout, the old "10 / 90" counts in the groups drawing, "heads/n" taken off the allowed labels and "n/2" taken off the allowed drawing labels.
+  - Every browser suite CI runs (22), with Inter and without it.
+  - `npm test`; Explain's build check; the static build.
+- **Not done:**
+  - The three named readout labels keep their slash. Rewording would remove them ("Period as a multiple of π", "P(0.4n ≤ heads ≤ 0.6n)"), but it changes what learners read, so it is left for a decision. In the tosses row, "heads/n" sits beside a stacked n/2.
+  - The renderer draws page text only, so the tosses chart still writes "n/2 = 50" with a slash; the check allows n/2 in any drawing's labels.
+  - A group that starts a new row can leave an empty cell at the end of the row before it.
+
 ## 2026-12-06 · Intuition Lab: quantity letters named in each question
 
 - **What:**

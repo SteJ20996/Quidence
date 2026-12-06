@@ -1,8 +1,8 @@
 # Intuition Lab: the three views, roots and formula boxes · pictures · 2026-12-06
 
-Pictures for `review/intuition-views-20261206.md`. Each is drawn two device pixels to a CSS pixel, with Inter. Where a picture has two halves:
-- **left:** main before this change;
-- **right:** this change, in the same state.
+Pictures for `review/intuition-views-20261206.md`. Each is drawn two device pixels to a CSS pixel, with Inter. Where a picture has two halves (side by side, or one above the other):
+- **left or top:** main before this change;
+- **right or bottom:** this change, in the same state.
 
 | Image | What it shows |
 |---|---|
@@ -13,3 +13,6 @@ Pictures for `review/intuition-views-20261206.md`. Each is drawn two device pixe
 | [views-explore-1280.webp](views-explore-1280.webp) | The new question's explore step on a desktop, at h = 4 m. |
 | [views-explore-320.webp](views-explore-320.webp) | The same on a 320 px phone. |
 | [homepage-views-card.webp](homepage-views-card.webp) | The new question's card on the homepage in Classic, Paper, Atlas and Studio. |
+| [readouts-320.webp](readouts-320.webp) | The melting readouts at 120 s and 600 s and the Quantitative Reasoning readouts at n = 4, on a 320 px phone: one value to a readout. |
+| [readouts-1280.webp](readouts-1280.webp) | The melting and Quantitative Reasoning readouts on a desktop; main above, this change below. |
+| [groups-drawing.webp](groups-drawing.webp) | The Statistics question's drawing on a 320 px phone and a desktop: each count under its own segment, and a key with the two colours. On the desktop, main is above and this change below. |

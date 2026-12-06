@@ -109,7 +109,7 @@ The pictures are in `review/intuition-views-20261206/` (its README lists them).
 - **Not fractions:**
   - the breadcrumb "/ Geometry";
   - units (m/s, J/s);
-  - pairs and lists: "Average wait: HH / HT", "6 / 4 flips", "Ice / water / boiled away", "100 / 0 / 0".
+  - pairs and lists: "Average wait: HH / HT", "6 / 4 flips", "Ice / water / boiled away", "100 / 0 / 0". A later change gave each value its own readout; see "One value to a readout" below.
 
   Drawing these stacked would be wrong.
 - **Fractions kept as written:**
@@ -137,8 +137,62 @@ The renderer cannot tell V/R, a quantity over a quantity, from N/m, a unit. The 
   - a spaced counter "3 / 12" and a bare "√ 4" put into a formula.
 
 **Limits of the checks:**
-- They read the questions' data and the check step. The explore step's readouts are written in `intuition/lab.js`, and only the whole-page walk in this record looked at them.
+- They read the questions' data and the check step. The explore step's readouts are written in `intuition/lab.js`, and only the whole-page walk in this record looked at them. The next section extends the browser check to the explore step.
 - They look at the slash and the root sign, not the division sign. A fraction written as "a ÷ b" would pass.
+
+## One value to a readout
+
+Two readouts held several values separated by slashes. "100 / 0 / 0" could be read as a division by zero, and "6 / 4 flips" as a ratio. On a 320 px phone both also broke across two lines ("52 / 48" over "/ 0"). Each value now has its own readout (`metrics()` in `intuition/lab.js`):
+
+| Question | Before | Now |
+|---|---|---|
+| Melting ice | Temperature (°C) · Ice / water / boiled away (g): "52 / 48 / 0" · Energy in (kJ) | Temperature (°C) · Energy in (kJ) · then, on a row of their own, Ice (g) · Water (g) · Boiled away (g) |
+| Quantitative Reasoning (HH or HT) | HH has appeared by flip n · HT has appeared by flip n · Average wait: HH / HT: "6 / 4 flips" | HH has appeared by flip n · HT has appeared by flip n · then Average wait for HH (flips): 6 · Average wait for HT (flips): 4, each under its pattern's chance |
+
+**Layout.**
+- The readouts keep their three columns. `metrics()` names the readouts that start a new row (`rows`), and `.readout.new-row` in `intuition/lab.css` puts them in the first column.
+- The three masses share a row, so they can be compared and added at a glance. Each average wait sits under the chance for the same pattern.
+- The cost is an empty cell at the end of a row: one for melting, one in each row for Quantitative Reasoning. Filling the rows would mean splitting a group across two rows.
+
+**Water.** It is now worked out as 100 g minus the ice and the boiled-away water as shown, so the three shown values always add to 100 g. Before, each was rounded on its own. At every slider position the three happened to add to 100 anyway, so learners would not have seen a difference.
+
+**The groups drawing.** Extending the browser check to the explore step (below) found one more place of the same kind. The Statistics question's drawing wrote "10 / 90" under each bar, the participants in Group 1 and Group 2. Its key, "Group 1 / Group 2", had no colours, so only the order told which colour was which group. Now:
+- each count sits under the middle of its own segment of the bar;
+- the key shows each group's colour beside its name.
+
+**The check.**
+- The Intuition browser suite reads the explore step's text at the slider's minimum and at its maximum, the same way as the check step, labels inside the drawing included. A slash outside a drawn fraction, or a root sign outside a drawn root, fails, except:
+  - the units m/s, m/s² and J/s;
+  - three forms named in the suite (`KEPT`):
+    - "Period / π" and "Period / original" in the waves readouts;
+    - "heads/n" in a tosses readout;
+  - "n/2" in a drawing's labels (`KEPT_DRAWN`). The renderer draws page text only, and the tosses chart writes "n/2 = 50" and "Exactly n/2 heads: 0.08".
+- It also checks:
+  - the labels of the five melting readouts and four Quantitative Reasoning readouts;
+  - that ice, water and boiled away add to 100;
+  - that each group shares a row, the masses and the waits starting a new one;
+  - the groups drawing's counts and key.
+- Each part was run against a broken copy and failed:
+  - the old "Average wait: HH / HT" readout ("6 / 4 flips");
+  - the old "10 / 90" counts in the groups drawing;
+  - "heads/n" taken off `KEPT`;
+  - "n/2" taken off `KEPT_DRAWN`.
+- Every browser suite CI runs (22) passed with Inter and without it, as did `npm test`, Explain's build check and the static build.
+
+**Limits of this check:**
+- "n/2" is allowed in any drawing's labels, so a new drawing that writes n/2 with a slash would pass.
+- It reads the two ends of each slider, not the positions between. No readout value in `metrics()` is written with a slash today, and the labels do not change with the slider, but a future value that shows a slash only between the ends would be missed.
+- The three kept forms are fractions, and they keep their slash:
+  - "Period / π" and "Period / original" would be cramped stacked in a readout label.
+  - "heads/n" has a word in its numerator. In the same row, the readout beside it stacks n/2, so the row now mixes the two forms.
+
+  Rewording would avoid a fraction:
+  - "Period as a multiple of π", the new case's own words;
+  - "P(0.4n ≤ heads ≤ 0.6n)".
+
+  That changes what learners read, so it is left for a decision.
+
+The pictures are `readouts-320.webp`, `readouts-1280.webp` and `groups-drawing.webp` in `review/intuition-views-20261206/`.
 
 ## What remains
 
@@ -151,4 +205,6 @@ The renderer cannot tell V/R, a quantity over a quantity, from N/m, a unit. The 
   - Prose computations keep their division sign ("16,700 ÷ 100 = 167 s", "√100 ÷ 2 = 5"), and so do the floor brackets in the algorithms question (⌊n ÷ 2⌋), as `review/algorithms-checks-20261110.md` chose.
 - **The geometry course page** links its Intuition Lab panel to the first Geometry question only.
 - The lab's drawings use small text on phones, the new one included.
-- **Readouts that separate values with a slash.** The melting question shows "Ice / water / boiled away (g)" over "100 / 0 / 0", and the Quantitative Reasoning question "Average wait: HH / HT" over "6 / 4 flips". They are lists, not fractions, but "100 / 0 / 0" reads like a division by zero and "6 / 4" like a ratio. A readout for each value would remove the doubt.
+- **Readout labels that keep a slash.** The next section lists three: "Period / π", "Period / original" and "heads/n".
+- **Labels inside drawings.** The renderer draws page text only. The tosses chart writes "n/2 = 50" and "Exactly n/2 heads: 0.08" with a slash, while the readouts under it stack the same n/2.
+- **Empty grid cells.** The readouts sit in three columns. When a group of readouts starts a new row, the row before it can end with an empty cell (melting: one; Quantitative Reasoning: one in each row).
