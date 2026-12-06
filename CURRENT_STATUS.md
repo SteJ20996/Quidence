@@ -1,3 +1,22 @@
+## 2026-12-06 · Art: every choice on a phone
+
+- **What:**
+  - The phone-graph suite drew each course lab only with the choices its lesson starts with. It now draws every combination of a lab's choices (the substance, the reaction, the parents, the metal and nonmetal, the object, the circuit), each at its starting settings and with each numeric control at either end: 835 lab states at each width instead of 293.
+  - On main, those choices held 62 labels in 16 Integrated Science and Physics 2 pictures that the suite never reported, all at 320 px (one at 375 px too): crossed share labels in the Punnett square, "Mg" on its first electron shell, notes listed under the particle drawings, the mixing thermometers' names wider than the picture with CI's font, among others.
+  - Fixed in Integrated Science: Particles, Air crossing a mountain range, the Punnett square, Magnetic stripes and seafloor age, Making an ionic compound and Temperatures before and after mixing (`assets/science-models.js`); Watching the Moon each evening, Pulse after exercise and Energy from burning fuel (`assets/science-investigations.js`). The five crossings and two cramped labels left at 320 px are gone with them.
+  - A metal put in the water is now named by its metal alone ("aluminum", not "hot aluminum" and "hot sample"); the Moon picture's foot note, which the caption already opens with, is gone.
+  - The older Introductory Physics page (`courses/physics/`) loads the label fitter and is in the suite. It has no finding.
+  - The suite's `KNOWN` and `CRAMPED` lists are empty; `LISTED` allows 69 labels a phone moves under a picture (11 added from the choices, 5 no longer listed removed).
+  - Before and after are in `review/course-art-20261205/every-choice-*`; the record is "Every choice" in `review/course-art-20261205.md`.
+- **Checked:**
+  - Every course picture with every choice at 375, 320 and 1,280 px in both fonts: nothing crossed, off the picture, covered or too small, and nothing listed but what `LISTED` allows. On main the same survey reports the problems above.
+  - The phone-graph suite with Inter and without it (3,496 pictures, 1,108 crossing checks, 759 scenes with no faint object), with each `LISTED` entry seen in at least one run; the themes and activity browser suites.
+  - `npm test`; Explain's build check; the static build.
+- **Not done:**
+  - The phone-graph suite draws about twice as many pictures and takes longer.
+  - A label the fitter moves onto a filled shape, or against a line, is not reported; four such faults were found by looking at the pictures and fixed (the stripes' marker, an electron of each Making picture, "each" on its arrow, a thermometer's name on its bulb).
+  - Some labels listed under a picture at 320 px are axis or stage names a drawing could keep in the picture.
+
 ## 2026-12-05 · Art: the shared axes' titles at 320 px
 
 - **What:**

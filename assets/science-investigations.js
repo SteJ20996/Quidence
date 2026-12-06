@@ -184,17 +184,20 @@ const DRAWINGS={
   s+=`<path d="M${X(70)} ${hz}H520" stroke="#e8a35c" stroke-width="5" opacity=".6" data-tint=""/><rect x="0" y="${hz}" width="520" height="${300-hz}" ${tint('#1b2638')}/>`;
   s+=`<path d="M0 ${hz}V${hz-6}h30l9-7l9 7h14V${hz-4}q8-12 16 0h40l12-8l12 8h22V${hz}ZM300 ${hz}q6-14 12 0q6-10 12 0h26v-8h20v8h40q7-12 14 0Z" ${tint('#121a28')}/>`;
   s+=`<path d="M0 ${hz}H520" stroke="#6f83a3" stroke-width="1.5"/>`;b+=scene(s,SKY);
-  // The directions sit far enough under their short ticks that, grown to 12 px on a phone, their tall letters stay
-  // clear of them. East and west start at the picture's edges, so that on a phone they keep apart from southeast and
-  // southwest.
-  for(const[az,l]of[[-90,'east'],[-45,'southeast'],[0,'south'],[45,'southwest'],[90,'west']])b+=`<path d="M${f1(X(az))} ${hz}v4" stroke="#9fb6cf"/>`+text(az===-90?4:az===90?516:X(az),hz+24,l,{anchor:az===-90?'start':az===90?'end':'middle',size:11,fill:'#d8deea'});
+  // The directions hang under their short ticks (data-gl-hang): grown to 12 px on a phone, they grow downwards, so their
+  // tall letters stay clear of the ticks. East and west start at the picture's edges, so that on a phone they keep
+  // apart from southeast and southwest.
+  for(const[az,l]of[[-90,'east'],[-45,'southeast'],[0,'south'],[45,'southwest'],[90,'west']])b+=`<path d="M${f1(X(az))} ${hz}v4" stroke="#9fb6cf"/>`+text(az===-90?4:az===90?516:X(az),hz+20,l,{anchor:az===-90?'start':az===90?'end':'middle',size:11,fill:'#d8deea'}).replace('<text ','<text data-gl-hang="" ');
   for(const alt of[20,40,60])b+=`<path d="M0 ${f1(Y(alt))}H520" stroke="#3a4a66" stroke-dasharray="3 5"/>`+text(4,Y(alt)-3,alt+'° up',{size:11,fill:'#9fb6cf'});
   // Each Moon is lit toward the Sun, which has set in the west (right); its unlit part is drawn faintly.
   for(const day of[3,5,7,9,11]){const v=moonSky(day),x=X(v.azimuth),y=Y(v.altitude),r=7.8,rx=r*Math.abs(1-2*v.lit),gib=v.lit>.5;
    moons+=`<circle cx="${f1(x)}" cy="${f1(y)}" r="${r}" ${tint('#3a4a66')}/><path d="M${f1(x)} ${f1(y-r)}A${r} ${r} 0 0 1 ${f1(x)} ${f1(y+r)}A${f1(rx)} ${r} 0 0 ${gib?1:0} ${f1(x)} ${f1(y-r)}Z" fill="#f4f1d0"/>`;
    names+=text(x,y+r+14,'day '+day,{anchor:'middle',size:11,fill:'#d8deea'});}
   b+=scene(moons,SKY)+names;
-  b+=text(260,22,'one hour after sunset, facing south, 34° N',{anchor:'middle',size:12,fill:'#d8deea'})+text(260,290,'angles to scale; the Moon drawn 12 times larger',{anchor:'middle',size:11,fill:'#9fb6cf'});
+  // The caption under the picture opens with the scale ("Angles to scale; the Moon drawn 12 times larger than it
+  // looks"), so the picture no longer repeats it at its foot, where on a 320 px phone its circled letter ran off the
+  // picture.
+  b+=text(260,22,'one hour after sunset, facing south, 34° N',{anchor:'middle',size:12,fill:'#d8deea'});
   return['Watching the Moon each evening','Angles to scale; the Moon drawn 12 times larger than it looks. The southern half of the sky one hour after sunset, above rooftops and trees, for Southern California near an equinox, on days 3, 5, 7, 9 and 11 after new moon. The Moon starts as a thin crescent low in the west-southwest, lit toward the set Sun, and each evening appears farther east and higher, then lower in the southeast, more fully lit.',b];},
  11:()=>{let b='',s='';
   // At 8 px per cm: two letter-size sheets (27.9 by 21.6 cm) and hole-punch dots 6.4 mm across. Each sheet started with
@@ -279,7 +282,9 @@ const DRAWINGS={
   b+=`<path d="M${gx} ${gy}H${gx+gw}M${gx} ${gy}V${gy-gh}" stroke="${LINE}"/>`;
   for(const v of[60,80,100,120,140])b+=`<path d="M${gx-4} ${f1(Y(v))}h4" stroke="${LINE}"/>`+text(gx-7,Y(v)+4,String(v),{anchor:'end',size:11,fill:MUTED});
   for(const m of[0,2,4,6,8])b+=`<path d="M${f1(X(m))} ${gy}v4" stroke="${LINE}"/>`+text(X(m),gy+16,String(m),{anchor:'middle',size:11,fill:MUTED,hang:true});
-  b+=`<rect x="${f1(X(1))}" y="${gy-gh}" width="${f1(X(2)-X(1))}" height="${gh}" fill="${PURPLE}" opacity=".08"/>`+text(X(1.5),gy-gh+14,'exercise',{anchor:'middle',size:11,fill:PURPLE});
+  // The minute of exercise is shaded, and named just right of it, above the line coming down from the peak: over the
+  // shading, grown to 12 px on a 320 px phone, the name came near "beats per minute" and was pushed down onto the line.
+  b+=`<rect x="${f1(X(1))}" y="${gy-gh}" width="${f1(X(2)-X(1))}" height="${gh}" fill="${PURPLE}" opacity=".08"/>`+text(X(2)+6,gy-gh+22,'exercise',{size:11,fill:PURPLE});
   b+=`<path d="${data.map(([m,v],i)=>(i?'L':'M')+f1(X(m))+' '+f1(Y(v))).join('')}" fill="none" stroke="${PURPLE}" stroke-width="3"/><path d="M${gx} ${f1(Y(72))}H${gx+gw}" stroke="${TEAL}" stroke-dasharray="5 4"/>`;
   b+=text(gx+gw,Y(72)+16,'resting, about 72',{anchor:'end',size:11,fill:TEAL})+text(gx+4,gy-gh-8,'beats per minute',{size:11,fill:MUTED})+text(gx+gw,gy+30,'minutes',{anchor:'end',size:11,fill:MUTED});
   return['Pulse after exercise','To scale, with a 5 cm scale bar. A forearm with the hand palm up, the index and middle fingers of the other hand on the wrist just below the thumb, and a stopwatch, to count beats for 15 seconds and multiply by 4. Beside them, a typical record: about 72 beats a minute at rest, about 128 just after a minute of exercise, and back near 72 within about 5 minutes.',b];},
@@ -309,8 +314,11 @@ const DRAWINGS={
   b+=scene(s)+text(sx,h(1.575),'14.0 g',{anchor:'middle',mid:true,bold:true,size:11,fill:A.MATERIAL.lcdText});
   b+=text(cx+16,h(32),'thermometer',{size:11,fill:MUTED})+text(cx+22,h(15),'can',{size:11,fill:MUTED})+text(cx+22,h(7.6),'100 g water',{size:11,fill:MUTED})+text(cx+22,h(2),'tea light',{size:11,fill:MUTED});
   b+=text(sx,278,'on a 0.1 g scale',{anchor:'middle',size:11,fill:MUTED});
-  b+=step(1,282,52,'Weigh the candle: 14.6 g')+step(2,282,80,'Heat 100 g of water')+step(3,282,108,'Water: 20 °C → 40 °C')+step(4,282,136,'Cool, weigh again: 14.0 g');
-  b+=text(282,172,'100 g × 4.18 × 20 °C = 8.4 kJ',{size:11})+text(282,190,'0.6 g of wax: 14 kJ per gram',{size:11})+text(282,208,'The lab: 44.4 kJ/g for octane.',{size:11,fill:MUTED})+text(282,226,'Most of the heat missed the can.',{size:11,fill:MUTED});
+  // The steps are 40 units apart, so that on a 320 px phone their numbered discs have room to grow to a readable size
+  // (28 apart, the discs met and their numbers stayed at 7 px); the working under them is 16 units a line, clear of the
+  // scale bar's label.
+  b+=step(1,282,52,'Weigh the candle: 14.6 g')+step(2,282,92,'Heat 100 g of water')+step(3,282,132,'Water: 20 °C → 40 °C')+step(4,282,172,'Cool, weigh again: 14.0 g');
+  b+=text(282,200,'100 g × 4.18 × 20 °C = 8.4 kJ',{size:11})+text(282,216,'0.6 g of wax: 14 kJ per gram',{size:11})+text(282,232,'The lab: 44.4 kJ/g for octane.',{size:11,fill:MUTED})+text(282,248,'Most of the heat missed the can.',{size:11,fill:MUTED});
   b+=scaleBar(282,288,10*k,'10 cm');
   return['Energy from burning fuel','To scale, with a 10 cm scale bar. With an adult, a lit tea-light candle under a soda can holding 100 g of water, clamped to a ring stand, with a thermometer in the water; and the cooled candle on a 0.1 g scale. Example readings: the candle goes from 14.6 g to 14.0 g while the water warms from 20 °C to 40 °C, so 8.4 kJ reached the water from 0.6 g of wax, 14 kJ per gram: about a third of the 44.4 kJ per gram that octane, a similar fuel, releases in the lab.',b];},
  20:()=>{let b='',s='';

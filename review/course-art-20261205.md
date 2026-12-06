@@ -253,3 +253,66 @@ The earlier records (`review/phone-graphs-20261203.md`, the batches of `review/a
 - **Gaps.**
   - **The suite does not try choices.** Beyond the islands chart, the survey that tried every choice found, in other pictures, 26 findings with Inter and 36 with CI's font that the suite's states never reach (listed notes in particle and mass pictures, crossings in the Punnett square with other parents, among others). Adding the choices to the suite needs those recorded first; it is not done.
   - **The older Introductory Physics page** (`courses/physics/`) draws the same physics charts but does not load the label fitter, so on a phone its labels shrink with the picture. It is not in the suite and was not changed here.
+
+## Every choice
+
+The phone-graph suite drew each lab as its lesson starts and with each numeric control at either end. A lab's choices (the substance, the reaction, the parents, the metal and the nonmetal, the object put in the water, the circuit's arrangement) stayed as the lesson starts, so a picture reached only through a choice was never checked: the survey for the shared axes found 26 findings with Inter and 36 with CI's font there (above). This part draws every choice in the suite, fixes what that showed, and adds the older Introductory Physics page.
+
+### What the choices showed
+
+On main, drawn with every combination of choices, each at its starting settings and with each numeric control at either end, at 375, 320 and 1,280 px in both fonts, 16 pictures had 62 labels that the suite's lists did not allow (counting a label with different numbers once for each number). All are at 320 px; one is at 375 px too:
+
+- **Particles of oxygen, carbon dioxide, methane and ethanol:** the notes under the molecule were 30 units apart, less than a 12 px line needs on a 320 px phone. The fitter listed some of them under the picture and, with Inter, put its circled letters over the lines left in it.
+- **Mass before and after, for cellular respiration and burning methane:** the bars' formulas listed, as photosynthesis's already were. "10 C₆H₁₂O₆ · 1,800 u" is listed at 375 px too.
+- **The Punnett square with other parents and counts:** 24 share labels ("1 of 4 (25%)", "248 of 1,000 (24.8%)", "50%") crossed by their bar's outline; with CI's font, the label "first parent PP" or "pp" listed.
+- **Making magnesium chloride, fluoride, oxide, sulfide and nitride:** with CI's font, the bold "Mg" reached the first electron shell.
+- **Temperatures before and after mixing, with aluminum:** with CI's font, the four thermometers' names were wider than the picture; one was lifted onto a bulb and the energy line was listed under the picture.
+- **Bond energy for octane and for ethanol:** with CI's font, the measured energy is listed.
+- **Series or parallel circuit, parallel:** its heading is listed.
+
+The suite's own lists also held the five crossings (`KNOWN`) and two cramped labels (`CRAMPED`) left in Integrated Science at 320 px after the shared axes; they are fixed here too. Looking at the pictures, not only at the checks, showed four faults no check reports, all at 320 px: in Magnetic stripes the sample's marker disappears under the axis name's halo when the sample is at the ridge; in every Making picture, "each" is pushed down onto the electrons' arrow; with CI's font, in Making magnesium chloride and the others whose names do not fit side by side, the metal's valence count is moved up over its lowest valence electron, the one the picture is about; and with CI's font, in Temperatures before and after mixing with hot water, "hot sample" is lifted onto its thermometer's bulb.
+
+### The fixes
+
+In `assets/science-models.js`:
+
+- **Particles.** The molecule sits 12 units higher in a picture 330 units tall instead of 300, and the notes under it are 36 units apart, with 46 under the bold formula.
+- **Air crossing a mountain range.** The halos of "cloud base" and "crest" are 5 units wide instead of 4: 2.4 px on a 320 px phone, enough to keep the cloud's outline off the letters.
+- **Punnett square.** The square is 6 units lower; the first parent's label is 34 units over the letters instead of 30, and the letters 12 units over the square instead of 8; each bar's name and share are 34 units apart instead of 30, and the share 14 units over its bar instead of 8. Counts are written with thousands separators ("1,000 of 1,000 (100%)", not "1000 of 1,000").
+- **Magnetic stripes and seafloor age.** The age graph is 22 units lower, in a picture 320 units tall instead of 300, so that its axis name stands 34 units under the sample's marker instead of 12. On a picture drawn narrower than 280 px, the age numbers 4 and 8 are left out (`data-gl-hide-below`) and their ticks kept: 30 units apart, the numbers met at 320 px and were moved into the graph, onto its line.
+- **Making an ionic compound.** The first electron shell is 26 units from the nucleus instead of 24; the two lines over the arrow ("2 electrons", "each") are 34 units apart instead of 30, so that at 320 px "each" is no longer pushed down onto the arrow; and each valence count is named by the atom's symbol ("Mg: 2 valence", not "magnesium: 2 valence"), so that the two fit side by side under their atoms and no valence electron is covered. The title and the caption still name the elements.
+- **Temperatures before and after mixing.** A metal is named by its metal alone, before and after ("aluminum", not "hot aluminum" and "hot sample"); hot water keeps "hot water" and "hot sample". The thermometers stand at 81, 228, 370 and 482 units instead of 81, 233, 368 and 476, so that the widest names left keep at least 4 units apart at 320 px in CI's font.
+
+In `assets/science-investigations.js`:
+
+- **Watching the Moon each evening.** The directions hang under their ticks (`data-gl-hang`) and grow downwards on a phone, clear of the horizon. The note at the foot ("angles to scale; the Moon drawn 12 times larger"), whose circled letter ran off the picture at 320 px, is gone: the caption under the picture opens with the same words.
+- **Pulse after exercise.** "exercise" is written just right of the shaded minute, above the line coming down from the peak, instead of over the shading, where at 320 px it was pushed down onto that line.
+- **Energy from burning fuel.** The four steps are 40 units apart instead of 28, so that at 320 px their numbered discs have room to grow: their numbers are 9.7 px instead of 7 to 8. The working under them is 16 units a line, clear of the scale bar's label.
+
+On a desktop, Particles and Magnetic stripes are about 35 and 23 px taller at 1,280 px; the other pictures keep their size.
+
+### The suite
+
+- `scripts/test-phone-graphs-browser.cjs` draws every combination of a lab's choices, each at its starting settings and with each numeric control at either end: 835 lab states at each width instead of 293, and 3,496 pictures instead of 1,810.
+- `COURSES` adds the older Introductory Physics page (`courses/physics/`), which now loads the label fitter (`assets/graph-labels.js`). Its four lessons have no finding in either font.
+- `KNOWN` and `CRAMPED` are empty. `LISTED` has 69 entries: it adds the bars of cellular respiration and burning methane, the bond-energy totals and the parallel circuit's heading (11), and loses the five that no run lists any more (Pulse's "exercise", the Moon's foot note, the water molecule's formula, the first parent Pp, the steps of Energy from burning fuel listed together; they are now listed one by one).
+
+### Before and after
+
+At 320 px, left main, right the fix: with Inter `review/course-art-20261205/every-choice-integrated-science-lab04-methane-320.webp`, `…-inv09-moon-320.webp`, `…-lab02-mountain-320.webp`, `…-lab15-punnett-320.webp`, `…-inv16-pulse-320.webp` and `…-inv18-burning-fuel-320.webp`; with CI's font `…-lab06-stripes-320-ci.webp`, `…-lab20-magnesium-320-ci.webp` and `…-lab19-mixing-aluminum-320-ci.webp`.
+
+### How it was checked
+
+- **Every course picture with every choice,** drawn by the survey script that reports every finding without stopping, at 375, 320 and 1,280 px in both fonts, in the course page's containers: no label crossed, off the picture, covering another or under the floor anywhere, and nothing listed but what `LISTED` allows. On main the same survey reports the findings above, so it does reach these pictures.
+- **Each changed picture** in all its states at the three widths in both fonts, and on screen at 320 px.
+- **The phone-graph suite** with Inter and with CI's font: 3,496 pictures, 1,108 crossing checks and 759 scenes with no faint object (450 before), all passing, in 292 seconds for the two runs side by side. Each `LISTED` entry is seen in at least one run: 58 of the 69 with Inter and 58 with CI's font.
+- The themes and activity browser suites with CI's font; `npm test`; `npm run version:activities` (the Introductory Physics page); Explain's build check; `modules/ab01/dist/beta01/` unchanged; the static build (317 files).
+
+### Gaps
+
+- **The suite takes longer.** The phone-graph suite draws about twice as many pictures; in CI its step took 3 min 35 s before this part.
+- **Listed labels are still a judgement.** `LISTED` allows 69 labels a phone moves under the picture. Most are long notes and formulas, as designed; some are axis names and stage names at 320 px (Heating crushed ice's "minutes", the stages of Copying a recording, the steps of Energy from burning fuel) that a drawing could keep in the picture.
+- **The working lines of Energy from burning fuel** are 16 units apart at every width. They are listed together under the picture on a phone, so this matters on a desktop only, where at 11 px they are a little tighter than before (18 units).
+- **The names under the mixing thermometers** in CI's font at 320 px are 4.5 units apart. A longer name, or a wider fallback font, would put them back on top of one another.
+- **Only lab states are combined.** An investigation draws one picture per lesson and has no controls; the suite draws each once.
+- **A label moved onto a shape is not reported.** The four faults found by looking (a marker and an electron under a halo, a word against an arrow, a name on a bulb) pass every check: the crossing check counts only a line that reaches into a label's letters, and a label's halo, which keeps lines off its letters, also hides a marker or an outline under it without a report. A check that a fitted label does not cover a filled shape, or sit against a line, would find more of these; it is not written.

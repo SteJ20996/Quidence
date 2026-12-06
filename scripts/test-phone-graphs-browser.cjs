@@ -1,7 +1,7 @@
 'use strict';
 // Course graphs on phones. Every lab graph and classroom drawing of the courses built on the shared engine is drawn
-// at its default settings and at each end of each control, at two phone widths and one desktop width, in the
-// containers the course page draws them in. The other
+// with every combination of its choices, each at its starting settings and with each numeric control at either end,
+// at two phone widths and one desktop width, in the containers the course page draws them in. The other
 // pictures that opt in with data-fit-labels are checked on their pages as they first open. After
 // assets/graph-labels.js has fitted them, labels must be readable, stay inside the picture and not cover one another.
 // A long label that cannot grow is listed under the picture with a numbered marker; its text must not be lost.
@@ -17,8 +17,9 @@ const {chromium}=require('playwright'),{createServer}=require('../backend/server
 // The course pages that draw their pictures with the course graphs and fit their labels. Pre-Algebra, Algebra I and II,
 // Basic Logic and Geometry were not drawn here until the shared axes' titles moved: Algebra I and II draw on the same
 // axes (M.cartesian), and Algebra II's chart failed with nothing reporting it (review/course-art-20261205.md, "The
-// shared axes' titles at 320 px, fixed").
-const COURSES=['integrated-science','quantitative','physics-1','physics-2','pre-algebra','algebra-1','algebra-2','basic-logic','geometry'];
+// shared axes' titles at 320 px, fixed"). The older Introductory Physics page (courses/physics/) draws with the same
+// course graphs but did not load the label fitter, so its pictures were not fitted on a phone, until "Every choice".
+const COURSES=['integrated-science','quantitative','physics-1','physics-2','pre-algebra','algebra-1','algebra-2','basic-logic','geometry','physics'];
 const PAGES=['/courses/coordinate-geometry/','/explain/','/modules/ad01/dist/think/','/modules/ab01/dist/vectors.html','/courses/probability/','/courses/number-theory/','/courses/discrete-math/'];
 const SUBJECTS=['linear','statistics','precalculus','game-theory','geometry','algebra-2'];
 // Smallest label sizes allowed, in screen pixels. Words need a little more room than numbers and single letters.
@@ -29,34 +30,24 @@ const same=(p,s)=>p instanceof RegExp?p.test(s):p===s;
 // Labels still crossed by a line, each waiting for a fix, as {where, text, line, width} (patterns for the picture's
 // title, the label and the line's colour; width if only at one width). Any other crossing fails. The fourth batch
 // left none, but the course pictures were then drawn wider than the course page draws them (339 px wide on a 375 px
-// phone, not 301). Drawn as wide as a learner sees them, the course pictures below cross labels on the narrower
-// phone (review/course-art-20261205.md, "The phone listing check").
-const KNOWN=[
- // Integrated Science.
- {where:/ in "Watching the Moon each evening"$/,text:/^south(east|west)$/,line:/^path #9fb6cf$/,width:320},
- {where:/ in "Air crossing a mountain range"$/,text:/^(cloud base [\d.]+ km|crest −5 °C)$/,line:/^(circle|path) #263c5b$/,width:320},
- {where:/ in "Punnett square and counted offspring"$/,text:/^(25%|\d+ of 20 \(\d+%\)|p)$/,line:/^rect #52647b$/,width:320},
- {where:/ in "Pulse after exercise"$/,text:/^(exercise|Ⓐ)$/,line:/^path #6542c0$/,width:320},
- {where:/ in "Magnetic stripes and seafloor age"$/,text:/^8$/,line:/^path #6542c0$/,width:320},
-];
+// phone, not 301). Drawn as wide as a learner sees them, five Integrated Science pictures crossed labels on the
+// narrower phone (review/course-art-20261205.md, "The phone listing check"); they were redrawn with every choice
+// drawn, and none is left (the same record, "Every choice").
+const KNOWN=[];
 // Labels that do not fit in a course picture as wide as the course page draws it, each waiting for a fix, as
 // {title, kind, text, width}: kind 'outside' for a label running off the picture, 'over' for two labels covering each
-// other ("one / other") and 'small' for a label under the smallest size. Found together with KNOWN's
-// crossings; any other fails.
-const CRAMPED=[
- // Integrated Science.
- {title:'Watching the Moon each evening',kind:'outside',text:'Ⓑ',width:320},
- {title:'Energy from burning fuel',kind:'small',text:/^[1-4]$/,width:320},
-];
+// other ("one / other") and 'small' for a label under the smallest size. Found together with KNOWN's crossings; the
+// two found then, in the Moon and the burning fuel, were fixed with them. Any other fails.
+const CRAMPED=[];
 // Labels a phone may take out of a picture and list under it, as {title, text, width}: the picture's title, the
 // listed label word for word (its lines joined by " / ") and, for one listed only on the narrower phone, that width.
 // Any other label listed under a picture on a phone or a tablet fails: in art batch 2 a note under Physics 1 lab 2's
 // cart was listed in every state on a phone, and no check reported it (review/course-art-20261205.md). The list is
 // what main listed on 2026-12-05 in either font, with the course pictures as wide as the course page draws them:
 // long notes, names and formulas that do not fit at 12 px. A label listed at 375 px in either font is allowed at both
-// phone widths. On the narrower phone, axis names and labels of a few charts and scenes are listed too; they wait for
-// the same fix as KNOWN's and CRAMPED's. Some show only in one font (with Inter or with CI's wider fallback); an entry
-// seen in neither has been fixed and can go.
+// phone widths. On the narrower phone, axis names and labels of a few charts and scenes are listed too (the minutes of
+// Heating crushed ice, the stages of Copying a recording); they wait for a drawing fix. Some show only in one font
+// (with Inter or with CI's wider fallback); an entry seen in neither has been fixed and can go.
 const LISTED=[
  // Integrated Science.
  {title:'Photosynthesis: mass before and after',text:'10 C₆H₁₂O₆ · 1,800 u'},
@@ -64,6 +55,17 @@ const LISTED=[
  {title:'Photosynthesis: mass before and after',text:'60 H₂O · 1,080 u',width:320},
  {title:'Photosynthesis: mass before and after',text:'60 CO₂ · 2,640 u',width:320},
  {title:'Photosynthesis: mass before and after',text:'60 O₂ · 1,920 u',width:320},
+ // The same bars for the other reactions, and the bond-energy totals, drawn with every choice ("Every choice").
+ {title:'Cellular respiration: mass before and after',text:'10 C₆H₁₂O₆ · 1,800 u'},
+ {title:'Cellular respiration: mass before and after',text:'1 C₆H₁₂O₆ · 180 u',width:320},
+ {title:'Cellular respiration: mass before and after',text:'60 H₂O · 1,080 u',width:320},
+ {title:'Cellular respiration: mass before and after',text:'60 CO₂ · 2,640 u',width:320},
+ {title:'Cellular respiration: mass before and after',text:'60 O₂ · 1,920 u',width:320},
+ {title:'Burning methane: mass before and after',text:'10 CH₄ · 160 u',width:320},
+ {title:'Burning methane: mass before and after',text:'10 CO₂ · 440 u',width:320},
+ {title:'Burning methane: mass before and after',text:'20 H₂O · 360 u',width:320},
+ {title:'Bond energy for one mole of octane',text:'measured energy released: 5,074 kJ per mole',width:320},
+ {title:'Bond energy for one mole of ethanol',text:'measured energy released: 1,235 kJ per mole',width:320},
  {title:'Measuring onion skin cells',text:'Field width: / 0.45 mm at 400×'},
  {title:'Measuring onion skin cells',text:'Cells across it: / about 9'},
  {title:'Measuring onion skin cells',text:'Cell width: / 0.45 ÷ 9 = 0.05 mm'},
@@ -87,8 +89,6 @@ const LISTED=[
  {title:'Copying a recording',text:'copy 3',width:320},
  {title:'Copying a recording',text:'Analog: play it aloud and record again',width:320},
  {title:'Pulse after exercise',text:'two fingers on the wrist, / below the thumb'},
- {title:'Pulse after exercise',text:'exercise',width:320},
- {title:'Energy from burning fuel',text:'Weigh the candle: 14.6 g / Heat 100 g of water / Water: 20 °C → 40 °C / Cool, weigh again: 14.0 g'},
  {title:'Energy from burning fuel',text:'100 g × 4.18 × 20 °C = 8.4 kJ / 0.6 g of wax: 14 kJ per gram / The lab: 44.4 kJ/g for octane. / Most of the heat missed the can.'},
  {title:'Energy from burning fuel',text:'14.0 g / on a 0.1 g scale'},
  {title:'Energy from burning fuel',text:'Weigh the candle: 14.6 g'},
@@ -106,15 +106,12 @@ const LISTED=[
  {title:'Breath in red cabbage juice',text:'after a minute of breath'},
  {title:'Breath in red cabbage juice',text:'breath: about 4% CO₂, 100 times the air'},
  {title:'Breath in red cabbage juice',text:'pH 2 / pH 4 / pH 6 / pH 7 / pH 8 / pH 10 / pH 12',width:320},
- {title:'Particles of water',text:'H₂O / 2 hydrogen, 1 oxygen',width:320},
  {title:'Two DNA sequences from a shared ancestor',text:'first 100 of 1,000 positions · differences highlighted',width:320},
  {title:'A balloon on a bottle',text:'balloon about 5 cm across',width:320},
  {title:'A balloon on a bottle',text:'hot water, about 60 °C',width:320},
  {title:'Watching the Moon each evening',text:'one hour after sunset, facing south, 34° N',width:320},
- {title:'Watching the Moon each evening',text:'angles to scale; the Moon drawn 12 times larger',width:320},
  {title:'Coin tosses for a cross',text:'compare with ¼ : ½ : ¼, that is 10 : 20 : 10',width:320},
  {title:'Coin tosses for a cross',text:'parent 1’s coin',width:320},
- {title:'Punnett square and counted offspring',text:'first parent Pp',width:320},
  // Quantitative Reasoning.
  {title:'How far off 4,000 simulated estimates were',text:'exact / how many times too small or too big (worst cases at the ends)'},
  // Physics 1.
@@ -125,6 +122,7 @@ const LISTED=[
  {title:'Pressure at depth and displaced liquid',text:'ρ = 1200 kg/m³ / Gauge pressure excludes air pressure',width:320},
  // Physics 2.
  {title:'Magnetic force and a separate flux loop',text:'Separate loop: |Φ| = BA',width:320},
+ {title:'Series or parallel circuit',text:'Parallel · same voltage across both branches',width:320},
 ];
 // Vectors: the key its record is saved under (modules/ab01/dist/app.js), endpoints to drag to (along the axes, next
 // to the origin, in each corner and in between) and coefficient pairs (short and long vectors, every direction; with
@@ -334,8 +332,14 @@ async function main(){
     const count=await page.evaluate(()=>{
      const C=window.QuidenceCourseContent,G=window.QuidenceCourseGraphs,host=document.createElement('div');host.id='phone-graphs';
      (document.querySelector('main')||document.body).appendChild(host);let labs='',investigations='';
-     C.LESSONS.forEach((l,i)=>{const states=[JSON.parse(JSON.stringify(l.defaults))];
-      for(const c of l.controls||[])if(Number.isFinite(c.min)&&Number.isFinite(c.max))for(const end of [c.min,c.max])states.push({...JSON.parse(JSON.stringify(l.defaults)),[c.name]:end});
+     // Every combination of a lesson's choices, each with its numeric controls as they start and then with each at
+     // either end. Until the course pictures were drawn with every choice, only the choices a lesson starts with were
+     // drawn, and in 16 pictures of other choices 62 labels were listed, crossed or covered with nothing reporting
+     // them (review/course-art-20261205.md, "Every choice").
+     C.LESSONS.forEach((l,i)=>{const picks=(l.controls||[]).filter(c=>Array.isArray(c.options)),ends=(l.controls||[]).filter(c=>Number.isFinite(c.min)&&Number.isFinite(c.max));
+      let combos=[JSON.parse(JSON.stringify(l.defaults))];
+      for(const c of picks)combos=combos.flatMap(s=>c.options.map(o=>({...s,[c.name]:Array.isArray(o)?o[0]:o.value})));
+      const states=combos.flatMap(s=>[s,...ends.flatMap(c=>[c.min,c.max].map(end=>({...s,[c.name]:end})))]);
       for(const s of states){try{labs+='<div class="lab-graphs">'+G.lab(C.MODULE,i,s).graph+'</div>';}catch(e){/* a state the lab does not draw */}}
       investigations+=G.investigation(C.MODULE,i)||'';});
      // Each picture in the container the course page draws it in, so it is as wide as a learner sees it: a lab
