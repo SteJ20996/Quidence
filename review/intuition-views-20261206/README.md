@@ -16,3 +16,4 @@ Pictures for `review/intuition-views-20261206.md`. Each is drawn two device pixe
 | [readouts-320.webp](readouts-320.webp) | The melting readouts at 120 s and 600 s and the Quantitative Reasoning readouts at n = 4, on a 320 px phone: one value to a readout. |
 | [readouts-1280.webp](readouts-1280.webp) | The melting and Quantitative Reasoning readouts on a desktop; main above, this change below. |
 | [groups-drawing.webp](groups-drawing.webp) | The Statistics question's drawing on a 320 px phone and a desktop: each count under its own segment, and a key with the two colours. On the desktop, main is above and this change below. |
+| [labels-320.webp](labels-320.webp) | The reworded labels on a 320 px phone: the waves readouts, the tosses readouts and the tosses chart. |

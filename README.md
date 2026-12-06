@@ -1,3 +1,21 @@
+## 2026-12-06 · 直覺實驗室：探索步驟只剩單位用斜線
+
+- **內容：**
+  - 三個讀數標籤和兩個圖表標籤原本是用斜線寫的分數，渲染器沒辦法上下分。現在改寫成不需要分數的說法：
+    - 波那題：「Period / π」改成「Period as a multiple of π」，跟新情境題的用語一樣；「Period / original」改成「Period as a multiple of sin x’s period」。
+    - 擲硬幣那題：「P(0.4 ≤ heads/n ≤ 0.6)」改成「P(40%–60% heads)」，跟圖例原本的說法一樣；圖表裡的「n/2 = 50」改成「half of n = 50」，「Exactly n/2 heads」改成「Exactly half heads」。
+  - 數值都沒變；「P(exactly n/2 heads)」的 n/2 照舊上下分。
+  - Intuition 瀏覽器測試在探索步驟上，除了 m/s、m/s²、J/s 三個單位，不再允許任何斜線。
+  - 紀錄在 `review/intuition-views-20261206.md` 的「Labels reworded, so only units keep a slash」。
+- **檢查：**
+  - 掃過每題探索步驟滑桿兩端的文字（連圖裡的標籤）：除了單位沒有斜線。
+  - 放回舊的擲硬幣讀數標籤、舊的圖表標籤，檢查都會報錯。
+  - CI 跑的所有瀏覽器測試（22 個），裝了 Inter 和沒裝 Inter 各跑一次。
+  - `npm test`；Explain 的建置檢查；靜態建置。
+- **還沒做：**
+  - 在 320 px 手機上，波那題第二個週期標籤要四行。
+  - 圖裡需要分數時只能用文字說；要在圖裡畫上下分的分數得另寫程式。
+
 ## 2026-12-06 · 直覺實驗室：讀數一格一個值
 
 - **內容：**

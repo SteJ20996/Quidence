@@ -1,3 +1,21 @@
+## 2026-12-06 · Intuition Lab: only units keep a slash on the explore step
+
+- **What:**
+  - Three readout labels and two chart labels were fractions written with a slash that the renderer cannot stack. They are reworded so they need no fraction:
+    - waves: "Period / π" is now "Period as a multiple of π", the new case's own words; "Period / original" is now "Period as a multiple of sin x’s period";
+    - tosses: "P(0.4 ≤ heads/n ≤ 0.6)" is now "P(40%–60% heads)", as the chart's key already said; in the chart, "n/2 = 50" is now "half of n = 50" and "Exactly n/2 heads" is now "Exactly half heads".
+  - The values are unchanged, and "P(exactly n/2 heads)" keeps its stacked n/2.
+  - The Intuition browser suite no longer allows any slash on the explore step except the units m/s, m/s² and J/s.
+  - The record is "Labels reworded, so only units keep a slash" in `review/intuition-views-20261206.md`.
+- **Checked:**
+  - A scan of every question's explore step at both ends of the slider, drawing labels included: no slash outside units.
+  - The check fails on the old tosses readout label and on the old chart label.
+  - Every browser suite CI runs (22), with Inter and without it.
+  - `npm test`; Explain's build check; the static build.
+- **Not done:**
+  - On a 320 px phone the second waves label takes four lines.
+  - A drawing that needs a fraction has to say it in words; drawing a stacked fraction inside a picture would need its own code.
+
 ## 2026-12-06 · Intuition Lab: one value to a readout
 
 - **What:**

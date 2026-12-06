@@ -117,6 +117,8 @@ The pictures are in `review/intuition-views-20261206/` (its README lists them).
   - "heads/n" in a probability readout, whose numerator is a word.
   - "n/2" inside C(n, n/2), which sits in a numerator; fractions are not stacked inside fractions.
 
+  A later change reworded the first three; see "Labels reworded, so only units keep a slash" below.
+
 ## Quantity letters, and a check that nothing is left undrawn
 
 The renderer cannot tell V/R, a quantity over a quantity, from N/m, a unit. The first version of this change let a formula box mark every letter in it as a quantity. That had two faults:
@@ -161,12 +163,8 @@ Two readouts held several values separated by slashes. "100 / 0 / 0" could be re
 - the key shows each group's colour beside its name.
 
 **The check.**
-- The Intuition browser suite reads the explore step's text at the slider's minimum and at its maximum, the same way as the check step, labels inside the drawing included. A slash outside a drawn fraction, or a root sign outside a drawn root, fails, except:
-  - the units m/s, m/s² and J/s;
-  - three forms named in the suite (`KEPT`):
-    - "Period / π" and "Period / original" in the waves readouts;
-    - "heads/n" in a tosses readout;
-  - "n/2" in a drawing's labels (`KEPT_DRAWN`). The renderer draws page text only, and the tosses chart writes "n/2 = 50" and "Exactly n/2 heads: 0.08".
+- The Intuition browser suite reads the explore step's text at the slider's minimum and at its maximum, the same way as the check step, labels inside the drawing included. A slash outside a drawn fraction, or a root sign outside a drawn root, fails. Only the units m/s, m/s² and J/s keep a slash.
+- The first version of this check allowed four more forms: three readout labels and n/2 in a drawing's labels. The next section rewords them, and the check no longer allows them.
 - It also checks:
   - the labels of the five melting readouts and four Quantitative Reasoning readouts;
   - that ice, water and boiled away add to 100;
@@ -175,24 +173,40 @@ Two readouts held several values separated by slashes. "100 / 0 / 0" could be re
 - Each part was run against a broken copy and failed:
   - the old "Average wait: HH / HT" readout ("6 / 4 flips");
   - the old "10 / 90" counts in the groups drawing;
-  - "heads/n" taken off `KEPT`;
-  - "n/2" taken off `KEPT_DRAWN`.
+  - the old "P(0.4 ≤ heads/n ≤ 0.6)" readout label;
+  - the old "n/2 = 50" label in the tosses chart.
 - Every browser suite CI runs (22) passed with Inter and without it, as did `npm test`, Explain's build check and the static build.
 
 **Limits of this check:**
-- "n/2" is allowed in any drawing's labels, so a new drawing that writes n/2 with a slash would pass.
 - It reads the two ends of each slider, not the positions between. No readout value in `metrics()` is written with a slash today, and the labels do not change with the slider, but a future value that shows a slash only between the ends would be missed.
-- The three kept forms are fractions, and they keep their slash:
-  - "Period / π" and "Period / original" would be cramped stacked in a readout label.
-  - "heads/n" has a word in its numerator. In the same row, the readout beside it stacks n/2, so the row now mixes the two forms.
-
-  Rewording would avoid a fraction:
-  - "Period as a multiple of π", the new case's own words;
-  - "P(0.4n ≤ heads ≤ 0.6n)".
-
-  That changes what learners read, so it is left for a decision.
+- It looks at the slash and the root sign, not the division sign, so "a ÷ b" would pass.
 
 The pictures are `readouts-320.webp`, `readouts-1280.webp` and `groups-drawing.webp` in `review/intuition-views-20261206/`.
+
+## Labels reworded, so only units keep a slash
+
+Three readout labels and two chart labels were fractions written with a slash. The renderer cannot stack them: a label inside a drawing is not page text, and "heads/n" has a word on top. In the tosses row, "heads/n" sat beside a stacked n/2, so one row mixed the two forms. They are reworded so that they need no fraction:
+
+| Where | Before | Now | Why this wording |
+|---|---|---|---|
+| Waves readout | Period / π | Period as a multiple of π | The new case asks for "the period as a multiple of π"; the readout now uses the same words. |
+| Waves readout | Period / original | Period as a multiple of sin x’s period | "Original" did not say which period. The claim compares sin(2x) with sin x. |
+| Tosses readout | P(0.4 ≤ heads/n ≤ 0.6) | P(40%–60% heads) | The chart's key already says "Shaded band (40%–60% heads)", and the explanation says "from 40% to 60%, inclusive". Both ends are included, as before. |
+| Tosses chart, axis | n/2 = 50 | half of n = 50 | Words, because the chart is a drawing. |
+| Tosses chart, key | Exactly n/2 heads: 0.08 | Exactly half heads: 0.08 | The explanation's own words ("exactly half heads"). |
+
+The readouts "P(exactly n/2 heads)" and "Expected |heads − n/2|" keep n/2, which is page text and drawn stacked.
+
+**Costs:**
+- On a 320 px phone the second waves label takes four lines, so that row of readouts is taller.
+- The values are unchanged. A learner who remembered "Period / π" sees the same number under a longer label.
+
+**Checked:**
+- A scan of every question's explore step at both ends of the slider, labels inside drawings included, found no slash outside units.
+- The browser suite checks the waves labels, the tosses readouts and the tosses chart's labels.
+- Every browser suite CI runs (22) passed with Inter and without it, as did `npm test`, Explain's build check and the static build.
+
+The picture is `labels-320.webp` in `review/intuition-views-20261206/`.
 
 ## What remains
 
@@ -205,6 +219,5 @@ The pictures are `readouts-320.webp`, `readouts-1280.webp` and `groups-drawing.w
   - Prose computations keep their division sign ("16,700 ÷ 100 = 167 s", "√100 ÷ 2 = 5"), and so do the floor brackets in the algorithms question (⌊n ÷ 2⌋), as `review/algorithms-checks-20261110.md` chose.
 - **The geometry course page** links its Intuition Lab panel to the first Geometry question only.
 - The lab's drawings use small text on phones, the new one included.
-- **Readout labels that keep a slash.** The next section lists three: "Period / π", "Period / original" and "heads/n".
-- **Labels inside drawings.** The renderer draws page text only. The tosses chart writes "n/2 = 50" and "Exactly n/2 heads: 0.08" with a slash, while the readouts under it stack the same n/2.
+- **Labels inside drawings.** The renderer draws page text only, so a drawing that needs a fraction has to say it in words, as the tosses chart now does. A drawn fraction in a drawing would need its own code and would be very small on a phone.
 - **Empty grid cells.** The readouts sit in three columns. When a group of readouts starts a new row, the row before it can end with an empty cell (melting: one; Quantitative Reasoning: one in each row).
