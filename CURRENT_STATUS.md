@@ -10,10 +10,9 @@
   - Before and after are in `review/course-art-20261205/every-choice-*`; the record is "Every choice" in `review/course-art-20261205.md`.
 - **Checked:**
   - Every course picture with every choice at 375, 320 and 1,280 px in both fonts: nothing crossed, off the picture, covered or too small, and nothing listed but what `LISTED` allows. On main the same survey reports the problems above.
-  - The phone-graph suite with Inter and without it (3,496 pictures, 1,108 crossing checks, 759 scenes with no faint object), with each `LISTED` entry seen in at least one run; the themes and activity browser suites.
+  - The phone-graph suite with Inter and without it (3,496 pictures, 1,108 crossing checks, 759 scenes with no faint object), with each `LISTED` entry seen in at least one run; in CI its step took 4 min 3 s, against 4 min 2 s on main. The themes and activity browser suites.
   - `npm test`; Explain's build check; the static build.
 - **Not done:**
-  - The phone-graph suite draws about twice as many pictures and takes longer.
   - A label the fitter moves onto a filled shape, or against a line, is not reported; four such faults were found by looking at the pictures and fixed (the stripes' marker, an electron of each Making picture, "each" on its arrow, a thermometer's name on its bulb).
   - Some labels listed under a picture at 320 px are axis or stage names a drawing could keep in the picture.
 

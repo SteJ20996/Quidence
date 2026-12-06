@@ -305,12 +305,11 @@ At 320 px, left main, right the fix: with Inter `review/course-art-20261205/ever
 
 - **Every course picture with every choice,** drawn by the survey script that reports every finding without stopping, at 375, 320 and 1,280 px in both fonts, in the course page's containers: no label crossed, off the picture, covering another or under the floor anywhere, and nothing listed but what `LISTED` allows. On main the same survey reports the findings above, so it does reach these pictures.
 - **Each changed picture** in all its states at the three widths in both fonts, and on screen at 320 px.
-- **The phone-graph suite** with Inter and with CI's font: 3,496 pictures, 1,108 crossing checks and 759 scenes with no faint object (450 before), all passing, in 292 seconds for the two runs side by side. Each `LISTED` entry is seen in at least one run: 58 of the 69 with Inter and 58 with CI's font.
+- **The phone-graph suite** with Inter and with CI's font: 3,496 pictures, 1,108 crossing checks and 759 scenes with no faint object (450 before), all passing, in 292 seconds for the two runs side by side. In CI the step took 4 min 3 s, against 4 min 2 s for main's last run (1,810 pictures, 450 scenes), so drawing every choice added no time that a run shows. Each `LISTED` entry is seen in at least one run: 58 of the 69 with Inter and 58 with CI's font.
 - The themes and activity browser suites with CI's font; `npm test`; `npm run version:activities` (the Introductory Physics page); Explain's build check; `modules/ab01/dist/beta01/` unchanged; the static build (317 files).
 
 ### Gaps
 
-- **The suite takes longer.** The phone-graph suite draws about twice as many pictures; in CI its step took 3 min 35 s before this part.
 - **Listed labels are still a judgement.** `LISTED` allows 69 labels a phone moves under the picture. Most are long notes and formulas, as designed; some are axis names and stage names at 320 px (Heating crushed ice's "minutes", the stages of Copying a recording, the steps of Energy from burning fuel) that a drawing could keep in the picture.
 - **The working lines of Energy from burning fuel** are 16 units apart at every width. They are listed together under the picture on a phone, so this matters on a desktop only, where at 11 px they are a little tighter than before (18 units).
 - **The names under the mixing thermometers** in CI's font at 320 px are 4.5 units apart. A longer name, or a wider fallback font, would put them back on top of one another.
