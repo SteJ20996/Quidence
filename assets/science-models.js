@@ -55,10 +55,11 @@ function mountain(s,v){
  b+=`<path d="M30 52h60" stroke="#087f76" stroke-width="2.5"/><path d="M84 47l8 5-8 5" fill="none" stroke="#087f76" stroke-width="2.5"/><text x="30" y="40" class="tick">wind from the Pacific</text>`;
  if(v.cloud){const cy=y(v.base);
   b+=`<path d="M40 ${cy}H${crestX}" stroke="#6542c0" stroke-dasharray="6 4"/>`;
-  // The label goes on top, with a halo, so the cloud never hides it.
-  b+=`<text x="44" y="${cy-6}" class="tick" stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke">cloud base ${fmt(v.base)} km</text>`;}
+  // The label goes on top, with a halo, so the cloud never hides it. The halo is 5 units wide, 2.4 px on a 320 px
+  // phone: at 4 units it was under 2 px there, too thin to keep the cloud's outline off the letters.
+  b+=`<text x="44" y="${cy-6}" class="tick" stroke="#fff" stroke-width="5" stroke-linejoin="round" paint-order="stroke">cloud base ${fmt(v.base)} km</text>`;}
  const label=(x,yy,t)=>`<text x="${x}" y="${yy}" text-anchor="middle" font-size="14" fill="#263c5b">${esc(t)}</text>`;
- b+=label(X0,ground+22,'coast '+fmt(s.temperature)+' °C')+label(crestX,top-10,'crest '+fmt(v.crest)+' °C').replace('<text ','<text stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke" ')+label(X1,ground+22,'far side '+fmt(v.far)+' °C');
+ b+=label(X0,ground+22,'coast '+fmt(s.temperature)+' °C')+label(crestX,top-10,'crest '+fmt(v.crest)+' °C').replace('<text ','<text stroke="#fff" stroke-width="5" stroke-linejoin="round" paint-order="stroke" ')+label(X1,ground+22,'far side '+fmt(v.far)+' °C');
  return M.graphic('Air crossing a mountain range',`A ${s.height} km range. Air reaches the crest at ${fmt(v.crest)} °C and the far side at ${fmt(v.far)} °C.${v.cloud?` A cloud forms above ${fmt(v.base)} km over the windward slope and rain falls there: that slope is drawn green and the dry far side tan.`:' No cloud forms.'} Heights are to scale; widths are not.`,b);
 }
 // Grade 7. Substances at sea-level pressure (CRC Handbook): molar mass in atomic mass units, melting and boiling points
@@ -150,14 +151,17 @@ function stripes(s,v){
  b+=`<rect x="${X(-200)}" y="${top}" width="440" height="${h}" fill="none" stroke="${M.art.INK}" stroke-width="2"/><path d="M${X(0)} ${top-8}V${top+h+8}" stroke="#d64545" stroke-width="2.5"/><text x="${X(0)}" y="${top-12}" text-anchor="middle" font-size="13" fill="#bf3a3a">ridge</text>`;
  b+=`<path d="M${X(s.distance)} ${top+h+4}l-6 10h12z" fill="#6542c0"/>`;
  // Age against distance on both sides, up to 10 million years. The age axis is on the left edge: at the ridge, a slow
- // spreading rate's steep line would run through its numbers.
- const gx=km=>X(km),gy=age=>270-age*15,maxKm=Math.min(200,10*v.kmPerMyr),ax=gx(-200);
+ // spreading rate's steep line would run through its numbers. Its name stands 34 units under the sample's marker: 12
+ // under, on a 320 px phone the name's halo covered the marker when the sample was at the ridge.
+ // There the numbers, 30 units apart, met, and 4 and 8 were moved into the graph, onto its line: on a picture drawn
+ // narrower than 280 px, 4 and 8 are left out and their ticks kept.
+ const gx=km=>X(km),gy=age=>292-age*15,maxKm=Math.min(200,10*v.kmPerMyr),ax=gx(-200);
  b+=`<path d="M${ax} ${gy(0)}H${gx(200)}" stroke="#8391a5"/><path d="M${ax} ${gy(0)}V${gy(10)}" stroke="#8391a5"/>`;
- for(const t of[2,4,6,8,10])b+=`<path d="M${ax-4} ${gy(t)}h8" stroke="#8391a5"/><text x="${ax-8}" y="${gy(t)+5}" text-anchor="end" font-size="12" fill="#52647b">${t}</text>`;
+ for(const t of[2,4,6,8,10])b+=`<path d="M${ax-4} ${gy(t)}h8" stroke="#8391a5"/><text x="${ax-8}" y="${gy(t)+5}" text-anchor="end" font-size="12" fill="#52647b"${t%4?'':' data-gl-hide-below="280"'}>${t}</text>`;
  b+=`<path d="M${gx(-maxKm)} ${gy(maxKm/v.kmPerMyr)}L${gx(0)} ${gy(0)}L${gx(maxKm)} ${gy(maxKm/v.kmPerMyr)}" fill="none" stroke="#6542c0" stroke-width="3"/>`;
  if(v.age<=10)b+=`<circle cx="${gx(s.distance)}" cy="${gy(v.age)}" r="6" fill="#b4441f"/>`;
  b+=`<text x="${ax-6}" y="${gy(10)-12}" font-size="12" fill="#52647b">age (million years)</text><text x="${gx(200)}" y="${gy(0)+18}" text-anchor="end" font-size="12" fill="#52647b">200 km</text><text x="${gx(-200)}" y="${gy(0)+18}" font-size="12" fill="#52647b">200 km</text>`;
- return M.graphic('Magnetic stripes and seafloor age',`Spreading at ${fmt(s.rate)} cm per year on each side, ${fmt(v.kmPerMyr)} km per million years. Dark stripes are rock magnetized like today’s field; light stripes, the reverse.${STRIPE_LIMIT*v.kmPerMyr<200?' Gray rock is older than 5.2 million years; its stripes are not drawn.':''} The sample ${s.distance} km from the ridge is about ${fmt(v.age)} million years old.`,b);
+ return M.graphic('Magnetic stripes and seafloor age',`Spreading at ${fmt(s.rate)} cm per year on each side, ${fmt(v.kmPerMyr)} km per million years. Dark stripes are rock magnetized like today’s field; light stripes, the reverse.${STRIPE_LIMIT*v.kmPerMyr<200?' Gray rock is older than 5.2 million years; its stripes are not drawn.':''} The sample ${s.distance} km from the ridge is about ${fmt(v.age)} million years old.`,b,{height:320});
 }
 // Island foxes: a made-up model, not island fox data. Growth slows near the carrying capacity; eagles arrive in
 // year 5; a plan starts in year 10.
@@ -328,18 +332,20 @@ function cross(p1,p2,n,sample=1){
  for(let i=0;i<n;i++){const g=[p1[Math.floor(r()*2)],p2[Math.floor(r()*2)]].sort().join('');counts[g]++;}
  return{pairs,expected,counts,white:counts.pp,purple:counts.PP+counts.Pp,whiteShare:expected.pp};
 }
-// On a phone the labels are 12 px (22 units): the parents' label sits 30 units over the letters, and each bar has its
-// name and its share on two lines over it, in a column wide enough for "248 of 1,000 (24.8%)".
+// On a phone the labels are 12 px (22 units; 25 on a 320 px phone): the parents' label sits 34 units over the letters,
+// the letters 12 over the square, and each bar has its name and its share on two lines over it, 34 units apart and 14
+// over the bar, in a column wide enough for "1,000 of 1,000 (100%)". On a 320 px phone, with less room between them, a
+// share was pushed down onto its bar's outline, and the parents' label pushed the letters under it onto the square.
 function punnett(s,v){
- const x0=60,y0=64,c=70;let b=`<text x="${x0+c}" y="${y0-38}" text-anchor="middle" font-size="13" fill="#52647b">first parent ${s.parent1}</text><text x="${x0-34}" y="${y0+c}" text-anchor="middle" font-size="13" fill="#52647b" transform="rotate(-90 ${x0-34} ${y0+c})">second parent ${s.parent2}</text>`;
- for(let i=0;i<2;i++){b+=`<text x="${x0+c/2+i*c}" y="${y0-8}" text-anchor="middle" font-size="16" font-weight="700" fill="#263c5b">${s.parent1[i]}</text><text x="${x0-12}" y="${y0+c/2+i*c+6}" text-anchor="middle" font-size="16" font-weight="700" fill="#263c5b">${s.parent2[i]}</text>`;}
+ const x0=60,y0=70,c=70;let b=`<text x="${x0+c}" y="${y0-46}" text-anchor="middle" font-size="13" fill="#52647b">first parent ${s.parent1}</text><text x="${x0-34}" y="${y0+c}" text-anchor="middle" font-size="13" fill="#52647b" transform="rotate(-90 ${x0-34} ${y0+c})">second parent ${s.parent2}</text>`;
+ for(let i=0;i<2;i++){b+=`<text x="${x0+c/2+i*c}" y="${y0-12}" text-anchor="middle" font-size="16" font-weight="700" fill="#263c5b">${s.parent1[i]}</text><text x="${x0-12}" y="${y0+c/2+i*c+6}" text-anchor="middle" font-size="16" font-weight="700" fill="#263c5b">${s.parent2[i]}</text>`;}
  for(let i=0;i<2;i++)for(let j=0;j<2;j++){const g=[s.parent1[i],s.parent2[j]].sort().join(''),white=g==='pp';b+=`<rect x="${x0+i*c}" y="${y0+j*c}" width="${c}" height="${c}" fill="${white?'#f4f6f8':'#e6dcf6'}" stroke="#52647b"/><circle cx="${x0+i*c+c/2}" cy="${y0+j*c+24}" r="11" fill="${white?'#ffffff':'#7a4bc2'}" stroke="#52647b"/><text x="${x0+i*c+c/2}" y="${y0+j*c+58}" text-anchor="middle" font-size="15" fill="#263c5b">${g}</text>`;}
  // Expected and counted shares of white flowers.
- const bx=240,bw=250,line=(y,label,size=13,fill='#263c5b')=>`<text x="${bx}" y="${y}" font-size="${size}" fill="${fill}">${esc(label)}</text>`,bar=(y,name,value,share)=>line(y-38,name)+line(y-8,value)+`<rect x="${bx}" y="${y}" width="${bw}" height="18" fill="#e6dcf6" stroke="#52647b"/><rect x="${bx+bw*(1-share)}" y="${y}" width="${bw*share}" height="18" fill="#ffffff" stroke="#52647b"/>`;
+ const bx=240,bw=250,line=(y,label,size=13,fill='#263c5b')=>`<text x="${bx}" y="${y}" font-size="${size}" fill="${fill}">${esc(label)}</text>`,bar=(y,name,value,share)=>line(y-48,name)+line(y-14,value)+`<rect x="${bx}" y="${y}" width="${bw}" height="18" fill="#e6dcf6" stroke="#52647b"/><rect x="${bx+bw*(1-share)}" y="${y}" width="${bw*share}" height="18" fill="#ffffff" stroke="#52647b"/>`;
  const n=Number(s.offspring),counted=n?v.white/n:0;
- b+=bar(96,'Expected white:',fmt(100*v.expected.pp)+'%',v.expected.pp)+bar(178,'Counted white:',`${v.white} of ${n.toLocaleString('en-US')} (${fmt(100*counted)}%)`,counted);
- b+=line(232,'purple shaded,',12,'#52647b')+line(262,'white unshaded',12,'#52647b');
- return M.graphic('Punnett square and counted offspring',`${s.parent1} × ${s.parent2}: expected ${fmt(100*(1-v.expected.pp))}% purple and ${fmt(100*v.expected.pp)}% white. Counted ${v.purple} purple and ${v.white} white of ${n}.`,b);
+ b+=bar(108,'Expected white:',fmt(100*v.expected.pp)+'%',v.expected.pp)+bar(210,'Counted white:',`${v.white.toLocaleString('en-US')} of ${n.toLocaleString('en-US')} (${fmt(100*counted)}%)`,counted);
+ b+=line(256,'purple shaded,',12,'#52647b')+line(284,'white unshaded',12,'#52647b');
+ return M.graphic('Punnett square and counted offspring',`${s.parent1} × ${s.parent2}: expected ${fmt(100*(1-v.expected.pp))}% purple and ${fmt(100*v.expected.pp)}% white. Counted ${v.purple.toLocaleString('en-US')} purple and ${v.white.toLocaleString('en-US')} white of ${n.toLocaleString('en-US')}.`,b);
 }
 // Body temperature with negative feedback, minute by minute for 2 hours. Without control the body settles at the air
 // temperature plus 12 °C (heat from cells against heat lost to the air); feedback pushes back toward the 37 °C set point.
@@ -403,15 +409,17 @@ function mixing(object,hotMass,hotTemp,coldMass,coldTemp){
 }
 // On a phone each label is 12 px (22 units), so a reading beside a thermometer needs about 85 units: the two before
 // readings sit to the right of their thermometers, the shared reading after mixing between the two after it, and the
-// energy moved is a line of its own under the names (the picture is 330 units tall). The thermometers stand where
-// their names, as wide as "hot aluminum" in a wider font, keep about 18 units apart.
+// energy moved is a line of its own under the names (the picture is 330 units tall). A metal sample is named by its
+// metal alone, before and after: in a wider font on a 320 px phone the four names, with "hot aluminum" and "hot
+// sample", were wider than the picture, and one was lifted onto a thermometer's bulb and the energy line listed under
+// the picture. The thermometers stand where the widest names left keep at least 4 units apart there.
 function thermometers(s,v){
  const base=240,top=50,H=base-top,Y=t=>base-t/100*H,tube=(x,t,label)=>M.art.scene(`<rect x="${x-7}" y="${top-6}" width="14" height="${H+12}" rx="7" ${M.art.paint('paper',{w:1.6})}/><rect x="${x-3}" y="${Y(t).toFixed(1)}" width="6" height="${(base+6-Y(t)).toFixed(1)}" ${M.art.tint('red')}/><circle cx="${x}" cy="${base+12}" r="11" ${M.art.paint('red',{w:1.6})}/>`)+`<text x="${x}" y="${base+40}" text-anchor="middle" font-size="12" fill="#263c5b">${esc(label)}</text>`,
   reading=(x,t,anchor='start')=>`<text x="${x}" y="${(Y(t)+4).toFixed(1)}"${anchor==='start'?'':` text-anchor="${anchor}"`} font-size="12" fill="#263c5b">${esc(fmt(t)+' °C')}</text>`;
  let b='';for(const t of[0,20,40,60,80,100])b+=`<path d="M48 ${Y(t)}h10" stroke="#8391a5"/><text x="44" y="${Y(t)+4}" text-anchor="end" font-size="11" fill="#52647b">${t}</text>`;
- b+=`<text x="157" y="28" text-anchor="middle" font-size="13" fill="#52647b">before</text><text x="422" y="28" text-anchor="middle" font-size="13" fill="#52647b">after mixing</text>`;
- b+=tube(81,s.hotTemp,s.object==='water'?'hot water':'hot '+s.object)+reading(95,s.hotTemp)+tube(233,s.coldTemp,'cold water')+reading(247,s.coldTemp);
- b+=tube(368,v.final,'hot sample')+tube(476,v.final,'water')+reading(422,v.final,'middle');
+ b+=`<text x="155" y="28" text-anchor="middle" font-size="13" fill="#52647b">before</text><text x="426" y="28" text-anchor="middle" font-size="13" fill="#52647b">after mixing</text>`;
+ b+=tube(81,s.hotTemp,s.object==='water'?'hot water':s.object)+reading(95,s.hotTemp)+tube(228,s.coldTemp,'cold water')+reading(242,s.coldTemp);
+ b+=tube(370,v.final,s.object==='water'?'hot sample':s.object)+tube(482,v.final,'water')+reading(426,v.final,'middle');
  b+=`<text x="260" y="316" text-anchor="middle" font-size="12" fill="#6542c0">${esc(fmt(v.energy/1000)+' kJ moved, hot → cold')}</text>`;
  return M.graphic('Temperatures before and after mixing',`Before: the hot sample at ${s.hotTemp} °C and the water at ${s.coldTemp} °C. After: both at ${fmt(v.final)} °C. About ${fmt(v.energy/1000)} kJ moved from the hot sample to the water.`,b,{height:330});
 }
@@ -427,16 +435,20 @@ function ionic(metal,nonmetal){
  return{metal:m,nonmetal:n,nm,nn,formula:metal+sub(nm)+nonmetal+sub(nn),name:m.name+' '+n.anion,valenceMetal:m.shells[m.shells.length-1],valenceNonmetal:n.shells[n.shells.length-1],ionMetal:metal+charge(m.charge),ionNonmetal:nonmetal+charge(n.charge)};
 }
 function atomDrawing(sym,el,cx,cy,highlight){
- // The nucleus is the symbol's badge: on a phone it grows with the symbol, about the atom's centre.
+ // The nucleus is the symbol's badge: on a phone it grows with the symbol, about the atom's centre. The first shell is 26
+ // units out: at 24, on a 320 px phone the corners of a bold "Mg" reached it.
  let b=`<circle cx="${cx}" cy="${cy}" r="12" fill="#263c5b" data-gl-badge=""/><text x="${cx}" y="${cy}" dominant-baseline="central" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">${sym}</text>`;
- el.shells.forEach((n,i)=>{const r=24+i*16;b+=`<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="#c3cbd8"/>`;for(let k=0;k<n;k++){const a=2*Math.PI*k/n-Math.PI/2,outer=i===el.shells.length-1;b+=`<circle cx="${(cx+r*Math.cos(a)).toFixed(1)}" cy="${(cy+r*Math.sin(a)).toFixed(1)}" r="${outer?4.5:3}" fill="${outer?highlight:'#8391a5'}"/>`;}});
+ el.shells.forEach((n,i)=>{const r=26+i*16;b+=`<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="#c3cbd8"/>`;for(let k=0;k<n;k++){const a=2*Math.PI*k/n-Math.PI/2,outer=i===el.shells.length-1;b+=`<circle cx="${(cx+r*Math.cos(a)).toFixed(1)}" cy="${(cy+r*Math.sin(a)).toFixed(1)}" r="${outer?4.5:3}" fill="${outer?highlight:'#8391a5'}"/>`;}});
  return b;
 }
-// On a phone (12 px) "1 electron each" on one line reaches both atoms' outer shells, so it takes two lines.
+// On a phone (12 px) "1 electron each" on one line reaches both atoms' outer shells, so it takes two lines, 34 units
+// apart: 30 apart, on a 320 px phone the second line was pushed down onto the arrow.
 function ionDrawing(metal,nonmetal,v){
  let b=atomDrawing(metal,v.metal,130,130,'#d64545')+atomDrawing(nonmetal,v.nonmetal,390,130,'#087f76');
- b+=`<path d="M205 130h105" stroke="#6542c0" stroke-width="2.5"/><path d="M310 130l-9 -5v10z" fill="#6542c0"/><text x="258" y="90" text-anchor="middle" font-size="12" fill="#6542c0">${esc(v.metal.charge+' electron'+(v.metal.charge>1?'s':''))}</text><text x="258" y="120" text-anchor="middle" font-size="12" fill="#6542c0">each</text>`;
- b+=`<text x="130" y="236" text-anchor="middle" font-size="13" fill="#263c5b">${esc(v.metal.name+': '+v.valenceMetal+' valence')}</text><text x="390" y="236" text-anchor="middle" font-size="13" fill="#263c5b">${esc(v.nonmetal.name+': '+v.valenceNonmetal+' valence')}</text>`;
+ b+=`<path d="M205 130h105" stroke="#6542c0" stroke-width="2.5"/><path d="M310 130l-9 -5v10z" fill="#6542c0"/><text x="258" y="84" text-anchor="middle" font-size="12" fill="#6542c0">${esc(v.metal.charge+' electron'+(v.metal.charge>1?'s':''))}</text><text x="258" y="118" text-anchor="middle" font-size="12" fill="#6542c0">each</text>`;
+ // Each atom's valence count is named by its symbol ("Mg: 2 valence"): with the element's name, on a 320 px phone the
+ // two did not fit side by side, and the one moved up covered the atom's lowest valence electron.
+ b+=`<text x="130" y="236" text-anchor="middle" font-size="13" fill="#263c5b">${esc(metal+': '+v.valenceMetal+' valence')}</text><text x="390" y="236" text-anchor="middle" font-size="13" fill="#263c5b">${esc(nonmetal+': '+v.valenceNonmetal+' valence')}</text>`;
  b+=`<text x="260" y="276" text-anchor="middle" font-size="16" font-weight="700" fill="#263c5b">${esc(v.ionMetal+' and '+v.ionNonmetal+' → '+v.formula)}</text>`;
  return M.graphic(`Making ${v.name}`,`${v.metal.name} has ${v.valenceMetal} valence electron${v.valenceMetal>1?'s':''} and ${v.nonmetal.name} has ${v.valenceNonmetal}. ${v.metal.name} loses electrons to become ${v.ionMetal}; ${v.nonmetal.name} gains them to become ${v.ionNonmetal}. The charges balance in ${v.formula}.`,b);
 }
@@ -571,11 +583,13 @@ function model(index,s){
    note:'Speeds are typical values: sound speed changes with temperature, and in seawater also with depth and saltiness. The graph shows the wave passing one place over time; ms means thousandths of a second. The samples are drawn far apart so they can be seen; a real hydrophone takes about 256,000 a second.'};}
  if(index===4){const v=particles(s.substance,s.temperature),state=v.state==='melting'?'at its melting point, solid and liquid together':v.state==='boiling'?'at its boiling point, liquid and gas together':'a '+v.state;
   const counts=Object.entries(v.atoms).map(([e,n])=>n+' '+ELEMENT[e]).join(', ');
-  // The notes under the molecule, one line every 30 units so that each has room at 12 px on a phone; three elements
-  // (ethanol) take two lines.
+  // The notes under the molecule; three elements (ethanol) take two lines. A 12 px line on a 320 px phone is 30 to 32
+  // units tall with its box, so the lines are 36 units apart, 46 under the bold formula, and the molecule sits 12 units
+  // higher in a picture 330 units tall: 30 apart, the lines met, and the fitter listed them under the picture and put
+  // its circled letters over the lines left in it.
   const names=Object.entries(v.atoms).map(([e,n])=>n+' '+ELEMENT[e]),lines=[[esc(v.formula),'16" font-weight="700" fill="#263c5b'],...(names.length>2?[names.slice(0,2).join(', ')+',',names.slice(2).join(', ')]:[names.join(', ')]).map(x=>[esc(x),'13" fill="#52647b']),[`${v.atomCount} atom${v.atomCount>1?'s':''} · mass ${Math.round(v.mass)} u`,'13" fill="#52647b'],[`typical speed ${esc(fmt(v.speed))} m/s`,'13" fill="#52647b']];
-  const side=molecule(s.substance,390,96)+lines.map(([x,style],i)=>`<text x="390" y="${170+30*i}" text-anchor="middle" font-size="${style}">${x}</text>`).join('');
-  return{graph:M.graphic('Particles of '+v.name.toLowerCase(),`${v.name} at ${fmt(s.temperature)} °C is ${state}. Each circle in the box stands for one molecule; the line from it shows its motion. The drawing on the right shows one molecule: ${counts}.`,particleBox(s.substance,v)+side),
+  const side=molecule(s.substance,390,84)+lines.map(([x,style],i)=>`<text x="390" y="${i?166+36*i:156}" text-anchor="middle" font-size="${style}">${x}</text>`).join('');
+  return{graph:M.graphic('Particles of '+v.name.toLowerCase(),`${v.name} at ${fmt(s.temperature)} °C is ${state}. Each circle in the box stands for one molecule; the line from it shows its motion. The drawing on the right shows one molecule: ${counts}.`,particleBox(s.substance,v)+side,{height:330}),
    readout:`${v.name} (${v.formula}) at ${fmt(s.temperature)} °C, ${fmt(v.kelvin)} K: ${state} at sea-level pressure · Typical speed of a molecule about ${fmt(v.speed)} m/s`,
    formula:'Typical speed ≈ 158 × √(T ÷ m) m/s, with T the temperature in kelvins (°C + 273) and m the molecule’s mass in atomic mass units (hydrogen 1, carbon 12, oxygen 16).',
    note:'The box shows how particles are arranged, not their real size or spacing; every arrow uses the same scale. Speeds are typical values: at any moment some molecules move much faster and some much slower. Molecules are drawn flat, but most, such as methane, are three-dimensional. States are for sea-level pressure.'};}

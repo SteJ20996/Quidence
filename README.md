@@ -1,3 +1,22 @@
+## 2026-12-06 · 美術：手機上的每個選項
+
+- **內容：**
+  - 手機圖表測試原本只畫每個課程實驗「一開始的選項」。現在畫出所有選項的組合（物質、反應、親代、金屬和非金屬、放進水裡的東西、電路接法），每種組合都畫起始設定，以及每個數值控制項各調到兩端：每種寬度從 293 個實驗狀態增加到 835 個。
+  - 在 main 上，這些選項裡有 16 張 Integrated Science 和 Physics 2 的圖、共 62 個標籤是測試從來沒報過的，全都在 320 px（其中一個在 375 px 也有）：Punnett 方格的比例標籤被長條外框穿過、「Mg」壓在第一層電子殼上、粒子圖下方的說明被移到圖下、CI 字型下混合溫度計的名字比整張圖還寬等等。
+  - 修了 Integrated Science 的：Particles、Air crossing a mountain range、Punnett 方格、Magnetic stripes and seafloor age、Making an ionic compound、Temperatures before and after mixing（`assets/science-models.js`），以及 Watching the Moon each evening、Pulse after exercise、Energy from burning fuel（`assets/science-investigations.js`）。320 px 剩下的 5 處交叉和 2 個太擠的標籤也一起修掉。
+  - 放進水裡的金屬只寫金屬名（「aluminum」，不再寫「hot aluminum」和「hot sample」）；月亮圖底部那行說明拿掉了，因為圖說一開頭就是同一句。
+  - 舊版的 Introductory Physics 頁（`courses/physics/`）載入標籤擬合器，也加進測試，沒有任何問題。
+  - 測試的 `KNOWN`、`CRAMPED` 清單清空；`LISTED` 允許 69 個在手機上被移到圖下的標籤（從選項新增 11 個，刪掉 5 個已不再被移下的）。
+  - 前後對照在 `review/course-art-20261205/every-choice-*`；紀錄在 `review/course-art-20261205.md` 的「Every choice」。
+- **檢查：**
+  - 每張課程圖在每個選項下，用兩種字型在 375、320、1,280 px 各畫一次：沒有被線穿過、跑出圖外、互相壓到或太小的標籤，被移到圖下的只有 `LISTED` 允許的。同一套檢查在 main 上會報出上面那些問題。
+  - 手機圖表測試裝了 Inter 和沒裝 Inter 各跑一次（3,496 張圖、1,108 次交叉檢查、759 個場景沒有太淡的物件），`LISTED` 每一條至少在其中一次出現；主題、活動的瀏覽器測試。
+  - `npm test`；Explain 的建置檢查；靜態建置。
+- **還沒做：**
+  - 手機圖表測試畫的圖大約多了一倍，跑得比較久。
+  - 擬合器把標籤移到實心形狀上、或貼著線時，沒有檢查會報；這次有四處是看圖才發現、並一起修掉的（磁條紋的取樣記號、化合物圖的價電子、箭頭上的「each」、溫度計燈泡上的名字）。
+  - 320 px 時有些被移到圖下的是軸名或階段名，改圖可以讓它們留在圖裡。
+
 ## 2026-12-05 · 美術：共用座標軸的軸名在 320 px
 
 - **內容：**

@@ -88,3 +88,19 @@ Left main before the fix, right after, with Inter, two device pixels to a CSS pi
 | [shared-axes-algebra-2-lab03-percentage-320.webp](shared-axes-algebra-2-lab03-percentage-320.webp) | Algebra II lesson 3: "Amount" off the numbers, and the axis numbered in fifties. |
 | [shared-axes-algebra-1-lab02-linear-1280.webp](shared-axes-algebra-1-lab02-linear-1280.webp) | Algebra I lesson 2 on a desktop: "y" stands over its axis. |
 | [shared-axes-physics-1-lab01-position-1280.webp](shared-axes-physics-1-lab01-position-1280.webp) | Physics 1 lesson 1 on a desktop: the title over the axis, and the margin the turned title needed taken back. |
+
+## Every choice
+
+Left main before the fix, right after, on a 320 px phone in the course page's own containers (a lab in the explorer card, 246 px wide; an investigation in the review card's next-step box, 217 px wide), two device pixels to a CSS pixel, with what each lists under it: with Inter, or with CI's font where the fault showed only in that font (`review/course-art-20261205.md`, "Every choice").
+
+| Image | Picture |
+|---|---|
+| [every-choice-integrated-science-lab04-methane-320.webp](every-choice-integrated-science-lab04-methane-320.webp) | Particles of methane: the notes under the molecule stay in the picture, with no circled letter over them. |
+| [every-choice-integrated-science-inv09-moon-320.webp](every-choice-integrated-science-inv09-moon-320.webp) | Watching the Moon each evening: the directions hang under the horizon, and the foot note the caption repeats is gone with its letter off the picture. |
+| [every-choice-integrated-science-lab02-mountain-320.webp](every-choice-integrated-science-lab02-mountain-320.webp) | Air crossing a mountain range: wider halos keep the cloud's outline off "cloud base" and "crest". |
+| [every-choice-integrated-science-lab15-punnett-320.webp](every-choice-integrated-science-lab15-punnett-320.webp) | Punnett square: the shares stand clear of their bars, and the letters clear of the square. |
+| [every-choice-integrated-science-inv16-pulse-320.webp](every-choice-integrated-science-inv16-pulse-320.webp) | Pulse after exercise: "exercise" beside the shaded minute instead of on the line from the peak. |
+| [every-choice-integrated-science-inv18-burning-fuel-320.webp](every-choice-integrated-science-inv18-burning-fuel-320.webp) | Energy from burning fuel: the step numbers grow to a readable size in their discs. |
+| [every-choice-integrated-science-lab06-stripes-320-ci.webp](every-choice-integrated-science-lab06-stripes-320-ci.webp) | Magnetic stripes, the sample at the ridge (CI's font): the marker shows under the stripes, and the age axis reads 2, 6, 10 instead of numbers moved onto the line. |
+| [every-choice-integrated-science-lab20-magnesium-320-ci.webp](every-choice-integrated-science-lab20-magnesium-320-ci.webp) | Making magnesium chloride (CI's font): "Mg" clear of the first shell, and the valence counts side by side, no longer over magnesium's lowest valence electron. |
+| [every-choice-integrated-science-lab19-mixing-aluminum-320-ci.webp](every-choice-integrated-science-lab19-mixing-aluminum-320-ci.webp) | Temperatures before and after mixing, aluminum (CI's font): the names fit in one row under the thermometers, and the energy moved stays in the picture. |
