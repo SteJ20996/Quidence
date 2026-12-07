@@ -217,7 +217,26 @@ The picture is `labels-320.webp` in `review/intuition-views-20261206/`.
   - The integral in the sphere's details is written ∫[c−h/2, c+h/2], not with limits on the sign.
   - A Calculus question writes "∫₁^∞" with a caret for its upper limit.
   - Prose computations keep their division sign ("16,700 ÷ 100 = 167 s", "√100 ÷ 2 = 5"), and so do the floor brackets in the algorithms question (⌊n ÷ 2⌋), as `review/algorithms-checks-20261110.md` chose.
-- **The geometry course page** links its Intuition Lab panel to the first Geometry question only.
+- ~~**The geometry course page** links its Intuition Lab panel to the first Geometry question only.~~ Done on 2026-12-07: the panel lists both questions (below).
 - The lab's drawings use small text on phones, the new one included.
 - **Labels inside drawings.** The renderer draws page text only, so a drawing that needs a fraction has to say it in words, as the tosses chart now does. A drawn fraction in a drawing would need its own code and would be very small on a phone.
 - **Empty grid cells.** The readouts sit in three columns. When a group of readouts starts a new row, the row before it can end with an empty cell (melting: one; Quantitative Reasoning: one in each row).
+
+## Changed on 2026-12-07: the Geometry course page lists both questions
+
+Each course page shows an Intuition Lab panel above its main content. Its script, `assets/intuition-links.js`, kept its own table from question to course page, one question per page, and the second Geometry question ("Add the three views. Get the area?") was not in it. The Geometry page linked to the first question only.
+
+**Change:**
+- The script now reads each question's own `course` field in `intuition/data.js` and lists every question whose course is the page, in the lab's order. The separate table is gone, so a later question for a course reaches its page without a second edit.
+- The page's address is compared with the course path worked out from the script's own address, as the links already were, instead of with a path written from the site root. On the site as served now, the same 19 pages match as before.
+- With one question, the panel is unchanged: the same markup, and pictures of Algebra I's panel in all four appearances at 1,280 and 320 px are identical to main's, pixel for pixel.
+- With two (Geometry only), the label "INTUITION LAB" sits once above two rows. Each row has its question as a heading and its own "Explore the question →" link; a rule separates them. On a phone each row stacks its heading above its link.
+- The two links read the same on screen. Each link's accessible name adds its question ("Explore the question → Same fence. Same space?"), so a screen reader's list of links tells them apart. The visible words come first in the name, as WCAG's "label in name" asks.
+
+**Checked:**
+- The Intuition browser suite opens all 19 course pages at 320 px. On each it checks that the panel links exactly that course's questions, in order, with their titles; that the link names differ and start with their visible words; and that the page does not scroll sideways. On Geometry it also runs the site's accessibility checks (contrast, headings, names). Run against main's script, the check fails on Geometry, which is missing "views".
+- The panel in Classic, Paper, Atlas and Studio at 1,280 and 320 px: nothing past the panel or the screen, and the links keep their button style in every appearance.
+- Every browser suite CI runs (22) passed with Inter and without it, as did `npm test`, Explain's build check and the static build.
+- Chromium's accessibility tree for the Geometry panel: one complementary region "Intuition Lab", two level-2 headings, and the links "Explore the question → Same fence. Same space?" and "Explore the question → Add the three views. Get the area?".
+
+The picture is `geometry-panel.webp` in `review/intuition-views-20261206/`.

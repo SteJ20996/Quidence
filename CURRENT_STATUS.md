@@ -1,3 +1,17 @@
+## 2026-12-07 · Geometry's course page links both Intuition Lab questions
+
+- **What:**
+  - The Intuition Lab panel on a course page now lists every question for that course, read from each question's `course` field in `intuition/data.js`. The Geometry page lists "Same fence. Same space?" and "Add the three views. Get the area?", each with its own link; it linked only the first.
+  - `assets/intuition-links.js` no longer keeps its own table from question to page, which had left out the second Geometry question.
+  - With one question, the other 18 pages' panels are unchanged: Algebra I's panel in all four appearances at 1,280 and 320 px is identical to main's, pixel for pixel.
+  - The two Geometry links read the same on screen; each link's accessible name adds its question, so a screen reader's list of links tells them apart.
+  - The record is "Changed on 2026-12-07" in `review/intuition-views-20261206.md`, with `geometry-panel.webp`.
+- **Checked:**
+  - The Intuition browser suite opens the 19 course pages at 320 px and checks that each panel links exactly its course's questions, in order, with distinct link names and no sideways scroll; on Geometry it also runs the accessibility checks. With main's script the check fails on Geometry.
+  - Every browser suite CI runs (22), with Inter and without it.
+  - `npm test`; Explain's build check; the static build.
+- **Not done:** the homepage's Geometry course card still has one "Test your intuition →" link, to the first question; the homepage's Intuition Lab view shows both questions as cards.
+
 ## 2026-12-07 · Fractions: the contest page draws them, and no sentence mixes drawn and written ones
 
 - **What:**
