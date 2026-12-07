@@ -1,3 +1,25 @@
+## 2026-12-07 · Fractions: the contest page draws them, and no sentence mixes drawn and written ones
+
+- **What:**
+  - Contest Problem Solving now loads `assets/fractions.js`. Its fractions are drawn stacked and its roots with a bar, in the statements, choices, steps and traps.
+  - The renderer reads a number before two or three lowercase letters as one product, so "d = 2ab/(a + b + c)" is drawn like the "ab/(a + b + c)" beside it. Units (3km), ordinals (2nd), times (10am) and sizes (12px) keep their slash.
+  - Five sentences that drew some fractions and not others were reworded:
+    - Probability: X̄ = X/n;
+    - a Physics 2 solution: 1/Req;
+    - a Geometry check: Second/first;
+    - a physics project: Fnet/m and tstop/2;
+    - the Pre-algebra fraction bars' label, now "3 of 4 parts shaded" above the bar, with 3/4 drawn in the readout under it.
+  - The record is "Changed on 2026-12-07" in `review/fraction-survey-20261207.md`.
+- **Checked:**
+  - 1,252 authored strings with a slash: the rule change draws exactly 23 more fractions, all 2ab/… in one Cross-disciplinary project.
+  - The 48 contest problems at 320 and 1,280 px: nothing reaches past its box or the screen.
+  - The contest browser suite now fails on a slash or root left as written in a problem; it fails with the renderer taken off the page.
+  - Every browser suite CI runs (22), with Inter and without it.
+  - `npm test`; Explain's build check; the static build.
+- **Not done:**
+  - Contest problem t02 keeps "(count/36)²": rewording it changes the fingerprint the rights review recorded, so it needs a new review entry.
+  - Sentences that write every fraction with a slash, fractions inside fractions, and subscripts written as plain letters are unchanged.
+
 ## 2026-12-07 · Survey: slashes and root signs left as written
 
 - **What:**
