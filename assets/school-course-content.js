@@ -118,7 +118,7 @@ geometry:[
  step('Area changes by k squared.','Both width and height multiply by k, so their product multiplies by k². Doubling lengths quadruples area.','Compare k = 2 and k = 0.5.'),
  step('Congruence is stronger than similarity.','Similar figures can differ in size. Congruent figures have matching shape and size; their corresponding lengths agree.','Explain what is special about k = 1.')
  ],[
- question('Similar triangles have corresponding sides 4 and 10. What is the scale factor from the first to the second?',['2.5','0.4','6'],'Second/first = 10/4 = 2.5.'),
+ question('Similar triangles have corresponding sides 4 and 10. What is the scale factor from the first to the second?',['2.5','0.4','6'],'Each side of the second triangle is 10/4 = 2.5 times the matching side of the first.'),
  question('Every length of a figure is multiplied by 3. What happens to its area?',['It multiplies by 9.','It multiplies by 3.','It increases by 6 square units.'],'Area has two length dimensions, each scaled by 3.'),
  question('Must two similar triangles be congruent?',['No; their sizes can differ.','Yes; equal angles force equal lengths.','No; similar triangles never have equal angles.'],'Similarity fixes shape and length ratios; congruence also fixes size.')
  ],'Match corresponding sides, then predict length, perimeter, and area changes.'),

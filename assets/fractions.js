@@ -25,7 +25,10 @@ function tokenRight(s,i){
  // Two or more letters form a product rather than a word when a Greek letter or a mark shows it (nσ², mv₀², mv²),
  // and two lowercase letters do too unless they are a unit (bh, ab, but not km or kg).
  const pair=letters===2&&!digits&&/^[a-z]{2}$/.test(s.slice(start,j))&&!UNITS.has(s.slice(start,j));
- if(letters>1&&(greek||inner||isMark(s[j])||pair)&&letters<=3){let marks=0;while(isMark(s[j])){marks++;j++;}if(isLatin(s[j])||isDigit(s[j]))return null;const text=s.slice(i,j);if(!greek&&!inner&&UNITS.has(text.replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]+$/,'')))return null;return{start:i,end:j,text,show:text,math:true};}
+ // A number before two or three lowercase letters is a product too (2ab, 4nk), unless the letters are a unit (3km),
+ // an ordinal (2nd) or a time or size (10am, 12px).
+ const word=s.slice(start+digits,j),coefficient=digits>0&&!greek&&!inner&&/^[a-z]{2,3}$/.test(word)&&!UNITS.has(word)&&!NOT_FACTORS.has(word);
+ if(letters>1&&(greek||inner||isMark(s[j])||pair||coefficient)&&letters<=3){let marks=0;while(isMark(s[j])){marks++;j++;}if(isLatin(s[j])||isDigit(s[j]))return null;const text=s.slice(i,j);if(!greek&&!inner&&UNITS.has(text.replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]+$/,'')))return null;return{start:i,end:j,text,show:text,math:true};}
  if(letters>1&&!digits){// A word: only a known function directly followed by a bracket counts.
   const name=s.slice(start,j);if(FUNCTIONS.has(name)&&s[j]==='(')return call(s,start,j,root);return null;}
  if(letters===1&&s[j]==='('&&!digits&&FUNCTIONS.has(s[j-1]))return call(s,start,j,root);
@@ -71,6 +74,8 @@ function tokenLeft(s,i){
 }
 // Unit symbols written with two or three letters; with a superscript they stay units (cm²/s).
 const UNITS=new Set(['km','kg','cm','mm','ms','Wh','kW','kWh','mL','Hz','Pa','min','mol','lb','ft','mi','yd','oz','in','hr']);
+// Letters after a number that are not factors of a product: ordinals, times of day and sizes.
+const NOT_FACTORS=new Set(['st','nd','rd','th','sts','nds','rds','ths','am','pm','px','pt','em','rem','dpi','fps','bit']);
 // Lowercase letter pairs that are a unit or a word rather than a fraction.
 const LETTER_PAIRS=new Set(['m/s','y/o','o/y','e/o','a/o']);
 // Every fraction in a string, outermost first, as {start, end, num, den, text}.

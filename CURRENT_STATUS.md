@@ -1,3 +1,41 @@
+## 2026-12-07 · Fractions: the contest page draws them, and no sentence mixes drawn and written ones
+
+- **What:**
+  - Contest Problem Solving now loads `assets/fractions.js`. Its fractions are drawn stacked and its roots with a bar, in the statements, choices, steps and traps.
+  - The renderer reads a number before two or three lowercase letters as one product, so "d = 2ab/(a + b + c)" is drawn like the "ab/(a + b + c)" beside it. Units (3km), ordinals (2nd), times (10am) and sizes (12px) keep their slash.
+  - Five sentences that drew some fractions and not others were reworded:
+    - Probability: X̄ = X/n;
+    - a Physics 2 solution: 1/Req;
+    - a Geometry check: Second/first;
+    - a physics project: Fnet/m and tstop/2;
+    - the Pre-algebra fraction bars' label, now "3 of 4 parts shaded" above the bar, with 3/4 drawn in the readout under it.
+  - The record is "Changed on 2026-12-07" in `review/fraction-survey-20261207.md`.
+- **Checked:**
+  - 1,252 authored strings with a slash: the rule change draws exactly 23 more fractions, all 2ab/… in one Cross-disciplinary project.
+  - The 48 contest problems at 320 and 1,280 px: nothing reaches past its box or the screen.
+  - The contest browser suite now fails on a slash or root left as written in a problem; it fails with the renderer taken off the page.
+  - Every browser suite CI runs (22), with Inter and without it.
+  - `npm test`; Explain's build check; the static build.
+- **Not done:**
+  - Contest problem t02 keeps "(count/36)²": rewording it changes the fingerprint the rights review recorded, so it needs a new review entry.
+  - Sentences that write every fraction with a slash, fractions inside fractions, and subscripts written as plain letters are unchanged.
+
+## 2026-12-07 · Survey: slashes and root signs left as written
+
+- **What:**
+  - A survey of where the site still shows "/" or "√" as written, sorted by kind; no page was changed. The record is `review/fraction-survey-20261207.md`.
+  - Roots: none is left without its bar on the 38 pages that load `assets/fractions.js`.
+  - Contest Problem Solving does not load the renderer: 278 fractions and 50 root signs in 31 of its 48 problems are shown as written.
+  - Elsewhere, the renderer's rules leave some fractions written:
+    - a letter over a letter outside Intuition Lab (I = V/R, E = kQ/r², X/n);
+    - subscripts written as plain letters (1/Req = 1/R1 + 1/R2, Fnet/m);
+    - a coefficient before a bracket or bar (2ab/(a + b + c), k|Q|/r²);
+    - a word as a numerator or denominator (6/side, 1/spread);
+    - about 20 fractions inside fractions, mostly in Probability.
+  - In drawings, the only fraction label is the Pre-algebra fraction bars' "3/4 of one whole"; the other 93 visible labels with a slash are units.
+  - The earlier records said 76 pages load `assets/fractions.js`; that counted the static build's copies too. It is 38, corrected in `review/intuition-views-20261206.md` and below.
+- **Not done:** the choices at the end of the record, from loading the renderer on the contest page to rewording the words, are left for a decision.
+
 ## 2026-12-06 · Intuition Lab: only units keep a slash on the explore step
 
 - **What:**
@@ -51,7 +89,7 @@
 - **What:**
   - A twentieth Intuition Lab question, "Add the three views. Get the area?" (Geometry, `views`). A flat panel in a room's corner covers 6 m² of each wall and 3 m² of the floor, seen straight on; its own area is 9 m², not 15, because L² + R² + F² = A². A slider raises the panel's top corner and the readouts show the sum moving while √(L² + R² + F²) stays 9; the new case is 3, 4 and 13 → 12. The scenario and numbers are our own; the idea came from a cartoon the owner shared.
   - The homepage card has its own picture in all four appearances. Paper and Atlas used to draw each card with its subject's picture, so Geometry's two cards would have matched, and in Atlas they repeated three gradient ids. The view counts subjects and questions apart ("19 subjects · 20 questions").
-  - Every page that loads `assets/fractions.js` (76 pages) now draws a square root with a hook and a bar over what it covers: a bracketed group (whose brackets the bar replaces), a whole number or one letter. Fractions under a root and roots in a fraction are drawn too. As with fractions, the written text stays in the page for copying, search, screen readers and records.
+  - Every page that loads `assets/fractions.js` (38 pages) now draws a square root with a hook and a bar over what it covers: a bracketed group (whose brackets the bar replaces), a whole number or one letter. Fractions under a root and roots in a fraction are drawn too. As with fractions, the written text stays in the page for copying, search, screen readers and records.
   - The Intuition Lab page was walked through in all its states. Equations in a formula box no longer run together or break in the middle on a phone; the Quantitative Reasoning and melting formulas, each written as one long sentence, are now separate parts. The Statistics question writes its rates and its formula as fractions, the Quantitative Reasoning formula's fractions are no longer written with ÷, and the circuit formula's V/R and R/N are drawn (`data-frac-letters`); the sphere's detail lines have room.
   - The record is `review/intuition-views-20261206.md`; before and after pictures are in `review/intuition-views-20261206/`.
 - **Checked:**

@@ -428,7 +428,7 @@ module.exports=[
     L('For 100 tosses, Var(X) = 100 × 1/2 × 1/2 = 25, so P(|X − 50| ≥ 10) ≤ 25/100 = 1/4.')],
    fields:[num('chebyshev100',withForm(L('Chebyshev’s bound on P(|X − 50| ≥ 10)')),'1/4',{minDecimalPlaces:3})]},
   {title:L('The fraction of heads'),
-   prompt:L('Let X̄ = X/n be the fraction of heads in n fair tosses. Show that P(|X̄ − 1/2| ≥ ε) ≤ 1/(4nε²). What is the smallest n for which Chebyshev’s bound 1/(4nε²) guarantees P(|X̄ − 1/2| ≥ 0.05) ≤ 0.05?'),
+   prompt:L('Let X̄ be the fraction of heads in n fair tosses: the number of heads X, divided by n. Show that P(|X̄ − 1/2| ≥ ε) ≤ 1/(4nε²). What is the smallest n for which Chebyshev’s bound 1/(4nε²) guarantees P(|X̄ − 1/2| ≥ 0.05) ≤ 0.05?'),
    proof:[L('E[X̄] = 1/2 and Var(X̄) = Var(X)/n² = (n/4)/n² = 1/(4n). Chebyshev’s inequality gives P(|X̄ − 1/2| ≥ ε) ≤ 1/(4nε²).'),
     L('For ε = 0.05 the bound is 1/(4n × 0.0025) = 100/n, which is at most 0.05 when n ≥ 2,000.'),
     L('For any fixed ε > 0 the bound tends to 0 as n grows. This is the weak law of large numbers for coin tosses: the fraction of heads converges to 1/2 in probability.')],

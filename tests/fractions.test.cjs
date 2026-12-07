@@ -14,6 +14,8 @@ test('numbers, letters and bracketed expressions written with a slash are found,
   ['gcd(a/g, b/g) = 1',[['a','g'],['b','g']]],['x/y',[['x','y']]],['area is bh/2',[['bh','2']]],['u=(1,1)/sqrt(2)',[['(1,1)','sqrt(2)']]],['(5/6)⁵',[['5','6']]],
   // Outer fractions win; the inner n/2 stays written with a slash inside the numerator.
   ['C(n, n/2) / 2ⁿ',[['C(n, n/2)','2ⁿ']]],
+  // A number before two or three lowercase letters is a product, as the numerator or the denominator.
+  ['d = 2ab/(a + b + c)',[['2ab','a + b + c']]],['d = 2ab/c = 2 · 136 · 120/255',[['2ab','c'],['120','255']]],['k · 2ab/D.',[['2ab','D']]],['1/4nk',[['1','4nk']]],
   // Factors side by side belong to the numerator.
   ['P(S | +) = P(+ | S)P(S) / (P(+ | S)P(S) + P(+ | not S)P(not S))',[['P(+ | S)P(S)','P(+ | S)P(S) + P(+ | not S)P(not S)']]],
  ];
@@ -24,7 +26,9 @@ test('units, words, labels, dates, paths, counters and unclear forms keep the sl
  for(const s of ['6 m/s','g = 10 m/s²','3 km/h','kg·m/s','items/100 m','objetos/100 m','2 rad/s','16 N/m','1000 kg/m³','c = 4186 J/(kg·K)','2000 J/kg·K','30 Wh/20 W','min/lap','$/player','cm²/s',
   'and/or','heat and/or sound','Top/Left','A Early/B Late','the 8-letter E/N words','V/R','overlap / club total','Period / π','Print / save as PDF','distance/time',
   '2026/11/01','11/1/2026, 7:42 PM','../../ad01/dist/','courses/probability/','https://x.org/a/b','01 / 12','3 / 12 recorded','8 × 5 / 2 = 20',
-  'log₁₀ 2 / log₁₀(10/9)'.replace('(10/9)',''),'a/b(c)','1/2(n + 1)','P(A | Bⱼ)P(Bⱼ) / Σ P(A | Bₖ)P(Bₖ)','3/4ths','E/N'])
+  'log₁₀ 2 / log₁₀(10/9)'.replace('(10/9)',''),'a/b(c)','1/2(n + 1)','P(A | Bⱼ)P(Bⱼ) / Σ P(A | Bₖ)P(Bₖ)','3/4ths','E/N',
+  // Letters after a number that are a unit, an ordinal, a time or a size are not a product.
+  '30km/h','5mm/s','2nd/3rd','1st/2nd','10am/2pm','16px/1.5','3/4th','1/3rds'])
   assert.deepEqual(F.find(s),[],s);
  // A function written with a space keeps the slash beside it, while the fraction inside its bracket is still drawn.
  assert.deepEqual(show('log₁₀ 2 / log₁₀(10/9)'),[['10','9']]);

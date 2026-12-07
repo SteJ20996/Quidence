@@ -52,7 +52,7 @@ The homepage view now counts subjects and questions apart ("19 subjects · 20 qu
 
 ## Square roots with a bar
 
-**Before:** fractions were drawn stacked on every page that loads `assets/fractions.js` (76 pages), but a square root was the "√" character alone. In √(L² + R² + F²) nothing showed how far the root reached.
+**Before:** fractions were drawn stacked on every page that loads `assets/fractions.js` (38 pages), but a square root was the "√" character alone. In √(L² + R² + F²) nothing showed how far the root reached.
 
 **Now:** the same module draws every root with a hook and a bar over what it covers, on screen only:
 - **What a root covers** (`roots()`):
