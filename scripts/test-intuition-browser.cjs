@@ -23,6 +23,22 @@ for(const theme of ['classic','paper','atlas','studio']){
  for(const view of ['intuition','map','courses']){await p.locator('button[data-home-view="'+view+'"]').click();const bad=await p.locator('.qf-page-nav').evaluate(nav=>[...nav.children].filter(el=>el.getBoundingClientRect().width&&el.scrollWidth>el.clientWidth+2).map(el=>el.textContent.trim()));assert.deepEqual(bad,[],`${theme} narrow navigation`);assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);}
  await c.close();checks++;
 }
+// Each course page's Intuition Lab panel links exactly that course's questions, in the lab's order: two on Geometry, one on
+// each other course. With two, each link's name adds its question, so a list of the page's links tells them apart.
+{const c=await browser.newContext({viewport:{width:320,height:900}}),p=await c.newPage();p.on('pageerror',e=>errors.push(e.message));
+ const courses=[...new Set(D.map(d=>d.course))];assert.equal(courses.length,19);
+ for(const course of courses){
+  const want=D.filter(d=>d.course===course);await p.goto(origin+'/'+course);const panel=p.locator('.intuition-subject-entry');await panel.first().waitFor();assert.equal(await panel.count(),1,course+' has one panel');
+  const got=await panel.evaluate(el=>[...el.querySelectorAll('a')].map(a=>{const u=new URL(a.href),ids=(a.getAttribute('aria-labelledby')||'').split(' ').filter(Boolean);
+   return {path:u.pathname,id:u.hash.slice(1),title:(a.closest('.intuition-entry-question')||el).querySelector('h2').textContent,name:ids.length?ids.map(id=>document.getElementById(id).textContent).join(' '):a.textContent};}));
+  assert.deepEqual(got.map(g=>[g.path,g.id,g.title]),want.map(d=>['/intuition/',d.id,d.title.en]),course+' links its own questions');
+  assert.equal(new Set(got.map(g=>g.name)).size,got.length,course+' link names differ');assert(got.every(g=>g.name.startsWith('Explore the question →')),course+' link names start with their words');
+  assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false,course+' fits a 320 px phone');
+  if(want.length>1)assert.deepEqual(await pageProblems(p),[],course+' accessibility');
+  checks++;
+ }
+ await c.close();
+}
 // Exercise every stage, including the narrowest supported phone.
 for(const width of [320,768,1280]){
  const c=await browser.newContext({viewport:{width,height:900}}),p=await c.newPage();p.on('pageerror',e=>errors.push(e.message));
