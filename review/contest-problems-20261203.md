@@ -56,6 +56,8 @@ Problems 22, 24 and 25 were marked as borrowing only a method from 2023 AMC 10A 
 
 **Version.** The bank is now `contest-thinking-3`. Versions 1 (25 rewrites) and 2 (the 2 kept problems) were only ever on the pull request's preview, so they are not kept in `history`: a saved record that names either is refused and left untouched in storage, and the page offers to export it.
 
+**Version, 2026-12-08.** `contest-thinking-4` rewrites one sentence in the third step of problem 2, so that its fraction (c/36)² is drawn (`review/fraction-survey-20261207.md`, last section). `contest-thinking-3` is kept in `history`, and work saved with it reopens with its own wording. The entry for that problem names version 4 and its new fingerprint. The other entries still name version 3, which holds exactly the same problems they describe.
+
 ### New problems from the eight methods (2026-12-03)
 
 The user then asked for new problems written from the eight methods. Each method became one unit of three problems, a worked example and two practice problems; the 2 kept problems fill a practice place in the symmetry and expected-value units.

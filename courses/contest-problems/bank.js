@@ -23,7 +23,7 @@ function ring(){
 const FIGURES={rooms,ring};
 
 const THINKING={
- id:'thinking',version:'contest-thinking-3',title:'Thinking problems',
+ id:'thinking',version:'contest-thinking-4',title:'Thinking problems',
  lead:'The best contest problems look long but have a short way in: a mirror that pairs the outcomes, an opposite that is easier to count, a total that settles everything, or one point to stand on while you sort the rest. These 24 problems in 8 units go from easy to hard.',
  tiers:[
   {id:'A',title:'Tier A',like:'like contest problems 1–10',lead:'Warm-up ideas: one good observation turns a long count into a short one. Before you count, look for a mirror, an opposite or a total.'},
@@ -78,7 +78,7 @@ const THINKING={
    hint:'The two players are in exactly the same position. How does P(first higher) compare with P(second higher)? What is left to count?',
    steps:[['Notice','Only three things can happen: the first total is higher, the second is higher, or they tie. The players roll in exactly the same way, so "first higher" and "second higher" have the same probability.'],
     ['Plan','So P(first higher) = (1 − P(tie)) ÷ 2. Only the tie needs counting.'],
-    ['Work it out','Out of 36 rolls, the totals 2, 3, …, 12 come up 1, 2, 3, 4, 5, 6, 5, 4, 3, 2, 1 times. Both players get total s with chance (count/36)². The squares add to 1 + 4 + 9 + 16 + 25 + 36 + 25 + 16 + 9 + 4 + 1 = 146, so P(tie) = 146/1296. Then P(first higher) = (1296 − 146)/1296 ÷ 2 = 575/1296.'],
+    ['Work it out','Out of 36 rolls, the totals 2, 3, …, 12 come up 1, 2, 3, 4, 5, 6, 5, 4, 3, 2, 1 times. If total s comes up c times, both players get it with chance (c/36)². The squares add to 1 + 4 + 9 + 16 + 25 + 36 + 25 + 16 + 9 + 4 + 1 = 146, so P(tie) = 146/1296. Then P(first higher) = (1296 − 146)/1296 ÷ 2 = 575/1296.'],
     ['Check','The answer should be a little below 1/2, because ties take part of the chance. 575/1296 ≈ 0.44 fits.']],
    trap:'1/2 (C) ignores ties. 721/1296 (D) is P(first ≥ second): it gives all the ties to the first player. 73/648 (A) is the chance of a tie itself.',
    takeaway:'When two sides are in the same position, P(A > B) = (1 − P(tie)) ÷ 2. It works for any game in which both sides play by the same rules.'},
@@ -296,14 +296,31 @@ const THINKING={
  // Versions contest-thinking-1 (25 problems, 23 of them withdrawn by the rights review) and contest-thinking-2 (the 2
  // kept problems alone) were only on previews of the change that added this section. They are not kept here on
  // purpose: a saved record that names them is refused, left exactly as it is in storage, and can be exported.
+ // contest-thinking-3 is added below, because it shares this version's problems.
  history:{}
 };
+// contest-thinking-3, published on 2026-12-03, differs from this version in one sentence: the third step of problem 2
+// wrote the chance that both players get total s as (count/36)², with a word over the fraction bar, so the page could
+// not draw it as a fraction. Practice attempts and timed sets saved with it reopen with that wording. Its problem 2 is
+// kept here whole, not built from the current one, so an edit of the current problem cannot reach it; the other 23
+// problems and the timed sets are shared, and tests/published-banks.test.cjs checks that the version is unchanged.
+THINKING.history['contest-thinking-3']={problems:{...THINKING.problems,
+  t02:{n:2,kind:'practice',unit:'symmetry',title:'Who rolls higher?',idea:{source:'2023 AMC 10A Problem 25',page:'2023_AMC_10A_Problems/Problem_25',how:'idea'},
+   text:'Two players each roll a pair of fair six-sided dice and add their own two numbers. What is the probability that the first player\'s total is greater than the second player\'s total?',
+   choices:['73/648','575/1296','1/2','721/1296','1223/1296'],answer:'B',
+   hint:'The two players are in exactly the same position. How does P(first higher) compare with P(second higher)? What is left to count?',
+   steps:[['Notice','Only three things can happen: the first total is higher, the second is higher, or they tie. The players roll in exactly the same way, so "first higher" and "second higher" have the same probability.'],
+    ['Plan','So P(first higher) = (1 − P(tie)) ÷ 2. Only the tie needs counting.'],
+    ['Work it out','Out of 36 rolls, the totals 2, 3, …, 12 come up 1, 2, 3, 4, 5, 6, 5, 4, 3, 2, 1 times. Both players get total s with chance (count/36)². The squares add to 1 + 4 + 9 + 16 + 25 + 36 + 25 + 16 + 9 + 4 + 1 = 146, so P(tie) = 146/1296. Then P(first higher) = (1296 − 146)/1296 ÷ 2 = 575/1296.'],
+    ['Check','The answer should be a little below 1/2, because ties take part of the chance. 575/1296 ≈ 0.44 fits.']],
+   trap:'1/2 (C) ignores ties. 721/1296 (D) is P(first ≥ second): it gives all the ties to the first player. 73/648 (A) is the chance of a tie itself.',
+   takeaway:'When two sides are in the same position, P(A > B) = (1 − P(tie)) ÷ 2. It works for any game in which both sides play by the same rules.'}},sets:THINKING.sets};
 
 // The geometry bank and its figures live in geometry.js, which the page loads first.
 const G=root.QuidenceContestGeometry||(typeof require==='function'?require('./geometry.js'):null);
 const BANKS=G?{thinking:THINKING,geometry:G.BANK}:{thinking:THINKING};
 if(G)Object.assign(FIGURES,G.FIGURES);
-for(const bank of Object.values(BANKS))for(const[id,p]of Object.entries(bank.problems))p.id=id;
+for(const bank of Object.values(BANKS))for(const problems of[bank.problems,...Object.values(bank.history||{}).map(v=>v.problems)])for(const[id,p]of Object.entries(problems))p.id=id;
 const api={BANKS,FIGURES};
 root.QuidenceContestBank=api;if(typeof module==='object'&&module.exports)module.exports=api;
 })(typeof window==='undefined'?globalThis:window);

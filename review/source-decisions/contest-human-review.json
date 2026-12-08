@@ -1,6 +1,6 @@
 {
  "schema": "quidence-human-review-1",
- "scope": "Decisions by a human reviewer on the problems of Contest Problem Solving (banks contest-thinking-3 and contest-geometry-1), each made after reading the problem beside its AI-assisted screening on the review page that scripts/build-contest-review-packet.cjs builds, and copied here by scripts/import-contest-review.cjs.",
+ "scope": "Decisions by a human reviewer on the problems of Contest Problem Solving (banks contest-thinking-4 and contest-geometry-1), each made after reading the problem beside its AI-assisted screening on the review page that scripts/build-contest-review-packet.cjs builds, and copied here by scripts/import-contest-review.cjs.",
  "meaning": {
   "keep": "The reviewer knows of no published problem with the same setup and question, and the screening holds up.",
   "revise": "Close to a published problem, or something in it is wrong; the note says what to change.",

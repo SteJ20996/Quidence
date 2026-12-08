@@ -1,3 +1,38 @@
+## 2026-12-08 · 競賽題 t02 的分數畫出來了：題庫發新版 contest-thinking-4
+
+- **內容：**
+  - t02 第三步原本寫「Both players get total s with chance (count/36)².」，現在改成「If total s comes up c times, both players get it with chance (c/36)².」，分數畫成上下排。這是競賽頁最後一個沒畫出來的分數。題目其他部分都沒改。
+  - 已存的競賽作答會用當時的題庫版本重新打開，所以這次改動發成新版本 `contest-thinking-4`。
+    - `contest-thinking-3` 留在題庫的 `history`：第 2 題整題照發布時的樣子另存；其他 23 題和計時組與第 4 版共用。
+    - 用第 3 版存的作答，打開時仍是原來那一句；新的作答用第 4 版。
+    - 題目敘述和選項都沒變，所以第 3 版的練習，在第 4 版的計時組裡仍算「之前做過」。
+  - 擁有者核准了新句子、權利審查紀錄和測試規則三件事：
+    - `review/source-decisions/2026-12-03-contest-problems.json` 裡審查編號 t03（現在是 t02）那一筆，改寫成第 4 版和新的指紋，並說明改了什麼；結論仍是「kept」。
+    - 人工審查還沒有任何決定（`contest-human-review.json` 是空的），所以沒有推翻任何決定；它的範圍改成第 4 版。
+    - 其他 23 筆紀錄仍寫第 3 版，也就是當時審查的版本。`tests/contest-problems.test.cjs` 原本要求紀錄寫目前的版本；現在也接受較早的版本，但那一版裡的題目必須完全相同，而且指紋仍要跟現在的題目一致。
+  - `tests/published-banks.test.cjs` 現在也涵蓋競賽題庫：`contest-thinking-3`、`contest-thinking-4`、`contest-geometry-1`。
+  - 紀錄在 `review/fraction-survey-20261207.md` 的「Changed on 2026-12-08: contest problem t02 published as contest-thinking-4」，另在 `review/contest-problems-20261203.md`、`review/source-decisions/README.md` 和 `review/foundation-versioning-20261203.md` 加註。題目來源清冊重新產生：24 道思考題改記第 4 版，t02 換成新的指紋。
+- **檢查：**
+  - `history` 裡的第 3 版與這次改動前 main 上的雜湊相同，`contest-geometry-1` 也相同。
+  - 新的單元測試打開用第 3 版存的作答：會被讀進來而不是拒絕；計時組報告用第 3 版；新的練習用第 4 版。把 t02 那筆紀錄的版本寫成第 3 版或不存在的版本，測試就會失敗。
+  - 競賽瀏覽器測試「分數和根號沒畫出來」的檢查不再有例外；畫出來的分數和根號共 381 個，比之前多一個。
+  - `npm test`；Explain 的建置檢查；靜態建置；CI 跑的 22 個瀏覽器套件，用 Inter 和 CI 的備用字型各跑一次，全部通過。
+
+## 2026-12-08 · 首頁地圖瀏覽器測試：步驟失敗時說出是哪一部分沒回應
+
+- **內容：**
+  - 在 GitHub 的執行機上，首頁地圖測試兩次停在地圖的第 1 章，兩次都在 main：
+    - 2026-12-03：點「real」節點的動作一直沒完成，紀錄停在「performing click action」。
+    - 2026-12-08，合併 pull request 142 之後：「real」點下去了，但下一個點擊（頁首的 Quidence 首頁連結）一直找不到元素，紀錄停在「waiting for locator」。
+    - 也就是 2026-11-20 以來 63 次 CI 裡的 2 次。2026-12-08 那個工作重跑一次就通過，main 現在是綠的。
+  - 兩份紀錄都表示頁面（或底下的瀏覽器）不再回應 Playwright。原因還不知道：
+    - 在本機，測試的地圖部分跑了 159 次都沒有停住：用 Chrome 158 和它的 headless shell、用 CI 用的 Chrome for Testing 151 headless shell、把 CPU 放慢，以及四個同時跑。
+    - 讓測試程序本身停住，得到的紀錄不一樣。
+  - 所以現在步驟失敗時，測試會多印三件事：測試程序最長停了多久、頁面 5 秒內是否回應一行小程式、同一個瀏覽器裡的新頁面是否回應。下次再發生，就能分辨是頁面卡住、瀏覽器卡住，還是測試程序停住。測試通過時沒有任何改變。
+- **檢查：**
+  - 讓頁面在點首頁連結之前卡住：測試停下時的紀錄跟 2026-12-08 那次一樣，並印出測試程序最多停了 24 ms、頁面 5 秒內沒有回應、同一個瀏覽器裡的新頁面有回應。
+  - 用 Inter 和 CI 的備用字型各跑一次，測試都通過。
+
 ## 2026-12-08 · 物理：用普通字母寫的下標畫成下標；由「物理量名單」決定哪些字母相除要畫成分數
 
 - **內容：**

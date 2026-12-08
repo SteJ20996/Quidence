@@ -194,11 +194,11 @@ async function main(){
     else{await rp.locator('input[name="choice"][value="'+p.answer+'"]').check();await rp.locator('input[name="sure"][value="95"]').check();await rp.locator('#submit').click();
      assert.match(await rp.locator('#result').textContent(),/Right: 6 points\./,id);}
     // Fractions are drawn stacked and roots with a bar, in the statement, the choices, the steps and the trap
-    // (review/fraction-survey-20261207.md). Only t02's “(count/36)²” keeps its slash: its numerator is a word, and
-    // rewording it would change the problem the rights review fingerprinted.
+    // (review/fraction-survey-20261207.md). There is no exception: t02's “(count/36)²”, with a word over the bar, was
+    // rewritten as (c/36)² in contest-thinking-4.
     const left=await rp.locator('#work').evaluate(w=>{const out=[],t=document.createTreeWalker(w,NodeFilter.SHOW_TEXT);let n;
      while((n=t.nextNode()))if(/[/√]/.test(n.data)&&!n.parentElement.closest('.q-frac-src,svg'))out.push(n.data.trim());return out;});
-    assert.deepEqual(left.filter(t=>!(id==='t02'&&t.includes('(count/36)²'))),[],id+': a fraction or root left as written');
+    assert.deepEqual(left,[],id+': a fraction or root left as written');
     result.drawn=(result.drawn||0)+await rp.locator('#work .q-frac, #work .q-root').count();
     if(p.idea)assert.equal(await rp.locator('#work .source').textContent(),`The method is also used in ${p.idea.source}, a different problem; see “About these problems”.`);
     else assert.equal(await rp.locator('#work .source').count(),0,id+' names no contest problem');}

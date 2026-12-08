@@ -1,3 +1,38 @@
+## 2026-12-08 · Contest problem t02 draws its fraction, in bank version contest-thinking-4
+
+- **What:**
+  - The third step of problem t02 said "Both players get total s with chance (count/36)²." It now says "If total s comes up c times, both players get it with chance (c/36)²." The fraction is drawn. It was the last fraction the contest page left as written. Nothing else in the problem changed.
+  - Saved contest work reopens with the bank version it was made with, so the change is a new version, `contest-thinking-4`.
+    - `contest-thinking-3` stays in the bank's `history`. Its problem 2 is kept whole, as published; its other 23 problems and its timed sets are shared with version 4.
+    - Work saved with version 3 reopens with the old sentence. New work uses version 4.
+    - Version 3 practice still counts as met before a version 4 set, because the statement and choices are the same.
+  - The owner approved the sentence, the rights-review entry and the test rule:
+    - The entry for reviewed problem t03, now t02, in `review/source-decisions/2026-12-03-contest-problems.json` names version 4 and the new fingerprint, and says what changed. The outcome stays "kept".
+    - No human decision had been recorded (`contest-human-review.json` is empty), so none is undone. Its scope now names version 4.
+    - The other 23 entries still name version 3, the version they were written for. `tests/contest-problems.test.cjs` used to require the current version. It now accepts an earlier one only if that version holds exactly the same problem, and the fingerprint must still match the problem as it is now.
+  - `tests/published-banks.test.cjs` now covers the contest banks: `contest-thinking-3`, `contest-thinking-4` and `contest-geometry-1`.
+  - The record is "Changed on 2026-12-08: contest problem t02 published as contest-thinking-4" in `review/fraction-survey-20261207.md`, with notes in `review/contest-problems-20261203.md`, `review/source-decisions/README.md` and `review/foundation-versioning-20261203.md`. The source inventory is rebuilt: the 24 thinking problems name version 4, and t02 has its new fingerprint.
+- **Checked:**
+  - Version 3, as kept in `history`, hashes the same as on main before this change, and so does `contest-geometry-1`.
+  - A new unit test opens work saved with version 3: it is read, not refused; its set report uses version 3; new practice uses version 4. Naming version 3, or a version that does not exist, in the t02 entry makes the tests fail.
+  - The contest browser suite's check for fractions and roots left as written has no exception now. It counts 381 drawn fractions and roots, one more than before.
+  - `npm test`; Explain's build check; the static build; all 22 browser suites CI runs, with Inter and with CI's fallback font.
+
+## 2026-12-08 · Home-map browser suite: a failed step says which part stopped answering
+
+- **What:**
+  - On GitHub's runners the home-map suite has twice stopped at the map's chapter 1, both times on main:
+    - 2026-12-03: the click on the "real" node never finished. Its log ends at "performing click action".
+    - 2026-12-08, after pull request 142 was merged: the "real" click finished, but the next click, on the Quidence home link in the header, never found its element. Its log ends at "waiting for locator".
+    - That is 2 of the 63 CI runs since 2026-11-20. A re-run of the 2026-12-08 job passed, and main is green.
+  - Both logs mean that the page, or the browser under it, stopped answering Playwright. Why is not known:
+    - Locally, the map part of the suite ran 159 times without stopping: with Chrome 158 and its headless shell, with the Chrome for Testing 151 headless shell that CI uses, with the CPU slowed down, and four runs at once.
+    - A stall of the test process itself gives different logs.
+  - So when a step fails, the suite now also prints three things: the longest pause of the test process, whether the page answers a one-line script within 5 s, and whether a new page in the same browser does. Next time this tells a hung page apart from a hung browser or a stalled test process. While the suite passes, nothing changes.
+- **Checked:**
+  - With the page made to hang just before the click on the home link, the suite stops with the same log as on 2026-12-08 and prints: the test process paused at most 24 ms; the page gave no answer in 5 s; a new page in the same browser answered.
+  - The suite passes with Inter and with CI's fallback font.
+
 ## 2026-12-08 · Physics: subscripts written as plain letters are drawn, and quantity names decide which letters make a fraction
 
 - **What:**
