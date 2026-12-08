@@ -21,3 +21,6 @@ html[data-ui-theme="classic"]{--q-page:#f8f5ec;--q-paper:#ffffff;--q-ink:#20383e
 .readout{min-width:0;overflow-wrap:anywhere}.readout strong{overflow-wrap:anywhere}.stage,.evidence-panel{min-width:0}.step-nav button{overflow-wrap:anywhere}
 
 @media(max-width:420px){.activity-card{display:flex;flex-direction:column}.card-art{height:135px;min-height:0;flex:none}.card-copy{min-width:0}}
+
+/* One course's questions (#course=geometry): the course and how many questions, and a way back to every exploration. */
+.course-scope{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin:24px 0;font-size:14px;font-weight:600}

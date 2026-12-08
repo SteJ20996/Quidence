@@ -153,3 +153,19 @@ test('every fraction and root sign written in a question is drawn; only units ke
   for(const letter of names)assert.ok(strings(x,x.id).some(([,s])=>misses(s,names.filter(n=>n!==letter).join(' ')).length),x.id+' names '+letter+' but needs it in no fraction');
  }
 });
+// The homepage's course cards read each course's questions from the course catalog, and the course pages read them from
+// this data; the two must agree. A card links its one question; a course with several (Geometry) links the lab's list of
+// them, which intuition/lab.js finds by the course folder in each question's link.
+test('each course card on the homepage links its Intuition Lab question, or the lab\'s list when the course has several',()=>{
+ const {COURSES}=require('../assets/course-catalog.js'),{card}=require('../scripts/build-course-home.cjs');
+ const courseKey=new Function('return '+/function courseKey\(d\)\{[^}]*\}/.exec(require('node:fs').readFileSync(require('node:path').join(__dirname,'../intuition/lab.js'),'utf8'))[0])();
+ for(const q of D)assert(Object.values(COURSES).some(c=>c.course===q.course),q.id+' names a course on the homepage');
+ for(const[id,c]of Object.entries(COURSES)){
+  const want=D.filter(q=>q.course===c.course);
+  assert.deepEqual(c.intuitionQuestions||(c.intuition?[c.intuition.replace('intuition/#','')]:[]),want.map(q=>q.id),id);
+  const links=[...card(id,c).matchAll(/<a class="intuition-link"[^>]*href="intuition\/#([a-z0-9=-]+)">([^<]*)<\/a>/g)].map(m=>[m[1],m[2]]);
+  if(want.length<2){assert.deepEqual(links,want.map(q=>[q.id,'Test your intuition →']),id);continue;}
+  assert.deepEqual(links,[['course='+id,'Test your intuition · '+want.length+' questions →']],id);
+  assert.deepEqual(D.filter(q=>courseKey(q)===id).map(q=>q.id),want.map(q=>q.id),id+': the lab lists the same questions');
+ }
+});

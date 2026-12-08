@@ -1,3 +1,16 @@
+## 2026-12-08 · The homepage's Geometry card leads to both Intuition Lab questions
+
+- **What:**
+  - On the homepage's course view, the Geometry card's Intuition Lab link now reads "Test your intuition · 2 questions →" and opens the lab's list of Geometry's two questions (`intuition/#course=geometry`). It read "Test your intuition →" and opened the first question only.
+  - The list shows only that course's questions, under "Geometry · 2 questions worth investigating", with "Show all 20 questions" in place of the group filters. Inside either question, the breadcrumb's "Geometry" leads back to the list. Courses with one question are unchanged.
+  - One link per question on the card was tried first and dropped. Classic keeps every course card the same height at 960 px and wider; the row that holds the link is 56 px, and two links made it 67–84 px, so the themes suite failed. One link of the usual height is the only design that held at every width tested.
+  - `assets/course-catalog.js` holds Geometry's two questions (`intuitionQuestions`). The lab finds a course's questions by the course folder in each question's link.
+  - The record is "Changed on 2026-12-08" in `review/intuition-views-20261206.md`, with three pictures.
+- **Checked:**
+  - A unit test checks every course card. A course with one question links to it. Geometry links to the list and says "2 questions", and the lab's own rule finds the same two questions in the same order. The test fails on main.
+  - The Intuition browser suite checks the card in all four appearances at 1,280 and 320 px. It follows the link and checks the list, the breadcrumb back and "Show all 20 questions". In Classic at 320 px it runs the accessibility checks on the homepage and on the list.
+  - The Intuition, themes and homepage browser suites (ten in all) passed with Inter and without it; the themes suite again finds all 18 course cards as tall as Physics 1. `npm test`, Explain's build check and the static build passed.
+
 ## 2026-12-08 · Correction: two of the 2026-12-07 rewordings are published as new versions
 
 - **What went wrong:** two of the rewordings from "Fractions: the contest page draws them…" below changed questions in versioned banks in place: the Physics 2 foundation p2-f08's solution and the physics project ph-p01's prompt. Those source files also build the earlier versions (foundations 1 and 2, projects 4 to 8), so a check or project saved with one of those versions reopened with the new wording, not the wording it was taken with. `review/foundation-versioning-20261203.md` says a published question is never edited in place.

@@ -240,3 +240,40 @@ Each course page shows an Intuition Lab panel above its main content. Its script
 - Chromium's accessibility tree for the Geometry panel: one complementary region "Intuition Lab", two level-2 headings, and the links "Explore the question → Same fence. Same space?" and "Explore the question → Add the three views. Get the area?".
 
 The picture is `geometry-panel.webp` in `review/intuition-views-20261206/`.
+
+## Changed on 2026-12-08: the homepage's Geometry card leads to both questions
+
+The homepage's course view has a card for each course. Each card had one "Test your intuition →" link, read from a table in `assets/course-catalog.js` that held one question per course, so the Geometry card opened the first question only. The section above left this open.
+
+**First design, dropped before it was published.** A label, "Test your intuition · 2 questions", over one link per question, each named by its question's title. It worked in Paper, Atlas, Studio and narrow Classic. But at 960 px and wider, Classic lines the cards up in shared rows and keeps every course card as tall as Physics 1 (`scripts/test-themes-browser.cjs`), and that suite failed. The row that holds a card's Intuition Lab link is 56 px. The table gives the height of the Geometry card's links with nothing else changed, in the font CI uses, at the suite's five widths:
+
+| Width | One link, "Test your intuition · 2 questions →" | Two links side by side, named by title | Two links side by side, "Test your intuition 1 →" and "2 →" |
+|---|---|---|---|
+| 960 px | 56 px | 84 px | 67 px |
+| 1,024 px | 56 px | 67 px | 49 px |
+| 1,440 px | 56 px | 49 px | 44 px |
+| 1,920 px | 56 px | 67 px | 49 px |
+| 2,560 px | 56 px | 49 px | 44 px |
+
+At 960 px each half of the card is 97 px wide, so a title wraps to three lines. Even the short names were 67 px there. Stacking two links, or adding the label, is taller still. Making the row taller for every card would leave empty space under the other 17 cards' single link. So the card keeps one link of the usual height, and the choice between the questions moves to the lab.
+
+**Change:**
+- The catalog's table holds a list for Geometry, `['perimeter', 'views']`, in the new `intuitionQuestions` field. `COURSES.geometry.intuition` is now `intuition/#course=geometry`.
+- `scripts/build-course-home.cjs` gives a card with several questions the words "Test your intuition · 2 questions →". With one question, the card's markup is unchanged.
+- `intuition/lab.js`: `#course=geometry` shows the lab's directory with only that course's questions, in the lab's order. A line, "Geometry · 2 questions worth investigating", and a link, "Show all 20 questions", take the place of the group filters. The lab finds a course's questions by the course folder in each question's link (`courseKey`: `courses/geometry/` gives `geometry`, the homepage's name for the course). If no question has that course, it shows every question.
+- The link back is "Show all 20 questions", not the breadcrumb's "All explorations". The lab's header already has an "All explorations" link, to the homepage's Intuition view. Two links with one name and different destinations would mislead.
+- Inside a question whose course has several, the breadcrumb's course name links to the list: Quidence / All explorations / Geometry. Courses with one question keep plain text there.
+- `assets/intuition-home.js` re-set every card's link text and address when the page loaded. It now leaves a card with several questions as built.
+
+**What it costs:** a Geometry learner on the homepage takes one more click than other courses' learners: the list, then the question. That is the price of Classic's equal rows. The Geometry course page still links both questions directly (see "Changed on 2026-12-07" above). In Atlas on a 320 px phone the cards stand two to a row, 137 px wide, and the longer words take three lines instead of two. "More activities" starts closed there, so the row keeps its 339 px; opened, the Geometry row is 18 px taller than on main (696 px against 678 px), Algebra II beside it included.
+
+**Checked:**
+- A unit test builds every course card. A course with one question links to that question. A course with several links to `intuition/#course=` and its name, says how many, and the lab's `courseKey` (read from `lab.js`) finds the same questions in the same order. The test fails on main.
+- The Intuition browser suite opens the homepage's course view in Classic, Paper, Atlas and Studio at 1,280 and 320 px, with "More activities" open. It checks that the Geometry card has one link, with these words and this address, inside the card. In Classic at 1,280 px it checks that the card is as tall as Algebra I's. It checks that the page never scrolls sideways. Then it follows the link. The list must show exactly Geometry's two questions, the line, the one link back and no group filters, without scrolling sideways. In "Add the three views" the breadcrumb's "Geometry" must lead back to the list, and "Show all 20 questions" must bring back every question. A one-question course ("plans") must have no link to a list. In Classic at 320 px it runs the site's accessibility checks on the homepage and on the list.
+- The browser suites `test-intuition-browser`, `test-themes-browser`, `test-home-map-browser`, `test-cartoon-browser`, `test-paper-browser`, `test-atlas-browser`, `test-studio-browser`, `test-brand-browser`, `test-english-only-browser` and `test-coordinate-browser` passed with Inter and without it. The themes suite again finds all 18 course cards as tall as Physics 1 at 960, 1,024, 1,440, 1,920 and 2,560 px. `npm test`, Explain's build check and the static build passed.
+
+**Left open:**
+- The lab has two links named "All explorations" with different destinations: the header's goes to the homepage's Intuition view, the breadcrumb's to the lab's own list. This was already so; this change does not add a third.
+- In the lab's directory and the homepage's Intuition view, "Same fence. Same space?" shows the Geometry course's picture, a 3-4-5 right triangle, not a fence or a perimeter. "Add the three views" has its own drawing. The first question could have one too.
+
+The pictures are `homepage-geometry-card.webp` (Classic at 1,280 px, main and now), `homepage-geometry-card-320.webp` (the four appearances at 320 px) and `lab-geometry-list.webp` (the lab's Geometry list in Classic at 1,280 px).
