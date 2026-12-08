@@ -51,9 +51,12 @@ function call(s,start,open,root){const g=group(s,open,false);if(!g)return null;c
 // The same operand read leftwards from the character before the slash at s[i].
 function tokenLeft(s,i){
  let j=i;while(j>=0&&isMark(s[j]))j--;
- if(s[j]==='|'){// An absolute value |ΔΦ| before the slash.
-  const k=s.lastIndexOf('|',j-1);if(k<0||j-k<2)return null;if(k>0&&/[\w/]/.test(s[k-1]))return null;
-  return{start:k,end:i+1,text:s.slice(k,i+1),show:s.slice(k,i+1),math:true,group:true};
+ if(s[j]==='|'){// An absolute value |ΔΦ| before the slash, with a number or one letter in front of it as a factor (k|Q|, A|ΔB|).
+  const k=s.lastIndexOf('|',j-1);if(k<0||j-k<2)return null;let b=k;
+  if(isLatin(s[b-1])||isGreek(s[b-1]))b--;else while(isDigit(s[b-1])||s[b-1]==='.'&&isDigit(s[b-2]))b--;
+  // A word or mark right before it, or a decimal point before the factor (2k|Q|, .5|v|), leaves the whole as written.
+  if(b>0&&(/[\w/]/.test(s[b-1])||isGreek(s[b-1])||isMark(s[b-1])||b<k&&s[b-1]==='.'))return null;
+  return{start:b,end:i+1,text:s.slice(b,i+1),show:s.slice(b,i+1),math:true,group:true};
  }
  if(CLOSE[s[j]]){// A bracket, possibly a function call or a coefficient: 4(n + 1), n(n + 1), C(n, k), E[X].
   const open=CLOSE[s[j]];let depth=0,k=j;for(;k>=0;k--){if(s[k]===s[j])depth++;else if(s[k]===open){depth--;if(!depth)break;}}

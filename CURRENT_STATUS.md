@@ -1,3 +1,21 @@
+## 2026-12-08 · Fractions: a factor before an absolute value; a fraction inside a fraction keeps its slash
+
+- **What:**
+  - The fraction renderer (`assets/fractions.js`) now reads a number, or one letter, written right before an absolute value as a factor in the numerator. "E = k|Q|/r²" and "|emf| = A|ΔB|/Δt" in the Physics 2 foundations p2-f06 and p2-f11 are drawn stacked, with k|Q| and A|ΔB| on top. Across 1,342 authored strings with a slash or a root sign, these are the only two drawings that change. No text changes, so no bank version changes.
+  - A Greek letter counts as a factor too: "Δ|v|/Δt" is drawn as Δ|v| over Δt, where main left Δ outside the fraction. A longer product before the bars (ab|x|, 3k|q|, k₁|Q|, .5|v|) stays as written, as "kQ/r" does.
+  - A fraction inside a fraction keeps its slash. One level of nesting was built, tried on the nine sentences it would change, and dropped:
+    - a drawn fraction grew from 34 px to 49–64 px;
+    - the inner digits fell to 12.4 px, beside 16 px text;
+    - the main bar was less than twice as wide as the bars inside it;
+    - with one part nested, the main bar sat 6.4 px above or 8.6 px below the equals sign beside it.
+  - Sources: the AIP Style Manual (4th edition, 1990) also slashes a fraction inside a built-up one. OpenStax *Prealgebra* stacks both levels, but in displayed examples in a lesson about complex fractions, which no course here has.
+  - Still slashed in the same question: p2-f06 asks "what is Enew/Eold?", a ratio with subscripts written as plain letters. The survey's sorting script read it as a path; it belongs with the subscripts item.
+  - The record is "Changed on 2026-12-08" in `review/fraction-survey-20261207.md`, with three pictures in `review/fraction-survey-20261207/`.
+- **Checked:**
+  - `tests/fractions.test.cjs` covers both sides of the factor rule, and the four nested forms that keep their slash. The factor test fails on main.
+  - `npm test`; Explain's build check; the static build. The source inventory is unchanged.
+  - The Activity, Contest, English-only, Intuition, Probability and Number Theory browser suites passed with Inter and without it.
+
 ## 2026-12-08 · The homepage's Geometry card leads to both Intuition Lab questions
 
 - **What:**

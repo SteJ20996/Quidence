@@ -171,3 +171,70 @@ The other three rewordings needed no new version:
 
 A record saved during the window with foundations 2 or projects 8 showed the new wording at the time; it now shows the wording that version published. The mathematics is the same in both.
 
+
+## Changed on 2026-12-08: a factor before an absolute value; a fraction inside a fraction keeps its slash
+
+This takes up two of the choices above: coefficients (item 3) and nested fractions (item 5). The pictures are in `review/fraction-survey-20261207/`.
+
+### A number or one letter before an absolute value is a factor
+
+- `assets/fractions.js` now takes a number, or one letter, written right before an absolute value into the numerator:
+  - "E = k|Q|/r²" is drawn as k|Q| over r²;
+  - "|emf| = A|ΔB|/Δt" is drawn as A|ΔB| over Δt.
+  - Before, a letter or digit right before the bars left the whole expression as written.
+- The renderer was run over 1,342 distinct authored strings that have a slash or a root sign. They come from the survey's data files, the banks' earlier versions and both Contest Problem Solving banks. Exactly two drawings change: the Physics 2 foundations p2-f06 and p2-f11 (picture `factor-before-bars.webp`). Only the drawing changes. The text, and so every published bank version, stays the same.
+- The authored text has none of the following cases yet. They were decided now so that later text is not drawn wrongly:
+  - **A Greek letter before the bars is a factor too.** "Δ|v|/Δt" is drawn as Δ|v| over Δt. Main drew Δ outside the fraction, which reads as Δ times |v|/Δt.
+  - **A longer product before the bars stays as written,** as "kQ/r" and "k₁Q/r" already do. Examples:
+    - two letters (ab|x|/2);
+    - a number and a letter (3k|q|/d);
+    - a letter with a mark (k₁|Q|/r, k′|Q|/r, x²|y|/2);
+    - a decimal point before the factor (.5|v|/t).
+  - For a letter with a mark, main drew the bars alone and left the letter outside (k₁, then |Q| over r). The product is now left whole, as it is without bars.
+- `tests/fractions.test.cjs` covers both sides of the rule. The new test fails on main.
+
+**Left as written, in the same question.** p2-f06's next sentence asks "what is Enew/Eold?". It keeps its slash: "new" and "old" are subscripts written as plain letters. The survey's sorting script read "Enew/Eold" as a path, so item 2 missed it. It belongs with the subscripts there. So the question now has k|Q|/r² stacked in one sentence and Enew/Eold slashed in the next. The rule of 2026-12-07 (above) was about one sentence, and these are two.
+
+### A fraction inside a fraction keeps its slash
+
+One level of nesting was built and tried on the nine sentences it would change. These are the Pre-algebra and Probability challenges, a project, the Probability course and Number Theory. For example, "(3/4)/(5/4)" was drawn as 3 over 4 above 5 over 4. It was not kept. The renderer still draws the outer fraction and leaves the inner one with its slash. Measured in a 600 px column with Inter, 16 px text:
+
+| | This change | One level of nesting, tried |
+|---|---|---|
+| Height of a line of plain text | 26 px | 26 px |
+| Height of a drawn fraction | 34 px | 49 px with one part nested, 64 px with both |
+| Digits of the inner fraction | 14.1 px, the outer fraction's size | 12.4 px |
+| Bars stacked in one fraction | 1 | 2 or 3: the main bar 21–26 px wide, each inner bar 13–18 px |
+| The bar against the middle of the "=" beside it | 1.1 px below | the same with both parts nested; with one part, 6.4 px above (1/(1/3)) or 8.6 px below ((3/2)/9) |
+| The same paragraphs at 320 px | | each 15 px taller, or 30 px with both parts nested |
+
+So nesting changes three things:
+- The main bar is hard to find: it is less than twice as wide as the bars inside it.
+- The inner digits fall to about three quarters of the sentence's size.
+- When only one part is nested, the main bar no longer lines up with the equals sign beside it. It shifts up or down by half the difference in height between the two parts, because the drawn fraction is centred on the line as one box.
+
+The pictures `nesting-trial-600.webp` and `nesting-trial-320.webp` show this change beside the nesting that was tried.
+
+**Sources, and where they fall short.**
+- **AIP Style Manual, 4th edition (1990), section IV.C.3, "Built-up fractions, slashed fractions, and negative exponents"** ([PDF](https://publishing.aip.org/wp-content/uploads/2021/03/AIP_Style_4thed.pdf)):
+  - It says that "a built-up fraction within the numerator or denominator of another built-up fraction is ungainly and hard to set".
+  - Its examples write the inner fraction with a slash inside a built-up outer one. This is the form kept here.
+  - For running text it says "one of the last two forms must invariably be the choice, since built-up fractions will not fit". The last two forms are slashed fractions and negative exponents.
+  - Where it falls short:
+    - It is a 1990 style guide for print journals. "Hard to set" is a typesetting cost that software does not have.
+    - It gives no reading evidence for "ungainly".
+    - It would keep running text all slashed. Quidence draws single fractions stacked even inside a sentence. That rests on the site's earlier choice and its own measurements, not on this manual.
+    - Its rule "Do not mix built-up and slashed forms unnecessarily within one equation" is not broken here. The manual follows it with "On the other hand" and the nesting case, so it treats a slashed inner fraction as a mix that is needed. The 2026-12-07 rule against mixing is about separate fractions in one sentence, one drawn and one not. That is the unnecessary mix.
+- **OpenStax *Prealgebra 2e*, section 4.3** ([online](https://openstax.org/books/prealgebra-2e/pages/4-3-multiply-and-divide-mixed-numbers-and-complex-fractions)), and the first edition's TeX on LibreTexts, section 4.5, Example 7 ([page](https://math.libretexts.org/Bookshelves/PreAlgebra/Prealgebra_1e_(OpenStax)/04%3A_Fractions/4.05%3A_Multiply_and_Divide_Mixed_Numbers_and_Complex_Fractions_(Part_1)), `\dfrac{\dfrac{3}{4}}{\dfrac{5}{8}}`):
+  - Both stack a complex fraction at both levels. They define it as "a fraction in which the numerator or the denominator contains a fraction".
+  - These are displayed examples, each on its own line at display size, in a lesson whose subject is the complex fraction ("the fraction bar means division"). Our nested fractions sit inside sentences of worked solutions, at the renderer's .88 em.
+  - The textbook shows how a lesson that teaches complex fractions should draw them. It does not show how a solution should write one in passing.
+- **What was not found:**
+  - No style guide that recommends a stacked fraction inside a fraction drawn within running text.
+  - No reading study of nested fractions for learners in either direction.
+  - The AMS Style Guide (`ams.org/publications/authors/AMS-StyleGuide-Online.pdf`) was not read: the site refused the download. Its section on fractions is the most likely newer source on this, and is still to be checked.
+  - The decision rests on the AIP manual and on the measurements above.
+
+**If a lesson ever teaches complex fractions,** its examples should be drawn as a display of their own, in the lesson's own drawing at full size. They should not be drawn by this inline renderer. No course has such a lesson now.
+
+`tests/fractions.test.cjs` adds the four forms of this kind ("(3/4)/(5/4)", "1/(1/3)", "2π/(π/6)" and "(1 − 4/9)/(1 + 4/9)") to the test that keeps the inner slash. A later change to nesting has to change that test, and this section with it.

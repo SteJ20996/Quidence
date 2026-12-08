@@ -75,8 +75,23 @@ test('roots and fractions nest: a fraction under a root, a root in a fraction, a
   ['√(1 − h²/18)','√[1 − [h² over 18]]'],['√(9/16 + 27/16) = 3/2','√[[9 over 16] + [27 over 16]] = [3 over 2]'],
   ['√((1 − 1/4)² + (√3 − √3/4)²) =','√[(1 − [1 over 4])² + (√[3] − [√[3] over 4])²] ='],
   ['C(n, n/2) / √2ⁿ','[C(n, n/2) over √[2]ⁿ]'],['plain 2/3 and m/s','plain [2 over 3] and m/s'],
+  // A fraction inside a fraction keeps its slash, even when a part is one whole fraction: a second bar inside
+  // the first is hard to find in a line of text (review/fraction-survey-20261207.md, 2026-12-08).
+  ['(3/4)/(5/4) = 3/5','[3/4 over 5/4] = [3 over 5]'],['1/(1/3) = 3','[1 over 1/3] = 3'],['2π/(π/6)=12','[2π over π/6]=12'],
+  ['(1 − 4/9)/(1 + 4/9)','[1 − 4/9 over 1 + 4/9]'],
  ];
  for(const [s,want]of cases)assert.equal(shape(s),want,s);
+});
+
+test('a number or one letter before an absolute value is a factor in the numerator; a longer product keeps the slash',()=>{
+ const cases=[
+  ['E = k|Q|/r².',[['k|Q|','r²']]],['|emf| = A|ΔB|/Δt.',[['A|ΔB|','Δt']]],['2|x|/3',[['2|x|','3']]],['0.5|v|/t',[['0.5|v|','t']]],
+  // Δ before the bars is the change in |v|, so it belongs over Δt with them.
+  ['Δ|v|/Δt',[['Δ|v|','Δt']]],['|x|/2',[['|x|','2']]],['P(|X|/n)',[['|X|','n']]],
+ ];
+ for(const [s,want]of cases)assert.deepEqual(show(s),want,s);
+ // Two letters, a number before a letter, a decimal point before the factor, or a letter with a mark stay as written, as kQ/r and k₁Q/r do.
+ for(const s of ['ab|x|/2','3k|q|/d','.5|v|/t','a.5|x|/2','x²|y|/2','k′|Q|/r','k₁|Q|/r'])assert.deepEqual(F.find(s),[],s);
 });
 
 test('across the authored text of every subject, each root covers its own text and stays within its sentence',()=>{
