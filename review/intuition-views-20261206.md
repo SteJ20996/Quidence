@@ -211,7 +211,7 @@ The picture is `labels-320.webp` in `review/intuition-views-20261206/`.
 ## What remains
 
 - **Copying a fraction:** the hidden text of a stacked fraction sits apart from the line, so copying a sentence with a fraction gives line breaks around it. This was already so before this change. A fraction with a root, inside a root (only in one contest geometry answer), does the same.
-- **Subscripts written with an underscore:** the circuit question writes "I_total" and "R_eq". A drawn subscript is the right form; Unicode has no subscript q, so it needs a renderer like the one for roots.
+- ~~**Subscripts written with an underscore:** the circuit question writes "I_total" and "R_eq". A drawn subscript is the right form; Unicode has no subscript q, so it needs a renderer like the one for roots.~~ Done on 2026-12-08: the question names I_total and R_eq in its quantities, and both are drawn with their subscripts. See "Changed on 2026-12-08: quantity names, and subscripts written as plain letters" in `review/fraction-survey-20261207.md`.
 - **Unclear notation:**
   - "√(3kT/m)" keeps its inner slash, because "3kT" is not read as one quantity.
   - The integral in the sphere's details is written ∫[c−h/2, c+h/2], not with limits on the sign.

@@ -238,3 +238,138 @@ The pictures `nesting-trial-600.webp` and `nesting-trial-320.webp` show this cha
 **If a lesson ever teaches complex fractions,** its examples should be drawn as a display of their own, in the lesson's own drawing at full size. They should not be drawn by this inline renderer. No course has such a lesson now.
 
 `tests/fractions.test.cjs` adds the four forms of this kind ("(3/4)/(5/4)", "1/(1/3)", "2π/(π/6)" and "(1 − 4/9)/(1 + 4/9)") to the test that keeps the inner slash. A later change to nesting has to change that test, and this section with it.
+
+## Changed on 2026-12-08: quantity names, and subscripts written as plain letters
+
+This takes up the last of the choices above: letters and subscripts (items 1 and 2). The pictures are in `review/fraction-survey-20261207/`.
+
+### What a second reading found
+
+- **Subscripts written as plain letters** (Req, Fnet, tstop, v0, A1, θ1) occur only in physics:
+  - 26 published bank questions: 2 in Introductory Physics, 12 in Physics 1 and 12 in Physics 2;
+  - 9 physics lessons and the labs they open;
+  - the Intuition Lab's circuit question, which writes them with an underscore (I_total, R_eq).
+- **A letter over a letter that needs the question's quantities:**
+  - in physics: V/R, V/Req, V/Ri, 1/Req, kQ/r, kQ/r², W/h, Fnet/m, v0/a, tstop/2 and Enew/Eold;
+  - in Pre-algebra's "Ratios & unit rates": C/n;
+  - in the Exponential Growth module's lesson "Exponentials & logarithms": y/A.
+- **Probability needs no names.** Its course, its challenge bank, and the probability modules of the foundation and challenge banks in every version have no letter over a letter left as written and no subscript written as plain letters. The last case, X/n in pr-p10, was reworded on 2026-12-07.
+- **Corrections to the survey above:**
+  - Item 2 missed "f0 = W/h" in the Physics 2 challenge p2-c06. The sorting script read "W/h" as a unit, watts per hour. It also missed "Enew/Eold", as the section above already noted.
+  - Item 2 listed only subscripts inside fractions. Most stand outside one: Fb, pg, pgauge, Kmax, Wout, θ1, n1 and others.
+  - The note under "Choices this leaves" said that "Req" and "tstop" have no Unicode subscript letters. That holds for Req but not for tstop: ₛ, ₜ, ₒ and ₚ exist. Unicode has no subscript b, d, f, g or q, so Fb, Eold, vf, pg and Req could not be written that way. In any case, Unicode subscripts would change the text of published questions.
+
+### Where the names are given
+
+- **Bank questions:** `assets/quantity-names.js` lists the names of each of the 26 questions, by question id.
+  - A published question is never edited in place (`tests/published-banks.test.cjs`). Giving the names in the banks would have meant a new version of 26 questions for a change in drawing alone.
+  - The names change only how a page draws the text. They never change the text, the answers or a saved record, so they sit beside the banks and apply to every published version of a question.
+  - `assets/foundation-app.js` puts a question's names on the question and on its line of the report. The three pages that show bank questions (foundations, diagnostics, projects) load the table before the app.
+- **Lessons:** a `quantities` field, as the Intuition Lab's questions already had. It is given on the 9 physics lessons, on Pre-algebra's "Ratios & unit rates" (C n) and on "Exponentials & logarithms" (y A).
+  - `assets/course-app.js` puts the open lesson's names on the page while the lesson is shown. In the overview and the summary, each lesson's row carries its own names.
+- **Intuition Lab:** the circuit question adds I_total and R_eq to its V R N.
+
+### What the renderer does with a name
+
+- **A name of more than one character is a quantity with a subscript:** its first letter, then the rest as the subscript. Req is R with eq, v0 is v with 0, and R_eq is R with eq, its underscore kept as hidden text.
+  - It is drawn only as a whole word, not inside a longer one (R1x, xR1, R12, Req2). "R1²", "(R1)" and "R1." are drawn.
+  - A number before it is a factor (0.2ωf). Names written side by side are a product, and each is drawn (A1v1 = A2v2).
+  - In the page's text the letters stay text, so copying, search and screen readers get "Req". The subscript is set at 0.72 of the text size and 0.3 em lower, with no line height of its own, so it never makes a line taller.
+  - Inside a drawn fraction it counts as one quantity (V/Req) and is drawn like the fraction's other parts. The fraction's written form stays as hidden text, as before.
+- **A single letter is named only where it stands over another letter in a fraction.**
+  - One named letter over another is drawn as a fraction (V/R). Two or three named letters side by side are a product (kQ/r²).
+  - Any other letter over a letter is read as a unit and keeps its slash (N/C, m/s, N·m²/C²). A list must therefore never name both letters of a unit written in the same question. The tests below check this.
+- **Drawings:** the renderer leaves the text of SVG drawings as written. The one drawing label that wrote a subscript as plain letters, "Kmax" in the photon lab, now draws its subscript itself.
+
+### What changes
+
+The renderer was run over every string a reader sees: every published version of the four banks, every course lesson, the physics labs' text and the Intuition Lab. That is 9,435 distinct strings. Each was drawn twice, by main's renderer with main's names and by this change's with the new ones.
+
+- **93 strings are drawn differently, and each was read:**
+  - 75 only gain subscripts, 5 only gain fractions, and 13 gain both;
+  - they are in 26 bank questions, 11 lessons, the text of 6 labs and the Intuition Lab's circuit question.
+- **15 fractions that main left with a slash are now drawn:**
+  - 1/Req, 1/R1, 1/R2, V/Req, V/R and V/Ri;
+  - kQ/r and kQ/r²;
+  - W/h, Fnet/m, v0/a and tstop/2;
+  - Enew/Eold, C/n and y/A.
+  - No fraction that main drew is left written. The test's list also holds R/N, which the circuit question already drew with its earlier names.
+- **What stays the same:**
+  - The text: in the browser, each drawn sentence's text equals the written one.
+  - Units, and spaced numeric slashes such as "0.04 × 1.5 / 0.02", are drawn as before.
+- **Height, in a 600 px column with Inter at 16 px:**
+  - Subscripts alone change no paragraph's height: p1-f15 stays 51 px and p1-c04 60 px.
+  - A line that gains a drawn fraction grows by 8–9 px, as with any drawn fraction (one line: 26 → 34 px).
+  - At 320 px some paragraphs get shorter, because a subscript or a stacked fraction is narrower than its written form: p1-f15 goes from 128 to 102 px, and p2-f08 from 102 to 85 px.
+- **p2-f06 no longer mixes.** The section above left it with k|Q|/r² stacked in one sentence and Enew/Eold slashed in the next. Both are drawn now.
+
+### Text that a learner or a reviewer typed
+
+The renderer never draws inside a learner's own words: it leaves `.student-work`, `.f-quote` and `.f-answer-text` alone. Once a page names its quantities, though, it would draw Req and V/Req in any other text on that page. So every place the question pages, the course lessons and the reports page show typed text was read. Nine elements had no mark:
+
+- **The question pages** (Foundations, Diagnostics, Projects):
+  - the entry quoted in "Check your number format";
+  - in the report: each attempt's explanation, the note in "Your saved check", and the note of an explanation review and of a part review.
+- **The reports page:** the note of an explanation review and of a part review.
+- **Course lessons:** a saved step prediction, in its step and in the lesson's feedback.
+
+All nine were already drawn before this change wherever they held a numeric slash. The number-format notice showed the entry "2,4/3" as "2," followed by a stacked 4 over 3, though the notice is there to show the entry exactly. ([picture](fraction-survey-20261207/typed-entry.webp)) The names would have added Req and V/Req on the physics questions. Step predictions exist only in Integrated Science, which names no quantities, so for them the names change nothing.
+
+**What changes:**
+- A learner's own text gets the `student-work` class, the site's existing mark: explanations in the course feedback and typed answers in the course session reviews already carry it.
+- A reviewer's note gets `data-no-frac` instead, because it is not the learner's work.
+- Both marks are already on the renderer's list of elements it never draws. Neither changes how anything looks: `student-work` has styles only inside a report's learning focus and on the Algorithms page.
+
+**Checks:**
+- `tests/as-written.cjs` finds every place a saved text appears in a page's markup. Each one must sit directly in an element that the renderer leaves alone, or in a form field.
+- It is used in three tests:
+  - `tests/foundations-flow.test.cjs`, on Physics 2: the number as typed, the explanation in the report and in its attempt, the self-check note and the explanation review note, and the explanation and note again in the saved report;
+  - `tests/projects.test.cjs`: a part review note in the report and in the saved report;
+  - `tests/integrated-science.test.cjs`: a step prediction in its step and in the feedback.
+- Each failed before the change, at an unmarked element.
+- The activity browser suite types "2,4/3" into p2-f08, whose page carries the names. It checks that the notice shows the entry as typed, with no fraction drawn.
+- **Not covered:** other pages that load the renderer and show typed text, such as Account, Records and Explain, were not searched in this round.
+
+### Checks
+
+- **`tests/fractions.test.cjs`**, two new tests:
+  - names with a written subscript: whole words, a number as a factor, and names side by side;
+  - named letters as a product in a fraction, beside units that keep their slash.
+- **`tests/quantity-names.test.cjs`**, new:
+  - every question in the table exists;
+  - every name is used where it is listed: a longer name is drawn somewhere, and a single letter is needed for some fraction;
+  - across every named question in every version, every named lesson, lab and Intuition Lab question, the names draw exactly the 16 reviewed fractions, so a new one has to be read and added on purpose;
+  - units keep their slash;
+  - the three question pages load the table before the app.
+- **`tests/intuition.test.cjs`** accepts a name with a subscript and checks that the question writes it.
+- **The source inventory** (`review/source-ledger.json`) is rebuilt. The hashes of the six changed content files change, and so does one fingerprint: the Intuition Lab circuit question's, because its quantities are part of its definition. Its text is unchanged. No bank question's fingerprint changes.
+- **The activity browser suite** opens p2-f08 and the Physics 2 circuits lesson at 1,440 and 320 px. It checks that:
+  - the text is unchanged;
+  - the four fractions and five subscripts are drawn;
+  - a subscript is about 0.72 of the size, sits lower and has no line height;
+  - nothing reaches past the screen.
+  Its first check fails when the table is not loaded, because the question then carries no names.
+- **All 22 browser suites that CI runs** passed with Inter and with CI's fallback font, before the typed-text fix and again after it.
+
+### Sources, and where they fall short
+
+- **AIP Style Manual, 4th edition (1990)** ([PDF](https://publishing.aip.org/wp-content/uploads/2021/03/AIP_Style_4thed.pdf)):
+  - "Symbols and units" (p. 16): "Symbols for physical quantities are printed in italics, while symbols for units are printed in roman type."
+  - "Roman versus italic type" (p. 20): Latin letters used as mathematical symbols are set in italic, and "most multiletter abbreviations" in roman. Its example sets words in subscripts in roman ("The values of s_max and s_min both increase with …").
+  - "Subscripts and superscripts" (p. 22): they are "normally set flush against the symbol".
+  - Appendix D, "Standard abbreviations", gives max and min, and "tot" for total in a subscript.
+  - **How this change compares:**
+    - The subscripts are words or digits, drawn upright and flush, as the manual sets them.
+    - The quantity letters are upright too, where the manual sets them in italic. The site draws all mathematics upright, its fractions included, and italic letters in one place only would mix two styles. Italic quantity letters across the site would first need the quantities named everywhere, which these lists begin.
+    - "Itotal" spells out what the manual shortens to "tot". The text of published questions stays as written.
+  - **Where it falls short:**
+    - It is a 1990 guide for typesetting print journals.
+    - It does not consider text on a screen, learners, copying or screen readers.
+    - For the rules on symbols it refers to the ISO standards handbook (1982) and the IUPAP document SUNAMCO 87-1 (1987). Neither, nor their successors, was read here.
+- **What was not found:** a study of how learners read a subscript written as plain letters ("Req") against a drawn one. The change rests on the typesetting convention the AIP manual describes, not on evidence about reading.
+
+### Still as written
+
+- **A word as numerator or denominator** (item 4): "6/side", "1/spread", "(efficiency/100)" and "cost/items".
+- **"(count/36)²" in the contest problem t02.** Rewording it needs a new rights-review entry first (the section of 2026-12-07 above).
+- **A fraction inside a fraction** keeps its inner slash, as decided in the section above.

@@ -147,10 +147,14 @@ test('every fraction and root sign written in a question is drawn; only units ke
  }return out;};
  const found=D.flatMap(x=>strings(x,x.id).flatMap(([path,s])=>misses(s,x.quantities||'').map(m=>path+': '+m)));
  assert.deepEqual(found,[],'Write the fraction so it is drawn, or name its letters in the question\'s quantities.');
- // Each named letter is needed: without it, a fraction the question writes would keep its slash.
+ // Each named letter is needed: without it, a fraction the question writes would keep its slash. A longer name is a
+ // quantity with its subscript written after an underscore (R_eq), drawn with its subscript, and the question writes it.
  for(const x of D.filter(x=>x.quantities)){
-  const names=x.quantities.split(' ');assert.match(x.quantities,/^[A-Za-z]( [A-Za-z])*$/,x.id);
-  for(const letter of names)assert.ok(strings(x,x.id).some(([,s])=>misses(s,names.filter(n=>n!==letter).join(' ')).length),x.id+' names '+letter+' but needs it in no fraction');
+  const names=x.quantities.split(' ');assert.match(x.quantities,/^[A-Za-z](_[A-Za-z0-9]+)?( [A-Za-z](_[A-Za-z0-9]+)?)*$/,x.id);
+  for(const name of names){
+   if(name.length>1)assert.ok(strings(x,x.id).some(([,s])=>F.symbols(s,x.quantities).some(y=>y.text===name)),x.id+' names '+name+' but never writes it');
+   else assert.ok(strings(x,x.id).some(([,s])=>misses(s,names.filter(n=>n!==name).join(' ')).length),x.id+' names '+name+' but needs it in no fraction');
+  }
  }
 });
 // The homepage's course cards read each course's questions from the course catalog, and the course pages read them from

@@ -40,7 +40,7 @@
       ], next: 'Use a new position table. State the direction and units before calculating a rate.'
     },
     {
-      short: 'Forces & motion', title: 'What actually changes the motion?',
+      short: 'Forces & motion', title: 'What actually changes the motion?', quantities: 'm Fnet',
       goal: 'Use the net force and compare fair tests of Fnet = ma.',
       defaults: {push: 6, resistance: 2, mass: 2},
       controls: [range('push', 'Eastward applied force (N)', 0, 12), range('resistance', 'Westward opposing force (N)', 0, 6), range('mass', 'Mass (kg)', 1, 4)],

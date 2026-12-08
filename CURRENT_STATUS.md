@@ -1,3 +1,21 @@
+## 2026-12-08 · Physics: subscripts written as plain letters are drawn, and quantity names decide which letters make a fraction
+
+- **What:**
+  - Subscripts written as plain letters are drawn as subscripts: Req is R with eq, Fnet is F with net, tstop is t with stop, v0 is v with 0. They occur only in physics: 26 published bank questions, 9 lessons and their labs, and the Intuition Lab's circuit question (I_total, R_eq).
+  - A letter over a letter is drawn as a fraction where the question names both as quantities: I = V/R, V/Req, E = kQ/r², f0 = W/h, a = Fnet/m, Enew/Eold, and also C/n in Pre-algebra and y/A in Exponential Growth. Any other letter over a letter is still read as a unit and keeps its slash (m/s, N/C, N·m²/C²).
+  - Where the names live: a published question is never edited in place, so `assets/quantity-names.js` lists each question's names by id, for every version. A lesson has a `quantities` field, like the Intuition Lab's questions. Only the drawing changes. Text, answers and saved records are untouched, and copying or a screen reader still gets "Req".
+  - Effect: of 9,435 distinct strings, 93 are drawn differently, and each was read. 15 fractions that main left with a slash are now drawn, and none that main drew is left written. Subscripts make no line taller.
+  - Probability needed no names: no letter over a letter and no plain-letter subscript is left there.
+  - Source: the AIP Style Manual (4th edition, 1990) sets subscripts flush and word subscripts in roman, as drawn here. It sets quantity letters in italic; the site draws all mathematics upright and still does.
+  - Typed text stays as written. With names on a page, the renderer would also draw Req and V/Req in what a learner or a reviewer typed there. Nine places showed typed text without a mark: on the question pages, the number quoted in "Check your number format", an attempt's explanation, a self-check note and review notes; on the reports page, review notes; in lessons, saved step predictions. They were already drawn wherever they held a numeric slash: "2,4/3" showed a stacked 4 over 3. A learner's text now carries `student-work` and a reviewer's note `data-no-frac`. Nothing looks different.
+  - The record is "Changed on 2026-12-08: quantity names, and subscripts written as plain letters" in `review/fraction-survey-20261207.md`, with five pictures in `review/fraction-survey-20261207/`. The Intuition Lab record's open item on "I_total" and "R_eq" is marked done.
+- **Checked:**
+  - `tests/fractions.test.cjs` has two new tests. The new `tests/quantity-names.test.cjs` holds the 16 reviewed fractions the names may draw. `tests/intuition.test.cjs` now accepts a name with a subscript.
+  - The Activity browser suite opens a Physics 2 question and the Physics 2 circuits lesson at 1,440 and 320 px.
+  - The new `tests/as-written.cjs` checks that typed text sits in an element the renderer leaves alone. Three tests use it, on a Physics 2 question, a project and an Integrated Science lesson, and each failed before the fix. The Activity browser suite also types "2,4/3" into the Physics 2 question and checks that it is shown as typed; this failed before the fix too.
+  - `npm test`; Explain's build check; the static build. The source inventory is rebuilt: file hashes, and the Intuition Lab circuit question's fingerprint, since its quantities are part of its definition.
+  - All 22 browser suites CI runs passed with Inter and with CI's fallback font, before the typed-text fix and again after it.
+
 ## 2026-12-08 · Fractions: a factor before an absolute value; a fraction inside a fraction keeps its slash
 
 - **What:**

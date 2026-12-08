@@ -75,7 +75,7 @@ function diagram(track,index,s,v){
   b=`<path d="M260 55V250" stroke="#c5cedb"/>`+b+A.scene(charge(115,190,10,1)+`<rect x="290" y="105" width="160" height="85" rx="6" fill="none" stroke="${INK}" stroke-width="3"/>`)+arrow(125,190,192,190)+arrow(115,180,115,115,'#087f76')+text(199,195,'v','#6542c0','start')+text(125,123,'F','#087f76','start')+text(370,215,'A = '+s.area+' m²')+text(140,277,'Positive charge: qvB')+text(380,277,'Separate loop: |Φ| = BA');
  }else if(track==='physics-2'&&index===6){
   title='Photon energy compared with a work-function barrier';description='Energy bars share a scale of 35 pixels per eV and start at zero. At threshold, emission is possible with zero maximum kinetic energy. This schematic does not show electron trajectories.';
-  b=line(80,245,440,245,'#8391a5')+box(125,245-35*v.energy,70,35*v.energy)+box(320,245-35*s.work,70,35*s.work,'#d2ece8')+text(160,270,'Photon: '+fmt(v.energy)+' eV')+text(355,270,'Barrier: '+s.work+' eV')+text(260,25,v.emits?'Emission possible · Kmax = '+fmt(v.kinetic)+' eV':'Below threshold · no emission');
+  b=line(80,245,440,245,'#8391a5')+box(125,245-35*v.energy,70,35*v.energy)+box(320,245-35*s.work,70,35*s.work,'#d2ece8')+text(160,270,'Photon: '+fmt(v.energy)+' eV')+text(355,270,'Barrier: '+s.work+' eV')+(v.emits?`<text x="260" y="25" text-anchor="middle" font-size="14" fill="${INK}">Emission possible · K<tspan font-size="10" dy="4">max</tspan><tspan dy="-4"> = ${esc(fmt(v.kinetic))} eV</tspan></text>`:text(260,25,'Below threshold · no emission'));
  }
  return title?M.graphic(title,description,b,{height}):'';
 }

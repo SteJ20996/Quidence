@@ -1,5 +1,5 @@
 'use strict';
-const {test}=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
+const {test}=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),vm=require('node:vm'),{shownAsWritten}=require('./as-written.cjs');
 const B=require('../assets/project-bank.js'),T=require('../assets/project-tools.js'),F=require('../assets/foundation-engine.js'),Policy=require('../assets/sync-policy.js'),Catalog=require('../assets/course-catalog.js'),Element=require('./foundation-dom.cjs'),oracle=require('../review/project-math-audit.json').questions;
 const root=path.resolve(__dirname,'..'),extension={VERSION:'projects-no-followup',MODULES:{}},settings={schema:'cluevera_project_portfolio_v1',challenge:true,projects:true,fieldTypes:T.fieldTypes,checkTitle:'California-inspired field projects'},E=F.forBank(B,extension,settings);
 const formula=(coefficients,variable)=>coefficients.map((c,i)=>'('+c+')'+(i?'*'+variable+(i>1?'^'+i:''):'')).join('+');
@@ -67,4 +67,13 @@ test('geometry errors preserve drafts and both live and saved reports export the
  const storageBefore=h.map.get('cluevera_saved_reports_v1'),viewer=new Element('main');h.window.QuidenceReportViewer.mount(viewer,{storage:h.window.localStorage});viewer.events.click({target:viewer.querySelector('[data-r-action="open"]')});
  viewer.events.click({target:viewer.querySelector('[data-r-action="drawings"]')});assert.equal(h.blobs.at(-1).type,'application/zip');assert.deepEqual(new Uint8Array(await h.blobs.at(-1).arrayBuffer()).slice(0,4),new Uint8Array([80,75,3,4]));
  viewer.events.click({target:viewer.querySelector('[data-r-action="print"]')});assert.equal((opened.match(/<figure class="report-drawing"/g)||[]).length,2);assert.equal(automaticPrints,0);assert.equal(h.map.get('cluevera_saved_reports_v1'),storageBefore);
+});
+
+test('a part review note is shown as written in the report and in the saved report',()=>{
+ const h=harness('algebra-1');h.click('resume');for(const t of B.MODULES['algebra-1'].tasks){h.fill(t);h.submit();h.click('next');}
+ const t=B.MODULES['algebra-1'].tasks[0],field=t.fields.find(f=>f.kind==='reason'),form=h.host.querySelectorAll('[data-f-part-review="'+t.id+'"]').find(f=>f.dataset.field===field.id);
+ const note='Both hold: x/2 + y/3 = 1 and the integer step.';form.querySelector('[name="points"]').value='2';form.querySelector('[name="note"]').value=note;h.host.events.submit({target:form,preventDefault(){}});
+ shownAsWritten(h.host.innerHTML,note,'a part review note');
+ const viewer=new Element('main');h.window.QuidenceReportViewer.mount(viewer,{storage:h.window.localStorage});viewer.events.click({target:viewer.all().find(e=>e.dataset.rAction==='open')});
+ shownAsWritten(viewer.innerHTML,note,'a part review note in the saved report');
 });
