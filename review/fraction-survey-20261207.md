@@ -145,3 +145,29 @@ A sentence that writes all its fractions with a slash reads correctly as inline 
   - The source inventory changed for the four reworded items (`foundation:physics-2:p2-f08`, `lesson:geometry:geometry-3-0`, `probability-project:probability:pr-p10`, `project:physics:ph-p01`) and the files' hashes.
 
 **Still as written:** sentences that write every fraction with a slash (I = V/R, E = kQ/r², 1/Req = 1/R1 + 1/R2, k|Q|/r², 6/side, 1/spread), fractions inside fractions, and subscripts written as plain letters.
+
+## Corrected on 2026-12-08: two rewordings published as new versions
+
+Two of the five rewordings above changed questions that belong to versioned banks, and they were edited in place:
+
+- the Physics 2 foundation p2-f08's solution, in `assets/additional-foundations.js`;
+- the physics project ph-p01's prompt, in `assets/physics-bank.js`.
+
+Those files also build the banks' earlier versions: foundations 1 and 2, and projects 4 to 8. So from the merge of this change until the correction, a check or project saved with one of those versions reopened with the new wording instead of the wording it was taken with. `review/foundation-versioning-20261203.md` sets the rule this broke: a published question is never edited in place.
+
+**Correction:**
+- Both files hold their published text again.
+- The rewordings are published as new versions:
+  - foundations 3 (`cluevera-foundations-3`) rewords only the opening of p2-f08's solution;
+  - projects 9 (`quidence-projects-9`) changes only ph-p01's relations sentence, and its item version becomes `physics-items-2`.
+- New checks and projects get the new wording, as they did since the merge. A record saved with an earlier version shows its published wording again.
+- All 28 versions these banks had published before this change are identical to what they were before it, compared version by version with the code before the change.
+
+**A test so that this cannot pass silently again.** `tests/published-banks.test.cjs` holds a hash of every published version of the foundation, further-check, diagnostic and project banks, the current ones included, in `tests/fixtures/published-banks.json`. It fails when a published version changes, and when a new version has no line yet. Run on main before this correction, it names the seven versions that had changed (foundations 1 and 2, projects 4 to 8), besides the two new versions main does not have. The earlier tests compared a version with the next one, both built from the same source files, so an edit in place changed both alike and passed.
+
+The other three rewordings needed no new version:
+- the Probability project and the Geometry lesson check are in courses whose records keep only answers and always show the current text;
+- the Pre-algebra label is in a drawing.
+
+A record saved during the window with foundations 2 or projects 8 showed the new wording at the time; it now shows the wording that version published. The mathematics is the same in both.
+

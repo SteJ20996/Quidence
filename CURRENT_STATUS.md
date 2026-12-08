@@ -1,3 +1,17 @@
+## 2026-12-08 · Correction: two of the 2026-12-07 rewordings are published as new versions
+
+- **What went wrong:** two of the rewordings from "Fractions: the contest page draws them…" below changed questions in versioned banks in place: the Physics 2 foundation p2-f08's solution and the physics project ph-p01's prompt. Those source files also build the earlier versions (foundations 1 and 2, projects 4 to 8), so a check or project saved with one of those versions reopened with the new wording, not the wording it was taken with. `review/foundation-versioning-20261203.md` says a published question is never edited in place.
+- **What:**
+  - `assets/additional-foundations.js` and `assets/physics-bank.js` hold their published text again, byte for byte.
+  - The rewordings are new versions: foundations 3 (`cluevera-foundations-3`) changes only the opening of p2-f08's solution; projects 9 (`quidence-projects-9`) changes only ph-p01's relations sentence, and that item's version becomes `physics-items-2`. New checks and projects get the new wording, as since the merge; a saved record shows the wording of its own version again.
+  - New test `tests/published-banks.test.cjs`: it keeps a hash of every published version of the foundation, further-check, diagnostic and project banks (30 versions) in `tests/fixtures/published-banks.json`, and fails when one changes or a new version has no line. On main before this correction it names the seven changed versions. The earlier tests compared a version with the next one, both built from the same source, so an edit in place passed.
+  - The other three rewordings needed no new version: the Probability project and the Geometry lesson check keep only answers in their records and show the current text; the Pre-algebra label is in a drawing.
+  - The record is "Corrected on 2026-12-08" in `review/fraction-survey-20261207.md`, and "Later versions" in `review/foundation-versioning-20261203.md`. The source inventory (`review/source-ledger.json`) is rebuilt: only ph-p01's fingerprint changes.
+- **Checked:**
+  - The 28 versions published before 2026-12-07 hash the same as with the code before that change.
+  - `npm test`; Explain's build check; the static build.
+  - Every browser suite CI runs (22), with Inter and without it.
+
 ## 2026-12-07 · Geometry's course page links both Intuition Lab questions
 
 - **What:**
