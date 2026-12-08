@@ -1,5 +1,5 @@
 'use strict';
-const test=require('node:test'),assert=require('node:assert/strict');
+const test=require('node:test'),assert=require('node:assert/strict'),{shownAsWritten}=require('./as-written.cjs');
 const harness=require('./course-dom.cjs');
 const C=require('../courses/integrated-science/content.js'),S=require('../assets/science-content.js');
 const Models=require('../assets/science-models.js'),Graphs=require('../assets/course-graphs.js'),Policy=require('../assets/sync-policy.js');
@@ -657,6 +657,16 @@ test('each science step asks for a prediction before it shows its text and model
  h.click('next-step');h.click('skip-step-prediction');const q=h.saved().lessons[0].stepPredictions;assert.equal(q[1].unsure,true);assert.equal(q[1].text,'');
  h.click('prev-step');assert.equal(h.saved().lessons[0].stepPredictions[0].text,'It grows eight times');
  assert(h.saved().events.filter(e=>e.type==='step_prediction_saved').length===2);
+});
+
+test('a saved step prediction is shown as written in its step and in the feedback',()=>{
+ const h=harness('integrated-science',new Map());h.click('start');
+ h.choose('unsure');h.input('explanation','First idea');h.submit();h.click('next');
+ const guess='About 1/2 as much, so m/V halves';
+ h.input('stepPrediction',guess);h.click('save-step-prediction');shownAsWritten(h.app.innerHTML,guess,'a saved step prediction');
+ for(let j=0;j<4;j++){if(j)h.click('skip-step-prediction');h.click('next-step');}
+ for(const t of C.LESSONS[0].checks){h.choose(t.correct[0]);h.input('explanation','Because of '+t.id);h.submit();h.click('next');}
+ assert.match(h.app.innerHTML,/Your predictions in the lesson steps/);shownAsWritten(h.app.innerHTML,guess,'a step prediction in the feedback');
 });
 
 test('saved step predictions are validated, appear in the feedback and report, and older records without them still open',()=>{

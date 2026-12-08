@@ -29,13 +29,13 @@ test('next checks retain explanation concerns and support conditions without inv
 });
 
 test('foundation bank 2 revises only bl-f10, and a check saved with bank 1 keeps its original question and answers',()=>{
- const V1='cluevera-foundations-1',old=B.HISTORY[V1],X=require('../assets/foundation-extension.js');
- assert.equal(B.VERSION,'cluevera-foundations-2');
+ const V1='cluevera-foundations-1',old=B.HISTORY[V1],V2=B.HISTORY['cluevera-foundations-2'],X=require('../assets/foundation-extension.js');
+ assert.ok(V2,'bank 2 is kept in the history');
  // Every other question, and every module's settings, is carried over as published.
- for(const[id,m]of Object.entries(old)){const now=B.MODULES[id];assert.deepEqual({...now,tasks:null},{...m,tasks:null},id);
+ for(const[id,m]of Object.entries(old)){const now=V2[id];assert.deepEqual({...now,tasks:null},{...m,tasks:null},id);
   for(const t of m.tasks){const u=now.tasks.find(x=>x.id===t.id);if(t.id!=='bl-f10'){assert.deepEqual(u,t,t.id);continue;}
    const{prompt,solution,...rest}=u,{prompt:p0,solution:s0,...rest0}=t;assert.deepEqual(rest,rest0,'fields and answers are unchanged');assert.notEqual(prompt,p0);assert.notEqual(solution,s0);}}
- const t0=old['basic-logic'].tasks.find(t=>t.id==='bl-f10'),t1=B.MODULES['basic-logic'].tasks.find(t=>t.id==='bl-f10');
+ const t0=old['basic-logic'].tasks.find(t=>t.id==='bl-f10'),t1=V2['basic-logic'].tasks.find(t=>t.id==='bl-f10');
  assert.match(t0.prompt,/^A sign says, “Children under 12 ride free\.”/);assert.match(t1.prompt,/in full: “Children under 12 ride free; everyone else pays\.”/);assert.match(t1.solution,/sufficient condition for riding free, not a necessary one/);
  // A Basic Logic check taken before this change: its record names bank 1.
  const E1=E.forBank({VERSION:V1,MODULES:old,SOURCE_FILES:B.SOURCE_FILES},X,E.settings),p=E1.fresh(),s=E1.createSession(p,'basic-logic');
@@ -44,8 +44,24 @@ test('foundation bank 2 revises only bl-f10, and a check saved with bank 1 keeps
  const r=restored.modules['basic-logic'].sessions[0];assert.equal(r.bankVersion,V1);assert.deepEqual(restored.modules['basic-logic'],saved.modules['basic-logic'],'answers are not rewritten');
  const shown=E.tasks(r).find(t=>t.id==='bl-f10');assert.equal(shown.prompt,t0.prompt,'the saved check still shows the question it was taken with');
  assert.equal(E.last(r,shown).answer.explanation,'My own words about the sign, kept exactly.');
- // A new check uses bank 2 and the revised question.
- const n=E.createSession(restored,'basic-logic');assert.equal(n.bankVersion,'cluevera-foundations-2');assert.equal(E.tasks(n).find(t=>t.id==='bl-f10').prompt,t1.prompt);
+ // A new check uses the current bank, which keeps the revised question.
+ const n=E.createSession(restored,'basic-logic');assert.equal(n.bankVersion,B.VERSION);assert.equal(E.tasks(n).find(t=>t.id==='bl-f10').prompt,t1.prompt);
+});
+test('foundation bank 3 rewords only the first sentence of p2-f08\'s solution; checks saved with bank 2 keep the published one',()=>{
+ const V2='cluevera-foundations-2',old=B.HISTORY[V2],X=require('../assets/foundation-extension.js');
+ assert.equal(B.VERSION,'cluevera-foundations-3');
+ for(const[id,m]of Object.entries(old)){const now=B.MODULES[id];assert.deepEqual({...now,tasks:null},{...m,tasks:null},id);
+  for(const t of m.tasks){const u=now.tasks.find(x=>x.id===t.id);if(t.id!=='p2-f08'){assert.deepEqual(u,t,t.id);continue;}
+   const{solution,...rest}=u,{solution:s0,...rest0}=t;assert.deepEqual(rest,rest0,'prompt, fields and answers are unchanged');
+   assert.match(s0,/^1\/Req = 1\/6 \+ 1\/3 = 1\/2, so Req = 2 Ω\. /);assert.match(solution,/^The reciprocals add: 1\/6 \+ 1\/3 = 1\/2, so Req = 2 Ω\. /);
+   assert.equal(solution.replace(/^The reciprocals add: /,''),s0.replace(/^1\/Req = /,''),'only the opening words change');}}
+ // A Physics 2 check taken with bank 2 still shows the solution it was given; a new check shows the reworded one.
+ const E2=E.forBank({VERSION:V2,MODULES:old,SOURCE_FILES:B.SOURCE_FILES},X,E.settings),p=E2.fresh(),s=E2.createSession(p,'physics-2');
+ for(const t of E2.tasks(s)){E2.edit(s,t,answer(t,t.id==='p2-f08'?'Kept as I wrote it.':undefined));assert.equal(E2.submit(s,t).ok,true);if(t.id==='p2-f08')break;}
+ const saved=JSON.parse(JSON.stringify(p)),restored=E.hydrate(saved);assert(restored,'a bank 2 record is accepted');
+ const r=restored.modules['physics-2'].sessions[0];assert.equal(r.bankVersion,V2);assert.deepEqual(restored.modules['physics-2'],saved.modules['physics-2'],'answers are not rewritten');
+ const shown=E.tasks(r).find(t=>t.id==='p2-f08');assert.match(shown.solution,/^1\/Req = /,'the saved check keeps the published solution');assert.equal(E.last(r,shown).answer.explanation,'Kept as I wrote it.');
+ const n=E.createSession(restored,'physics-2');assert.equal(n.bankVersion,'cluevera-foundations-3');assert.match(E.tasks(n).find(t=>t.id==='p2-f08').solution,/^The reciprocals add: /);
 });
 test('a learner checks an explanation against four questions; the answer and explanation are never changed',()=>{
  const p=E.fresh(),s=E.createSession(p,'aa01'),t=E.task(s),all={answers:'yes',steps:'partly',why:'notyet',enough:'yes'};

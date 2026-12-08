@@ -195,14 +195,21 @@ for(const [module,definition] of Object.entries(MODULES))for(const t of definiti
 // questions it was taken with. The definitions above are version 1, exactly as published. Version 2 revises only
 // Basic Logic's bl-f10: "Children under 12 ride free" states a sufficient condition, so on its own it does not say
 // that a 12-year-old pays. The prompt now gives the whole fare rule; the fields and answers are unchanged.
-const FIRST='cluevera-foundations-1',VERSION='cluevera-foundations-2';
+const FIRST='cluevera-foundations-1',SECOND='cluevera-foundations-2';
 const revised={
  'bl-f10':t=>({...t,
   prompt:'A bus’s fare rule reads, in full: “Children under 12 ride free; everyone else pays.” Does a child who is exactly 12 years old ride free? Does an 11-year-old ride free? For how many whole-number ages from 0 to 20 does a child ride free?',
   solution:'“Under 12” means younger than 12, so a 12-year-old pays. The free ages are 0, 1, …, 11: twelve ages. Answering 11 leaves out age 0. The rule says who pays as well as who rides free. A sign that said only “Children under 12 ride free” would give a sufficient condition for riding free, not a necessary one, so on its own it would not say that a 12-year-old pays.'})
 };
-const CURRENT=Object.fromEntries(Object.entries(MODULES).map(([id,m])=>[id,m.tasks.some(t=>revised[t.id])?{...m,tasks:m.tasks.map(t=>revised[t.id]?revised[t.id](t):t)}:m]));
-const api={VERSION,MODULES:CURRENT,HISTORY:{[FIRST]:MODULES},SOURCE_FILES:['assets/foundation-bank.js','assets/subject-foundations.js','assets/additional-foundations.js']};
+const revise=(modules,changes)=>Object.fromEntries(Object.entries(modules).map(([id,m])=>[id,m.tasks.some(t=>changes[t.id])?{...m,tasks:m.tasks.map(t=>changes[t.id]?changes[t.id](t):t)}:m]));
+const V2=revise(MODULES,revised);
+// Version 3 rewords only the first sentence of Physics 2's p2-f08 solution. "1/Req = 1/6 + 1/3 = 1/2" drew 1/6, 1/3 and
+// 1/2 stacked but kept the slash in 1/Req, because "Req" cannot be read as one quantity; the sentence now says the
+// reciprocals add. The prompt, fields, answers and the rest of the solution are unchanged.
+const VERSION='cluevera-foundations-3';
+const SOLUTION_V2='1/Req = 1/6 + 1/3 = 1/2, so Req = 2 Ω.',SOLUTION_V3='The reciprocals add: 1/6 + 1/3 = 1/2, so Req = 2 Ω.';
+const CURRENT=revise(V2,{'p2-f08':t=>{if(!t.solution.startsWith(SOLUTION_V2))throw new Error('p2-f08 no longer holds its published solution');return{...t,solution:SOLUTION_V3+t.solution.slice(SOLUTION_V2.length)};}});
+const api={VERSION,MODULES:CURRENT,HISTORY:{[FIRST]:MODULES,[SECOND]:V2},SOURCE_FILES:['assets/foundation-bank.js','assets/subject-foundations.js','assets/additional-foundations.js']};
 if(typeof module==='object'&&module.exports)module.exports=api;else root.QuidenceFoundationBank=api;
 })(typeof window==='undefined'?globalThis:window);
 

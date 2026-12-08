@@ -51,7 +51,8 @@ test('the Basic Logic tool rule names exactly who may use the tools; earlier rec
  // Only the rule sentence and the task version change; fields and answers stay as published.
  const now=B.MODULES['basic-logic'].tasks,then=L.PUBLISHED['basic-logic-projects-1']['basic-logic'].tasks;
  assert.deepEqual(now.map(t=>t.fields),then.map(t=>t.fields));assert.deepEqual(now[1],then[1]);
- for(const id of Object.keys(B.HISTORY['quidence-projects-7']).filter(id=>id!=='basic-logic'))assert.deepEqual(B.HISTORY['quidence-projects-7'][id],B.MODULES[id],id);
+ // Version 8 made this change alone; version 9 later rewrote one physics prompt.
+ for(const id of Object.keys(B.HISTORY['quidence-projects-7']).filter(id=>id!=='basic-logic'))assert.deepEqual(B.HISTORY['quidence-projects-7'][id],B.HISTORY['quidence-projects-8'][id],id);
 });
 
 test('the Benford test lab states the 5% conclusion with its random-sample premise',()=>{

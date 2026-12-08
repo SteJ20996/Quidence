@@ -1,6 +1,6 @@
 'use strict';
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
-const Element=require('./foundation-dom.cjs'),B=require('../assets/foundation-bank.js'),E=require('../assets/foundation-engine.js'),S=require('../assets/report-store.js');
+const Element=require('./foundation-dom.cjs'),B=require('../assets/foundation-bank.js'),E=require('../assets/foundation-engine.js'),S=require('../assets/report-store.js'),{shownAsWritten}=require('./as-written.cjs');
 const rootPath=path.resolve(__dirname,'..');
 function harness(module='aa01',map=new Map(),options={}){
  const host=new Element('main',{id:'foundation-test'});host.clientWidth=options.width||620;
@@ -69,3 +69,26 @@ test('reports show matching parts beside an incorrect part and leave explanation
  const viewer=new Element('main');h.window.QuidenceReportViewer.mount(viewer,{storage:h.storage});assert.match(viewer.innerHTML,/Entry foundation check/);viewer.events.click({target:viewer.querySelector('[data-r-action="open"]'),preventDefault(){}});assert.match(viewer.innerHTML,/Horizontal change: needs another check/);assert.match(viewer.innerHTML,/Vertical change: matched/);assert.match(viewer.innerHTML,/Local explanation review: part of the connection explained/);
 });
 
+
+test('what a learner or a reviewer typed is shown as written, on a question that names its quantities and in its saved report',()=>{
+ // Physics 2 names V, Req, R1, R2 and Itotal for this question, so the page would draw V/Req and Req in its own text.
+ const h=harness('physics-2'),tasks=B.MODULES['physics-2'].tasks,at=tasks.findIndex(t=>t.id==='p2-f08');
+ h.click('resume');h.click('jump',at);
+ h.input('[data-f-field="resistance"]','2,4/3');h.input('[data-f-explanation]','First try.');h.submit();assert.match(h.host.innerHTML,/Check your number format/);shownAsWritten(h.host.innerHTML,'2,4/3','a number typed with a comma');
+ h.click('jump',0);
+ const said='I used V/Req, so Req = R1R2/(R1+R2) and about 1/2 of Itotal.';
+ for(const t of tasks){h.fill(t,said);h.submit();h.click('next');}
+ assert.equal(h.controller.current().view,'report');
+ const form=()=>h.host.querySelector('[data-f-self="p2-f08"]');
+ for(const k of ['answers','steps','why','enough'])form().all().find(e=>e.attrs.name===k&&e.attrs.value==='yes').checked=true;
+ form().querySelector('[name="note"]').value='Check V/Req against 1/R1 + 1/R2.';h.host.events.submit({target:form(),preventDefault(){}});
+ const review=h.host.querySelectorAll('[data-f-review]').find(f=>f.dataset.fReview==='p2-f08');
+ review.querySelector('[name="points"]').value='1';review.querySelector('[name="note"]').value='Req = R1R2/(R1+R2) holds; say why V/Req is the total.';h.host.events.submit({target:review,preventDefault(){}});
+ const html=h.host.innerHTML;
+ assert.ok(shownAsWritten(html,said,'an explanation')>=2,'the explanation shows in the report and in its attempt');
+ shownAsWritten(html,'Check V/Req against 1/R1 + 1/R2.','a self-check note');
+ shownAsWritten(html,'Req = R1R2/(R1+R2) holds; say why V/Req is the total.','an explanation review note');
+ const viewer=new Element('main');h.window.QuidenceReportViewer.mount(viewer,{storage:h.storage});viewer.events.click({target:viewer.querySelector('[data-r-action="open"]'),preventDefault(){}});
+ shownAsWritten(viewer.innerHTML,said,'an explanation in the saved report');
+ shownAsWritten(viewer.innerHTML,'Req = R1R2/(R1+R2) holds; say why V/Req is the total.','an explanation review note in the saved report');
+});

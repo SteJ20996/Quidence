@@ -137,6 +137,7 @@ async function run() {
       }
       await checkRestoredGameTheory(page, origin, width);
       pages += 2; drafts += 2;
+      if (width === 1440 || width === 320) {await checkQuantityNames(page, origin, width); pages += 2;}
       console.log('Activity browser checks: ' + width + 'px passed.');
       await context.close();
     }
@@ -289,6 +290,54 @@ async function checkHomepage(browser, origin, capture, errors, failures) {
     await context.close();
   }
   console.log(JSON.stringify({homepageWidths: 4, completedReportFlows: reports, savedContextAndExports: 'passed'}));
+}
+
+// A question and a lesson that name their quantities (assets/quantity-names.js, a lesson's quantities field) draw a
+// written subscript as a subscript and one named quantity over another as a fraction. The written form stays in the text,
+// so copying, searching and screen readers still get "1/Req" and "Itotal".
+async function checkQuantityNames(page, origin, width) {
+  await page.goto(origin + '/foundations/?module=physics-2');
+  await page.locator('[data-f-action="resume"]').click();
+  await page.locator('.f-question-list summary').click();
+  await page.locator('[data-f-action="jump"]', {hasText: 'Resistors in parallel'}).click();
+  assert.equal(await page.locator('.f-question').getAttribute('data-frac-letters'), 'V Req R1 R2 Itotal');
+  const prompt = page.locator('.f-prompt');
+  assert.equal(await prompt.textContent(), 'Resistors of 6 Ω and 3 Ω are in parallel across an ideal 9 V source. Use 1/Req = 1/R1 + 1/R2 and Itotal = V/Req.');
+  assert.deepEqual(await prompt.locator('.q-frac').evaluateAll(es => es.map(e => e.dataset.n + '/' + e.dataset.d)), ['1/Req', '1/R1', '1/R2', 'V/Req']);
+  assert.deepEqual(await prompt.locator('.q-sub').evaluateAll(es => es.map(e => e.dataset.t || e.textContent)), ['eq', '1', '2', 'total', 'eq']);
+  // Itotal in the line: the subscript is smaller than the I and sits lower, and the line keeps its height.
+  const own = await prompt.evaluate(p => {
+    const box = [...p.querySelectorAll('.q-sym')].find(e => !e.closest('.q-frac')), sub = box.querySelector('.q-sub');
+    const range = document.createRange(); range.selectNodeContents(box.firstChild);
+    const base = range.getBoundingClientRect(), low = sub.getBoundingClientRect();
+    return {ratio: parseFloat(getComputedStyle(sub).fontSize) / parseFloat(getComputedStyle(box).fontSize), lower: low.bottom - base.bottom, lineHeight: getComputedStyle(sub).lineHeight};
+  });
+  assert(own.ratio > 0.68 && own.ratio < 0.76, 'subscript size ' + own.ratio);
+  assert(own.lower > 1, 'subscript sits below the line: ' + own.lower);
+  assert.equal(own.lineHeight, '0px');
+  await checkPageWidth(page, width, 'Physics 2 question with drawn subscripts');
+  // What the learner typed is quoted back as written, though the question names its quantities: 2,4/3 keeps its slash.
+  await page.locator('[data-f-field="resistance"]').fill('2,4/3');
+  await page.locator('[data-f-explanation]').fill('Maybe V/Req.');
+  await page.locator('[data-f-answer] button[type="submit"]').click();
+  await page.locator('.f-number-format').waitFor();
+  await page.waitForFunction(() => document.querySelectorAll('.f-prompt .q-frac').length === 4);
+  assert.equal(await page.locator('.f-number-format .q-frac').count(), 0, 'the entry as typed is not drawn as a fraction');
+  assert.equal(await page.locator('.f-number-format .student-work').textContent(), '2,4/3');
+
+  await page.goto(origin + '/courses/physics-2/');
+  assert.equal(await page.locator('#app').getAttribute('data-frac-letters'), null, 'the course overview names no quantities');
+  await page.locator('[data-action="open"][data-index="2"]').first().click();
+  await page.locator('#answer-form input[value="unsure"]').check();
+  await page.locator('#answer-form textarea[name="explanation"]').fill('Not sure.');
+  await page.locator('#answer-form button[type="submit"]').click();
+  await page.locator('[data-action="next"]').click();
+  assert.equal(await page.locator('#app').getAttribute('data-frac-letters'), 'V Req R1 R2 Ii Ri');
+  const formula = page.locator('#lab-formula');
+  assert.equal(await formula.textContent(), 'Series: Req = R1+R2; parallel: 1/Req = 1/R1+1/R2. I = V/Req; P = VI.');
+  assert.deepEqual(await formula.locator('.q-frac').evaluateAll(es => es.map(e => e.dataset.n + '/' + e.dataset.d)), ['1/Req', '1/R1', '1/R2', 'V/Req']);
+  assert.equal(await formula.locator('.q-sym').count(), 7);
+  await checkPageWidth(page, width, 'Physics 2 circuits lab with drawn subscripts');
 }
 
 async function checkPageWidth(page, width, label) {

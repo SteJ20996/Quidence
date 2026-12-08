@@ -75,8 +75,23 @@ test('roots and fractions nest: a fraction under a root, a root in a fraction, a
   ['√(1 − h²/18)','√[1 − [h² over 18]]'],['√(9/16 + 27/16) = 3/2','√[[9 over 16] + [27 over 16]] = [3 over 2]'],
   ['√((1 − 1/4)² + (√3 − √3/4)²) =','√[(1 − [1 over 4])² + (√[3] − [√[3] over 4])²] ='],
   ['C(n, n/2) / √2ⁿ','[C(n, n/2) over √[2]ⁿ]'],['plain 2/3 and m/s','plain [2 over 3] and m/s'],
+  // A fraction inside a fraction keeps its slash, even when a part is one whole fraction: a second bar inside
+  // the first is hard to find in a line of text (review/fraction-survey-20261207.md, 2026-12-08).
+  ['(3/4)/(5/4) = 3/5','[3/4 over 5/4] = [3 over 5]'],['1/(1/3) = 3','[1 over 1/3] = 3'],['2π/(π/6)=12','[2π over π/6]=12'],
+  ['(1 − 4/9)/(1 + 4/9)','[1 − 4/9 over 1 + 4/9]'],
  ];
  for(const [s,want]of cases)assert.equal(shape(s),want,s);
+});
+
+test('a number or one letter before an absolute value is a factor in the numerator; a longer product keeps the slash',()=>{
+ const cases=[
+  ['E = k|Q|/r².',[['k|Q|','r²']]],['|emf| = A|ΔB|/Δt.',[['A|ΔB|','Δt']]],['2|x|/3',[['2|x|','3']]],['0.5|v|/t',[['0.5|v|','t']]],
+  // Δ before the bars is the change in |v|, so it belongs over Δt with them.
+  ['Δ|v|/Δt',[['Δ|v|','Δt']]],['|x|/2',[['|x|','2']]],['P(|X|/n)',[['|X|','n']]],
+ ];
+ for(const [s,want]of cases)assert.deepEqual(show(s),want,s);
+ // Two letters, a number before a letter, a decimal point before the factor, or a letter with a mark stay as written, as kQ/r and k₁Q/r do.
+ for(const s of ['ab|x|/2','3k|q|/d','.5|v|/t','a.5|x|/2','x²|y|/2','k′|Q|/r','k₁|Q|/r'])assert.deepEqual(F.find(s),[],s);
 });
 
 test('across the authored text of every subject, each root covers its own text and stays within its sentence',()=>{
@@ -108,4 +123,38 @@ test('letters named as quantities make one letter over another a fraction; every
  assert.deepEqual(found('V/R and E/N'),[]);assert.deepEqual(found('a/d'),['a/d']);
  // true names every letter.
  assert.deepEqual(found('V/R',true),['V/R']);
+});
+test('a quantity named with a written subscript is drawn with it as a whole word and is one quantity in a fraction',()=>{
+ const found=(s,letters)=>F.find(s,letters).map(f=>f.text),subs=(s,letters)=>F.symbols(s,letters).map(x=>x.base+'_'+x.sub);
+ // Req is R with the subscript eq, R1 is R with 1, and R_eq is R with eq written after an underscore.
+ assert.deepEqual(subs('Use Req = R1 + R2 and I = V/Req.','V Req R1 R2'),['R_eq','R_1','R_2','R_eq']);
+ assert.deepEqual(found('Use Req = R1 + R2 and I = V/Req.','V Req R1 R2'),['V/Req']);
+ assert.deepEqual(found('Use 1/Req = 1/R1 + 1/R2 and Itotal = V/Req.','V Req R1 R2 Itotal'),['1/Req','1/R1','1/R2','V/Req']);
+ assert.deepEqual(subs('I_total = N(V/R) = N A     R_eq = R/N','V R N I_total R_eq'),['I_total','R_eq']);
+ assert.deepEqual(found('I_total = N(V/R) = N A     R_eq = R/N','V R N I_total R_eq'),['V/R','R/N']);
+ assert.deepEqual(F.symbols('R_eq','R_eq').map(x=>[x.text,x.base,x.sub]),[['R_eq','R','eq']]);
+ // Only a whole word counts: a longer word, a longer number or another letter around it leaves it as written.
+ assert.deepEqual(subs('R1x, xR1, R12, R1_a and Req2','R1 Req'),[]);
+ // A power, a bracket or punctuation may follow it, and a number before it is a factor (0.2ωf).
+ assert.deepEqual(subs('R1², (R1), R1. and 0.2ωf so ωf = 8','R1 ωf'),['R_1','R_1','R_1','ω_f','ω_f']);
+ // Named quantities side by side are a product: A1v1 = A2v2. A letter that is not named breaks the product.
+ assert.deepEqual(subs('Use A1v1 = A2v2.','A1 A2 v1 v2'),['A_1','v_1','A_2','v_2']);
+ assert.deepEqual(subs('A1vx and A1v1x','A1 v1'),[]);
+ // Without names, nothing is a subscript and a letter over a longer word keeps its slash.
+ assert.deepEqual(subs('Req = R1 + R2',''),[]);assert.deepEqual(found('I = V/Req and 1/Req'),[]);
+ // In a page, the pieces of a sentence carry the subscript as its own kind.
+ assert.deepEqual(F.pieces('so Req = 2 Ω',false,'Req').map(p=>p.kind+':'+(p.kind==='sym'?p.base+'|'+p.sub:p.text)),['text:so ','sym:R|eq','text: = 2 Ω']);
+});
+test('named letters side by side are a product in a fraction, and a unit keeps its slash beside named letters',()=>{
+ const found=(s,letters)=>F.find(s,letters).map(f=>f.text);
+ assert.deepEqual(found('E=kQ/r², V=kQ/r relative to infinity','k Q r'),['kQ/r²','kQ/r']);
+ // Every letter of a product must be named.
+ assert.deepEqual(found('E=kQ/r²','k r'),[]);
+ // Units stay units: N·m²/C², m/s and N/C, with one of their letters named or not.
+ assert.deepEqual(found('k = 9×10⁹ N·m²/C² and 200 N/C','k Q r'),[]);
+ assert.deepEqual(found('Use a=Fnet/m at 3 m/s and 2 m/s²','a m Fnet'),['Fnet/m']);
+ assert.deepEqual(found('threshold frequency f0=W/h','W h f0'),['W/h']);assert.deepEqual(found('3 W/h'),[]);
+ // A named quantity over a number, and a minus sign that stays in front of the fraction.
+ assert.deepEqual(F.find('distance=(v0+0)tstop/2 and tstop=−v0/a','a v0 tstop').map(f=>[f.num,f.den]),[['tstop','2'],['v0','a']]);
+ assert.deepEqual(found('If r doubles, what is Enew/Eold?','Enew Eold'),['Enew/Eold']);
 });

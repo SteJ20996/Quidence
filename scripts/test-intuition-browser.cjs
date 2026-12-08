@@ -39,6 +39,39 @@ for(const theme of ['classic','paper','atlas','studio']){
  }
  await c.close();
 }
+// The homepage's Geometry card has one link, like every course card, to the lab's list of Geometry's questions, and it
+// says how many: Classic keeps every course card the same height (themes suite), which leaves no room for a link per
+// question. The list shows exactly the course's questions, in the lab's order, and a link to every question; inside a
+// question, the breadcrumb's course name leads back to the list. A course with one question has no such link.
+{const want=D.filter(d=>d.course==='courses/geometry/');assert.equal(want.length,2);
+ for(const theme of ['classic','paper','atlas','studio'])for(const width of [1280,320]){
+  const c=await browser.newContext({viewport:{width,height:900}}),p=await c.newPage();p.on('pageerror',e=>errors.push(e.message));await p.addInitScript(theme=>localStorage.setItem('quidence_ui_theme_v1',theme),theme);
+  await p.goto(origin+'/?view=courses&lang=en');const card=p.locator('.subject-card[data-subject="geometry"]');await card.waitFor();
+  await p.evaluate(()=>document.querySelectorAll('.subject-card details.card-more').forEach(d=>d.open=true));
+  const got=await card.evaluate(el=>{const box=el.getBoundingClientRect();return {height:box.height,otherHeight:document.querySelector('.subject-card[data-subject="algebra-1"]').getBoundingClientRect().height,
+   links:[...el.querySelectorAll('.intuition-link')].map(a=>{const r=a.getBoundingClientRect();return {href:a.getAttribute('href'),text:a.textContent,inside:r.width>0&&r.left>=box.left-0.5&&r.right<=box.right+0.5&&r.bottom<=box.bottom+0.5};})};});
+  assert.deepEqual(got.links.map(l=>[l.href,l.text]),[['intuition/#course=geometry','Test your intuition · 2 questions →']],theme+' '+width);
+  assert(got.links[0].inside,theme+' '+width+' the link stays inside the card');
+  if(theme==='classic'&&width===1280)assert.equal(got.height,got.otherHeight,'Classic: the Geometry card is as tall as its row');
+  assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false,theme+' '+width+' fits');
+  if(width===320&&theme==='classic')assert.deepEqual(await pageProblems(p),[],'homepage courses accessibility');
+  await card.locator('.intuition-link').click();await p.waitForURL(/\/intuition\/#course=geometry$/);await p.locator('.course-scope').waitFor();
+  const list=await p.evaluate(()=>({cards:[...document.querySelectorAll('.activity-card')].map(a=>a.getAttribute('href')),scope:document.querySelector('.course-scope span').textContent,
+   links:[...document.querySelectorAll('.course-scope a')].map(a=>[a.getAttribute('href'),a.textContent]),filters:document.querySelectorAll('[data-filter]').length,overflow:document.documentElement.scrollWidth>innerWidth}));
+  assert.deepEqual(list.cards,want.map(d=>'#'+d.id),theme+' '+width+' the list shows Geometry\'s questions');
+  assert.equal(list.scope,'Geometry · 2 questions worth investigating');
+  assert.deepEqual(list.links,[['#','Show all '+D.length+' questions']]);
+  assert.equal(list.filters,0,'the list has no group filters');assert.equal(list.overflow,false,theme+' '+width+' the list fits');
+  if(width===320&&theme==='classic')assert.deepEqual(await pageProblems(p),[],'Geometry list accessibility');
+  await p.locator('.activity-card[href="#views"]').click();const crumb=p.locator('.breadcrumbs a[href="#course=geometry"]');await crumb.waitFor();
+  assert.equal(await crumb.textContent(),'Geometry');await crumb.click();await p.locator('.course-scope').waitFor();
+  assert.equal(await p.locator('.activity-card').count(),2,'the breadcrumb leads back to the list');
+  await p.locator('.course-scope a').click();await p.waitForFunction(()=>!document.querySelector('.course-scope'));
+  assert.equal(await p.locator('.activity-card').count(),D.length,'every question again');
+  if(theme==='classic'&&width===1280){await p.goto(origin+'/intuition/#plans');await p.locator('.breadcrumbs').waitFor();assert.equal(await p.locator('.breadcrumbs a[href^="#course="]').count(),0,'one question: no list link');}
+  await c.close();checks++;
+ }
+}
 // Exercise every stage, including the narrowest supported phone.
 for(const width of [320,768,1280]){
  const c=await browser.newContext({viewport:{width,height:900}}),p=await c.newPage();p.on('pageerror',e=>errors.push(e.message));

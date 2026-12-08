@@ -50,7 +50,8 @@ function guide(c,lang,random,theme){
 function render(){
  const lang=locale(),c=copy[lang],theme=appearance(),progress=saved();
  home.querySelector('[data-home-view="intuition"]').textContent=c.name;
- for(const subjectCard of home.querySelectorAll('.subject-card')){const a=subjectCard.querySelector('.intuition-link'),course=window.QuidenceCourseCatalog.COURSES[subjectCard.dataset.subject];if(a&&course?.intuition){a.textContent='Test your intuition →';a.href=course.intuition;}}
+ // A course with several questions (Geometry) keeps its built link to the lab's list, which says how many.
+ for(const subjectCard of home.querySelectorAll('.subject-card')){const a=subjectCard.querySelector('.intuition-link'),course=window.QuidenceCourseCatalog.COURSES[subjectCard.dataset.subject];if(a&&course?.intuition&&!course.intuitionQuestions){a.textContent='Test your intuition →';a.href=course.intuition;}}
  // Classic shows every group in its own section, so it has no filter.
  if(theme==='classic')filter='all';
  const random=D[Math.floor(Math.random()*D.length)],items=D.filter(d=>filter==='all'||d.group===filter),cardFor=d=>card(d,lang,c,theme,progress);

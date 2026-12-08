@@ -5,7 +5,9 @@ const select=(name,label,values)=>({name,label,options:values.map(v=>[v,String(v
 const choice=(name,label,options)=>({name,label,options,wide:true});
 const step=(title,text,tryIt)=>({title,text,try:tryIt});
 const question=(prompt,labels,explanation)=>({prompt,options:labels.map((label,i)=>({id:String(i),label})),correct:['0'],explanation});
-const lesson=(short,title,goal,defaults,controls,steps,questions,next)=>({short,title,goal,defaults,controls,steps,questions,next});
+// quantities, when given, names the letters that stand for quantities, so that one over another is drawn as a fraction
+// (C/n); see assets/quantity-names.js.
+const lesson=(short,title,goal,defaults,controls,steps,questions,next,quantities)=>({short,title,goal,defaults,controls,steps,questions,next,...(quantities?{quantities}:{})});
 const DATA={
 'pre-algebra':[
  lesson('Signed numbers','What does a signed change mean?','Separate the starting value, the change, and the ending value.',{start:-3,change:5},[range('start','Starting value',-4,4),range('change','Signed change',-6,6)],[
@@ -37,7 +39,7 @@ const DATA={
  question('Three notebooks cost $12 with no fixed fee. What is the unit price?',['$4 per notebook','$36 per notebook','$0.25 per notebook'],'12/3 = 4 dollars per notebook.'),
  question('What is 30% of 90?',['27','3','60'],'0.30 × 90 = 27.'),
  question('Which total cost rule is proportional to the number of items n?',['C = 5n','C = 5n + 2','C = n²'],'C/n = 5 stays constant for positive n, and the rule has no fixed fee.')
- ],'Compare a unit-price rule with a rule that includes a fixed fee.'),
+ ],'Compare a unit-price rule with a rule that includes a fixed fee.','C n'),
  lesson('Expressions','How is an expression different from an equation?','Substitute values, combine like terms, and keep operations in order.',{x:2},[range('x','Input x',-3,5)],[
  step('An expression gives a calculation.','2x + 3 is an expression. Choosing x supplies an input; it does not ask you to solve an equation.','Evaluate it at x = 2.'),
  step('A coefficient means multiplication.','2x means 2 × x. At x = −2, 2x + 3 = −4 + 3 = −1.','Try a negative input and keep its sign.'),

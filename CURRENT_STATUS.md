@@ -1,3 +1,66 @@
+## 2026-12-08 · Physics: subscripts written as plain letters are drawn, and quantity names decide which letters make a fraction
+
+- **What:**
+  - Subscripts written as plain letters are drawn as subscripts: Req is R with eq, Fnet is F with net, tstop is t with stop, v0 is v with 0. They occur only in physics: 26 published bank questions, 9 lessons and their labs, and the Intuition Lab's circuit question (I_total, R_eq).
+  - A letter over a letter is drawn as a fraction where the question names both as quantities: I = V/R, V/Req, E = kQ/r², f0 = W/h, a = Fnet/m, Enew/Eold, and also C/n in Pre-algebra and y/A in Exponential Growth. Any other letter over a letter is still read as a unit and keeps its slash (m/s, N/C, N·m²/C²).
+  - Where the names live: a published question is never edited in place, so `assets/quantity-names.js` lists each question's names by id, for every version. A lesson has a `quantities` field, like the Intuition Lab's questions. Only the drawing changes. Text, answers and saved records are untouched, and copying or a screen reader still gets "Req".
+  - Effect: of 9,435 distinct strings, 93 are drawn differently, and each was read. 15 fractions that main left with a slash are now drawn, and none that main drew is left written. Subscripts make no line taller.
+  - Probability needed no names: no letter over a letter and no plain-letter subscript is left there.
+  - Source: the AIP Style Manual (4th edition, 1990) sets subscripts flush and word subscripts in roman, as drawn here. It sets quantity letters in italic; the site draws all mathematics upright and still does.
+  - Typed text stays as written. With names on a page, the renderer would also draw Req and V/Req in what a learner or a reviewer typed there. Nine places showed typed text without a mark: on the question pages, the number quoted in "Check your number format", an attempt's explanation, a self-check note and review notes; on the reports page, review notes; in lessons, saved step predictions. They were already drawn wherever they held a numeric slash: "2,4/3" showed a stacked 4 over 3. A learner's text now carries `student-work` and a reviewer's note `data-no-frac`. Nothing looks different.
+  - The record is "Changed on 2026-12-08: quantity names, and subscripts written as plain letters" in `review/fraction-survey-20261207.md`, with five pictures in `review/fraction-survey-20261207/`. The Intuition Lab record's open item on "I_total" and "R_eq" is marked done.
+- **Checked:**
+  - `tests/fractions.test.cjs` has two new tests. The new `tests/quantity-names.test.cjs` holds the 16 reviewed fractions the names may draw. `tests/intuition.test.cjs` now accepts a name with a subscript.
+  - The Activity browser suite opens a Physics 2 question and the Physics 2 circuits lesson at 1,440 and 320 px.
+  - The new `tests/as-written.cjs` checks that typed text sits in an element the renderer leaves alone. Three tests use it, on a Physics 2 question, a project and an Integrated Science lesson, and each failed before the fix. The Activity browser suite also types "2,4/3" into the Physics 2 question and checks that it is shown as typed; this failed before the fix too.
+  - `npm test`; Explain's build check; the static build. The source inventory is rebuilt: file hashes, and the Intuition Lab circuit question's fingerprint, since its quantities are part of its definition.
+  - All 22 browser suites CI runs passed with Inter and with CI's fallback font, before the typed-text fix and again after it.
+
+## 2026-12-08 · Fractions: a factor before an absolute value; a fraction inside a fraction keeps its slash
+
+- **What:**
+  - The fraction renderer (`assets/fractions.js`) now reads a number, or one letter, written right before an absolute value as a factor in the numerator. "E = k|Q|/r²" and "|emf| = A|ΔB|/Δt" in the Physics 2 foundations p2-f06 and p2-f11 are drawn stacked, with k|Q| and A|ΔB| on top. Across 1,342 authored strings with a slash or a root sign, these are the only two drawings that change. No text changes, so no bank version changes.
+  - A Greek letter counts as a factor too: "Δ|v|/Δt" is drawn as Δ|v| over Δt, where main left Δ outside the fraction. A longer product before the bars (ab|x|, 3k|q|, k₁|Q|, .5|v|) stays as written, as "kQ/r" does.
+  - A fraction inside a fraction keeps its slash. One level of nesting was built, tried on the nine sentences it would change, and dropped:
+    - a drawn fraction grew from 34 px to 49–64 px;
+    - the inner digits fell to 12.4 px, beside 16 px text;
+    - the main bar was less than twice as wide as the bars inside it;
+    - with one part nested, the main bar sat 6.4 px above or 8.6 px below the equals sign beside it.
+  - Sources: the AIP Style Manual (4th edition, 1990) also slashes a fraction inside a built-up one. OpenStax *Prealgebra* stacks both levels, but in displayed examples in a lesson about complex fractions, which no course here has.
+  - Still slashed in the same question: p2-f06 asks "what is Enew/Eold?", a ratio with subscripts written as plain letters. The survey's sorting script read it as a path; it belongs with the subscripts item.
+  - The record is "Changed on 2026-12-08" in `review/fraction-survey-20261207.md`, with three pictures in `review/fraction-survey-20261207/`.
+- **Checked:**
+  - `tests/fractions.test.cjs` covers both sides of the factor rule, and the four nested forms that keep their slash. The factor test fails on main.
+  - `npm test`; Explain's build check; the static build. The source inventory is unchanged.
+  - The Activity, Contest, English-only, Intuition, Probability and Number Theory browser suites passed with Inter and without it.
+
+## 2026-12-08 · The homepage's Geometry card leads to both Intuition Lab questions
+
+- **What:**
+  - On the homepage's course view, the Geometry card's Intuition Lab link now reads "Test your intuition · 2 questions →" and opens the lab's list of Geometry's two questions (`intuition/#course=geometry`). It read "Test your intuition →" and opened the first question only.
+  - The list shows only that course's questions, under "Geometry · 2 questions worth investigating", with "Show all 20 questions" in place of the group filters. Inside either question, the breadcrumb's "Geometry" leads back to the list. Courses with one question are unchanged.
+  - One link per question on the card was tried first and dropped. Classic keeps every course card the same height at 960 px and wider; the row that holds the link is 56 px, and two links made it 67–84 px, so the themes suite failed. One link of the usual height is the only design that held at every width tested.
+  - `assets/course-catalog.js` holds Geometry's two questions (`intuitionQuestions`). The lab finds a course's questions by the course folder in each question's link.
+  - The record is "Changed on 2026-12-08" in `review/intuition-views-20261206.md`, with three pictures.
+- **Checked:**
+  - A unit test checks every course card. A course with one question links to it. Geometry links to the list and says "2 questions", and the lab's own rule finds the same two questions in the same order. The test fails on main.
+  - The Intuition browser suite checks the card in all four appearances at 1,280 and 320 px. It follows the link and checks the list, the breadcrumb back and "Show all 20 questions". In Classic at 320 px it runs the accessibility checks on the homepage and on the list.
+  - The Intuition, themes and homepage browser suites (ten in all) passed with Inter and without it; the themes suite again finds all 18 course cards as tall as Physics 1. `npm test`, Explain's build check and the static build passed.
+
+## 2026-12-08 · Correction: two of the 2026-12-07 rewordings are published as new versions
+
+- **What went wrong:** two of the rewordings from "Fractions: the contest page draws them…" below changed questions in versioned banks in place: the Physics 2 foundation p2-f08's solution and the physics project ph-p01's prompt. Those source files also build the earlier versions (foundations 1 and 2, projects 4 to 8), so a check or project saved with one of those versions reopened with the new wording, not the wording it was taken with. `review/foundation-versioning-20261203.md` says a published question is never edited in place.
+- **What:**
+  - `assets/additional-foundations.js` and `assets/physics-bank.js` hold their published text again, byte for byte.
+  - The rewordings are new versions: foundations 3 (`cluevera-foundations-3`) changes only the opening of p2-f08's solution; projects 9 (`quidence-projects-9`) changes only ph-p01's relations sentence, and that item's version becomes `physics-items-2`. New checks and projects get the new wording, as since the merge; a saved record shows the wording of its own version again.
+  - New test `tests/published-banks.test.cjs`: it keeps a hash of every published version of the foundation, further-check, diagnostic and project banks (30 versions) in `tests/fixtures/published-banks.json`, and fails when one changes or a new version has no line. On main before this correction it names the seven changed versions. The earlier tests compared a version with the next one, both built from the same source, so an edit in place passed.
+  - The other three rewordings needed no new version: the Probability project and the Geometry lesson check keep only answers in their records and show the current text; the Pre-algebra label is in a drawing.
+  - The record is "Corrected on 2026-12-08" in `review/fraction-survey-20261207.md`, and "Later versions" in `review/foundation-versioning-20261203.md`. The source inventory (`review/source-ledger.json`) is rebuilt: only ph-p01's fingerprint changes.
+- **Checked:**
+  - The 28 versions published before 2026-12-07 hash the same as with the code before that change.
+  - `npm test`; Explain's build check; the static build.
+  - Every browser suite CI runs (22), with Inter and without it.
+
 ## 2026-12-07 · Geometry's course page links both Intuition Lab questions
 
 - **What:**

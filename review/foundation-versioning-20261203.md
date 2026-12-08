@@ -40,3 +40,9 @@ The deep audit found this on 2026-11-01 (deep-audit-fixes-20261101.md) and left 
 - **Unaudited questions.** Only the question the audit named was revised. The other 269 foundation questions were not re-audited for the same kind of slip: a rule read as both sufficient and necessary.
 - **Unfinished checks.** Every unfinished check saved before this change now shows the earlier-check note, on all subjects, although only one Basic Logic question changed.
 - **Unmeasured effect.** No learner has seen the new wording, so whether it removes the ambiguity in practice is untested.
+
+## Later versions
+
+- **2026-12-08, foundations 3:** the opening of Physics 2's p2-f08 solution, reworded so that all its fractions are drawn. Projects 9 changed one physics project's prompt for the same reason. Both had first been edited in place and were then published as new versions; `review/fraction-survey-20261207.md` ("Corrected on 2026-12-08") has the details.
+- **A test for the rule:** `tests/published-banks.test.cjs` fails when any published version of the foundation, further-check, diagnostic or project banks changes.
+

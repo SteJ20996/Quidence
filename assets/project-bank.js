@@ -4,9 +4,16 @@
 // every earlier module and saved session keeps its published version.
 const old=typeof module==='object'&&module.exports?require('./project-bank-v6.js'):root.QuidenceProjectBankV6;
 const logic=typeof module==='object'&&module.exports?require('./basic-logic-project-bank.js'):root.QuidenceBasicLogicProjects;
-const VERSION='quidence-projects-8';
-const MODULES={...old.MODULES,...logic.PROJECTS};
+const EIGHTH={...old.MODULES,...logic.PROJECTS};
 const PREVIOUS={...old.MODULES,...logic.PUBLISHED['basic-logic-projects-1']};
-const api={VERSION,MODULES,HISTORY:{...old.HISTORY,[old.VERSION]:old.MODULES,'quidence-projects-7':PREVIOUS},SOURCE_FILES:[...old.SOURCE_FILES,'assets/project-bank-v6.js','assets/basic-logic-project-bank.js']};
+// quidence-projects-9 rewrites the relations in Introductory Physics' ph-p01 so that both fractions in the sentence are
+// drawn stacked: "a=Fnet/m" and "tstop/2" kept their slash beside a stacked (0−v₀)/a. The relations are the same.
+// Version 8 keeps the wording it published, so a project saved with it reopens unchanged.
+const VERSION='quidence-projects-9';
+const RELATIONS_V1='Use a=Fnet/m, tstop=(0−v₀)/a and braking distance=(v₀+0)tstop/2.';
+const RELATIONS_V2='Use Fnet=ma, tstop=(0−v₀)/a and braking distance=(v₀+0)/2×tstop.';
+const revise=t=>{if(t.id!=='ph-p01')return t;if(!t.prompt.includes(RELATIONS_V1))throw new Error('ph-p01 no longer holds its published relations');return{...t,version:'physics-items-2',prompt:t.prompt.replace(RELATIONS_V1,RELATIONS_V2)};};
+const MODULES={...EIGHTH,physics:{...EIGHTH.physics,tasks:EIGHTH.physics.tasks.map(revise)}};
+const api={VERSION,MODULES,HISTORY:{...old.HISTORY,[old.VERSION]:old.MODULES,'quidence-projects-7':PREVIOUS,'quidence-projects-8':EIGHTH},SOURCE_FILES:[...old.SOURCE_FILES,'assets/project-bank-v6.js','assets/basic-logic-project-bank.js']};
 if(typeof module==='object'&&module.exports)module.exports=api;else root.QuidenceProjectBank=api;
 })(typeof window==='undefined'?globalThis:window);

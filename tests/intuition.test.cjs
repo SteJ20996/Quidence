@@ -147,9 +147,29 @@ test('every fraction and root sign written in a question is drawn; only units ke
  }return out;};
  const found=D.flatMap(x=>strings(x,x.id).flatMap(([path,s])=>misses(s,x.quantities||'').map(m=>path+': '+m)));
  assert.deepEqual(found,[],'Write the fraction so it is drawn, or name its letters in the question\'s quantities.');
- // Each named letter is needed: without it, a fraction the question writes would keep its slash.
+ // Each named letter is needed: without it, a fraction the question writes would keep its slash. A longer name is a
+ // quantity with its subscript written after an underscore (R_eq), drawn with its subscript, and the question writes it.
  for(const x of D.filter(x=>x.quantities)){
-  const names=x.quantities.split(' ');assert.match(x.quantities,/^[A-Za-z]( [A-Za-z])*$/,x.id);
-  for(const letter of names)assert.ok(strings(x,x.id).some(([,s])=>misses(s,names.filter(n=>n!==letter).join(' ')).length),x.id+' names '+letter+' but needs it in no fraction');
+  const names=x.quantities.split(' ');assert.match(x.quantities,/^[A-Za-z](_[A-Za-z0-9]+)?( [A-Za-z](_[A-Za-z0-9]+)?)*$/,x.id);
+  for(const name of names){
+   if(name.length>1)assert.ok(strings(x,x.id).some(([,s])=>F.symbols(s,x.quantities).some(y=>y.text===name)),x.id+' names '+name+' but never writes it');
+   else assert.ok(strings(x,x.id).some(([,s])=>misses(s,names.filter(n=>n!==name).join(' ')).length),x.id+' names '+name+' but needs it in no fraction');
+  }
+ }
+});
+// The homepage's course cards read each course's questions from the course catalog, and the course pages read them from
+// this data; the two must agree. A card links its one question; a course with several (Geometry) links the lab's list of
+// them, which intuition/lab.js finds by the course folder in each question's link.
+test('each course card on the homepage links its Intuition Lab question, or the lab\'s list when the course has several',()=>{
+ const {COURSES}=require('../assets/course-catalog.js'),{card}=require('../scripts/build-course-home.cjs');
+ const courseKey=new Function('return '+/function courseKey\(d\)\{[^}]*\}/.exec(require('node:fs').readFileSync(require('node:path').join(__dirname,'../intuition/lab.js'),'utf8'))[0])();
+ for(const q of D)assert(Object.values(COURSES).some(c=>c.course===q.course),q.id+' names a course on the homepage');
+ for(const[id,c]of Object.entries(COURSES)){
+  const want=D.filter(q=>q.course===c.course);
+  assert.deepEqual(c.intuitionQuestions||(c.intuition?[c.intuition.replace('intuition/#','')]:[]),want.map(q=>q.id),id);
+  const links=[...card(id,c).matchAll(/<a class="intuition-link"[^>]*href="intuition\/#([a-z0-9=-]+)">([^<]*)<\/a>/g)].map(m=>[m[1],m[2]]);
+  if(want.length<2){assert.deepEqual(links,want.map(q=>[q.id,'Test your intuition →']),id);continue;}
+  assert.deepEqual(links,[['course='+id,'Test your intuition · '+want.length+' questions →']],id);
+  assert.deepEqual(D.filter(q=>courseKey(q)===id).map(q=>q.id),want.map(q=>q.id),id+': the lab lists the same questions');
  }
 });
