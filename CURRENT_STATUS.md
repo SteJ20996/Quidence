@@ -1,3 +1,18 @@
+## 2026-12-08 · Home-map browser suite: a failed step says which part stopped answering
+
+- **What:**
+  - On GitHub's runners the home-map suite has twice stopped at the map's chapter 1, both times on main:
+    - 2026-12-03: the click on the "real" node never finished. Its log ends at "performing click action".
+    - 2026-12-08, after pull request 142 was merged: the "real" click finished, but the next click, on the Quidence home link in the header, never found its element. Its log ends at "waiting for locator".
+    - That is 2 of the 63 CI runs since 2026-11-20. A re-run of the 2026-12-08 job passed, and main is green.
+  - Both logs mean that the page, or the browser under it, stopped answering Playwright. Why is not known:
+    - Locally, the map part of the suite ran 159 times without stopping: with Chrome 158 and its headless shell, with the Chrome for Testing 151 headless shell that CI uses, with the CPU slowed down, and four runs at once.
+    - A stall of the test process itself gives different logs.
+  - So when a step fails, the suite now also prints three things: the longest pause of the test process, whether the page answers a one-line script within 5 s, and whether a new page in the same browser does. Next time this tells a hung page apart from a hung browser or a stalled test process. While the suite passes, nothing changes.
+- **Checked:**
+  - With the page made to hang just before the click on the home link, the suite stops with the same log as on 2026-12-08 and prints: the test process paused at most 24 ms; the page gave no answer in 5 s; a new page in the same browser answered.
+  - The suite passes with Inter and with CI's fallback font.
+
 ## 2026-12-08 · Physics: subscripts written as plain letters are drawn, and quantity names decide which letters make a fraction
 
 - **What:**

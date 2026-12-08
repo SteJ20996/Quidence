@@ -1,6 +1,6 @@
 'use strict';
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
-const {performance}=require('node:perf_hooks'),{chromium}=require('playwright');
+const {performance,monitorEventLoopDelay}=require('node:perf_hooks'),{chromium}=require('playwright');
 const {chooseTheme}=require('./theme-choice.cjs');
 const {createServer}=require('../backend/server.cjs'),Store=require('../assets/report-store.js');
 const RAW='My original question: compare an equation with a diagram.\n  Keep my spaces. Español / 我的原文 / <script>no execution</script>';
@@ -10,13 +10,23 @@ async function english(page,where){
  assert.equal(await page.locator('html').getAttribute('lang'),'en',where+' is in English');
  assert.equal(await page.locator(LANGUAGE_CONTROLS).count(),0,where+' has no language control');
 }
+// When a step fails, above all when an action times out, say which part stopped answering: this test process, the
+// page or the browser.
+// On GitHub's runners this suite twice stopped at the "real" node with nothing to tell these apart (CURRENT_STATUS.md, 2026-12-08).
+async function answer(work){let timer;return Promise.race([work().catch(e=>'error: '+e.message.split('\n')[0]),new Promise(r=>{timer=setTimeout(()=>r('no answer in 5 s'),5000);})]).finally(()=>clearTimeout(timer));}
+async function stalled(browser,page,loop){
+ console.error('Longest pause of this test process: '+Math.round(loop.max/1e6)+' ms');
+ if(page)console.error('Page '+page.url()+': '+JSON.stringify(await answer(()=>page.evaluate(()=>document.readyState))));
+ if(browser)console.error('New page in the same browser: '+JSON.stringify(await answer(async()=>{const c=await browser.newContext();try{return await (await c.newPage()).evaluate(()=>1+1);}finally{await c.close();}})));
+}
 async function main(){
+ const loop=monitorEventLoopDelay({resolution:20});loop.enable();let current=null;
  const server=createServer();await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));let browser;
  const output={scope:'Local browser and local server; not a production capacity guarantee.',layouts:0,mapStates:0,errors:[],failedRequests:[],stress:{}};
  try{
   browser=await chromium.launch({executablePath:process.env.QUIDENCE_BROWSER_EXECUTABLE,args:['--no-sandbox']});
   const origin='http://127.0.0.1:'+server.address().port;
-  const listen=page=>{page.on('pageerror',e=>output.errors.push(e.message));page.on('response',r=>{if(r.status()>=400)output.failedRequests.push([r.status(),r.url()]);});};
+  const listen=page=>{current=page;page.on('pageerror',e=>output.errors.push(e.message));page.on('response',r=>{if(r.status()>=400)output.failedRequests.push([r.status(),r.url()]);});};
   const ready=page=>page.waitForFunction(()=>window.QuidenceI18n&&document.querySelectorAll('.qa-node').length>0&&!document.getElementById('knowledge-map').hidden);
   async function geometry(page){
    await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
@@ -115,6 +125,6 @@ async function main(){
   output.stress.localRequests={concurrency:40,total:120,failed};assert.equal(failed,0);
   assert.deepEqual(output.errors,[]);assert.deepEqual(output.failedRequests,[]);
   fs.writeFileSync(path.join(__dirname,'../review/home-map-validation-20261009.json'),JSON.stringify(output,null,2)+'\n');console.log(JSON.stringify(output));
- }finally{await browser?.close();await new Promise(resolve=>server.close(resolve));}
+ }catch(error){await stalled(browser,current,loop);throw error;}finally{await browser?.close();await new Promise(resolve=>server.close(resolve));}
 }
 main().catch(error=>{console.error(error);process.exitCode=1;});
