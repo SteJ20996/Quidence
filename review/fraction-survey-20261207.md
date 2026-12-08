@@ -373,3 +373,25 @@ All nine were already drawn before this change wherever they held a numeric slas
 - **A word as numerator or denominator** (item 4): "6/side", "1/spread", "(efficiency/100)" and "cost/items".
 - **"(count/36)²" in the contest problem t02.** Rewording it needs a new rights-review entry first (the section of 2026-12-07 above).
 - **A fraction inside a fraction** keeps its inner slash, as decided in the section above.
+
+## Changed on 2026-12-08: contest problem t02 published as contest-thinking-4
+
+"(count/36)²" in problem t02 was the last exception on the contest page. The owner approved three things: the new sentence, the new rights-review entry, and how the test treats the entries of the other problems.
+
+- **The sentence.** The third step of t02 said "Both players get total s with chance (count/36)²." It now says "If total s comes up c times, both players get it with chance (c/36)²." The fraction is drawn. The statement, choices, answer, hint, trap and takeaway are unchanged.
+- **A new bank version.** Saved contest work reopens with the version it was made with, so the change is published as `contest-thinking-4`.
+  - `contest-thinking-3` stays in the bank's `history`. Its problem 2 is kept whole, as published.
+  - Its other 23 problems and its timed sets are shared with version 4.
+  - A practice attempt or timed set saved with version 3 reopens with the old sentence. New work uses version 4.
+  - The statement and choices did not change, so version 3 practice still counts as met before a version 4 set.
+- **The rights-review entry.** The entry for reviewed problem t03, now t02, in `review/source-decisions/2026-12-03-contest-problems.json`, names version 4 and the new fingerprint. It says what changed and why none of W1–W4 is affected. The outcome is still "kept". No human decision had been recorded on the old fingerprint, so none is undone.
+- **The other 23 entries keep `contest-thinking-3`.** They were written for that version.
+  - `tests/contest-problems.test.cjs` used to require each entry to name the current version. It now accepts an earlier version only if that version holds exactly the same problem.
+  - The fingerprint must still match the problem as it is now, so a change of one character still fails.
+- **Checks.**
+  - The contest bank now has lines in `tests/published-banks.test.cjs`: `contest-thinking-3`, `contest-thinking-4` and `contest-geometry-1`. The hash of version 3 is the same as on main before this change.
+  - The browser suite's check for fractions and roots left as written has no exception any more.
+  - A new unit test opens work saved with version 3.
+
+**What this leaves.** A version 3 timed-set report still shows "(count/36)²" with its slash. That is the wording that version published, and it is kept on purpose.
+

@@ -1265,14 +1265,14 @@
       "module": "contest-problems",
       "taskId": "t01",
       "title": "Three wheels",
-      "bankVersion": "contest-thinking-3",
+      "bankVersion": "contest-thinking-4",
       "availability": "active",
       "fingerprint": "78d7299636c3eb0ddc5a6cbfe3ed5a84a6996ffbead83f0c10df68ad5f445ec1",
       "fingerprintScope": "task definition excluding provenance label",
       "sourceFiles": [
         {
           "path": "courses/contest-problems/bank.js",
-          "sha256": "6f198348144617e84d0b01b9705a7a3e8cc269f5eb8656c3afc6991bea4cc464"
+          "sha256": "3fb85dd27468636b3146f9d0f064e13c65f06bb0c340a90c919ebb386df826d6"
         }
       ],
       "sourceReview": {
@@ -1294,14 +1294,14 @@
       "module": "contest-problems",
       "taskId": "t02",
       "title": "Who rolls higher?",
-      "bankVersion": "contest-thinking-3",
+      "bankVersion": "contest-thinking-4",
       "availability": "active",
-      "fingerprint": "7c6938db987ae9abc9dedb17a91841b906704756cd847d3890041085348d24c3",
+      "fingerprint": "9d0c7c7bfba3add26ba8fa6d7f5a539952c672d078667952ecdd6e44832f7c01",
       "fingerprintScope": "task definition excluding provenance label",
       "sourceFiles": [
         {
           "path": "courses/contest-problems/bank.js",
-          "sha256": "6f198348144617e84d0b01b9705a7a3e8cc269f5eb8656c3afc6991bea4cc464"
+          "sha256": "3fb85dd27468636b3146f9d0f064e13c65f06bb0c340a90c919ebb386df826d6"
         }
       ],
       "sourceReview": {
@@ -1323,14 +1323,14 @@
       "module": "contest-problems",
       "taskId": "t03",
       "title": "Subsets above the middle",
-      "bankVersion": "contest-thinking-3",
+      "bankVersion": "contest-thinking-4",
       "availability": "active",
       "fingerprint": "f6b5ab600134676bd76f22b597a4c9237fe0fbcf68a0b6a09d7af2b07229e4ae",
       "fingerprintScope": "task definition excluding provenance label",
       "sourceFiles": [
         {
           "path": "courses/contest-problems/bank.js",
-          "sha256": "6f198348144617e84d0b01b9705a7a3e8cc269f5eb8656c3afc6991bea4cc464"
+          "sha256": "3fb85dd27468636b3146f9d0f064e13c65f06bb0c340a90c919ebb386df826d6"
         }
       ],
       "sourceReview": {
@@ -1352,14 +1352,14 @@
       "module": "contest-problems",
       "taskId": "t04",
       "title": "Lights in a grid",
-      "bankVersion": "contest-thinking-3",
+      "bankVersion": "contest-thinking-4",
       "availability": "active",
       "fingerprint": "8162cc077116fd7e37b31a69371617a72e625350374bdf557974070bde053baa",
       "fingerprintScope": "task definition excluding provenance label",
       "sourceFiles": [
         {
           "path": "courses/contest-problems/bank.js",
-          "sha256": "6f198348144617e84d0b01b9705a7a3e8cc269f5eb8656c3afc6991bea4cc464"
+          "sha256": "3fb85dd27468636b3146f9d0f064e13c65f06bb0c340a90c919ebb386df826d6"
         }
       ],
       "sourceReview": {
@@ -1381,14 +1381,14 @@
       "module": "contest-problems",
       "taskId": "t05",
       "title": "Weak PINs",
-      "bankVersion": "contest-thinking-3",
+      "bankVersion": "contest-thinking-4",
       "availability": "active",
       "fingerprint": "8f5d7a0c9aa4d3f0362e3c63d7ae9d57bf82f449db75696f6aa2ef0fd92520bb",
       "fingerprintScope": "task definition excluding provenance label",
       "sourceFiles": [
         {
           "path": "courses/contest-problems/bank.js",
-          "sha256": "6f198348144617e84d0b01b9705a7a3e8cc269f5eb8656c3afc6991bea4cc464"
+          "sha256": "3fb85dd27468636b3146f9d0f064e13c65f06bb0c340a90c919ebb386df826d6"
         }
       ],
       "sourceReview": {
@@ -1410,14 +1410,14 @@
       "module": "contest-problems",
       "taskId": "t06",
       "title": "Lucky tickets",
-      "bankVersion": "contest-thinking-3",
+      "bankVersion": "contest-thinking-4",
       "availability": "active",
       "fingerprint": "e5b45c3881ecdb1dab63fa136643c6234ee32d86fd499bab5880bf74bdf36168",
       "fingerprintScope": "task definition excluding provenance label",
       "sourceFiles": [
         {
           "path": "courses/contest-problems/bank.js",
-          "sha256": "6f198348144617e84d0b01b9705a7a3e8cc269f5eb8656c3afc6991bea4cc464"
+          "sha256": "3fb85dd27468636b3146f9d0f064e13c65f06bb0c340a90c919ebb386df826d6"
         }
       ],
       "sourceReview": {
@@ -1439,14 +1439,14 @@
       "module": "contest-problems",
       "taskId": "t07",
       "title": "Rows and columns",
-      "bankVersion": "contest-thinking-3",
+      "bankVersion": "contest-thinking-4",
       "availability": "active",
       "fingerprint": "6cc0e233f2e0c619898a25c2727b97c7f4bd5d3ac6cf81470f4cc7f8771ca42d",
       "fingerprintScope": "task definition excluding provenance label",
       "sourceFiles": [
         {
           "path": "courses/contest-problems/bank.js",
-          "sha256": "6f198348144617e84d0b01b9705a7a3e8cc269f5eb8656c3afc6991bea4cc464"
+          "sha256": "3fb85dd27468636b3146f9d0f064e13c65f06bb0c340a90c919ebb386df826d6"
         }
       ],
       "sourceReview": {
@@ -1468,14 +1468,14 @@
       "module": "contest-problems",
       "taskId": "t08",
       "title": "Taller classmates",
-      "bankVersion": "contest-thinking-3",
+      "bankVersion": "contest-thinking-4",
       "availability": "active",
       "fingerprint": "556dcdaab519a9ffaf9ecc1647f622c1d623446d9a4b599b3cad421ff2fb1d14",
       "fingerprintScope": "task definition excluding provenance label",
       "sourceFiles": [
         {
           "path": "courses/contest-problems/bank.js",
-          "sha256": "6f198348144617e84d0b01b9705a7a3e8cc269f5eb8656c3afc6991bea4cc464"
+          "sha256": "3fb85dd27468636b3146f9d0f064e13c65f06bb0c340a90c919ebb386df826d6"
         }
       ],
       "sourceReview": {
@@ -1497,14 +1497,14 @@
       "module": "contest-problems",
       "taskId": "t09",
       "title": "What did Ava roll?",
-      "bankVersion": "contest-thinking-3",
+      "bankVersion": "contest-thinking-4",
       "availability": "active",
       "fingerprint": "5d5b93dd683bf299ffa84a19e56c5b52fe2b1285be16040d8f469838f1424b6c",
       "fingerprintScope": "task definition excluding provenance label",
       "sourceFiles": [
         {
           "path": "courses/contest-problems/bank.js",
-          "sha256": "6f198348144617e84d0b01b9705a7a3e8cc269f5eb8656c3afc6991bea4cc464"
+          "sha256": "3fb85dd27468636b3146f9d0f064e13c65f06bb0c340a90c919ebb386df826d6"
         }
       ],
       "sourceReview": {
@@ -1526,14 +1526,14 @@
       "module": "contest-problems",
       "taskId": "t10",
       "title": "The night guard",
-      "bankVersion": "contest-thinking-3",
+      "bankVersion": "contest-thinking-4",
       "availability": "active",
       "fingerprint": "8bb4ef188178142c0b259dc7474c71df52c8851a70ea8759943fce2c9ab47f5e",
       "fingerprintScope": "task definition excluding provenance label",
       "sourceFiles": [
         {
           "path": "courses/contest-problems/bank.js",
-          "sha256": "6f198348144617e84d0b01b9705a7a3e8cc269f5eb8656c3afc6991bea4cc464"
+          "sha256": "3fb85dd27468636b3146f9d0f064e13c65f06bb0c340a90c919ebb386df826d6"
         }
       ],
       "sourceReview": {
@@ -1555,14 +1555,14 @@
       "module": "contest-problems",
       "taskId": "t11",
       "title": "Nine swaps",
-      "bankVersion": "contest-thinking-3",
+      "bankVersion": "contest-thinking-4",
       "availability": "active",
       "fingerprint": "2b09f24d6f73e58b64669c02e73ca3f587d55223946d08e071ef2df9815e95da",
       "fingerprintScope": "task definition excluding provenance label",
       "sourceFiles": [
         {
           "path": "courses/contest-problems/bank.js",
-          "sha256": "6f198348144617e84d0b01b9705a7a3e8cc269f5eb8656c3afc6991bea4cc464"
+          "sha256": "3fb85dd27468636b3146f9d0f064e13c65f06bb0c340a90c919ebb386df826d6"
         }
       ],
       "sourceReview": {
@@ -1584,14 +1584,14 @@
       "module": "contest-problems",
       "taskId": "t12",
       "title": "Jumping clock hand",
-      "bankVersion": "contest-thinking-3",
+      "bankVersion": "contest-thinking-4",
       "availability": "active",
       "fingerprint": "65c13b153e8651fb83a88462dd59d95966747407e1f12defbe5b60ffba0f6b8f",
       "fingerprintScope": "task definition excluding provenance label",
       "sourceFiles": [
         {
           "path": "courses/contest-problems/bank.js",
-          "sha256": "6f198348144617e84d0b01b9705a7a3e8cc269f5eb8656c3afc6991bea4cc464"
+          "sha256": "3fb85dd27468636b3146f9d0f064e13c65f06bb0c340a90c919ebb386df826d6"
         }
       ],
       "sourceReview": {
@@ -1613,14 +1613,14 @@
       "module": "contest-problems",
       "taskId": "t13",
       "title": "Taller than the neighbors",
-      "bankVersion": "contest-thinking-3",
+      "bankVersion": "contest-thinking-4",
       "availability": "active",
       "fingerprint": "5459abdaa83ba30242231ea863f53418a6174389b2b87e059f5a42c4484ffd2b",
       "fingerprintScope": "task definition excluding provenance label",
       "sourceFiles": [
         {
           "path": "courses/contest-problems/bank.js",
-          "sha256": "6f198348144617e84d0b01b9705a7a3e8cc269f5eb8656c3afc6991bea4cc464"
+          "sha256": "3fb85dd27468636b3146f9d0f064e13c65f06bb0c340a90c919ebb386df826d6"
         }
       ],
       "sourceReview": {
@@ -1642,14 +1642,14 @@
       "module": "contest-problems",
       "taskId": "t14",
       "title": "Dishes in common",
-      "bankVersion": "contest-thinking-3",
+      "bankVersion": "contest-thinking-4",
       "availability": "active",
       "fingerprint": "06e916115ba7b9f58e5083501bab3ac064b01906e879d33b029aa0d3af316fd8",
       "fingerprintScope": "task definition excluding provenance label",
       "sourceFiles": [
         {
           "path": "courses/contest-problems/bank.js",
-          "sha256": "6f198348144617e84d0b01b9705a7a3e8cc269f5eb8656c3afc6991bea4cc464"
+          "sha256": "3fb85dd27468636b3146f9d0f064e13c65f06bb0c340a90c919ebb386df826d6"
         }
       ],
       "sourceReview": {
@@ -1671,14 +1671,14 @@
       "module": "contest-problems",
       "taskId": "t15",
       "title": "Hats and prizes",
-      "bankVersion": "contest-thinking-3",
+      "bankVersion": "contest-thinking-4",
       "availability": "active",
       "fingerprint": "73e8c5eb85b6e5b0f42e6058ef69e0e0a2ad79249b6b399c4a7e83c16ff722bf",
       "fingerprintScope": "task definition excluding provenance label",
       "sourceFiles": [
         {
           "path": "courses/contest-problems/bank.js",
-          "sha256": "6f198348144617e84d0b01b9705a7a3e8cc269f5eb8656c3afc6991bea4cc464"
+          "sha256": "3fb85dd27468636b3146f9d0f064e13c65f06bb0c340a90c919ebb386df826d6"
         }
       ],
       "sourceReview": {
@@ -1700,14 +1700,14 @@
       "module": "contest-problems",
       "taskId": "t16",
       "title": "The climber",
-      "bankVersion": "contest-thinking-3",
+      "bankVersion": "contest-thinking-4",
       "availability": "active",
       "fingerprint": "9156583aeb901484d090e4c9842bded636c983f58ea00928a0e46f315c632d76",
       "fingerprintScope": "task definition excluding provenance label",
       "sourceFiles": [
         {
           "path": "courses/contest-problems/bank.js",
-          "sha256": "6f198348144617e84d0b01b9705a7a3e8cc269f5eb8656c3afc6991bea4cc464"
+          "sha256": "3fb85dd27468636b3146f9d0f064e13c65f06bb0c340a90c919ebb386df826d6"
         }
       ],
       "sourceReview": {
@@ -1729,14 +1729,14 @@
       "module": "contest-problems",
       "taskId": "t17",
       "title": "All four tokens",
-      "bankVersion": "contest-thinking-3",
+      "bankVersion": "contest-thinking-4",
       "availability": "active",
       "fingerprint": "5fc3d6489a1fcb010fc6f96e426a4422d42419638662720e911f2911df3927b4",
       "fingerprintScope": "task definition excluding provenance label",
       "sourceFiles": [
         {
           "path": "courses/contest-problems/bank.js",
-          "sha256": "6f198348144617e84d0b01b9705a7a3e8cc269f5eb8656c3afc6991bea4cc464"
+          "sha256": "3fb85dd27468636b3146f9d0f064e13c65f06bb0c340a90c919ebb386df826d6"
         }
       ],
       "sourceReview": {
@@ -1758,14 +1758,14 @@
       "module": "contest-problems",
       "taskId": "t18",
       "title": "Landing on 6",
-      "bankVersion": "contest-thinking-3",
+      "bankVersion": "contest-thinking-4",
       "availability": "active",
       "fingerprint": "727fa758fd204f673730d0824ba2ab0ce06fb9e5254a53479d647081f0f5cbb5",
       "fingerprintScope": "task definition excluding provenance label",
       "sourceFiles": [
         {
           "path": "courses/contest-problems/bank.js",
-          "sha256": "6f198348144617e84d0b01b9705a7a3e8cc269f5eb8656c3afc6991bea4cc464"
+          "sha256": "3fb85dd27468636b3146f9d0f064e13c65f06bb0c340a90c919ebb386df826d6"
         }
       ],
       "sourceReview": {
@@ -1787,14 +1787,14 @@
       "module": "contest-problems",
       "taskId": "t19",
       "title": "Bring some, read some",
-      "bankVersion": "contest-thinking-3",
+      "bankVersion": "contest-thinking-4",
       "availability": "active",
       "fingerprint": "eea8556c8dd4fe09cb36db2450f5390b093ecf49c5807c9cb2973bbda9b81b21",
       "fingerprintScope": "task definition excluding provenance label",
       "sourceFiles": [
         {
           "path": "courses/contest-problems/bank.js",
-          "sha256": "6f198348144617e84d0b01b9705a7a3e8cc269f5eb8656c3afc6991bea4cc464"
+          "sha256": "3fb85dd27468636b3146f9d0f064e13c65f06bb0c340a90c919ebb386df826d6"
         }
       ],
       "sourceReview": {
@@ -1816,14 +1816,14 @@
       "module": "contest-problems",
       "taskId": "t20",
       "title": "A frog at +2",
-      "bankVersion": "contest-thinking-3",
+      "bankVersion": "contest-thinking-4",
       "availability": "active",
       "fingerprint": "7c46e57bd337ca922fd5034cd608feeee225f124a01978ee67b86ef46ff228dc",
       "fingerprintScope": "task definition excluding provenance label",
       "sourceFiles": [
         {
           "path": "courses/contest-problems/bank.js",
-          "sha256": "6f198348144617e84d0b01b9705a7a3e8cc269f5eb8656c3afc6991bea4cc464"
+          "sha256": "3fb85dd27468636b3146f9d0f064e13c65f06bb0c340a90c919ebb386df826d6"
         }
       ],
       "sourceReview": {
@@ -1845,14 +1845,14 @@
       "module": "contest-problems",
       "taskId": "t21",
       "title": "More than Bo",
-      "bankVersion": "contest-thinking-3",
+      "bankVersion": "contest-thinking-4",
       "availability": "active",
       "fingerprint": "88aa145229e66b558520c5852156d2044408d48f12852cd7066b4036468c9d41",
       "fingerprintScope": "task definition excluding provenance label",
       "sourceFiles": [
         {
           "path": "courses/contest-problems/bank.js",
-          "sha256": "6f198348144617e84d0b01b9705a7a3e8cc269f5eb8656c3afc6991bea4cc464"
+          "sha256": "3fb85dd27468636b3146f9d0f064e13c65f06bb0c340a90c919ebb386df826d6"
         }
       ],
       "sourceReview": {
@@ -1874,14 +1874,14 @@
       "module": "contest-problems",
       "taskId": "t22",
       "title": "Two stretches of a bus line",
-      "bankVersion": "contest-thinking-3",
+      "bankVersion": "contest-thinking-4",
       "availability": "active",
       "fingerprint": "3d1c9598aa673c4a5663ebd09af91efff04cc2c03633c8a3ef41c5913e7f94e9",
       "fingerprintScope": "task definition excluding provenance label",
       "sourceFiles": [
         {
           "path": "courses/contest-problems/bank.js",
-          "sha256": "6f198348144617e84d0b01b9705a7a3e8cc269f5eb8656c3afc6991bea4cc464"
+          "sha256": "3fb85dd27468636b3146f9d0f064e13c65f06bb0c340a90c919ebb386df826d6"
         }
       ],
       "sourceReview": {
@@ -1903,14 +1903,14 @@
       "module": "contest-problems",
       "taskId": "t23",
       "title": "Opposite corners make 7",
-      "bankVersion": "contest-thinking-3",
+      "bankVersion": "contest-thinking-4",
       "availability": "active",
       "fingerprint": "b40b9659d537b5425dd1382ae95feae599dea3ca6a42ac666d80de3d3b16e279",
       "fingerprintScope": "task definition excluding provenance label",
       "sourceFiles": [
         {
           "path": "courses/contest-problems/bank.js",
-          "sha256": "6f198348144617e84d0b01b9705a7a3e8cc269f5eb8656c3afc6991bea4cc464"
+          "sha256": "3fb85dd27468636b3146f9d0f064e13c65f06bb0c340a90c919ebb386df826d6"
         }
       ],
       "sourceReview": {
@@ -1932,14 +1932,14 @@
       "module": "contest-problems",
       "taskId": "t24",
       "title": "Odd and even corners",
-      "bankVersion": "contest-thinking-3",
+      "bankVersion": "contest-thinking-4",
       "availability": "active",
       "fingerprint": "bd38d7f022246ed7646c90d873ccefff8d6eb33698ef630c0c7d170fe2662444",
       "fingerprintScope": "task definition excluding provenance label",
       "sourceFiles": [
         {
           "path": "courses/contest-problems/bank.js",
-          "sha256": "6f198348144617e84d0b01b9705a7a3e8cc269f5eb8656c3afc6991bea4cc464"
+          "sha256": "3fb85dd27468636b3146f9d0f064e13c65f06bb0c340a90c919ebb386df826d6"
         }
       ],
       "sourceReview": {

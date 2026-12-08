@@ -108,9 +108,9 @@
    ],
    "current": {
     "taskId": "t02",
-    "bankVersion": "contest-thinking-3",
-    "fingerprint": "7c6938db987ae9abc9dedb17a91841b906704756cd847d3890041085348d24c3",
-    "changesAfterReview": "Renumbered from 3 to 1 in contest-thinking-2 and to 2 in contest-thinking-3. The takeaway no longer points to a later unit on solids, which was withdrawn; it now says the rule works for any game in which both sides play by the same rules."
+    "bankVersion": "contest-thinking-4",
+    "fingerprint": "9d0c7c7bfba3add26ba8fa6d7f5a539952c672d078667952ecdd6e44832f7c01",
+    "changesAfterReview": "Renumbered from 3 to 1 in contest-thinking-2 and to 2 in contest-thinking-3. The takeaway no longer points to a later unit on solids, which was withdrawn; it now says the rule works for any game in which both sides play by the same rules. In contest-thinking-4 the third step calls the number of rolls that give a total c and writes the chance that both players get it as (c/36)², instead of (count/36)², so that the fraction is drawn. The statement, choices, answer, hint, trap and takeaway are unchanged. None of W1–W4 is affected: the step is the bank's own explanation, not text from the source."
    }
   },
   {

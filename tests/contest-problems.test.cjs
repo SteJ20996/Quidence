@@ -126,9 +126,12 @@ function checkBank(bank,cleared,trapAgrees){
   const named=[...p.trap.matchAll(/\(([A-E])\)/g)];
   for(const m of named){const L=m[1];assert.notEqual(L,p.answer,id+': the trap names the right answer');assert.ok(trapAgrees(p,m,p.choices[K.LETTERS.indexOf(L)]),id+' trap '+L);}
   // Every problem in the bank matches, by fingerprint, a problem the rights review kept or the screening let in. A
-  // credited problem comes from the review, an uncredited one from a screening of new problems.
+  // credited problem comes from the review, an uncredited one from a screening of new problems. The entry names the
+  // bank version it was written for: the current one, or an earlier one in which the problem was exactly the same, so
+  // an entry stays as written when only other problems change.
   const kept=cleared.filter(x=>x.taskId===id);
-  assert.equal(kept.length,1,id+' is in no record, or in two');assert.equal(kept[0].bankVersion,bank.version);assert.equal(kept[0].fingerprint,fingerprint(p),id+' changed since it was reviewed');
+  assert.equal(kept.length,1,id+' is in no record, or in two');assert.equal(kept[0].fingerprint,fingerprint(p),id+' changed since it was reviewed');
+  const recorded=K.problem(bank,kept[0].bankVersion,id);assert.ok(recorded&&fingerprint(recorded)===kept[0].fingerprint,id+': the entry names '+kept[0].bankVersion+', in which this problem is missing or different');
   assert.equal(kept[0].credited,Boolean(p.idea),id+': a credit and the record that let it in must agree');
  }
  // No letter is the answer much more often than another, so a pattern in the key gives nothing away.
@@ -163,7 +166,7 @@ test('the rights review is recorded for every problem it looked at',()=>{
  assert.deepEqual(REVIEW.items.map(x=>x.reviewed.taskId),range(1,25).map(n=>'t'+String(n).padStart(2,'0')));
  for(const x of REVIEW.items){
   assert.ok(['kept','withdrawn'].includes(x.outcome),x.reviewed.taskId);assert.equal(x.reviewed.bankVersion,'contest-thinking-1');assert.match(x.reviewed.fingerprint,/^[0-9a-f]{64}$/);
-  if(x.current)assert.match(x.current.changesAfterReview,/contest-thinking-3/,x.reviewed.taskId+': say how the problem changed since the review');
+  if(x.current)assert.ok(x.current.changesAfterReview.includes(x.current.bankVersion),x.reviewed.taskId+': say how the problem changed up to the version the entry names');
   assert.ok(x.reasons.length>=1&&x.reasons.every(r=>typeof r==='string'&&r.length>20),x.reviewed.taskId+' reasons');
   assert.equal(x.outcome==='kept',Boolean(x.current),x.reviewed.taskId+': only kept problems point at the current bank');
  }
@@ -216,6 +219,32 @@ test('the real banks work with the engine',()=>{
  // A record from a version that was only on a preview is refused (and the page leaves it in storage), not read with
  // other problems.
  for(const v of['contest-thinking-1','contest-thinking-2']){const old=JSON.parse(JSON.stringify(rec));old.banks.thinking.practice[PRACTICE[0]][0].version=v;assert.equal(K.hydrate(old,BANKS),null,v);}
+});
+
+// contest-thinking-3 was published on 2026-12-03. contest-thinking-4 changes one sentence in the third step of problem
+// 2, so that its fraction (c/36)² is drawn; the rights review entry for the problem says so. Work saved with version 3
+// reopens with that version's wording, and since the statement and choices are the same, practice on it still counts
+// as met before a set of version 4.
+test('work saved with contest-thinking-3 reopens with its own wording',()=>{
+ const V3='contest-thinking-3',H=BANK.history[V3],OLD='Both players get total s with chance (count/36)².',NEW='If total s comes up c times, both players get it with chance (c/36)².';
+ assert.equal(BANK.version,'contest-thinking-4');assert.deepEqual(K.versions(BANK),['contest-thinking-4',V3]);
+ // Only that sentence differs; the other 23 problems and the timed sets are the same objects.
+ const old=H.problems.t02,now=BANK.problems.t02;
+ assert.ok(old.steps[2][1].includes(OLD)&&!now.steps[2][1].includes(OLD)&&now.steps[2][1].includes(NEW));
+ assert.deepEqual({...old,steps:[...old.steps.slice(0,2),[old.steps[2][0],old.steps[2][1].replace(OLD,NEW)],...old.steps.slice(3)]},now);
+ for(const id of Object.keys(BANK.problems))if(id!=='t02')assert.equal(H.problems[id],BANK.problems[id],id);
+ assert.deepEqual(Object.keys(H.problems),Object.keys(BANK.problems));assert.equal(H.sets,BANK.sets);
+ // A record made with version 3: problem 2 practised, and the Tier A set finished with problem 2 answered.
+ const v3={...BANK,version:V3,problems:H.problems,sets:H.sets,history:{}},rec=K.fresh();
+ assert.equal(K.practise(rec,v3,'t02',{choice:'B',sure:95}).version,V3);
+ const run=K.startSet(rec,v3,'tier-a','2026-12-04T10:00:00.000Z');K.answerSet(run,'t02',{choice:'D',sure:50});K.finishSet(run,'2026-12-04T10:10:00.000Z');
+ const saved=JSON.parse(JSON.stringify(rec));assert.deepEqual(K.hydrate(saved,BANKS),saved,'version 3 work is read, not refused');
+ // Its report and solutions use version 3's problems; a new attempt uses version 4.
+ assert.ok(K.problem(BANK,run.version,'t02').steps[2][1].includes(OLD));assert.equal(K.setReport(BANK,saved.banks.thinking.sets[0]).points,1.5*5);
+ assert.equal(K.practise(rec,BANK,'t02',{choice:'B',sure:95}).version,'contest-thinking-4');
+ // The statements and choices are unchanged, so version 3 work counts as met before a version 4 set: problem 2 from
+ // practice, problem 3 from the finished set.
+ assert.deepEqual(K.metBefore(saved,BANK,['t02','t03','t11'],BANK.version,Date.now()+1000),{t02:'practice',t03:'set'});
 });
 
 test('practice, examples and timed sets are saved, reloaded and reported',()=>{
