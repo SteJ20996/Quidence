@@ -1,3 +1,20 @@
+## 2026-12-15 · Fractions: a word as numerator or denominator is reworded in lesson and lab text
+
+- **What:**
+  - Four sentences wrote a division with a word on one side of the slash, which the renderer cannot draw. They now use ÷, or the learner's own number:
+    - Integrated Science, lesson 1, step 2: "for a cube it is 6 ÷ side" (it said 6/side).
+    - Introductory Physics, the energy lesson's last hint: "(efficiency ÷ 100) × power × time".
+    - Pre-algebra, "Ratios & unit rates": "Check cost ÷ items in two rows."
+    - Quantitative Reasoning, lesson 1's lab note: "anywhere from 2 times too small to 2 times too big", with the spread the learner set, instead of "between 1/spread and spread times".
+  - All four are lesson or lab text, which saved work does not keep, so no bank version changes. The first wording of Integrated Science question l1-q1 still says "6/side": a learner who answered it sees it with the answer.
+  - ÷ follows the site's way of writing computations in prose, as in the algorithms record. ISO 80000-2, as Wikipedia reports it, advises against ÷. The record says why it is used here all the same, and that no study of how learners read either form was found.
+  - Reading the survey's word pairs again found three divisions in published questions that the survey missed: foundation ae-f09 ("(score − mean)/standard deviation") and diagnostic ph-c01 ("displacement/time", "distance/time"). With ge-c01's "area(ADE)/area(ABC)" from item 3, they would need new versions of the foundation and diagnostic banks. They are not changed here.
+  - The record is "Changed on 2026-12-15: a word as numerator or denominator is reworded" in `review/fraction-survey-20261207.md`.
+- **Checked:**
+  - The survey's scan of authored text, on main and after the change: only these sentences go.
+  - The source inventory changes only in the hashes of the four files.
+  - `npm test`; Explain's build check; the static build; all 22 browser suites CI runs, with Inter and with CI's fallback font.
+
 ## 2026-12-08 · Contest problem t02 draws its fraction, in bank version contest-thinking-4
 
 - **What:**

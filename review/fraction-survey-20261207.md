@@ -395,3 +395,51 @@ All nine were already drawn before this change wherever they held a numeric slas
 
 **What this leaves.** A version 3 timed-set report still shows "(count/36)²" with its slash. That is the wording that version published, and it is kept on purpose.
 
+
+## Changed on 2026-12-15: a word as numerator or denominator is reworded
+
+This takes up item 4. The renderer draws a fraction only when each side is a number, one letter or a bracket, so a word over a word, or a number over a word, kept its slash. A renderer rule for words would not be safe: most slashes between two words are not divisions ("and/or", "power/efficiency settings"), and a rule that drew "cost/items" would draw those too. So the places were reworded, as the choices above recommend.
+
+### The four sentences
+
+None of them is a question. All are lesson or lab text, which no saved work keeps, so no new version is needed.
+
+- **Integrated Science**, lesson 1 ("Why are cells so small?"), step 2: "for a cube it is 6/side" now reads "for a cube it is 6 ÷ side". The same step writes the other two quantities as side³ and 6 × side², so the ÷ matches their ×.
+- **Introductory Physics**, lesson "Same energy. Different delivery rate.", the hint of the last step: "(efficiency/100) × power × time" now reads "(efficiency ÷ 100) × power × time".
+- **Pre-algebra**, lesson "Ratios & unit rates", step 2: "Check cost/items in two rows." now reads "Check cost ÷ items in two rows."
+- **Quantitative Reasoning**, lesson 1's lab note: "anywhere between 1/spread and spread times" now gives the number the learner set, in the lesson's own words: "anywhere from 2 times too small to 2 times too big on a logarithmic scale". The lesson's first step already says "off by up to 2 times, too big or too small", and its control says "off by up to this many times, either way". The note follows the control from 1.5 to 5.
+
+### Why ÷, and not a letter
+
+- A letter would need the page to name it first, as Intuition Lab and the physics questions do, and "s" for side reads as seconds.
+- The site already writes computations in prose with ÷: the algorithms record (`review/algorithms-checks-20261110.md`) chose "(low + high) ÷ 2, rounded down" over a stacked fraction, and Quantitative Reasoning writes "72 ÷ rate" and "log(spread) × √(n ÷ 3)".
+
+### Sources, and where they fall short
+
+- **ISO 80000-2,** as the Wikipedia article ["Division sign"](https://en.wikipedia.org/wiki/Division_sign) reports it, citing BS ISO 80000-2, section 9 "Operations", item 2-9.6: the standard "recommends only the solidus / or "fraction bar" for division, or the "colon" : for ratios", and says the ÷ sign "should not be used" for division. The standard itself was not read, and the article gives no edition.
+  - The advice is about notation in mathematics, science and technology. Here ÷ stands between words in prose, where the site cannot draw a stacked fraction, and the solidus is what these sentences had.
+  - The same article says the sign is "used in Anglophone countries" for division and that "this usage is not universal": in Scandinavian countries it has been used as a negation sign. Quidence is published in English only, and the Common Core mathematics standards, which California uses, write division with ÷ from grade 3 (3.OA.2: "interpret 56 ÷ 8 as the number of objects in each share").
+- **Not found:** a study of how learners read a word divided by a word, written with ÷, with a slash or stacked. The change rests on the site's own convention and on school usage, not on evidence about reading.
+
+### Kept as written
+
+- **The first wording of Integrated Science question l1-q1.** Its explanation says "For a cube the ratio is 6/side". The question was revised on 2026-11-25, and the wording asked now has no fraction of words. The first wording is kept: a learner who answered it sees it again with the answer, and `tests/integrated-science.test.cjs` holds a hash of it. Its source in the lesson's question list keeps the same text, so that the list still matches what was published.
+- **A code comment** in `assets/quant-models.js` that defines the error as "a random multiplier between 1/spread and spread". It is not shown.
+
+### Found now: three more in published questions
+
+Item 4 above lists six places. Reading again the 30 distinct word pairs that the survey's scan finds on main, 62 slashes, three more are divisions. The hand reading of 2026-12-07 missed them among the word pairs that are not divisions.
+
+- **Foundation ae-f09** (Statistics foundations, offered now): "Find z = (score − mean)/standard deviation." Its solution draws "(20 − 14)/3" stacked.
+- **Diagnostic ph-c01** (the Introductory physics check): "Use average velocity = displacement/time and average speed = distance/time." The homepage no longer lists Introductory Physics, but its page still links to the check.
+
+They are in versioned banks, so a rewording would be a new version of each bank: foundations 4 (`cluevera-foundations-4`) and diagnostic bank 18 (`quidence-challenges-18`). Item 3 has a similar case that no section above decides: diagnostic ge-c01 asks for "area(ADE)/area(ABC)", and a name before a bracket is not one of the sides the renderer reads. Its preliminary source decision (`review/source-decisions/2026-10-07-structured-preliminary.json`) asks for a recheck if its fingerprint changes. None of the three was changed here.
+
+All other word pairs are pairs or labels, such as "and/or" and "power/efficiency settings"; units, such as "N/C" and "metres/second"; or quantity names the physics pages draw, such as "V/Req".
+
+### Checks
+
+- The survey's scan of authored text, run on main and after the change: the three sentences are gone from it, and nothing is added. Four rows go, because the scan reads the Integrated Science sentence twice: in `assets/science-content.js`, and in the course that `courses/integrated-science/content.js` builds from it. The Quantitative Reasoning note is built when the lab runs, so this scan does not see it.
+- The Quantitative Reasoning note at spread 1.5, 2, 2.5 and 5.
+- The source inventory changes only in the hashes of the four files. No question's fingerprint changes.
+- `npm test`; Explain's build check; the probability data check; the static build; all 22 browser suites CI runs, with Inter and with CI's fallback font.

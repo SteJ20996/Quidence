@@ -1,3 +1,20 @@
+## 2026-12-15 · 分數：課文和實驗室說明裡以字當分子或分母的寫法改掉
+
+- **內容：**
+  - 有四句話的除法，斜線的一邊是一個字，分數畫不出來。現在改用 ÷，或用學習者自己設定的數字：
+    - 整合科學第 1 課第 2 步：「for a cube it is 6 ÷ side」（原本是 6/side）。
+    - 入門物理能量課的最後一則提示：「(efficiency ÷ 100) × power × time」。
+    - 先修代數「Ratios & unit rates」：「Check cost ÷ items in two rows.」
+    - 量化推理第 1 課的實驗室說明：原本是「between 1/spread and spread times」，現在用學習者設定的倍數寫成「anywhere from 2 times too small to 2 times too big」。
+  - 四句都是課文或實驗室說明，已存的作答不會保存它們，所以題庫版本都不變。整合科學第 1 題的第一版解說仍寫「6/side」：答過那一版的學習者，會連同自己的答案看到它。
+  - 用 ÷ 是照網站在文字裡寫算式的方式，例如演算法課的紀錄。依維基百科的轉述，ISO 80000-2 建議不要用 ÷。紀錄寫了為什麼這裡仍然用它，也寫明沒有找到研究學習者怎麼讀這兩種寫法的資料。
+  - 重讀普查裡的字詞配對，又找到普查漏掉、在已發佈題目裡的三處除法：基礎題 ae-f09（「(score − mean)/standard deviation」）和診斷題 ph-c01（「displacement/time」「distance/time」）。加上第 3 項裡 ge-c01 的「area(ADE)/area(ABC)」，要改就得發基礎題庫和診斷題庫的新版本。這次沒有改。
+  - 紀錄在 `review/fraction-survey-20261207.md` 的「Changed on 2026-12-15: a word as numerator or denominator is reworded」。
+- **檢查：**
+  - 普查的資料檔掃描，在 main 和改動後各跑一次：只少了這幾句。
+  - 題目來源清冊只有這四個檔案的雜湊改變。
+  - `npm test`；Explain 的建置檢查；靜態建置；CI 跑的 22 個瀏覽器套件，用 Inter 和 CI 的備用字型各跑一次，全部通過。
+
 ## 2026-12-08 · 競賽題 t02 的分數畫出來了：題庫發新版 contest-thinking-4
 
 - **內容：**
