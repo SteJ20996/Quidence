@@ -417,7 +417,7 @@ None of them is a question. All are lesson or lab text, which no saved work keep
 ### Sources, and where they fall short
 
 - **ISO 80000-2,** as the Wikipedia article ["Division sign"](https://en.wikipedia.org/wiki/Division_sign) reports it, citing BS ISO 80000-2, section 9 "Operations", item 2-9.6: the standard "recommends only the solidus / or "fraction bar" for division, or the "colon" : for ratios", and says the ÷ sign "should not be used" for division. The standard itself was not read, and the article gives no edition.
-  - The advice is about notation in mathematics, science and technology. Here ÷ stands between words in prose, where the site cannot draw a stacked fraction, and the solidus is what these sentences had.
+  - So the solidus these sentences had is what the standard recommends, and this change goes against its advice. The reason is the site's own: a slash in mathematics on Quidence is drawn as a stacked fraction, so a slash left as written reads as a fraction the page failed to draw, while ÷ between words is already how the site writes a computation in prose.
   - The same article says the sign is "used in Anglophone countries" for division and that "this usage is not universal": in Scandinavian countries it has been used as a negation sign. Quidence is published in English only, and the Common Core mathematics standards, which California uses, write division with ÷ from grade 3 (3.OA.2: "interpret 56 ÷ 8 as the number of objects in each share").
 - **Not found:** a study of how learners read a word divided by a word, written with ÷, with a slash or stacked. The change rests on the site's own convention and on school usage, not on evidence about reading.
 

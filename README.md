@@ -7,7 +7,7 @@
     - 先修代數「Ratios & unit rates」：「Check cost ÷ items in two rows.」
     - 量化推理第 1 課的實驗室說明：原本是「between 1/spread and spread times」，現在用學習者設定的倍數寫成「anywhere from 2 times too small to 2 times too big」。
   - 四句都是課文或實驗室說明，已存的作答不會保存它們，所以題庫版本都不變。整合科學第 1 題的第一版解說仍寫「6/side」：答過那一版的學習者，會連同自己的答案看到它。
-  - 用 ÷ 是照網站在文字裡寫算式的方式，例如演算法課的紀錄。依維基百科的轉述，ISO 80000-2 建議不要用 ÷。紀錄寫了為什麼這裡仍然用它，也寫明沒有找到研究學習者怎麼讀這兩種寫法的資料。
+  - 用 ÷ 是照網站在文字裡寫算式的方式，例如演算法課的紀錄。依維基百科的轉述，ISO 80000-2 推薦用斜線、建議不要用 ÷。紀錄寫了為什麼這裡仍然改用 ÷，也寫明沒有找到研究學習者怎麼讀這兩種寫法的資料。
   - 重讀普查裡的字詞配對，又找到普查漏掉、在已發佈題目裡的三處除法：基礎題 ae-f09（「(score − mean)/standard deviation」）和診斷題 ph-c01（「displacement/time」「distance/time」）。加上第 3 項裡 ge-c01 的「area(ADE)/area(ABC)」，要改就得發基礎題庫和診斷題庫的新版本。這次沒有改。
   - 紀錄在 `review/fraction-survey-20261207.md` 的「Changed on 2026-12-15: a word as numerator or denominator is reworded」。
 - **檢查：**
