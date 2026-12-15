@@ -1,3 +1,15 @@
+## 2026-12-15 · Source decisions: st-p02 rechecked, and a test that every preliminary entry matches its item
+
+- **What:**
+  - The preliminary source decisions of 2026-10-07 screened 56 items, and each entry asks for a recheck if its item's fingerprint changes. Project st-p02 changed on 2026-10-08, the day after the screening, and its entry was never rechecked: `quidence-projects-4` wrote "Longshore" for "Main" in its table and solution, a name its prompt and fields already used.
+  - Its entry keeps the fingerprint it was written for and now has a `current` block, as ge-c01's has: the new version and fingerprint, what changed, and an AI-assisted recheck. Only four strings differ, each where Main became Longshore, so the entry still applies, and the item stays not cleared.
+  - `tests/source-decisions.test.cjs` checks all 56 entries against the source inventory: by the reviewed fingerprint, or by the `current` block's, whose version must be the first that holds that definition. A change to one of these items now fails `npm test` until its entry has a recheck.
+  - The record is in `review/source-decisions/README.md`.
+- **Checked:**
+  - The new test passes, and fails as it should with st-p02's block removed or with a wrong version named in it.
+  - `npm test`.
+  - No page or asset changed, so the browser suites were not rerun.
+
 ## 2026-12-15 · Foundations 4 and diagnostic bank 18: three questions that divided by a word use ÷
 
 - **What:**
