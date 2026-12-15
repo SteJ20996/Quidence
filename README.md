@@ -1,3 +1,38 @@
+## 2026-12-15 · 基礎題庫第 4 版、診斷題庫第 18 版：三道除以一個字的題目改用 ÷
+
+- **內容：**
+  - 有三道已發佈的題目除以一個字，分數畫不出來。經擁有者同意，改用 ÷，並發新版題庫：
+    - 基礎題 ae-f09（統計）：「Find z = (score − mean) ÷ standard deviation.」
+    - 診斷題 ph-c01（入門物理檢核）：「Use average velocity = displacement ÷ time and average speed = distance ÷ time.」
+    - 診斷題 ge-c01（幾何）：「give area(ADE) ÷ area(ABC)」。
+  - 三題的其他部分都沒改。作答欄的標籤，例如「Area ratio ADE / ABC」，照普查對標籤的決定保留斜線。
+  - 改動在基礎題庫第 4 版（`cluevera-foundations-4`）和診斷題庫第 18 版（`quidence-challenges-18`）。第 3 版和第 17 版維持發佈時的樣子，用它們存的檢核會以舊寫法重新打開。第 17 版原封不動搬到 `assets/challenge-bank-v17.js`。ph-c01 的題目版本是 `physics-items-2`。
+  - ge-c01 的初步來源判定寫著指紋改變就要重新核對。它的條目現在多了 `current` 一段，記新指紋和 AI 輔助的重新核對：只改了除號和題目版本，條目仍然適用，題目仍是未清查。核對時也發現，專題 st-p02 的條目從 `quidence-projects-4` 起就和題目對不上；這次沒有重新核對它。
+  - 附帶影響：用基礎題庫第 3 版或診斷題庫第 17 版存的檢核，不論哪個科目，題目上都會出現「This earlier saved check keeps its original questions.」的提示。
+  - 紀錄在 `review/fraction-survey-20261207.md` 的「Published on 2026-12-15: ae-f09, ph-c01 and ge-c01 in new bank versions」。
+- **檢查：**
+  - `tests/published-banks.test.cjs`：第 3 版和第 17 版的雜湊和之前相同，兩個新版本都加了一行。
+  - 兩個新版本，以及用舊版存的檢核，都有新的單元測試。
+  - 題目來源清冊：只有這三題的指紋改變。
+  - `npm test`；Explain 的建置檢查；機率資料檢查；靜態建置；CI 跑的 22 個瀏覽器套件，用 Inter 和 CI 的備用字型各跑一次，全部通過。
+
+## 2026-12-15 · 分數：課文和實驗室說明裡以字當分子或分母的寫法改掉
+
+- **內容：**
+  - 有四句話的除法，斜線的一邊是一個字，分數畫不出來。現在改用 ÷，或用學習者自己設定的數字：
+    - 整合科學第 1 課第 2 步：「for a cube it is 6 ÷ side」（原本是 6/side）。
+    - 入門物理能量課的最後一則提示：「(efficiency ÷ 100) × power × time」。
+    - 先修代數「Ratios & unit rates」：「Check cost ÷ items in two rows.」
+    - 量化推理第 1 課的實驗室說明：原本是「between 1/spread and spread times」，現在用學習者設定的倍數寫成「anywhere from 2 times too small to 2 times too big」。
+  - 四句都是課文或實驗室說明，已存的作答不會保存它們，所以題庫版本都不變。整合科學第 1 題的第一版解說仍寫「6/side」：答過那一版的學習者，會連同自己的答案看到它。
+  - 用 ÷ 是照網站在文字裡寫算式的方式，例如演算法課的紀錄。依維基百科的轉述，ISO 80000-2 推薦用斜線、建議不要用 ÷。紀錄寫了為什麼這裡仍然改用 ÷，也寫明沒有找到研究學習者怎麼讀這兩種寫法的資料。
+  - 重讀普查裡的字詞配對，又找到普查漏掉、在已發佈題目裡的三處除法：基礎題 ae-f09（「(score − mean)/standard deviation」）和診斷題 ph-c01（「displacement/time」「distance/time」）。加上第 3 項裡 ge-c01 的「area(ADE)/area(ABC)」，要改就得發基礎題庫和診斷題庫的新版本。這次沒有改。
+  - 紀錄在 `review/fraction-survey-20261207.md` 的「Changed on 2026-12-15: a word as numerator or denominator is reworded」。
+- **檢查：**
+  - 普查的資料檔掃描，在 main 和改動後各跑一次：只少了這幾句。
+  - 題目來源清冊只有這四個檔案的雜湊改變。
+  - `npm test`；Explain 的建置檢查；靜態建置；CI 跑的 22 個瀏覽器套件，用 Inter 和 CI 的備用字型各跑一次，全部通過。
+
 ## 2026-12-08 · 競賽題 t02 的分數畫出來了：題庫發新版 contest-thinking-4
 
 - **內容：**

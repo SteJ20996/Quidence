@@ -91,7 +91,7 @@
           'Could two devices deliver the same useful energy in 10 min but use different input energies?',
           'Keep duration at 10 min. Find two power/efficiency settings that do this; compare their useful, other, and input energies.',
           'Which model device is more efficient, and what numbers support that claim? What would you measure to check a real claim like this?',
-          'Use useful energy = (efficiency/100) × power × time. Choose efficiencies of 100% and 50%, then look for suitable powers.'))
+          'Use useful energy = (efficiency ÷ 100) × power × time. Choose efficiencies of 100% and 50%, then look for suitable powers.'))
       ],
       questions: [
         ['A 50 W device operates at constant power for 4 min. How much energy does it transfer?', ['12,000 J', '200 J', '12,000 W'], '4 min = 240 s; E = 50×240 = 12,000 J.'],

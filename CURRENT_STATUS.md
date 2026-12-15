@@ -1,3 +1,38 @@
+## 2026-12-15 · Foundations 4 and diagnostic bank 18: three questions that divided by a word use ÷
+
+- **What:**
+  - Three published questions divided by a word, which the renderer cannot draw. With the owner's approval they now use ÷, in new bank versions:
+    - Foundation ae-f09 (Statistics): "Find z = (score − mean) ÷ standard deviation."
+    - Diagnostic ph-c01 (the Introductory physics check): "Use average velocity = displacement ÷ time and average speed = distance ÷ time."
+    - Diagnostic ge-c01 (Geometry): "give area(ADE) ÷ area(ABC)".
+  - Nothing else in the three questions changed. Answer labels such as "Area ratio ADE / ABC" keep their slash, as the survey decided for labels.
+  - Foundations 4 (`cluevera-foundations-4`) and diagnostic bank 18 (`quidence-challenges-18`) carry the changes. Version 3 and bank 17 stay as published, and checks saved with them reopen with the old wording. Bank 17 moved unchanged to `assets/challenge-bank-v17.js`. ph-c01's problem version is `physics-items-2`.
+  - ge-c01's preliminary source decision asked for a recheck if its fingerprint changed. The entry now has a `current` block with the new fingerprint and an AI-assisted recheck: only the division sign and the problem version changed, so the entry still applies, and the item stays not cleared. The recheck also found that project st-p02's entry has not matched its item since `quidence-projects-4`. That entry is not rechecked here.
+  - A side effect: the note "This earlier saved check keeps its original questions." now shows on the questions of every check saved with foundations 3 or bank 17, on every subject.
+  - The record is "Published on 2026-12-15: ae-f09, ph-c01 and ge-c01 in new bank versions" in `review/fraction-survey-20261207.md`.
+- **Checked:**
+  - `tests/published-banks.test.cjs`: foundations 3 and bank 17 hash as before, and the two new versions have their lines.
+  - New unit tests cover both versions and checks saved with the old ones.
+  - The source inventory: only the three questions' fingerprints change.
+  - `npm test`; Explain's build check; the probability data check; the static build; all 22 browser suites CI runs, with Inter and with CI's fallback font.
+
+## 2026-12-15 · Fractions: a word as numerator or denominator is reworded in lesson and lab text
+
+- **What:**
+  - Four sentences wrote a division with a word on one side of the slash, which the renderer cannot draw. They now use ÷, or the learner's own number:
+    - Integrated Science, lesson 1, step 2: "for a cube it is 6 ÷ side" (it said 6/side).
+    - Introductory Physics, the energy lesson's last hint: "(efficiency ÷ 100) × power × time".
+    - Pre-algebra, "Ratios & unit rates": "Check cost ÷ items in two rows."
+    - Quantitative Reasoning, lesson 1's lab note: "anywhere from 2 times too small to 2 times too big", with the spread the learner set, instead of "between 1/spread and spread times".
+  - All four are lesson or lab text, which saved work does not keep, so no bank version changes. The first wording of Integrated Science question l1-q1 still says "6/side": a learner who answered it sees it with the answer.
+  - ÷ follows the site's way of writing computations in prose, as in the algorithms record. ISO 80000-2, as Wikipedia reports it, recommends the slash and advises against ÷. The record says why ÷ is used here all the same, and that no study of how learners read either form was found.
+  - Reading the survey's word pairs again found three divisions in published questions that the survey missed: foundation ae-f09 ("(score − mean)/standard deviation") and diagnostic ph-c01 ("displacement/time", "distance/time"). With ge-c01's "area(ADE)/area(ABC)" from item 3, they would need new versions of the foundation and diagnostic banks. They are not changed here.
+  - The record is "Changed on 2026-12-15: a word as numerator or denominator is reworded" in `review/fraction-survey-20261207.md`.
+- **Checked:**
+  - The survey's scan of authored text, on main and after the change: only these sentences go.
+  - The source inventory changes only in the hashes of the four files.
+  - `npm test`; Explain's build check; the static build; all 22 browser suites CI runs, with Inter and with CI's fallback font.
+
 ## 2026-12-08 · Contest problem t02 draws its fraction, in bank version contest-thinking-4
 
 - **What:**

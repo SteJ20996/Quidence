@@ -395,3 +395,85 @@ All nine were already drawn before this change wherever they held a numeric slas
 
 **What this leaves.** A version 3 timed-set report still shows "(count/36)²" with its slash. That is the wording that version published, and it is kept on purpose.
 
+
+## Changed on 2026-12-15: a word as numerator or denominator is reworded
+
+This takes up item 4. The renderer draws a fraction only when each side is a number, one letter or a bracket, so a word over a word, or a number over a word, kept its slash. A renderer rule for words would not be safe: most slashes between two words are not divisions ("and/or", "power/efficiency settings"), and a rule that drew "cost/items" would draw those too. So the places were reworded, as the choices above recommend.
+
+### The four sentences
+
+None of them is a question. All are lesson or lab text, which no saved work keeps, so no new version is needed.
+
+- **Integrated Science**, lesson 1 ("Why are cells so small?"), step 2: "for a cube it is 6/side" now reads "for a cube it is 6 ÷ side". The same step writes the other two quantities as side³ and 6 × side², so the ÷ matches their ×.
+- **Introductory Physics**, lesson "Same energy. Different delivery rate.", the hint of the last step: "(efficiency/100) × power × time" now reads "(efficiency ÷ 100) × power × time".
+- **Pre-algebra**, lesson "Ratios & unit rates", step 2: "Check cost/items in two rows." now reads "Check cost ÷ items in two rows."
+- **Quantitative Reasoning**, lesson 1's lab note: "anywhere between 1/spread and spread times" now gives the number the learner set, in the lesson's own words: "anywhere from 2 times too small to 2 times too big on a logarithmic scale". The lesson's first step already says "off by up to 2 times, too big or too small", and its control says "off by up to this many times, either way". The note follows the control from 1.5 to 5.
+
+### Why ÷, and not a letter
+
+- A letter would need the page to name it first, as Intuition Lab and the physics questions do, and "s" for side reads as seconds.
+- The site already writes computations in prose with ÷: the algorithms record (`review/algorithms-checks-20261110.md`) chose "(low + high) ÷ 2, rounded down" over a stacked fraction, and Quantitative Reasoning writes "72 ÷ rate" and "log(spread) × √(n ÷ 3)".
+
+### Sources, and where they fall short
+
+- **ISO 80000-2,** as the Wikipedia article ["Division sign"](https://en.wikipedia.org/wiki/Division_sign) reports it, citing BS ISO 80000-2, section 9 "Operations", item 2-9.6: the standard "recommends only the solidus / or "fraction bar" for division, or the "colon" : for ratios", and says the ÷ sign "should not be used" for division. The standard itself was not read, and the article gives no edition.
+  - So the solidus these sentences had is what the standard recommends, and this change goes against its advice. The reason is the site's own: a slash in mathematics on Quidence is drawn as a stacked fraction, so a slash left as written reads as a fraction the page failed to draw, while ÷ between words is already how the site writes a computation in prose.
+  - The same article says the sign is "used in Anglophone countries" for division and that "this usage is not universal": in Scandinavian countries it has been used as a negation sign. Quidence is published in English only, and the Common Core mathematics standards, which California uses, write division with ÷ from grade 3 (3.OA.2: "interpret 56 ÷ 8 as the number of objects in each share").
+- **Not found:** a study of how learners read a word divided by a word, written with ÷, with a slash or stacked. The change rests on the site's own convention and on school usage, not on evidence about reading.
+
+### Kept as written
+
+- **The first wording of Integrated Science question l1-q1.** Its explanation says "For a cube the ratio is 6/side". The question was revised on 2026-11-25, and the wording asked now has no fraction of words. The first wording is kept: a learner who answered it sees it again with the answer, and `tests/integrated-science.test.cjs` holds a hash of it. Its source in the lesson's question list keeps the same text, so that the list still matches what was published.
+- **A code comment** in `assets/quant-models.js` that defines the error as "a random multiplier between 1/spread and spread". It is not shown.
+
+### Found now: three more in published questions
+
+Item 4 above lists six places. Reading again the 30 distinct word pairs that the survey's scan finds on main, 62 slashes, three more are divisions. The hand reading of 2026-12-07 missed them among the word pairs that are not divisions.
+
+- **Foundation ae-f09** (Statistics foundations, offered now): "Find z = (score − mean)/standard deviation." Its solution draws "(20 − 14)/3" stacked.
+- **Diagnostic ph-c01** (the Introductory physics check): "Use average velocity = displacement/time and average speed = distance/time." The homepage no longer lists Introductory Physics, but its page still links to the check.
+
+They are in versioned banks, so a rewording would be a new version of each bank: foundations 4 (`cluevera-foundations-4`) and diagnostic bank 18 (`quidence-challenges-18`). Item 3 has a similar case that no section above decides: diagnostic ge-c01 asks for "area(ADE)/area(ABC)", and a name before a bracket is not one of the sides the renderer reads. Its preliminary source decision (`review/source-decisions/2026-10-07-structured-preliminary.json`) asks for a recheck if its fingerprint changes. None of the three was changed here; the next section publishes them.
+
+All other word pairs are pairs or labels, such as "and/or" and "power/efficiency settings"; units, such as "N/C" and "metres/second"; or quantity names the physics pages draw, such as "V/Req".
+
+### Checks
+
+- The survey's scan of authored text, run on main and after the change: the three sentences are gone from it, and nothing is added. Four rows go, because the scan reads the Integrated Science sentence twice: in `assets/science-content.js`, and in the course that `courses/integrated-science/content.js` builds from it. The Quantitative Reasoning note is built when the lab runs, so this scan does not see it.
+- The Quantitative Reasoning note at spread 1.5, 2, 2.5 and 5.
+- The source inventory changes only in the hashes of the four files. No question's fingerprint changes.
+- `npm test`; Explain's build check; the probability data check; the static build; all 22 browser suites CI runs, with Inter and with CI's fallback font.
+
+## Published on 2026-12-15: ae-f09, ph-c01 and ge-c01 in new bank versions
+
+The owner approved new versions for the three questions found above, and asked for ge-c01's preliminary source decision to be rechecked first.
+
+- **The sentences.**
+  - Foundation ae-f09 (Statistics): "Find z = (score − mean)/standard deviation." is now "Find z = (score − mean) ÷ standard deviation." Its solution still draws "(20 − 14)/3" stacked.
+  - Diagnostic ph-c01 (the Introductory physics check): "Use average velocity = displacement/time and average speed = distance/time." is now "Use average velocity = displacement ÷ time and average speed = distance ÷ time."
+  - Diagnostic ge-c01 (Geometry): "give area(ADE)/area(ABC)" is now "give area(ADE) ÷ area(ABC)".
+  - Nothing else in the three questions changed: the fields and their labels, the answers, the solutions, the table and the figures are as published.
+- **New bank versions.** A saved check reopens with the version it was taken with.
+  - Foundations 4 (`cluevera-foundations-4`) differs from version 3 only in ae-f09's prompt. Version 3 stays in the bank's `HISTORY`.
+  - Diagnostic bank 18 (`quidence-challenges-18`) differs from bank 17 only in the two prompts and the two problem versions. ph-c01 becomes `physics-items-2`, as project ph-p01 did in projects 9. ge-c01 becomes `quidence-challenges-18`, the way bank 3 named it when it changed its figure.
+  - Bank 17 moved unchanged to `assets/challenge-bank-v17.js`, as bank 16 did before it, and the check page loads it before bank 18.
+  - A check saved with foundations 3 or bank 17 reopens with the old wording, and its answers and explanations are not rewritten. New checks use the new versions.
+- **Answer labels keep their slash.** ge-c01's answer box is labelled "Area ratio ADE / ABC", and ge-c03's "Removed volume / original volume". This survey left labels as written, and this change does the same.
+- **ge-c01's source decision, rechecked.**
+  - Its entry in `review/source-decisions/2026-10-07-structured-preliminary.json` asks for a recheck if the fingerprint changes. Until this change, the source inventory still had the fingerprint the entry was written for.
+  - The entry keeps that fingerprint and now has a `current` block: the new version and fingerprint, what changed, and an AI-assisted recheck.
+  - The recheck compared the bank 17 and bank 18 definitions field by field: only the prompt's division sign and the problem version differ. The change adds no wording or material from any source, and neither figure changed, so the entry still applies. Its source comparison was never completed, and still is not. The item stays not cleared, and a human reviewer's next step is the same, for the new fingerprint.
+  - The recheck found one more entry that no longer matches its item: project st-p02, written for `quidence-projects-3`. `quidence-projects-4` renamed a stratum from "Main" to "Longshore" in its table and solution. That entry is not rechecked here.
+- **A side effect.** The note "This earlier saved check keeps its original questions." now appears on the questions of every check saved with foundations 3, on every subject, and of every diagnostic saved with bank 17, in every module, although only three questions changed. Foundations 2 and 3 did the same; `review/foundation-versioning-20261203.md` lists it among its gaps.
+
+### Checks
+
+- `tests/published-banks.test.cjs` has lines for foundations 4 and bank 18. The hashes of foundations 3 and bank 17 are the same as on main before this change.
+- New unit tests:
+  - Foundations 4 differs from version 3 only in ae-f09's prompt, and only in its division sign. A version 3 check reopens with the old prompt and its own answers.
+  - Bank 18 differs from bank 17 only in the division signs of two prompts and in two problem versions. A bank 17 physics check reopens with the old prompt and its own answers. The check page loads bank 17 before bank 18.
+- The tests that compare older diagnostic banks with the current one now skip only the three problems that later banks reworded, qr-c04, ph-c01 and ge-c01, each of which has its own test. They used to skip the whole Quantitative Reasoning module.
+- The source inventory: the fingerprints of ae-f09, ph-c01 and ge-c01 change, and no other. The 270 foundation and 100 diagnostic entries name the new versions, the file hashes change, and every diagnostic entry lists `assets/challenge-bank-v17.js` among its files.
+- `npm test`; Explain's build check; the probability data check; the static build; all 22 browser suites CI runs, with Inter and with CI's fallback font.
+
+**What this leaves.** A report saved with foundations 3 or bank 17 still shows the slash. That is the wording those versions published.

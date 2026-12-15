@@ -32,7 +32,7 @@ const DATA={
  ],'Draw one fixed whole and show equivalent fractions, a sum, and a part of a part.'),
  lesson('Ratios & unit rates','What stays constant in a proportional relationship?','Connect a ratio, a unit rate, and a multiplicative rule.',{rate:3},[range('rate','Price per item ($)',1,8)],[
  step('Keep the two quantities and units.','A unit rate tells how much of one quantity corresponds to one unit of another. Here it is dollars per item.','Read the cost for exactly one item.'),
- step('Scale both quantities together.','At $3 per item, two items cost $6 and five items cost $15. The cost-to-item ratio is unchanged.','Check cost/items in two rows.'),
+ step('Scale both quantities together.','At $3 per item, two items cost $6 and five items cost $15. The cost-to-item ratio is unchanged.','Check cost ÷ items in two rows.'),
  step('Percent means per hundred.','25% of 80 means 25/100 × 80 = 20. The percentage names a relative share, while 20 is an amount.','Find 10% of 80, then compare it with 25%.'),
  step('Watch for a fixed starting fee.','A $2 delivery fee plus $3 per item gives cost = 2 + 3n. The total cost per item then changes with n, so total cost is not proportional to item count.','Compare one-item and two-item total cost when a fixed fee is added.')
  ],[
