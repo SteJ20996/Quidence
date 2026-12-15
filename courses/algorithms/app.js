@@ -177,7 +177,8 @@ function renderMap(recNum){const pos=Object.fromEntries(A.MAP.nodes.map(([n,name
  let labels='';
  for(const [a,b,label,side] of A.MAP.edges){const p=pos[a],q=pos[b];let x1=p.x,y1=p.y,x2=q.x,y2=q.y;if(y1===y2){x1+=x2>x1?70:-70;x2+=x2>x1?-70:70;}else{y1+=22;y2-=22;}
   const live=A.NUM[a]&&A.NUM[b];s+=`<path class="mapedge${live?' live':''}" d="M${x1} ${y1}L${x2} ${y2}" marker-end="url(#mh${live?'l':''})"/>`;
-  // A label goes to the right of its edge, or to the left when another edge comes in from the right.
+  // A label goes to the right of its edge, or to the left when another edge comes in from the right or the next
+  // edge's label is written leftward toward it ("sorted: halve it" and "divide and merge", spot check 2026-11-26).
   if(label)labels+=`<text class="mapedgelabel" x="${(x1+x2)/2+(side==='left'?-6:6)}" y="${(y1+y2)/2+4}"${side==='left'?' text-anchor="end"':''}>${esc(tx(label))}</text>`;}
  for(const [n,name,x,y] of A.MAP.nodes){const key=A.NUM[n],parts=tx(name).split('\n'),label=parts.join(' ');
   const cls=['mapnode',key?'live':'',key===cur.key?'on':'',n===recNum?'rec':''].filter(Boolean).join(' ');

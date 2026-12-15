@@ -5,7 +5,7 @@
 // changed or unreadable record is never overwritten.
 const assert=require('node:assert/strict'),fs=require('node:fs');
 const {chromium}=require('playwright'),{createServer}=require('../backend/server.cjs');
-const A=require('../courses/algorithms/core.js'),{pageProblems,unreachableScrollRegions,namedGenericElements}=require('./accessibility-audit.cjs');
+const A=require('../courses/algorithms/core.js'),{pageProblems,unreachableScrollRegions,namedGenericElements,labelsCrossedByLines}=require('./accessibility-audit.cjs');
 const LOCALE='quidence_ui_locale_v1',NOTE='Write your answers and explanations in English. Work you saved earlier stays exactly as you wrote it.';
 const KEY='quidence:algorithms:v1',RAW='Primero miro el medio / I look at the middle\n  <img src=x onerror=alert(1)> & spaces.';
 async function main(){
@@ -137,6 +137,17 @@ async function main(){
   assert.match(await page.locator('#recbox .big').textContent(),/#13 Dynamic programming/);result.challenges+=10;
   // The route map opens an algorithm from the keyboard.
   await page.locator('#map [data-open="find-max"]').focus();await page.keyboard.press('Enter');assert.equal(await page.locator('[data-alg="find-max"]').getAttribute('aria-pressed'),'true');
+  // On wide screens no two words on the route map overlap and no line runs through one. "sorted: halve it" and "divide
+  // and merge" overlapped at every desktop width until both went to the left of their edges (spot check 2026-11-26).
+  for(const width of [1280,768]){
+   await page.setViewportSize({width,height:900});
+   const words=await page.evaluate(()=>{const t=[...document.querySelectorAll('#map svg text')].map(e=>({s:e.textContent,r:e.getBoundingClientRect()})).filter(e=>e.r.width>0),hits=[];
+    for(let i=0;i<t.length;i++)for(let j=i+1;j<t.length;j++){const a=t[i].r,b=t[j].r;if(a.left<b.right-1&&b.left<a.right-1&&a.top<b.bottom-1&&b.top<a.bottom-1)hits.push(t[i].s+' / '+t[j].s);}
+    return{count:t.length,hits};});
+   assert(words.count>40,'the route map shows its words at '+width+' px');assert.deepEqual(words.hits,[],'route map words overlap at '+width+' px');
+   assert.deepEqual(await page.evaluate(labelsCrossedByLines,{selector:'#map svg'}),[],'a line runs through a route map word at '+width+' px');
+  }
+  await page.setViewportSize({width:1280,height:900});
   assert.equal(await page.locator('#idea').inputValue(),RAW);
 
   // A language saved by an earlier version, or a lang address parameter, leaves the page in English with no

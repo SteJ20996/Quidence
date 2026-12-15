@@ -72,6 +72,7 @@ They reported problems a learner or parent would notice. Each point fixed below 
   - some edges run through node labels;
   - stray "↗" and "·" marks sit between its tabs;
   - the route numbering is out of order (10, 6, 7 …).
+  - *update 2026-12-15: roads now go around places and run through no label, and the tab marks are gone. The numbering belongs to the Algorithms route map, not the knowledge map; it is ordered by prerequisite on purpose and awaits the owner's decision. Two overlapping edge labels on that route map are fixed. See knowledge-map-roads-20261215.md.*
 - **Layout points of lower severity:**
   - uneven card heights at some widths;
   - three different left edges for the banner, navigation and content on course pages;
