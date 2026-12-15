@@ -22,7 +22,7 @@ async function stalled(browser,page,loop){
 async function main(){
  const loop=monitorEventLoopDelay({resolution:20});loop.enable();let current=null;
  const server=createServer();await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));let browser;
- const output={scope:'Local browser and local server; not a production capacity guarantee.',layouts:0,mapStates:0,errors:[],failedRequests:[],stress:{}};
+ const output={scope:'Local browser and local server; not a production capacity guarantee.',layouts:0,mapStates:0,roadsChecked:0,errors:[],failedRequests:[],stress:{}};
  try{
   browser=await chromium.launch({executablePath:process.env.QUIDENCE_BROWSER_EXECUTABLE,args:['--no-sandbox']});
   const origin='http://127.0.0.1:'+server.address().port;
@@ -31,12 +31,26 @@ async function main(){
   async function geometry(page){
    await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
    const bounds=await page.evaluate(()=>{
-    const overlaps=[],nodes=[...document.querySelectorAll('.qa-node')].map(e=>({id:e.dataset.node,r:e.getBoundingClientRect()}));
+    const overlaps=[],nodes=[...document.querySelectorAll('.qa-node')].filter(e=>e.offsetWidth).map(e=>({id:e.dataset.node,r:e.getBoundingClientRect()}));
     for(let i=0;i<nodes.length;i++)for(let j=i+1;j<nodes.length;j++){const a=nodes[i].r,b=nodes[j].r;if(a.left<b.right&&a.right>b.left&&a.top<b.bottom&&a.bottom>b.top)overlaps.push([nodes[i].id,nodes[j].id]);}
     const h=document.querySelector('.qh-site-header').getBoundingClientRect(),headerClipping=[...document.querySelector('.qh-site-header').children].filter(e=>{const r=e.getBoundingClientRect();return r.width>0&&(r.left<h.left||r.right>h.right);}).map(e=>e.className);
-    return{overflow:document.documentElement.scrollWidth>innerWidth,overlaps,headerClipping};
+    // No road runs through a label (spot check 2026-11-26): a road's stroke stays off every other place's box, and its
+    // middle line goes no more than 1 px into its own two places, where it starts and ends on their edges.
+    const roads=document.querySelectorAll('.qa-roads path'),throughPlaces=new Set();
+    for(const road of roads){
+     const m=road.getScreenCTM(),half=parseFloat(road.getAttribute('stroke-width'))/2,length=road.getTotalLength();
+     for(let s=0;s<=length+1;s+=2){
+      const q=road.getPointAtLength(Math.min(s,length)),x=m.a*q.x+m.c*q.y+m.e,y=m.b*q.x+m.d*q.y+m.f;
+      for(const {id,r}of nodes){
+       const inset=id===road.dataset.from||id===road.dataset.to?1:-half;
+       if(x>r.left+inset&&x<r.right-inset&&y>r.top+inset&&y<r.bottom-inset)throughPlaces.add(road.dataset.from+' to '+road.dataset.to+' through '+id);
+      }
+     }
+    }
+    return{overflow:document.documentElement.scrollWidth>innerWidth,overlaps,headerClipping,roadsThroughPlaces:[...throughPlaces],roads:roads.length};
    });
-   assert.deepEqual(bounds,{overflow:false,overlaps:[],headerClipping:[]});output.mapStates++;
+   assert(bounds.roads>10,'the map draws its roads');output.roadsChecked+=bounds.roads;delete bounds.roads;
+   assert.deepEqual(bounds,{overflow:false,overlaps:[],headerClipping:[],roadsThroughPlaces:[]});output.mapStates++;
   }
   for(const [width,height]of [[1280,720],[1200,900],[1920,1080],[1920,1200],[1920,1320],[1024,768],[375,812],[320,812]]){
    const context=await browser.newContext({viewport:{width,height}}),page=await context.newPage();listen(page);

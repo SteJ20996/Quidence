@@ -37,3 +37,40 @@ test('every topic has an English introduction and a real related starting course
  // A related foundation is not silently advertised as an advanced course.
  assert.deepEqual(Map.courseCandidates(1,['real']),[]);assert.equal(Map.topicPreview(1,'real').relatedModule,'ad01');
 });
+
+// Points along a road's SVG path, 60 to each cubic piece.
+function roadPoints(d){
+ const n=d.match(/-?\d+(?:\.\d+)?/g).map(Number),p=[],out=[];for(let i=0;i<n.length;i+=2)p.push([n[i],n[i+1]]);
+ for(let i=1;i+2<p.length;i+=3){const c=[p[i-1],p[i],p[i+1],p[i+2]];for(let k=0;k<=60;k++){const t=k/60,u=1-t;out.push([0,1].map(a=>u*u*u*c[0][a]+3*u*u*t*c[1][a]+3*u*t*t*c[2][a]+t*t*t*c[3][a]));}}
+ return out;
+}
+// How far a point lies outside a place's box: negative inside, 0 on its edge.
+const outside=(place,[x,y])=>Math.max(place.x-place.w/2-x,x-place.x-place.w/2,place.y-place.h/2-y,y-place.y-place.h/2);
+test('a road starts and ends on its own places and keeps clear of every other place',()=>{
+ const place=(x,y,h=48,w=124)=>({x,y,w,h});
+ // Nothing in the way: the familiar S-curve from the middle of the lower place's top to the middle of the upper place's bottom.
+ assert.equal(Map.roadPath(place(100,300,48,112),place(100,60,48,112),[],{width:400,height:400}),'M 100 276 C 100 195.36, 100 168.48, 100 84');
+ const cases=[
+  ['a place straight between the two',place(200,600),place(200,200),[place(200,400)],{width:500,height:800}],
+  // As Coordinates, Circles and Reflect & unfold stood in Contest Preparation at 1920 px: side by side with a place between.
+  ['side by side with a place between',place(462,367),place(832,305),[place(647,336)],{width:924,height:860}],
+  // As Ordinary and Partial differential equations stood in University Maths at 1280 px: the upper place has another right
+  // under it, both against the map's right edge, and the lower place has one right above it.
+  ['against the right edge',place(696,745,80),place(708,373.5,61),[place(711,453.5,61),place(681,626),place(607,533)],{width:778,height:960}],
+ ];
+ for(const [name,from,to,others,bounds]of cases){
+  const points=roadPoints(Map.roadPath(from,to,others,bounds));
+  assert(Math.abs(outside(from,points[0]))<.01,name+': starts on the edge of its lower place');
+  assert(Math.abs(outside(to,points.at(-1)))<.01,name+': ends on the edge of its upper place');
+  for(const point of points){
+   assert(point[0]>=0&&point[0]<=bounds.width&&point[1]>=0&&point[1]<=bounds.height,name+': stays on the map');
+   assert(outside(from,point)>=-1&&outside(to,point)>=-1,name+': runs inside neither of its own places');
+   for(const other of others)assert(outside(other,point)>=3.9,name+': keeps 4 px clear of every other place, '+point.map(Math.round));
+  }
+ }
+ // A row of places with no way between them: the road still goes from edge to edge, straight across the row.
+ const row=[0,1,2,3].map(i=>place(62+i*125,300)),points=roadPoints(Map.roadPath(place(250,450),place(250,150),row,{width:500,height:600}));
+ assert(Math.abs(outside(place(250,450),points[0]))<.01&&Math.abs(outside(place(250,150),points.at(-1)))<.01);
+ const across=points.filter(([,y])=>y>276&&y<324).map(([x])=>x);
+ assert(across.length&&Math.max(...across)-Math.min(...across)<40,'crosses the row instead of running along it');
+});

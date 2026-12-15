@@ -348,3 +348,14 @@ test('the course text is complete in English, with no Spanish left',()=>{
  // The page offers no language choice and does not describe itself as bilingual.
  assert.doesNotMatch(html,/data-language-host|Spanish|Español|lang-select/);
 });
+
+test('the route map places each algorithm beside or below the ones it builds on, as the line under it says',()=>{
+ // The line under the map (the owner's choice, 2026-12-15): "Numbers give the course order; each algorithm sits beside or below the ones it builds on, so a row’s numbers can be out of order."
+ const at=Object.fromEntries(A.MAP.nodes.map(([n,,x,y])=>[n,{x,y}])),rows=A.MAP.rows.map(r=>r[1]);
+ for(const [a,b] of A.MAP.edges){const p=at[a],q=at[b],down=rows.indexOf(q.y)-rows.indexOf(p.y),across=Math.abs(q.x-p.x);
+  assert.ok(down===0||down===1,`#${b} sits in the row of #${a} or the row below it`);
+  assert.ok(down?across<=150:across===150,`#${b} sits right beside or below #${a}`);}
+ // Somewhere along a row the numbers are out of order; otherwise the line is not needed.
+ const order=rows.map(y=>A.MAP.nodes.filter(n=>n[3]===y).sort((p,q)=>p[2]-q[2]).map(n=>n[0]));
+ assert.ok(order.some(r=>r.some((n,i)=>i&&n<r[i-1])),'a row whose numbers are out of order');
+});

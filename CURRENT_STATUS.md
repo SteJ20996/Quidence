@@ -1,3 +1,34 @@
+## 2026-12-15 · Knowledge map: roads go around labels and an arrow joins connected tabs; the Algorithms route map explains its numbers, and a label moves
+
+- **What:**
+  - The second spot-check listed three points on the homepage's knowledge map in Classic: edges through labels, stray "↗" and "·" between the tabs, and route numbering out of order (10, 6, 7).
+  - **Roads.** Every road ran from dot to dot, so it crossed its upper place's own label. At 1920 px, 49 (road, place) pairs also crossed other places' labels; over five widths, 469 did.
+    - A road now leaves its lower place at the middle of the top edge and enters its upper place at the middle of the bottom edge.
+    - When the plain curve would come within 5 px of another place, `roadPath` routes the road around every other place: the cheapest way across an 8 px grid, cut to a few corners and drawn as a smooth curve.
+    - Routes are worked out once for each arrangement of the places.
+    - Place boxes stay transparent. Filled boxes made a road passing behind one look as if it ended there.
+  - **Tabs.** The marks are gone.
+    - A map that continues the one before it shows "→" before its tab. The tab draws the arrow itself, with empty alternative text, so screen readers do not read it and a wrapped row never ends in it.
+    - Separate maps show no mark.
+  - **Numbering.** It is not on the knowledge map. It belongs to the Algorithms course's route map, where each algorithm sits beside or below the ones it builds on, by design.
+    - The order stays. At the owner's choice, a line under the map says: "Numbers give the course order; each algorithm sits beside or below the ones it builds on, so a row’s numbers can be out of order."
+    - The sentence first proposed said each algorithm sits under the one it builds on. Four of the map's 12 arrows run along a row, and the first row reads 1 to 5 in order, so the line says "beside or below" and "can be".
+    - The line shows only with the map. Phones get a list of each level in number order instead, so it hides there.
+  - **Route-map labels.** On that same map, "sorted: halve it" and "divide and merge" overlapped at every desktop width. "sorted: halve it" now sits to the left of its edge.
+  - The record is `review/knowledge-map-roads-20261215.md`. The spot-check and gap-inventory items now have updates.
+- **Checked:**
+  - **Unit tests for `roadPath`:**
+    - the plain curve;
+    - three made-up arrangements: roads keep 4 px from every other place and run inside neither of their own places;
+    - a row with no way between its places: the road crosses straight over the row.
+  - **Unit test for the route map:** every arrow joins an algorithm to one right beside it or in the row below, as the new line says. Moved two columns away, or above what it builds on, an algorithm makes the test fail.
+  - **Browser suites:**
+    - The home-map suite checks every road at its eight sizes, two addresses and five chapters.
+    - The Algorithms suite checks the route map's words at 1280 and 768 px, and the new line at five widths: under the map where the map shows, hidden on phones.
+    - Served the old files, both checks report the old faults.
+  - **Builds and runs:** `npm test`; Explain's build check; the probability data check; the static build; all 22 browser suites CI runs, with Inter and with CI's fallback font.
+  - **The cartoon map** (Paper, Atlas and Studio), unchanged: measured in the browser at 1920, 1280, 768 and 375 px, none of its 60 roads crosses a card other than its own two.
+
 ## 2026-12-15 · Source decisions: st-p02 rechecked, and a test that every preliminary entry matches its item
 
 - **What:**

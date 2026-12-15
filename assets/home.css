@@ -12,7 +12,9 @@
     body.quidence-home .qa-chapters{display:flex;flex-wrap:wrap;gap:6px;align-items:center;border-bottom:1px solid var(--qa-border);padding-bottom:12px;margin-bottom:12px}
     body.quidence-home .qa-chapter{border:0;border-radius:9px;min-height:44px;padding:8px 11px;background:transparent;color:var(--qa-muted);font:13px system-ui,sans-serif}
     body.quidence-home .qa-chapter[aria-pressed="true"]{background:var(--qa-ink);color:var(--qa-paper)}
-    body.quidence-home .qa-join{color:var(--qa-muted)}
+    /* An arrow, not the outward ↗ used for links to other pages: this map continues the one before it. */
+    body.quidence-home .qa-chapter.qa-continues{position:relative;margin-left:14px}
+    body.quidence-home .qa-chapter.qa-continues::before{content:"→";content:"→"/"";position:absolute;top:0;bottom:0;left:-17px;width:14px;display:flex;align-items:center;justify-content:center;color:var(--qa-muted);font-size:12px;pointer-events:none}
     body.quidence-home .qa-layers{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:12px}
     body.quidence-home .qa-layer{background:transparent;color:var(--qa-muted);border:1px solid var(--qa-border);border-radius:20px;min-height:44px;padding:7px 12px;font:12px system-ui,sans-serif}
     body.quidence-home .qa-layer[aria-pressed="true"]{background:var(--qa-green-soft);color:var(--qa-green);border-color:var(--qa-green)}

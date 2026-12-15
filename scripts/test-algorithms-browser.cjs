@@ -5,7 +5,7 @@
 // changed or unreadable record is never overwritten.
 const assert=require('node:assert/strict'),fs=require('node:fs');
 const {chromium}=require('playwright'),{createServer}=require('../backend/server.cjs');
-const A=require('../courses/algorithms/core.js'),{pageProblems,unreachableScrollRegions,namedGenericElements}=require('./accessibility-audit.cjs');
+const A=require('../courses/algorithms/core.js'),{pageProblems,unreachableScrollRegions,namedGenericElements,labelsCrossedByLines}=require('./accessibility-audit.cjs');
 const LOCALE='quidence_ui_locale_v1',NOTE='Write your answers and explanations in English. Work you saved earlier stays exactly as you wrote it.';
 const KEY='quidence:algorithms:v1',RAW='Primero miro el medio / I look at the middle\n  <img src=x onerror=alert(1)> & spaces.';
 async function main(){
@@ -137,6 +137,17 @@ async function main(){
   assert.match(await page.locator('#recbox .big').textContent(),/#13 Dynamic programming/);result.challenges+=10;
   // The route map opens an algorithm from the keyboard.
   await page.locator('#map [data-open="find-max"]').focus();await page.keyboard.press('Enter');assert.equal(await page.locator('[data-alg="find-max"]').getAttribute('aria-pressed'),'true');
+  // On wide screens no two words on the route map overlap and no line runs through one. "sorted: halve it" and "divide
+  // and merge" overlapped at every desktop width until both went to the left of their edges (spot check 2026-11-26).
+  for(const width of [1280,768]){
+   await page.setViewportSize({width,height:900});
+   const words=await page.evaluate(()=>{const t=[...document.querySelectorAll('#map svg text')].map(e=>({s:e.textContent,r:e.getBoundingClientRect()})).filter(e=>e.r.width>0),hits=[];
+    for(let i=0;i<t.length;i++)for(let j=i+1;j<t.length;j++){const a=t[i].r,b=t[j].r;if(a.left<b.right-1&&b.left<a.right-1&&a.top<b.bottom-1&&b.top<a.bottom-1)hits.push(t[i].s+' / '+t[j].s);}
+    return{count:t.length,hits};});
+   assert(words.count>40,'the route map shows its words at '+width+' px');assert.deepEqual(words.hits,[],'route map words overlap at '+width+' px');
+   assert.deepEqual(await page.evaluate(labelsCrossedByLines,{selector:'#map svg'}),[],'a line runs through a route map word at '+width+' px');
+  }
+  await page.setViewportSize({width:1280,height:900});
   assert.equal(await page.locator('#idea').inputValue(),RAW);
 
   // A language saved by an earlier version, or a lang address parameter, leaves the page in English with no
@@ -163,6 +174,12 @@ async function main(){
   for(const [width,height] of [[1440,900],[1024,768],[768,1024],[375,812],[320,700]]){
    await page.setViewportSize({width,height});await page.goto(origin+'/courses/algorithms/?lang=en');await page.locator('#app').waitFor({state:'visible'});
    assert.equal(await page.locator('#quidence-language,#language,[data-language-host]').count(),0,'no language control at '+width);
+   // A line under the route map explains its numbers (the owner's choice, 2026-12-15). Phones list each level in
+   // number order instead of the map, so the line goes with the map.
+   const order=await page.locator('#map-order').evaluate(e=>({text:e.textContent,shown:e.offsetWidth>0,below:e.getBoundingClientRect().top>=document.getElementById('map').getBoundingClientRect().bottom-1}));
+   assert.equal(order.text,'Numbers give the course order; each algorithm sits beside or below the ones it builds on, so a row’s numbers can be out of order.');
+   assert.equal(order.shown,width>720,'the line on the route map\'s numbers shows only with the map, at '+width);
+   if(order.shown)assert.ok(order.below,'the line on the route map\'s numbers sits under the map at '+width);
    for(const k of A.ORDER){await open(k);
     assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false,`overflow ${k} ${width}`);
     const tight=await page.evaluate(()=>[...document.querySelectorAll('#flow .fn')].filter(g=>{const t=g.querySelector('text').getBBox(),s=g.querySelector('rect,polygon').getBBox(),dec=g.querySelector('polygon');return t.width>(dec?s.width*(1-t.height/s.height):s.width-8);}).map(g=>g.dataset.node));

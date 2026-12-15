@@ -233,7 +233,7 @@ dialog{border:1px solid var(--line);border-radius:18px;width:min(800px,calc(100%
 /* Builder blocks shrink to the card on narrow screens instead of running past its edge; the closed menu shortens
    its text, and the open menu still lists every block in full. */
 .builder{grid-template-columns:minmax(0,1fr)}.builder .row>select{min-width:0;flex:0 1 auto}
-.flow-hint{margin:6px 0 0}
+.flow-hint,.map-order{margin:6px 0 0}
 /* Diagram labels keep a halo in the panel's color, so a line passing behind them never cuts the words. */
 .mapedgelabel,.flow .fl{paint-order:stroke;stroke:var(--q-paper,#fff);stroke-width:4px;stroke-linejoin:round}
 /* Short expressions such as n − 1 stay on one line when a step wraps: as an inline block, an expression moves to the
@@ -242,7 +242,7 @@ dialog{border:1px solid var(--line);border-radius:18px;width:min(800px,calc(100%
 .steps .nw{display:inline-block;max-width:100%}
 /* Phones: the route map as a list by level (app.js renderMap), and the flowchart at full size, following the current box. */
 .maplist{display:none}
-@media(max-width:720px){.mapbox{display:none}.maplist{display:block}
+@media(max-width:720px){.mapbox,.map-order{display:none}.maplist{display:block}
  .maplist section{margin:0 0 14px}.maplist h3{margin:0 0 6px}.maplist ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
  .maplist button{display:flex;align-items:center;flex-wrap:wrap;gap:6px;width:100%;text-align:left;min-height:44px;font-size:15px}
  .maplist .num{font-family:var(--mono);font-weight:700}.maplist .on button{border-color:var(--ink);box-shadow:inset 3px 0 0 var(--accent,#087f76)}
