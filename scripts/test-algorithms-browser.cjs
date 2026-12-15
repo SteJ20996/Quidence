@@ -174,6 +174,12 @@ async function main(){
   for(const [width,height] of [[1440,900],[1024,768],[768,1024],[375,812],[320,700]]){
    await page.setViewportSize({width,height});await page.goto(origin+'/courses/algorithms/?lang=en');await page.locator('#app').waitFor({state:'visible'});
    assert.equal(await page.locator('#quidence-language,#language,[data-language-host]').count(),0,'no language control at '+width);
+   // A line under the route map explains its numbers (the owner's choice, 2026-12-15). Phones list each level in
+   // number order instead of the map, so the line goes with the map.
+   const order=await page.locator('#map-order').evaluate(e=>({text:e.textContent,shown:e.offsetWidth>0,below:e.getBoundingClientRect().top>=document.getElementById('map').getBoundingClientRect().bottom-1}));
+   assert.equal(order.text,'Numbers give the course order; each algorithm sits beside or below the ones it builds on, so a row’s numbers can be out of order.');
+   assert.equal(order.shown,width>720,'the line on the route map\'s numbers shows only with the map, at '+width);
+   if(order.shown)assert.ok(order.below,'the line on the route map\'s numbers sits under the map at '+width);
    for(const k of A.ORDER){await open(k);
     assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false,`overflow ${k} ${width}`);
     const tight=await page.evaluate(()=>[...document.querySelectorAll('#flow .fn')].filter(g=>{const t=g.querySelector('text').getBBox(),s=g.querySelector('rect,polygon').getBBox(),dec=g.querySelector('polygon');return t.width>(dec?s.width*(1-t.height/s.height):s.width-8);}).map(g=>g.dataset.node));

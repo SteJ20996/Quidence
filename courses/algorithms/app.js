@@ -17,6 +17,7 @@ const U={
  workbench:L('Algorithm workbench'),
  mapTitle:L('Route map'),
  mapNote:L('All sixteen algorithms are open, from middle school to university. A gold outline marks the suggested next step.'),
+ mapOrder:L('Numbers give the course order; each algorithm sits beside or below the ones it builds on, so a row’s numbers can be out of order.'),
  rangesTitle:L('Ranges waiting on the stack (top first)'),
  helpDp:L('1 to 4 different coin values from 1 to 20, and an amount from 1 to 20.'),
  errDpCoins:L('Enter 1 to 4 different whole numbers from 1 to 20 for the coins.'),errDpAmount:L('The amount must be a whole number from 1 to 20.'),
@@ -721,7 +722,7 @@ function resetAll(){if(saveBlocked){try{if(storage.getItem(KEY)!==lastStored){to
 function toast(text){$('toast').textContent=text;$('toast').hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').hidden=true,3500);}
 
 /* ---------------- Wiring ---------------- */
-function renderAll(){renderTabs();renderBench();renderChallenges();renderRec();$('alg').setAttribute('aria-label',u('workbench'));$('map-title').textContent=u('mapTitle');$('map-note').textContent=u('mapNote');$('map').setAttribute('aria-label',u('mapScroll'));$('review-session').textContent=u('review')+' ↗';status(statusKey);}
+function renderAll(){renderTabs();renderBench();renderChallenges();renderRec();$('alg').setAttribute('aria-label',u('workbench'));$('map-title').textContent=u('mapTitle');$('map-note').textContent=u('mapNote');$('map-order').textContent=u('mapOrder');$('map').setAttribute('aria-label',u('mapScroll'));$('review-session').textContent=u('review')+' ↗';status(statusKey);}
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled||!$('app').contains(b)&&!$('modal').contains(b)&&b.id!=='session')return;
  if(b.dataset.alg)openAlg(b.dataset.alg);else if(b.dataset.go)openAlg(b.dataset.go,true);
  else if(b.id==='b-next')next();else if(b.id==='b-back')back();else if(b.id==='b-reset'){stop();build();renderBench();renderRec();$('announce').textContent='';}

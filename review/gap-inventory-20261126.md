@@ -69,7 +69,7 @@ The notes record 57 open items; the main ones follow. The source notes give the 
 **Site-wide layout.** Both spot-checks repeat these items:
 - chart labels shrink to 5–9 px on phones (*update 2026-12-03: fixed for the course graphs of Integrated Science, Quantitative Reasoning and Physics 1–2; see phone-graphs-20261203.md*);
 - flowcharts scroll sideways (*update 2026-12-03: the route map is a list on phones and the flowchart keeps the current step in view; see phone-graphs-20261203.md*);
-- knowledge-map edges run through labels, and its route numbering is out of order (*update 2026-12-15: roads no longer run through labels; the numbering is the Algorithms route map's, ordered by prerequisite on purpose, and awaits the owner's decision; see knowledge-map-roads-20261215.md*);
+- knowledge-map edges run through labels, and its route numbering is out of order (*update 2026-12-15: roads no longer run through labels; the numbering is the Algorithms route map's, ordered by prerequisite on purpose, and a line under the map now explains it; see knowledge-map-roads-20261215.md*);
 - outlined labels that cannot be clicked look like buttons.
 
 **Checks and records.**

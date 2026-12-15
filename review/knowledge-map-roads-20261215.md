@@ -25,9 +25,9 @@ University Maths, with 25 places and 36 roads, had most of them: 34 of the 49 at
 
 - The numbers are the course order (`ORDER`). The lessons and the recommendation box call algorithms by them, for example "#15 Spanning trees".
 - The rows are levels: middle school, high school, university.
-- Within a row, each algorithm sits under the one it builds on, so arrows stay short and mostly vertical: Binary search (6) under Linear search (2), Merge sort (7) under Bubble sort (3), Depth-first search (10) at the far left.
+- Each algorithm sits beside or below the ones it builds on, so every arrow joins neighbours: Binary search (6) under Linear search (2), Merge sort (7) under Bubble sort (3), Spanning trees (15) diagonally below Depth-first search (10), Linear search (2) beside Find the maximum (1).
 
-So the order across a row follows prerequisites, by design. The phone version already lists each level in number order. It is left unchanged pending the owner's decision (below).
+So the order across a row follows prerequisites, by design. The phone version already lists each level in number order. The order is left unchanged; the owner chose to explain it (below).
 
 **A real fault on the same route map.** "sorted: halve it" (Linear search → Binary search) and "divide and merge" (Bubble sort → Merge sort) overlapped at every desktop width from 768 to 1920 px, in Classic and in Studio. The two edges are vertical and 150 map units apart. The first label was written rightward and the second leftward, toward each other. The spot-check's own fix (`8f64854`, 2026-11-26) had moved "divide and merge" to the left of its edge, clear of the edge that comes in from Insertion sort, and into the other label.
 
@@ -99,10 +99,24 @@ So the order across a row follows prerequisites, by design. The phone version al
 - **The arrow is untested with learners.** Whether they read "→" as "this map continues the one before" has not been asked.
 - **Older browsers may read the arrow aloud.** Its empty alternative text needs Chrome 77, Firefox 128 or Safari 17.4 or later. Older ones use the plain arrow and may read it as part of the tab's name.
 
-## For the owner: the route map's numbering
+## The route map's numbering: the owner's choice
 
-Across each row, the route map orders algorithms by prerequisite, so its middle row reads 10, 6, 7, 8, 11, 9. The options:
+Across each row, the route map orders algorithms by prerequisite, so its middle row reads 10, 6, 7, 8, 11, 9. The options put to the owner:
 
 - **(a)** Leave it as it is.
 - **(b)** Add one line under the map, such as "Numbers give the course order; each algorithm sits under the one it builds on." **Recommended**: it explains the order without moving anything.
 - **(c)** Renumber the course to follow the map. This would change the numbers learners already see in lessons, recommendations and saved notes. Not recommended.
+
+The owner chose (b) on 2026-12-15.
+
+**The wording changed before it went in.** Checked against the map, the proposed sentence said too much:
+
+- Of the map's 12 arrows, 5 point straight down, 3 diagonally down (for example Depth-first search (10) to Spanning trees (15)) and 4 along a row (for example Find the maximum (1) to Linear search (2)).
+- The middle-school row reads 1 to 5, in order.
+
+So the line under the map (`mapOrder` in `courses/algorithms/app.js`) reads: "Numbers give the course order; each algorithm sits beside or below the ones it builds on, so a row’s numbers can be out of order."
+
+- It shows only with the map. At 720 px and below the map gives way to a list of each level in number order, where the line would not apply, so it hides with the map (`courses/algorithms/style.css`).
+- `tests/algorithms.test.cjs` checks that the map keeps the line's promise: every arrow joins an algorithm to one right beside it in its row, or in the row below and at most one column across; and some row's numbers are out of order. Moving Spanning trees two columns from Depth-first search, or Quicksort above Merge sort, makes it fail.
+- `scripts/test-algorithms-browser.cjs` checks the line's text at five widths, that it sits under the map wherever the map shows, and that it is hidden on phones.
+- **Limit:** no learner has been asked whether the line answers their question about the numbers. It is a small grey line under a large map, and may go unread.
