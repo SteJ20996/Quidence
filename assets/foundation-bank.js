@@ -206,10 +206,16 @@ const V2=revise(MODULES,revised);
 // Version 3 rewords only the first sentence of Physics 2's p2-f08 solution. "1/Req = 1/6 + 1/3 = 1/2" drew 1/6, 1/3 and
 // 1/2 stacked but kept the slash in 1/Req, because "Req" cannot be read as one quantity; the sentence now says the
 // reciprocals add. The prompt, fields, answers and the rest of the solution are unchanged.
-const VERSION='cluevera-foundations-3';
+const THIRD='cluevera-foundations-3';
 const SOLUTION_V2='1/Req = 1/6 + 1/3 = 1/2, so Req = 2 Ω.',SOLUTION_V3='The reciprocals add: 1/6 + 1/3 = 1/2, so Req = 2 Ω.';
-const CURRENT=revise(V2,{'p2-f08':t=>{if(!t.solution.startsWith(SOLUTION_V2))throw new Error('p2-f08 no longer holds its published solution');return{...t,solution:SOLUTION_V3+t.solution.slice(SOLUTION_V2.length)};}});
-const api={VERSION,MODULES:CURRENT,HISTORY:{[FIRST]:MODULES,[SECOND]:V2},SOURCE_FILES:['assets/foundation-bank.js','assets/subject-foundations.js','assets/additional-foundations.js']};
+const V3=revise(V2,{'p2-f08':t=>{if(!t.solution.startsWith(SOLUTION_V2))throw new Error('p2-f08 no longer holds its published solution');return{...t,solution:SOLUTION_V3+t.solution.slice(SOLUTION_V2.length)};}});
+// Version 4 (2026-12-15) rewords only Statistics' ae-f09 prompt. "(score − mean)/standard deviation" kept its slash,
+// because a denominator of two words is not drawn as a fraction; the prompt now divides with ÷. The rest of the
+// prompt, the fields, answers and solution are unchanged.
+const VERSION='cluevera-foundations-4';
+const Z_V3='(score − mean)/standard deviation',Z_V4='(score − mean) ÷ standard deviation';
+const CURRENT=revise(V3,{'ae-f09':t=>{if(!t.prompt.includes(Z_V3))throw new Error('ae-f09 no longer holds its published prompt');return{...t,prompt:t.prompt.replace(Z_V3,Z_V4)};}});
+const api={VERSION,MODULES:CURRENT,HISTORY:{[FIRST]:MODULES,[SECOND]:V2,[THIRD]:V3},SOURCE_FILES:['assets/foundation-bank.js','assets/subject-foundations.js','assets/additional-foundations.js']};
 if(typeof module==='object'&&module.exports)module.exports=api;else root.QuidenceFoundationBank=api;
 })(typeof window==='undefined'?globalThis:window);
 

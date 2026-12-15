@@ -433,7 +433,7 @@ Item 4 above lists six places. Reading again the 30 distinct word pairs that the
 - **Foundation ae-f09** (Statistics foundations, offered now): "Find z = (score − mean)/standard deviation." Its solution draws "(20 − 14)/3" stacked.
 - **Diagnostic ph-c01** (the Introductory physics check): "Use average velocity = displacement/time and average speed = distance/time." The homepage no longer lists Introductory Physics, but its page still links to the check.
 
-They are in versioned banks, so a rewording would be a new version of each bank: foundations 4 (`cluevera-foundations-4`) and diagnostic bank 18 (`quidence-challenges-18`). Item 3 has a similar case that no section above decides: diagnostic ge-c01 asks for "area(ADE)/area(ABC)", and a name before a bracket is not one of the sides the renderer reads. Its preliminary source decision (`review/source-decisions/2026-10-07-structured-preliminary.json`) asks for a recheck if its fingerprint changes. None of the three was changed here.
+They are in versioned banks, so a rewording would be a new version of each bank: foundations 4 (`cluevera-foundations-4`) and diagnostic bank 18 (`quidence-challenges-18`). Item 3 has a similar case that no section above decides: diagnostic ge-c01 asks for "area(ADE)/area(ABC)", and a name before a bracket is not one of the sides the renderer reads. Its preliminary source decision (`review/source-decisions/2026-10-07-structured-preliminary.json`) asks for a recheck if its fingerprint changes. None of the three was changed here; the next section publishes them.
 
 All other word pairs are pairs or labels, such as "and/or" and "power/efficiency settings"; units, such as "N/C" and "metres/second"; or quantity names the physics pages draw, such as "V/Req".
 
@@ -443,3 +443,37 @@ All other word pairs are pairs or labels, such as "and/or" and "power/efficiency
 - The Quantitative Reasoning note at spread 1.5, 2, 2.5 and 5.
 - The source inventory changes only in the hashes of the four files. No question's fingerprint changes.
 - `npm test`; Explain's build check; the probability data check; the static build; all 22 browser suites CI runs, with Inter and with CI's fallback font.
+
+## Published on 2026-12-15: ae-f09, ph-c01 and ge-c01 in new bank versions
+
+The owner approved new versions for the three questions found above, and asked for ge-c01's preliminary source decision to be rechecked first.
+
+- **The sentences.**
+  - Foundation ae-f09 (Statistics): "Find z = (score − mean)/standard deviation." is now "Find z = (score − mean) ÷ standard deviation." Its solution still draws "(20 − 14)/3" stacked.
+  - Diagnostic ph-c01 (the Introductory physics check): "Use average velocity = displacement/time and average speed = distance/time." is now "Use average velocity = displacement ÷ time and average speed = distance ÷ time."
+  - Diagnostic ge-c01 (Geometry): "give area(ADE)/area(ABC)" is now "give area(ADE) ÷ area(ABC)".
+  - Nothing else in the three questions changed: the fields and their labels, the answers, the solutions, the table and the figures are as published.
+- **New bank versions.** A saved check reopens with the version it was taken with.
+  - Foundations 4 (`cluevera-foundations-4`) differs from version 3 only in ae-f09's prompt. Version 3 stays in the bank's `HISTORY`.
+  - Diagnostic bank 18 (`quidence-challenges-18`) differs from bank 17 only in the two prompts and the two problem versions. ph-c01 becomes `physics-items-2`, as project ph-p01 did in projects 9. ge-c01 becomes `quidence-challenges-18`, the way bank 3 named it when it changed its figure.
+  - Bank 17 moved unchanged to `assets/challenge-bank-v17.js`, as bank 16 did before it, and the check page loads it before bank 18.
+  - A check saved with foundations 3 or bank 17 reopens with the old wording, and its answers and explanations are not rewritten. New checks use the new versions.
+- **Answer labels keep their slash.** ge-c01's answer box is labelled "Area ratio ADE / ABC", and ge-c03's "Removed volume / original volume". This survey left labels as written, and this change does the same.
+- **ge-c01's source decision, rechecked.**
+  - Its entry in `review/source-decisions/2026-10-07-structured-preliminary.json` asks for a recheck if the fingerprint changes. Until this change, the source inventory still had the fingerprint the entry was written for.
+  - The entry keeps that fingerprint and now has a `current` block: the new version and fingerprint, what changed, and an AI-assisted recheck.
+  - The recheck compared the bank 17 and bank 18 definitions field by field: only the prompt's division sign and the problem version differ. The change adds no wording or material from any source, and neither figure changed, so the entry still applies. Its source comparison was never completed, and still is not. The item stays not cleared, and a human reviewer's next step is the same, for the new fingerprint.
+  - The recheck found one more entry that no longer matches its item: project st-p02, written for `quidence-projects-3`. `quidence-projects-4` renamed a stratum from "Main" to "Longshore" in its table and solution. That entry is not rechecked here.
+- **A side effect.** The note "This earlier saved check keeps its original questions." now appears on the questions of every check saved with foundations 3, on every subject, and of every diagnostic saved with bank 17, in every module, although only three questions changed. Foundations 2 and 3 did the same; `review/foundation-versioning-20261203.md` lists it among its gaps.
+
+### Checks
+
+- `tests/published-banks.test.cjs` has lines for foundations 4 and bank 18. The hashes of foundations 3 and bank 17 are the same as on main before this change.
+- New unit tests:
+  - Foundations 4 differs from version 3 only in ae-f09's prompt, and only in its division sign. A version 3 check reopens with the old prompt and its own answers.
+  - Bank 18 differs from bank 17 only in the division signs of two prompts and in two problem versions. A bank 17 physics check reopens with the old prompt and its own answers. The check page loads bank 17 before bank 18.
+- The tests that compare older diagnostic banks with the current one now skip only the three problems that later banks reworded, qr-c04, ph-c01 and ge-c01, each of which has its own test. They used to skip the whole Quantitative Reasoning module.
+- The source inventory: the fingerprints of ae-f09, ph-c01 and ge-c01 change, and no other. The 270 foundation and 100 diagnostic entries name the new versions, the file hashes change, and every diagnostic entry lists `assets/challenge-bank-v17.js` among its files.
+- `npm test`; Explain's build check; the probability data check; the static build; all 22 browser suites CI runs, with Inter and with CI's fallback font.
+
+**What this leaves.** A report saved with foundations 3 or bank 17 still shows the slash. That is the wording those versions published.

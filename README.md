@@ -1,3 +1,21 @@
+## 2026-12-15 · 基礎題庫第 4 版、診斷題庫第 18 版：三道除以一個字的題目改用 ÷
+
+- **內容：**
+  - 有三道已發佈的題目除以一個字，分數畫不出來。經擁有者同意，改用 ÷，並發新版題庫：
+    - 基礎題 ae-f09（統計）：「Find z = (score − mean) ÷ standard deviation.」
+    - 診斷題 ph-c01（入門物理檢核）：「Use average velocity = displacement ÷ time and average speed = distance ÷ time.」
+    - 診斷題 ge-c01（幾何）：「give area(ADE) ÷ area(ABC)」。
+  - 三題的其他部分都沒改。作答欄的標籤，例如「Area ratio ADE / ABC」，照普查對標籤的決定保留斜線。
+  - 改動在基礎題庫第 4 版（`cluevera-foundations-4`）和診斷題庫第 18 版（`quidence-challenges-18`）。第 3 版和第 17 版維持發佈時的樣子，用它們存的檢核會以舊寫法重新打開。第 17 版原封不動搬到 `assets/challenge-bank-v17.js`。ph-c01 的題目版本是 `physics-items-2`。
+  - ge-c01 的初步來源判定寫著指紋改變就要重新核對。它的條目現在多了 `current` 一段，記新指紋和 AI 輔助的重新核對：只改了除號和題目版本，條目仍然適用，題目仍是未清查。核對時也發現，專題 st-p02 的條目從 `quidence-projects-4` 起就和題目對不上；這次沒有重新核對它。
+  - 附帶影響：用基礎題庫第 3 版或診斷題庫第 17 版存的檢核，不論哪個科目，題目上都會出現「This earlier saved check keeps its original questions.」的提示。
+  - 紀錄在 `review/fraction-survey-20261207.md` 的「Published on 2026-12-15: ae-f09, ph-c01 and ge-c01 in new bank versions」。
+- **檢查：**
+  - `tests/published-banks.test.cjs`：第 3 版和第 17 版的雜湊和之前相同，兩個新版本都加了一行。
+  - 兩個新版本，以及用舊版存的檢核，都有新的單元測試。
+  - 題目來源清冊：只有這三題的指紋改變。
+  - `npm test`；Explain 的建置檢查；機率資料檢查；靜態建置；CI 跑的 22 個瀏覽器套件，用 Inter 和 CI 的備用字型各跑一次，全部通過。
+
 ## 2026-12-15 · 分數：課文和實驗室說明裡以字當分子或分母的寫法改掉
 
 - **內容：**

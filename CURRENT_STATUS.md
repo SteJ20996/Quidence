@@ -1,3 +1,21 @@
+## 2026-12-15 · Foundations 4 and diagnostic bank 18: three questions that divided by a word use ÷
+
+- **What:**
+  - Three published questions divided by a word, which the renderer cannot draw. With the owner's approval they now use ÷, in new bank versions:
+    - Foundation ae-f09 (Statistics): "Find z = (score − mean) ÷ standard deviation."
+    - Diagnostic ph-c01 (the Introductory physics check): "Use average velocity = displacement ÷ time and average speed = distance ÷ time."
+    - Diagnostic ge-c01 (Geometry): "give area(ADE) ÷ area(ABC)".
+  - Nothing else in the three questions changed. Answer labels such as "Area ratio ADE / ABC" keep their slash, as the survey decided for labels.
+  - Foundations 4 (`cluevera-foundations-4`) and diagnostic bank 18 (`quidence-challenges-18`) carry the changes. Version 3 and bank 17 stay as published, and checks saved with them reopen with the old wording. Bank 17 moved unchanged to `assets/challenge-bank-v17.js`. ph-c01's problem version is `physics-items-2`.
+  - ge-c01's preliminary source decision asked for a recheck if its fingerprint changed. The entry now has a `current` block with the new fingerprint and an AI-assisted recheck: only the division sign and the problem version changed, so the entry still applies, and the item stays not cleared. The recheck also found that project st-p02's entry has not matched its item since `quidence-projects-4`. That entry is not rechecked here.
+  - A side effect: the note "This earlier saved check keeps its original questions." now shows on the questions of every check saved with foundations 3 or bank 17, on every subject.
+  - The record is "Published on 2026-12-15: ae-f09, ph-c01 and ge-c01 in new bank versions" in `review/fraction-survey-20261207.md`.
+- **Checked:**
+  - `tests/published-banks.test.cjs`: foundations 3 and bank 17 hash as before, and the two new versions have their lines.
+  - New unit tests cover both versions and checks saved with the old ones.
+  - The source inventory: only the three questions' fingerprints change.
+  - `npm test`; Explain's build check; the probability data check; the static build; all 22 browser suites CI runs, with Inter and with CI's fallback font.
+
 ## 2026-12-15 · Fractions: a word as numerator or denominator is reworded in lesson and lab text
 
 - **What:**

@@ -1324,7 +1324,20 @@
         "reference": "review/challenge-math-audit.json",
         "status": "automated-checked-not-human-certified"
       },
-      "next": "A human reviewer must record known inspirations and expressive contributions, compare prompt/data/solution/figures with those sources, and retain any permission evidence. Recheck if this fingerprint changes."
+      "next": "A human reviewer must record known inspirations and expressive contributions, compare prompt/data/solution/figures with those sources, and retain any permission evidence. Recheck if this fingerprint changes.",
+      "current": {
+        "taskId": "ge-c01",
+        "bankVersion": "quidence-challenges-18",
+        "fingerprint": "c2ccb8843e9e94c3f5318530a524dc2ca77445666905c16cf55423c33dc260db",
+        "changesAfterReview": "In quidence-challenges-18 (2026-12-15) the prompt asks for area(ADE) ÷ area(ABC) where it asked for area(ADE)/area(ABC), because a page cannot draw a name followed by a bracket as a fraction; the problem's version becomes quidence-challenges-18. Nothing else in the task definition changed: the rest of the prompt, the fields and their labels, the answers, the reason request, the solution, the next step, the student figure and the completed reference figure are as reviewed.",
+        "recheck": {
+          "date": "2026-12-15",
+          "preparedBy": "AI-assisted recheck (Claude Code). Not legal advice, and not a human reviewer's decision.",
+          "method": "Compared the task definition in quidence-challenges-17, whose fingerprint is this entry's reviewedFingerprint, with the one in quidence-challenges-18, field by field and with the provenance label left out, as the fingerprint is computed. Only prompt and version differ, and the prompt only in its division sign. tests/challenges.test.cjs checks the same.",
+          "outcome": "What this entry records applies to the new fingerprint as it did to the reviewed one. The change replaces one symbol with another and adds no wording or material from any source, so it gives a source comparison nothing new to compare; that comparison is still not completed. Neither figure's definition changed, so the implementation notes describe this version as they described the reviewed one; the figure audit was not repeated. review/challenge-math-audit.json holds the same answers. The status stays preliminary-not-cleared, and the next step is unchanged, now for this fingerprint.",
+          "humanReviewer": null
+        }
+      }
     },
     {
       "ledgerId": "diagnostic:geometry:ge-c02",

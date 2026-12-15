@@ -48,9 +48,9 @@ test('foundation bank 2 revises only bl-f10, and a check saved with bank 1 keeps
  const n=E.createSession(restored,'basic-logic');assert.equal(n.bankVersion,B.VERSION);assert.equal(E.tasks(n).find(t=>t.id==='bl-f10').prompt,t1.prompt);
 });
 test('foundation bank 3 rewords only the first sentence of p2-f08\'s solution; checks saved with bank 2 keep the published one',()=>{
- const V2='cluevera-foundations-2',old=B.HISTORY[V2],X=require('../assets/foundation-extension.js');
- assert.equal(B.VERSION,'cluevera-foundations-3');
- for(const[id,m]of Object.entries(old)){const now=B.MODULES[id];assert.deepEqual({...now,tasks:null},{...m,tasks:null},id);
+ const V2='cluevera-foundations-2',old=B.HISTORY[V2],V3=B.HISTORY['cluevera-foundations-3'],X=require('../assets/foundation-extension.js');
+ assert.ok(V3,'bank 3 is kept in the history');
+ for(const[id,m]of Object.entries(old)){const now=V3[id];assert.deepEqual({...now,tasks:null},{...m,tasks:null},id);
   for(const t of m.tasks){const u=now.tasks.find(x=>x.id===t.id);if(t.id!=='p2-f08'){assert.deepEqual(u,t,t.id);continue;}
    const{solution,...rest}=u,{solution:s0,...rest0}=t;assert.deepEqual(rest,rest0,'prompt, fields and answers are unchanged');
    assert.match(s0,/^1\/Req = 1\/6 \+ 1\/3 = 1\/2, so Req = 2 Ω\. /);assert.match(solution,/^The reciprocals add: 1\/6 \+ 1\/3 = 1\/2, so Req = 2 Ω\. /);
@@ -61,7 +61,23 @@ test('foundation bank 3 rewords only the first sentence of p2-f08\'s solution; c
  const saved=JSON.parse(JSON.stringify(p)),restored=E.hydrate(saved);assert(restored,'a bank 2 record is accepted');
  const r=restored.modules['physics-2'].sessions[0];assert.equal(r.bankVersion,V2);assert.deepEqual(restored.modules['physics-2'],saved.modules['physics-2'],'answers are not rewritten');
  const shown=E.tasks(r).find(t=>t.id==='p2-f08');assert.match(shown.solution,/^1\/Req = /,'the saved check keeps the published solution');assert.equal(E.last(r,shown).answer.explanation,'Kept as I wrote it.');
- const n=E.createSession(restored,'physics-2');assert.equal(n.bankVersion,'cluevera-foundations-3');assert.match(E.tasks(n).find(t=>t.id==='p2-f08').solution,/^The reciprocals add: /);
+ const n=E.createSession(restored,'physics-2');assert.equal(n.bankVersion,B.VERSION);assert.match(E.tasks(n).find(t=>t.id==='p2-f08').solution,/^The reciprocals add: /);
+});
+test('foundation bank 4 divides with ÷ in ae-f09\'s prompt only; checks saved with bank 3 keep the published one',()=>{
+ const V3='cluevera-foundations-3',old=B.HISTORY[V3],X=require('../assets/foundation-extension.js');
+ assert.equal(B.VERSION,'cluevera-foundations-4');assert.deepEqual(Object.keys(B.HISTORY),['cluevera-foundations-1','cluevera-foundations-2',V3]);
+ for(const[id,m]of Object.entries(old)){const now=B.MODULES[id];assert.deepEqual({...now,tasks:null},{...m,tasks:null},id);
+  for(const t of m.tasks){const u=now.tasks.find(x=>x.id===t.id);if(t.id!=='ae-f09'){assert.deepEqual(u,t,t.id);continue;}
+   const{prompt,...rest}=u,{prompt:p0,...rest0}=t;assert.deepEqual(rest,rest0,'fields, answers and solution are unchanged');
+   assert.match(p0,/Find z = \(score − mean\)\/standard deviation\.$/);assert.match(prompt,/Find z = \(score − mean\) ÷ standard deviation\.$/);
+   assert.equal(prompt.replace(' ÷ ','/'),p0,'only the division sign changes');}}
+ // A Statistics check taken with bank 3 still shows the prompt it was given; a new check shows the ÷ one.
+ const E3=E.forBank({VERSION:V3,MODULES:old,SOURCE_FILES:B.SOURCE_FILES},X,E.settings),p=E3.fresh(),s=E3.createSession(p,'ae01');
+ for(const t of E3.tasks(s)){E3.edit(s,t,answer(t,t.id==='ae-f09'?'Kept as I wrote it.':undefined));assert.equal(E3.submit(s,t).ok,true);if(t.id==='ae-f09')break;}
+ const saved=JSON.parse(JSON.stringify(p)),restored=E.hydrate(saved);assert(restored,'a bank 3 record is accepted');
+ const r=restored.modules.ae01.sessions[0];assert.equal(r.bankVersion,V3);assert.deepEqual(restored.modules.ae01,saved.modules.ae01,'answers are not rewritten');
+ const shown=E.tasks(r).find(t=>t.id==='ae-f09');assert.match(shown.prompt,/\(score − mean\)\/standard deviation/,'the saved check keeps the published prompt');assert.equal(E.last(r,shown).answer.explanation,'Kept as I wrote it.');
+ const n=E.createSession(restored,'ae01');assert.equal(n.bankVersion,B.VERSION);assert.match(E.tasks(n).find(t=>t.id==='ae-f09').prompt,/\(score − mean\) ÷ standard deviation/);
 });
 test('a learner checks an explanation against four questions; the answer and explanation are never changed',()=>{
  const p=E.fresh(),s=E.createSession(p,'aa01'),t=E.task(s),all={answers:'yes',steps:'partly',why:'notyet',enough:'yes'};

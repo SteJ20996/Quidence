@@ -45,4 +45,4 @@ The deep audit found this on 2026-11-01 (deep-audit-fixes-20261101.md) and left 
 
 - **2026-12-08, foundations 3:** the opening of Physics 2's p2-f08 solution, reworded so that all its fractions are drawn. Projects 9 changed one physics project's prompt for the same reason. Both had first been edited in place and were then published as new versions; `review/fraction-survey-20261207.md` ("Corrected on 2026-12-08") has the details.
 - **A test for the rule:** `tests/published-banks.test.cjs` fails when any published version of the foundation, further-check, diagnostic or project banks changes. Since a later change the same day it also covers the Contest Problem Solving banks, where `contest-thinking-4` rewrote one sentence of a solution and kept `contest-thinking-3` in `history`.
-
+- **2026-12-15, foundations 4:** Statistics' ae-f09 prompt divides by "standard deviation" with ÷, because a word cannot be drawn as a denominator. Diagnostic bank 18 made the same change in two problems the same day and moved bank 17 unchanged to `assets/challenge-bank-v17.js`. `review/fraction-survey-20261207.md` ("Published on 2026-12-15") has the details.
