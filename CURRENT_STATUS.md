@@ -23,6 +23,7 @@
     - The Algorithms suite checks the route map's words at 1280 and 768 px.
     - Served the old files, both checks report the old faults.
   - **Builds and runs:** `npm test`; Explain's build check; the probability data check; the static build; all 22 browser suites CI runs, with Inter and with CI's fallback font.
+  - **The cartoon map** (Paper, Atlas and Studio), unchanged: measured in the browser at 1920, 1280, 768 and 375 px, none of its 60 roads crosses a card other than its own two.
 
 ## 2026-12-15 · Source decisions: st-p02 rechecked, and a test that every preliminary entry matches its item
 

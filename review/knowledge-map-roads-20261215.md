@@ -62,6 +62,11 @@ So the order across a row follows prerequisites, by design. The phone version al
   - University Maths is the slowest.
 - **In Chromium,** routing a chapter took 1–31 ms, once for each arrangement.
 - **The route map.** No two of its 46 words overlap at 1920, 1280, 1024 or 768 px. The shared crossing check finds no line through a word.
+- **The cartoon map has no such fault, and nothing in it changed.** Paper, Atlas and Studio show a different map with its own router (`assets/cartoon-map.js`), which draws right-angled roads around the cards.
+  - In those three appearances at 1920, 1280, 768 and 375 px, none of its 60 roads crosses a card other than its own two.
+  - In the map's own units, every road stays at least 12 units from every other card.
+  - As a control, the same measurement found every road touching both of its own cards, at 1920 and 375 px.
+  - Its suite (`scripts/test-cartoon-browser.cjs`) already checks that no road crosses an unrelated card, the two hand-drawn lanes included.
 
 ## Tests
 
@@ -93,7 +98,6 @@ So the order across a row follows prerequisites, by design. The phone version al
   - The browser check asks only that the stroke stay off the box.
 - **The arrow is untested with learners.** Whether they read "→" as "this map continues the one before" has not been asked.
 - **Older browsers may read the arrow aloud.** Its empty alternative text needs Chrome 77, Firefox 128 or Safari 17.4 or later. Older ones use the plain arrow and may read it as part of the tab's name.
-- **The cartoon map was not checked.** Paper, Atlas and Studio show a different map, and it was not checked for the same fault.
 
 ## For the owner: the route map's numbering
 
