@@ -84,7 +84,7 @@ They reported problems a learner or parent would notice. Each point fixed below 
   - The Algebra I slope inputs show a "+" prefix and positive placeholders, which may nudge learners toward positive slopes.
   - The Probability project's formula box shows the project's main question during step 1.
   - Hyphens are used for minus signs in the Pre-Algebra signed-number readouts.
-    - *update 2026-12-16: fixed across the site. Every number a page draws or computes for a reader now takes "−", three formulas read as a book writes them, and tests guard it. The guards also found the fault in question figures and homepage covers, and a fox-lab line that was not drawn. See minus-signs-20261216.md.*
+    - *update 2026-12-16: fixed across the site. Every number a page draws or computes for a reader now takes "−", three formulas read as a book writes them, and tests guard it, in drawings and in lesson, question and page text. The guards also found the fault in question figures and homepage covers, and a fox-lab line that was not drawn. See minus-signs-20261216.md.*
   - One check problem joins two lessons in a long paragraph.
 
 ## Gaps

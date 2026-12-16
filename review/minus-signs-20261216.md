@@ -107,8 +107,10 @@ The guards find their pages through the drawing code those pages load, not throu
 3. **Question figures, matrices and tables.** Banks are found through the four pages that load `foundation-graphs.js`, so an older bank version that a saved session still names is drawn too.
    - 63 distinct definitions are drawn at 320 and 520 px, with reference figures: 128 drawings.
    - The full markup is read, so matrices, tables and their descriptions count.
-4. **Unit checks** for the formatter and the text reader.
-5. **The three formula rules** above.
+4. **Text written by hand:** lessons, questions and page text. Added after the fix merged; see "Text written by hand" below.
+5. **Unit checks** for the formatter and the text reader.
+6. **Unit checks** for the text rule, the page reader and the script reader of test 4.
+7. **The three formula rules** above.
 
 Tests 1 to 3 also fail if a true minus appears in a geometry attribute (`d`, `points`, `x`, `y` and the like), which would break the drawing.
 
@@ -160,10 +162,49 @@ The finished guards were run on `8473ad8`, the site before this work, then on th
 
 **Single-file controls.** With only Intuition's old formatter put back, the browser guard reports 129 places. With only the old `foundation-graphs.js`, the question-figure test reports 70.
 
+## Text written by hand
+
+Added on 2026-12-16, after the fix merged. The guards above read what drawing code produces, so a "-3" typed into a lesson sentence or a new question would not have failed them. Test 4 of `tests/minus-signs.test.cjs` reads that text. It changed no content: the site has no such place.
+
+**What it reads.** Its scope is the static release's own file list (`files()` in `scripts/build-static-release.cjs`), so a page, bank or script is read once it is published.
+
+- **Pages:** every published page's text, its aria-label, aria-description, aria-valuetext, alt and title attributes, and the descriptions a search engine or a shared link shows. 39 pages.
+- **Data:** every string in the data the pages load. This covers the four course `data.json` files, every published script that exports its data (`module.exports`) and the ES modules that export. 131 files and 143,412 strings, the banks' older versions included.
+- **Sentences in code:** the string literals in every published script that were not already read as data and that read as a sentence, with two words of three letters or more side by side. A template's `${…}` is marked as a value. 5,972 sentences in 166 scripts.
+
+**The rule** is `hyphenMinuses()` in `scripts/minus-signs.cjs`. It finds a hyphen written for a minus:
+
+- as a sign, before a number, a one-letter name, a bracket, a root or a template's value: −3, −x, −(a + b), 10^−3, "to -${n}";
+- between two terms, spaced (x − 2, 5 − 3) or not (3x−2, (x + 1)−2, x²−1).
+
+It leaves alone a hyphen in a word, a name or an id (x-axis, t-test, QP-50, aa-f11), in a date or a range of numbers (2026-12-16, 1-5), and a dash between words.
+
+**What it leaves out, and why:**
+
+- **In pages:** code, keyboard input, sample output and text areas. A text area holds the learner's own text.
+- **Ids, stored values and answer keys:** an id (`id`) is never shown. Stored values and answer keys (`value`, `answer`, `accepted`, `correct`, and the value of an option written as [value, label]) are compared with what a learner enters, so they keep its form, like the learner's own input. A report that lists a learner's selections shows each option's label instead, and labels are read.
+- **The Algorithms listings and the notes on them,** kept under the language's name (`python`, `java`, `matlab`). The notes quote the listing's code: "MATLAB sets idx = -1 first", "j = j - 1". These five notes are set in the reading font, not the code font.
+
+**Checked with planted faults.** Eight faults were put into a scratch copy of the site. The test listed those eight and nothing else; the bank question was listed twice, once under each of the two published files that export it:
+
+- a sentence on a page;
+- a course `data.json` prompt;
+- a bank question;
+- an option label;
+- an ES module's lesson goal;
+- a string inside a function of a data module;
+- a sentence in a page's code;
+- a hyphen before a template's value.
+
+A `<code>` span and a changed answer key in the same copy were not reported.
+
+The script reader (`literals()`) throws, naming the file and the line, when a string or a regular expression runs into a line break. That would mean it had lost its place in the code, and it stops rather than read code as text.
+
 ## Gaps
 
 - **Screen readers were not tested.** Whether a reader says "minus" for "−", and "dash" or nothing for "-", depends on the reader and its punctuation setting. The matrix descriptions now use "−"; how they sound was not measured.
 - **Sampling.** 24 course-lab lessons are sampled, not drawn in every combination. The browser guard sweeps each control and every preset, not every combination of controls.
-- **Text outside drawings.** The guards read what the drawing code produces. A "-3" typed into a lesson sentence or a new question's text would not fail them. The survey found that text clean.
+- **Strings in code that are not sentences.** Data files are read string by string, so their short labels count. In a script's code, a string is read only when it reads as a sentence. Code's own strings (paths, styles, class names, stored values) look like a short label such as "−1.5" handed to a drawing function, and the reader cannot tell them apart. The drawing and browser guards read such labels where they are drawn.
+- **Other forms.** A two-letter name before a spaced minus ("Δx - 1") and an en dash written for a minus are not reported.
 - **What a learner typed** is shown as typed, so a report can still show "-3" in an answer. This is on purpose.
 - **Width.** "−" is wider than "-": by 0.2 em in Inter and 0.48 em in CI's fallback font. Label placement was rechecked with the browser suites, in both fonts (see `CURRENT_STATUS.md`).
