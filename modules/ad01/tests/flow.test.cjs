@@ -38,14 +38,14 @@ test('whole lesson flow gates blank answers, records predictions, restores draft
 });
 test('real app handlers change lab settings and calculations without submitting graph explorations',()=>{
  const h=harness();h.click('open',1);h.choose('unsure');h.submit();h.click('next');h.lab('kind','absolute');h.lab('a',0);h.lab('h',.02);h.lab('side',-1);h.lab('showDerivative',true);
- assert.match(h.document.getElementById('live-readout').textContent,/Δy\/Δx = -1/);assert.match(h.document.getElementById('live-readout').textContent,/undefined/);assert.equal(h.document.getElementById('lab-graphs').querySelectorAll('svg').length,2);assert.equal(Object.keys(h.saved().records).length,1);
+ assert.match(h.document.getElementById('live-readout').textContent,/Δy\/Δx = −1/);assert.match(h.document.getElementById('live-readout').textContent,/undefined/);assert.equal(h.document.getElementById('lab-graphs').querySelectorAll('svg').length,2);assert.equal(Object.keys(h.saved().records).length,1);
  const r=harness(h.map);assert.equal(r.saved().labs[1].kind,'absolute');assert.equal(r.document.getElementById('lab-showDerivative').checked,true);r.click('reset-lab');assert.equal(r.saved().labs[1].kind,'square');
  r.click('open',2);r.choose('unsure');r.submit();r.click('next');r.lab('kind','linear');r.lab('n',64);assert.match(r.document.getElementById('live-readout').textContent,/Signed integral = 0/);assert.match(r.document.getElementById('live-readout').textContent,/Total area = 4/);
  r.click('open',3);r.choose('unsure');r.submit();r.click('next');r.lab('x',-1);r.lab('h',.02);assert.match(r.document.getElementById('live-readout').textContent,/A′\(x\) = f\(x\) = 0/);assert.match(r.document.getElementById('lab-graphs').innerHTML,/reverses orientation/);
  // Lesson 5: the symbol card switches pictures, the family keeps slope 2, and the two tails behave differently.
  r.click('open',4);r.choose('finite');r.submit();r.click('next');
  assert.equal((r.app.innerHTML.match(/class="kinds-tile/g)||[]).length,4);
- r.lab('c',-1.5);assert.match(r.document.getElementById('live-readout').textContent,/x² \+ C at x = 1: 1 \+ C = -0\.5 · slope at x = 1: 2/);assert.match(r.document.getElementById('lab-formula').textContent,/x² \+ C/);
+ r.lab('c',-1.5);assert.match(r.document.getElementById('live-readout').textContent,/x² \+ C at x = 1: 1 \+ C = −0\.5 · slope at x = 1: 2/);assert.match(r.document.getElementById('lab-formula').textContent,/x² \+ C/);
  r.app.events.click({target:r.app.all().find(x=>x.dataset.action==='kinds-view'&&x.dataset.kind==='tail')});assert.equal(r.saved().labs[4].kind,'tail');assert.ok(r.document.getElementById('lab-fn'),'the tail controls replace the constant');
  r.lab('fn','inverse-square');r.lab('e',3);assert.match(r.document.getElementById('live-readout').textContent,/area from 1 to b = 0\.999/);assert.match(r.document.getElementById('live-readout').textContent,/distance to 1 = 1\/b = 0\.001/);
  r.lab('fn','inverse');assert.match(r.document.getElementById('live-readout').textContent,/area from 1 to b = 6\.9078/);assert.match(r.document.getElementById('lab-formula').innerHTML,/<sup>∞<\/sup> 1\/x dx: ln b grows without bound as b → ∞, so the integral diverges/);assert.equal(r.document.getElementById('lab-e').attrs['aria-valuetext'],'b = 1,000');

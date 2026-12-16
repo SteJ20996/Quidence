@@ -2,7 +2,9 @@
 'use strict';
 // Interactive models for Quantitative Reasoning. Each returns {graph, readout, formula, note} for one lesson.
 const M=typeof module==='object'&&module.exports?require('./course-models.js'):root.QuidenceCourseModels;
-const fmt=x=>Number.isInteger(x)?x.toLocaleString('en-US'):Math.abs(x)>=100?Math.round(x).toLocaleString('en-US'):Number(x.toPrecision(3)).toLocaleString('en-US',{maximumFractionDigits:3});
+// A number shown to the reader, with a true minus sign (U+2212) as the course text writes one; the drawings place
+// their shapes with toFixed, never with fmt (review/minus-signs-20261216.md).
+const fmt=x=>(Number.isInteger(x)?x.toLocaleString('en-US'):Math.abs(x)>=100?Math.round(x).toLocaleString('en-US'):Number(x.toPrecision(3)).toLocaleString('en-US',{maximumFractionDigits:3})).replace('-','−');
 const pct=x=>x>=0.995&&x<1?'over 99':String(Math.round(100*x)),signed=x=>(x>=0?'+':'−')+Math.abs(x).toFixed(1);
 const sup=n=>String(n).split('').map(d=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[d]).join('');
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));

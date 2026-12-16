@@ -1,3 +1,43 @@
+## 2026-12-16 · 減號：頁面畫出來的數字改用「−」，三條算式照課本的寫法，並加測試守住
+
+- **內容：**
+  - 第二次抽查列了一點：Pre-Algebra 的有號數讀數用連字號當減號。全站查過後，16 個頁面都有同樣的問題。
+    - JavaScript 把數字轉成文字時寫的是「-」。
+    - 圖、讀數、滑桿數值、刻度和標籤都直接拿數字轉成文字，旁邊的課文卻寫「−」。
+  - 每個畫圖的檔案現在都把給讀者看的數字寫成「−」，座標和路徑資料照舊用一般數字。
+    - 檔案：`assets/course-models.js`（`num`、`terms`）、`assets/course-graphs.js`、`assets/physics-models.js`、`assets/physics-foundation-models.js`、`assets/quant-models.js`、`assets/foundation-graphs.js`（`shown`）、`intuition/lab.js`。
+    - 還有 Calculus、Think in Motion、Visual Algebra（aa01）、Linear Algebra（ab01）的畫圖檔。
+    - 還有 `scripts/build-course-illustrations.cjs` 和 `scripts/build-advanced-hub-covers.cjs` 產生的封面。
+  - **三條算式：**
+    - Algebra I 的圖例「y = 2x + -3」改成「y = 2x − 3」。
+    - 物理的圖例「x = 4 + (-3)t」改成「x = 4 − 3t」。
+    - Pre-calculus（af01）的頂點式先寫代入的值，再寫化簡後的式子：「y = −2(x − (−3))² + 0 = −2(x + 3)²」。
+    - Pre-Algebra 的「−3 + (−6) = −9」和矩陣導覽的「(1) × (2) + (−1) × (1)」保留括號。
+  - **沒有改的：**
+    - 題庫。題目文字本來就用「−」，圖是從存下來的數字畫的，所以不用出新版題庫。
+    - 學習者的答案和草稿。
+    - Number Theory 和專題的答案鍵。
+    - Algorithms 的程式碼。
+    - 答案的解析。
+  - **新測試找到、但普查沒列到的：**
+    - Foundations、Diagnostics、Projects 和存下來的報告裡的題目圖：19 題，包括螢幕閱讀器會唸的矩陣說明和一張報酬表。
+    - 首頁上 Pre-Algebra、Algebra II、Linear Algebra 的封面。
+    - Integrated Science 狐狸實驗一個比較早的錯誤。2026-11-25 起，特寫圖用顯示用的格式畫線（「−2,720」），SVG 讀不懂。這個實驗的 1,716 種設定裡，有 519 種該看得到的線不見了。現在路徑資料改用一般數字。
+  - 紀錄在 `review/minus-signs-20261216.md`；抽查紀錄的對應條目加了更新註記。
+- **檢查：**
+  - **`tests/minus-signs.test.cjs`**（在 `npm test` 裡）檢查：
+    - 課程實驗，從頁面載入的檔案找出來：12 頁、8,638 種狀態；
+    - 圖形稽核的圖；
+    - 載入 `foundation-graphs.js` 的四個頁面能顯示的每一張題目圖、矩陣和表格：128 張。
+    - 每項檢查在路徑資料或座標出現「−」時也會失敗。
+    - 格式函式和三條算式規則有單元測試。
+  - **`scripts/test-minus-signs-browser.cjs`**（`npm run test:minus:browser`，在 CI 的 Intuition Lab 工作裡）操作 Intuition Lab 和六個模組頁，共 653 種狀態。頁面是從它們載入的畫圖檔找出來的。
+  - **修正前後：**
+    - 在修正前的網站（`8473ad8`）上，四項檢查分別報出 2,427、746、70、2,604 處；修正後都是 0。
+    - 換回一個舊檔案，對應的檢查就會失敗：Intuition 的格式函式報出 129 處，`foundation-graphs.js` 報出 70 處。
+  - **原本預期「-」的測試**改成預期「−」：new-subjects（sin θ = −1）、ad01 的流程測試、圖形稽核（−2000）、flow-review 的矩陣說明。
+  - **建置與執行：** `npm test`；Explain 的建置檢查；機率資料檢查；靜態建置；來源帳本；CI 跑的 23 個瀏覽器套件，用 Inter 和 CI 的備用字型各跑一次，全部通過。
+
 ## 2026-12-15 · 知識地圖：連線繞開標籤，相連的分頁之間改用箭頭；Algorithms 路線圖說明編號，一個標籤移位
 
 - **內容：**

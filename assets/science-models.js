@@ -610,7 +610,9 @@ function model(index,s){
    const runs=Object.fromEntries(Object.keys(PLAN_NAMES).map(p=>[p,foxRuns(s.eagles,p,start,chance,FOX_CHANCE.runs,p===s.plan?FOX_CHANCE.shown:0)])),mine=runs[s.plan],of=n=>`${n.toLocaleString('en-US')} of ${FOX_CHANCE.runs.toLocaleString('en-US')}`;
    // Two panels: all 40 years, then a close-up of the years after the plan starts, where small numbers decide.
    // A red dot marks the year an island's wild foxes died out (during releases its line stays at the released foxes).
-   const panel=(x0,ymax,yticks)=>{const px=t=>80+(t-x0)/(40-x0)*390,py=n=>240-n/ymax*195,line=path=>path.map((n,t)=>[t,n]).filter(([t])=>t>=x0).map(([t,n],k)=>(k?'L':'M')+fmt(px(t))+' '+fmt(py(n))).join(' ');
+   // The lines run off the top of the close-up and are clipped there. Their coordinates are geometry, written as SVG
+   // reads them (-2720, not fmt's −2,720, which stopped the whole line from being drawn: review/minus-signs-20261216.md).
+   const at=n=>Number(n.toFixed(1)),panel=(x0,ymax,yticks)=>{const px=t=>80+(t-x0)/(40-x0)*390,py=n=>240-n/ymax*195,line=path=>path.map((n,t)=>[t,n]).filter(([t])=>t>=x0).map(([t,n],k)=>(k?'L':'M')+at(px(t))+' '+at(py(n))).join(' ');
     const xticks=x0?[x0,...[15,20,25,30,35,40].filter(t=>t>=x0+3)]:[0,5,10,20,30,40];
     let b=`<defs><clipPath id="fox-clip-${x0}"><rect x="80" y="40" width="392" height="204"/></clipPath></defs>`;
     for(const t of xticks)b+=`<path d="M${px(t)} 45V240" stroke="#e4e8ef"/><text x="${px(t)}" y="262" text-anchor="middle" class="tick">${t}</text>`;
@@ -618,7 +620,7 @@ function model(index,s){
     b+='<path d="M80 45V240H470" fill="none" stroke="#8391a5"/>';
     for(const path of mine.paths)b+=`<path d="${line(path)}" clip-path="url(#fox-clip-${x0})" fill="none" stroke="${path[40]>0?'#2f6fa3':'#a84324'}" stroke-opacity=".55" stroke-width="1.5"/>`;
     b+=`<path d="${line(v.series)}" clip-path="url(#fox-clip-${x0})" fill="none" stroke="#1f2a3a" stroke-width="2.5" stroke-dasharray="7 5"/>`;
-    for(const t of mine.diedAt)if(t!==null&&t>=x0)b+=`<circle cx="${fmt(px(t))}" cy="${py(0)}" r="4" fill="#a84324"/>`;
+    for(const t of mine.diedAt)if(t!==null&&t>=x0)b+=`<circle cx="${at(px(t))}" cy="${py(0)}" r="4" fill="#a84324"/>`;
     if(!x0&&s.plan!=='none')b+=`<path d="M${px(start)} 45V240" stroke="#7a5a00" stroke-dasharray="3 4"/><text x="${px(start)+4}" y="58" class="tick">plan starts</text>`;
     // The y axis's title reads across, over the top of the axis, as on the shared axes (M.cartesian).
     return b+'<text x="275" y="291" text-anchor="middle" class="axis-label">Year</text><text x="86" y="28" class="axis-label">Foxes</text>';};

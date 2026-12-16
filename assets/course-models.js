@@ -2,6 +2,12 @@
 'use strict';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=n=>Number(n.toFixed(3)).toString();
+// A number shown to the reader takes a true minus sign (U+2212), as the course text does. JavaScript writes a
+// hyphen-minus, which path data and other SVG geometry need, so those keep fmt (review/minus-signs-20261216.md).
+const num=n=>fmt(n).replace('-','−');
+// A sum written as a book writes it: no 0 terms, no 1 before a letter, and 2x − 3 rather than 2x + -3.
+// terms([[2,'x'],[-3,'']]) is "2x − 3"; terms([[4,''],[-3,'t']]) is "4 − 3t".
+function terms(list){let out='';for(const [c,v] of list){if(Math.abs(c)<1e-9)continue;const body=(v&&Math.abs(Math.abs(c)-1)<1e-9?'':fmt(Math.abs(c)))+v;out+=out?(c<0?' − ':' + ')+body:(c<0?'−':'')+body;}return out||'0';}
 let serial=0;
 // Every course picture is drawn on #fcfbff (.calculus-graph), so a label a line crosses gets a halo in that colour on
 // screen (data-gl-halo, assets/graph-labels.js). A taller picture gives its height (the counts tree needs 322).
@@ -11,8 +17,8 @@ function cartesian(title,series,{xmin=0,xmax=12,ymin=0,ymax=12,xlabel='x',ylabel
  const px=x=>left+(x-xmin)/(xmax-xmin)*(470-left),py=y=>240-(y-ymin)/(ymax-ymin)*195,clip='model-clip-'+(++serial);
  let b=`<defs><clipPath id="${clip}"><rect x="${left}" y="45" width="${470-left}" height="195"/></clipPath></defs>`;
  const ticks=(lo,hi)=>{const step=(hi-lo)/4;let values=Array.from({length:5},(_,i)=>lo+step*i);if(lo<0&&hi>0&&!values.some(x=>Math.abs(x)<1e-9)){values=values.filter((x,i)=>i===0||i===4||Math.abs(x)>step*.6);values.push(0);}return values.sort((a,b)=>a-b);};
- for(const x of (xticks||ticks(xmin,xmax)))b+=`<path d="M${px(x)} 45V240" stroke="#e4e8ef"/><text x="${px(x)}" y="262" text-anchor="middle" class="tick">${fmt(x)}</text>`;
- for(const y of (yticks||ticks(ymin,ymax)))b+=`<path d="M${left} ${py(y)}H470" stroke="#e4e8ef"/><text x="${left-10}" y="${py(y)+4}" text-anchor="end" class="tick">${fmt(y)}</text>`;
+ for(const x of (xticks||ticks(xmin,xmax)))b+=`<path d="M${px(x)} 45V240" stroke="#e4e8ef"/><text x="${px(x)}" y="262" text-anchor="middle" class="tick">${num(x)}</text>`;
+ for(const y of (yticks||ticks(ymin,ymax)))b+=`<path d="M${left} ${py(y)}H470" stroke="#e4e8ef"/><text x="${left-10}" y="${py(y)+4}" text-anchor="end" class="tick">${num(y)}</text>`;
  b+=`<path d="M${left} 45V240H470" fill="none" stroke="#8391a5"/>`;
  if(ymin<0&&ymax>0)b+=`<path data-zero-axis="y" d="M${left} ${py(0)}H470" stroke="#8391a5"/>`;
  if(xmin<0&&xmax>0)b+=`<path data-zero-axis="x" d="M${px(0)} 45V240" stroke="#8391a5"/>`;
@@ -30,15 +36,16 @@ const unitRatio=(parts,whole)=>parts/whole;
 function model(course,index,s){
  let graph,readout,formula,note='Values describe this example. Explain how the picture supports your answer.';
  if(course==='pre-algebra'){
-  if(index===0){const end=s.start+s.change;let b='<path d="M50 155H470" stroke="#8391a5"/>';const px=x=>50+(x+10)*21;for(let x=-10;x<=10;x+=5)b+=`<path d="M${px(x)} 149V161" stroke="#8391a5"/><text x="${px(x)}" y="182" text-anchor="middle" class="tick">${x}</text>`;b+=`<path d="M${px(s.start)} 118H${px(end)}" stroke="#6542c0" stroke-width="4"/><circle cx="${px(s.start)}" cy="118" r="5" fill="#087f76"/><circle cx="${px(end)}" cy="118" r="6" fill="#a84324"/><text x="260" y="70" text-anchor="middle" class="axis-label">${s.start} + (${s.change}) = ${end}</text><text x="260" y="235" text-anchor="middle" class="tick">Start: ${s.start} · Change: ${s.change} · End: ${end}</text>`;graph=graphic('Signed change on a number line',`Start at ${s.start}; add ${s.change}; end at ${end}.`,b);readout=`Start ${s.start} · Change ${s.change} · End ${end}`;formula=`${s.start} + (${s.change}) = ${end}`;}
+  if(index===0){const end=s.start+s.change,[a,c,e]=[s.start,s.change,end].map(num);let b='<path d="M50 155H470" stroke="#8391a5"/>';const px=x=>50+(x+10)*21;for(let x=-10;x<=10;x+=5)b+=`<path d="M${px(x)} 149V161" stroke="#8391a5"/><text x="${px(x)}" y="182" text-anchor="middle" class="tick">${num(x)}</text>`;b+=`<path d="M${px(s.start)} 118H${px(end)}" stroke="#6542c0" stroke-width="4"/><circle cx="${px(s.start)}" cy="118" r="5" fill="#087f76"/><circle cx="${px(end)}" cy="118" r="6" fill="#a84324"/><text x="260" y="70" text-anchor="middle" class="axis-label">${a} + (${c}) = ${e}</text><text x="260" y="235" text-anchor="middle" class="tick">Start: ${a} · Change: ${c} · End: ${e}</text>`;graph=graphic('Signed change on a number line',`Start at ${a}; add ${c}; end at ${e}.`,b);readout=`Start ${a} · Change ${c} · End ${e}`;formula=`${a} + (${c}) = ${e}`;}
   if(index===1){const w=400/s.denominator;let b='';for(let i=0;i<s.denominator;i++)b+=`<rect x="${60+i*w}" y="100" width="${w}" height="70" fill="${i<s.numerator?'#dcd3f3':'#f1f4f8'}" stroke="#8595ac"/>`;b+=`<text x="260" y="65" text-anchor="middle" class="axis-label">${s.numerator} of ${s.denominator} parts shaded</text>`;graph=graphic('Equal parts of one whole',`${s.numerator} shaded parts among ${s.denominator} equal parts.`,b);readout=`Fraction = ${s.numerator}/${s.denominator} · Decimal = ${fmt(unitRatio(s.numerator,s.denominator))}`;formula='A fraction compares a number of equal parts with the parts in one whole.';}
   if(index===2){graph=table('Constant unit price',['Items','Total cost ($)'],[1,2,3,5].map(n=>[n,n*s.rate]),'No fixed fee. The cost per item remains constant.');readout=`Unit price = $${s.rate} · Five items cost $${5*s.rate}`;formula=`Cost = ${s.rate} × number of items`;} 
-  if(index===3){graph=table('Evaluate the same expression',['x','2x + 3'],[-2,0,2,s.x].map(x=>[x,2*x+3]),'Substitute each input before calculating. Repeated rows can occur when an input matches.');readout=`x = ${s.x} · 2x + 3 = ${2*s.x+3}`;formula=`2(${s.x}) + 3 = ${2*s.x+3}`;}
+  if(index===3){graph=table('Evaluate the same expression',['x','2x + 3'],[-2,0,2,s.x].map(x=>[num(x),num(2*x+3)]),'Substitute each input before calculating. Repeated rows can occur when an input matches.');readout=`x = ${num(s.x)} · 2x + 3 = ${num(2*s.x+3)}`;formula=`2(${num(s.x)}) + 3 = ${num(2*s.x+3)}`;}
  }
  if(course==='algebra-1'){
-  if(index===0){graph=table('Keep an equation balanced',['Operation','Equivalent equation'],[['Start',`2x + 3 = ${2*s.x+3}`],['Subtract 3',`2x = ${2*s.x}`],['Divide by 2',`x = ${s.x}`]],'Apply the same reversible operation to both sides.');readout=`Solution x = ${s.x} · Substitution: ${2*s.x+3} = ${2*s.x+3}`;formula=`2x + 3 = ${2*s.x+3}`;}
-  if(index===1){graph=cartesian('A linear rule',[{label:`y = ${s.m}x + ${s.b}`,fn:x=>s.m*x+s.b}],{xmin:-4,xmax:4,ymin:-12,ymax:12});readout=`Slope = ${s.m} · y-intercept = ${s.b}`;formula=`For an input change of 1, output changes by ${s.m}.`;}
-  if(index===2){graph=cartesian('Two simultaneous linear rules',[{label:'y = x + 2',fn:x=>x+2},{label:`y = −x + ${s.b}`,fn:x=>-x+s.b}],{xmin:0,xmax:6,ymin:0,ymax:10,point:[(s.b-2)/2,s.b/2+1]});readout=`Intersection = (${fmt((s.b-2)/2)}, ${fmt(s.b/2+1)})`;formula=`x + 2 = −x + ${s.b}; 2x = ${s.b-2}`;}
+  if(index===0){const right=num(2*s.x+3);graph=table('Keep an equation balanced',['Operation','Equivalent equation'],[['Start',`2x + 3 = ${right}`],['Subtract 3',`2x = ${num(2*s.x)}`],['Divide by 2',`x = ${num(s.x)}`]],'Apply the same reversible operation to both sides.');readout=`Solution x = ${num(s.x)} · Substitution: ${right} = ${right}`;formula=`2x + 3 = ${right}`;}
+  // The line's rule is written as a book writes it (y = 2x − 3, y = −x + 1, y = 3); the readout gives m and b.
+  if(index===1){graph=cartesian('A linear rule',[{label:`y = ${terms([[s.m,'x'],[s.b,'']])}`,fn:x=>s.m*x+s.b}],{xmin:-4,xmax:4,ymin:-12,ymax:12});readout=`Slope = ${num(s.m)} · y-intercept = ${num(s.b)}`;formula=`For an input change of 1, output changes by ${num(s.m)}.`;}
+  if(index===2){graph=cartesian('Two simultaneous linear rules',[{label:'y = x + 2',fn:x=>x+2},{label:`y = −x + ${num(s.b)}`,fn:x=>-x+s.b}],{xmin:0,xmax:6,ymin:0,ymax:10,point:[(s.b-2)/2,s.b/2+1]});readout=`Intersection = (${num((s.b-2)/2)}, ${num(s.b/2+1)})`;formula=`x + 2 = −x + ${num(s.b)}; 2x = ${num(s.b-2)}`;}
   if(index===3){graph=cartesian('A factored quadratic',[{label:`y = (x − 1)(x − ${s.r})`,fn:x=>(x-1)*(x-s.r)}],{xmin:-1,xmax:6,ymin:-8,ymax:16});readout=`Zeros: x = 1 and x = ${s.r}`;formula=`A product is zero when at least one factor is zero.`;}
  }
  if(course==='geometry'){
@@ -153,5 +160,5 @@ const cart=(x,y,w,h,r=9,inside='')=>{const top=y-1.4*r-h;let g=`<rect x="${r1(x-
  for(const wx of [x-w*0.3,x+w*0.3])g+=`<circle cx="${r1(wx)}" cy="${r1(y-r)}" r="${r1(r)}" ${paint('tyre',{w:1.5})}/><circle cx="${r1(wx)}" cy="${r1(y-r)}" r="${r1(r*0.38)}" ${tint('hub')}/>`;
  return g;};
 const art={INK:ART_INK,MATERIAL,material,paint,tint,scene,glassBack,glassFront,thermometer,rod,band,limb,nail,flame,display,ground,cart};
-const api={model,cartesian,graphic,table,midpointElasticity,unitRatio,art};if(typeof module==='object'&&module.exports)module.exports=api;else root.QuidenceCourseModels=api;
+const api={model,cartesian,graphic,table,midpointElasticity,unitRatio,art,num,terms};if(typeof module==='object'&&module.exports)module.exports=api;else root.QuidenceCourseModels=api;
 })(typeof window==='undefined'?globalThis:window);

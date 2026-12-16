@@ -3,7 +3,9 @@
 const M=root.AD01Math;
 let serial=0;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const fmt=n=>Math.abs(n)<.0000001?'0':Number(n.toFixed(4)).toString();
+// A number shown to the reader takes a true minus sign (U+2212), as the lessons write one; JavaScript writes a
+// hyphen-minus. The drawings place their shapes with X() and Y(), never with fmt or tick (review/minus-signs-20261216.md).
+const fmt=n=>Math.abs(n)<.0000001?'0':Number(n.toFixed(4)).toString().replace('-','−');
 const COLORS={curve:'#6542c0',positive:'#087f76',negative:'#aa4c13',secant:'#a25117',tangent:'#087f76',muted:'#52647b'};
 function plot({title,description,xmin=-2.5,xmax=2.5,ymin=-2,ymax=6,xstep=0,ystep=0,xlabel='x',ylabel='y',draw}){
  const W=620,H=310,L=54,R=22,T=30,B=45,pw=W-L-R,ph=H-T-B,id='ad-plot-'+(++serial);
@@ -24,7 +26,7 @@ function plot({title,description,xmin=-2.5,xmax=2.5,ymin=-2,ymax=6,xstep=0,ystep
  };
  const rect=(r)=>`<rect x="${X(r.left)}" y="${Y(Math.max(0,r.height))}" width="${pw*r.width/(xmax-xmin)}" height="${ph*Math.abs(r.height)/(ymax-ymin)}" fill="${r.height>=0?COLORS.positive:COLORS.negative}" fill-opacity=".16" stroke="${r.height>=0?COLORS.positive:COLORS.negative}" stroke-width=".9"/>`;
  let grid='';
- const step=(max,min,given)=>given||Math.max(1,Math.ceil((max-min)/7)),tick=v=>String(+v.toFixed(4));
+ const step=(max,min,given)=>given||Math.max(1,Math.ceil((max-min)/7)),tick=v=>String(+v.toFixed(4)).replace('-','−');
  const sx=step(xmax,xmin,xstep),sy=step(ymax,ymin,ystep);
  for(let i=Math.ceil(xmin/sx-1e-9);i*sx<=xmax+1e-9;i++){const x=i*sx;grid+=line(x,ymin,x,ymax,'#e8eaf1','stroke-width="1"')+`<text x="${X(x)}" y="${H-22}" text-anchor="middle" class="tick">${tick(x)}</text>`;}
  for(let i=Math.ceil(ymin/sy-1e-9);i*sy<=ymax+1e-9;i++){const y=i*sy;grid+=line(xmin,y,xmax,y,'#e8eaf1','stroke-width="1"')+`<text x="${L-10}" y="${Y(y)+4}" text-anchor="end" class="tick">${tick(y)}</text>`;}
@@ -64,7 +66,7 @@ function limits(kind,distance,side,eps=null){
  if(kind==='nines')return ninesGraphs(distance,eps);
  if(kind==='wiggle')return wiggleGraph(distance,side,eps);
  const target=kind==='hole'?1:0,x=target+side*distance,y=M.limitValue(kind,x),left=kind==='hole'?2:-1,right=kind==='hole'?2:1,value=kind==='hole'?4:1;
- const description=`Moving point: x = ${fmt(x)}, f(x) = ${fmt(y)}. At the target ${target}, f(${target}) = ${value}. Left-hand limit: ${left}; right-hand limit: ${right}.`+(eps===null?'':kind==='hole'?` Error band 2 ± ${fmt(eps)}, with the window of x within ${fmt(eps)} of 1: for every x ≠ 1 there, |f(x) − 2| = |x − 1| < ${fmt(eps)}. The filled dot f(1) = 4 is not part of the test.`:` Error band 0 ± ${fmt(eps)}: just left of 0 the outputs are −1 and just right they are 1. A band of ±1 or narrower cannot hold both, wherever it is centred, so no window works.`);
+ const description=`Moving point: x = ${fmt(x)}, f(x) = ${fmt(y)}. At the target ${target}, f(${target}) = ${value}. Left-hand limit: ${fmt(left)}; right-hand limit: ${fmt(right)}.`+(eps===null?'':kind==='hole'?` Error band 2 ± ${fmt(eps)}, with the window of x within ${fmt(eps)} of 1: for every x ≠ 1 there, |f(x) − 2| = |x − 1| < ${fmt(eps)}. The filled dot f(1) = 4 is not part of the test.`:` Error band 0 ± ${fmt(eps)}: just left of 0 the outputs are −1 and just right they are 1. A band of ±1 or narrower cannot hold both, wherever it is centred, so no window works.`);
  return plot({title:kind==='hole'?'A hole and a separate function value':'Different limits at a jump',description,xmin:-1,xmax:3,ymin:-2,ymax:5,draw:g=>{
   const path=kind==='hole'?g.curve(x=>x+1):g.curve(()=>-1,COLORS.curve,-1,0)+g.curve(()=>1,COLORS.curve,0,3);
   return (eps===null?'':bandMarks(g,-1,3,kind==='hole'?2:0,eps,target,M.bandWindow(kind,eps),-2,5))+path+g.line(target,-2,target,5,'#c1bfd3','stroke-dasharray="4 5"')+g.point(target,left,'open',COLORS.curve,true,-52,20)+(kind==='hole'?g.point(1,4,'f(1) = 4'):g.point(0,1,'f(0) = 1'))+g.point(x,y,'moving',COLORS.positive,true,12,-19);
@@ -76,7 +78,7 @@ function derivative(id,a,h,showDerivative){
  if(showDerivative)html+=plot({title:id==='square'?'The derivative f′(x) = 2x':'The derivative of |x| away from 0',description:id==='square'?`f′(${fmt(a)}) = ${fmt(2*a)}. This graph plots slopes, not the original function values.`:'f′(x) = −1 for x < 0 and 1 for x > 0; f′(0) is undefined.',ymin:-5,ymax:5,ylabel:'f′(x)',draw:g=>id==='square'?g.curve(x=>2*x,COLORS.tangent)+g.point(a,2*a,'slope',COLORS.tangent):g.curve(()=>-1,COLORS.tangent,-2.5,0)+g.curve(()=>1,COLORS.tangent,0,2.5)+g.point(0,-1,'',COLORS.tangent,true)+g.point(0,1,'undefined at 0',COLORS.tangent,true)});
  return html;
 }
-function integral(id,b,n,method){const a=id==='square'?0:-2,f=M.FUNCTIONS[id],r=M.riemann(id,a,b,n,method),exact=M.integral(id,a,b),total=M.totalArea(id,a,b);return plot({title:f.label+' · rectangle approximation',description:`On [${a}, ${fmt(b)}], ${n} ${method} rectangles give ${fmt(r.sum)}. Exact signed integral: ${fmt(exact)}. Total geometric area: ${fmt(total)}.`,xmin:-2.5,xmax:2.5,ymin:-2.5,ymax:4.5,draw:g=>g.area(f.value,a,b)+r.rectangles.map(g.rect).join('')+g.curve(f.value)+g.line(a,0,a,f.value(a),'#52647b')+g.line(b,0,b,f.value(b),'#52647b')});}
+function integral(id,b,n,method){const a=id==='square'?0:-2,f=M.FUNCTIONS[id],r=M.riemann(id,a,b,n,method),exact=M.integral(id,a,b),total=M.totalArea(id,a,b);return plot({title:f.label+' · rectangle approximation',description:`On [${fmt(a)}, ${fmt(b)}], ${n} ${method} rectangles give ${fmt(r.sum)}. Exact signed integral: ${fmt(exact)}. Total geometric area: ${fmt(total)}.`,xmin:-2.5,xmax:2.5,ymin:-2.5,ymax:4.5,draw:g=>g.area(f.value,a,b)+r.rectangles.map(g.rect).join('')+g.curve(f.value)+g.line(a,0,a,f.value(a),'#52647b')+g.line(b,0,b,f.value(b),'#52647b')});}
 function connection(x,h){
  const f=M.FUNCTIONS.rate.value,A=M.accumulation,rate=f(x),change=A(x+h)-A(x),slope=change/h;
  const xmin=Math.min(-2.3,x+h-.2),xmax=Math.max(2.3,x+h+.2),top=Math.max(f(xmin),f(xmax))+1,bound=Math.max(2,Math.abs(A(xmin))+.3,Math.abs(A(xmax))+.3);

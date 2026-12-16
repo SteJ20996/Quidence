@@ -117,3 +117,5 @@ jobs:
           npx playwright install --with-deps chromium
       - name: Check Intuition Lab modes, numerical checks and record preservation
         run: npm run test:intuition:browser
+      - name: Check that the Intuition Lab and module pictures sign negative numbers with a true minus
+        run: npm run test:minus:browser
