@@ -33,5 +33,5 @@ test('active figure families render finite states; calculus labels stay inside t
  for(const id of['hub','aa01','ab01','ad01','ae01','af01','foundations'])assert.ok(samples.some(s=>s.group===id));
  const first=samples.find(s=>s.name==='guide-280-0-1');assert.equal((first.svg.match(/v = \(1, 2\)/g)||[]).length,1);assert.doesNotMatch(first.svg,/>\(1, 2\)<\/text>/);
  const final=samples.find(s=>s.name==='guide-280-6-1');assert.match(final.svg,/Av = \(3, 2\)/);
- const large=samples.find(s=>s.name==='QP-50-1'),tick=large.svg.match(/<text[^>]*>-2000<\/text>/);assert.ok(tick);assert.ok(Number(attrs(tick[0]).x)>=60,'Keep the negative sign of large ticks inside the figure');
+ const large=samples.find(s=>s.name==='QP-50-1'),tick=large.svg.match(/<text[^>]*>−2000<\/text>/);assert.ok(tick);assert.ok(Number(attrs(tick[0]).x)>=60,'Keep the negative sign of large ticks inside the figure');
 });

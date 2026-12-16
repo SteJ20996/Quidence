@@ -2,6 +2,9 @@
   'use strict';
   const M = typeof module === 'object' && module.exports ? require('./course-models.js') : root.QuidenceCourseModels;
   const fmt = n => Number(n.toFixed(3)).toString();
+  // Shown numbers take a true minus sign and a rule is written as a book writes it (x = 4 − 3t); fmt stays for the
+  // arrowheads' path data, which needs a hyphen-minus (review/minus-signs-20261216.md).
+  const {num, terms} = M;
   function values(index, s) {
     if (index === 0) return {end: s.start + 4 * s.velocity, displacement: 4 * s.velocity, distance: 4 * Math.abs(s.velocity), acceleration: 0};
     if (index === 1) return {net: s.push - s.resistance, acceleration: (s.push - s.resistance) / s.mass};
@@ -15,9 +18,9 @@
   function model(index, s) {
     const v = values(index, s);
     if (index === 0) return {
-      graph: M.cartesian('Position at constant velocity', [{label: 'x = ' + s.start + ' + (' + s.velocity + ')t', fn: t => s.start + s.velocity * t}], {xmin: 0, xmax: 4, ymin: -12, ymax: 24, yticks: [-12,-6,0,6,12,18,24], xlabel: 'Time (s)', ylabel: 'Position (m)', left: 90}),
-      readout: 'At 4 s: position ' + v.end + ' m · Displacement ' + v.displacement + ' m · Distance ' + v.distance + ' m',
-      formula: 'x = x₀ + vt; constant velocity ' + s.velocity + ' m/s gives a = 0 m/s².',
+      graph: M.cartesian('Position at constant velocity', [{label: 'x = ' + terms([[s.start, ''], [s.velocity, 't']]), fn: t => s.start + s.velocity * t}], {xmin: 0, xmax: 4, ymin: -12, ymax: 24, yticks: [-12,-6,0,6,12,18,24], xlabel: 'Time (s)', ylabel: 'Position (m)', left: 90}),
+      readout: 'At 4 s: position ' + num(v.end) + ' m · Displacement ' + num(v.displacement) + ' m · Distance ' + num(v.distance) + ' m',
+      formula: 'x = x₀ + vt; constant velocity ' + num(s.velocity) + ' m/s gives a = 0 m/s².',
       note: 'A position–time graph, not a map of a hill. Only one constant-velocity segment is modeled.'
     };
     if (index === 1) {
@@ -38,8 +41,8 @@
       body += '<circle cx="' + x + '" cy="' + y + '" r="4.5" fill="#263c5b"/><text x="260" y="182" text-anchor="middle" font-size="14" fill="#263c5b">East is positive.</text><text x="260" y="204" text-anchor="middle" font-size="14" fill="#263c5b">Vertical forces balance and are not drawn.</text>';
       return {
         graph: M.graphic('Horizontal forces on one cart', 'Horizontal forces only, drawn from the middle of the cart. Arrow lengths use the same scale: ' + s.push + ' N east and ' + s.resistance + ' N west. Vertical forces balance and are omitted.', body, {height: 220}),
-        readout: 'Net force ' + v.net + ' N · Acceleration ' + fmt(v.acceleration) + ' m/s²',
-        formula: 'Fnet = ' + s.push + ' − ' + s.resistance + ' = ' + v.net + ' N; a = Fnet/m.',
+        readout: 'Net force ' + num(v.net) + ' N · Acceleration ' + num(v.acceleration) + ' m/s²',
+        formula: 'Fnet = ' + s.push + ' − ' + s.resistance + ' = ' + num(v.net) + ' N; a = Fnet/m.',
         note: 'Ideal independently controlled horizontal forces. The opposing force is specified, not automatically calculated as friction. East is positive; initial velocity is unspecified.'
       };
     }

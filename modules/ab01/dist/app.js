@@ -37,7 +37,7 @@ const halo=' paint-order="stroke" stroke="#fafcff" stroke-width="6" stroke-linej
 const tick=limit>10?2:1,lines=Math.floor(limit/tick),level=i=>i%4===0?2:i%2===0?1:0;
 const most=limit>6?[2,1,0].find(l=>Array.from({length:lines},(_,i)=>i+1).filter(i=>level(i)>=l).length>=2):0;
 const thin=n=>limit>6?` data-gl-thin="${Math.min(level(Math.abs(n)/tick),most)}"`:'';
-for(let n=-lines*tick;n<=limit;n+=tick){svg+=`<path d="M${X(n)} 36 V444 M36 ${Y(n)} H444" stroke="#e4eaf3" stroke-width="1"/>`;if(n!==0)numbers+=`<text x="${X(n)}" y="${Y(0)+22}" text-anchor="middle" fill="#627389" font-size="12" data-gl-yield${thin(n)}${halo}>${n}</text><text x="${X(0)-10}" y="${Y(n)+4}" text-anchor="end" fill="#627389" font-size="12" data-gl-yield${thin(n)}${halo}>${n}</text>`;}
+for(let n=-lines*tick;n<=limit;n+=tick){svg+=`<path d="M${X(n)} 36 V444 M36 ${Y(n)} H444" stroke="#e4eaf3" stroke-width="1"/>`;if(n!==0)numbers+=`<text x="${X(n)}" y="${Y(0)+22}" text-anchor="middle" fill="#627389" font-size="12" data-gl-yield${thin(n)}${halo}>${String(n).replace('-','−')}</text><text x="${X(0)-10}" y="${Y(n)+4}" text-anchor="end" fill="#627389" font-size="12" data-gl-yield${thin(n)}${halo}>${String(n).replace('-','−')}</text>`;}
 numbers+=`<text x="226" y="259" font-size="12" fill="#516882" data-gl-hide-below="286"${halo}>0</text>`;
 // The x axis runs a little past the last grid line, so its arrowhead stays clear of the last number on a phone, where
 // the numbers grow.

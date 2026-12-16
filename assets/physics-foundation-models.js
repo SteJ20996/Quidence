@@ -3,7 +3,10 @@
 const M=typeof module==='object'&&module.exports?require('./course-models.js'):root.QuidenceCourseModels;
 const Old=typeof module==='object'&&module.exports?require('./physics-models.js'):root.QuidencePhysicsModels;
 const superscript=s=>String(s).replace(/[0-9+-]/g,c=>'⁰¹²³⁴⁵⁶⁷⁸⁹'['0123456789'.indexOf(c)]||({'+':'⁺','-':'⁻'}[c]));
-const fmt=n=>{if(n===0)return'0';if(Math.abs(Number(n.toPrecision(3)))>=1e3||Math.abs(n)<1e-3){const [a,b]=n.toExponential(2).split('e');return a+' × 10'+superscript(Number(b));}return n.toPrecision(3);};
+// A number shown to the reader: three significant figures, a power of ten when very large or small, and a true minus
+// sign (U+2212), as the course text writes one; JavaScript writes a hyphen-minus. Nothing in this file draws geometry
+// with fmt (the drawings use r1), so the readouts, tables and labels all take it (review/minus-signs-20261216.md).
+const fmt=n=>{if(n===0)return'0';let s=n.toPrecision(3);if(Math.abs(Number(s))>=1e3||Math.abs(n)<1e-3){const [a,b]=n.toExponential(2).split('e');s=a+' × 10'+superscript(Number(b));}return s.replace('-','−');};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const r1=n=>Number(n.toFixed(1));
 const A=M.art,INK=A.INK;
@@ -30,7 +33,7 @@ function diagram(track,index,s,v){
   for(const [x,speed]of [[140,s.speedA],[375,s.speedB]])b+=arrow(x,78,x+14*speed,78)+text(x,58,signed(speed)+' m/s');
   // After: the two carts touch, joined by the latch between them.
   const after=A.ground(150,370,262)+A.cart(232,262,56,34,7,text(232,240,'A'))+A.cart(288,262,56,34,7,text(288,240,'B'))+`<rect x="253" y="230" width="14" height="10" rx="2" ${A.paint('steel',{w:1.5})}/>`;
-  b+=text(260,170,'After latching')+A.scene(after)+arrow(260,200,260+14*v.velocity,200,'#087f76')+text(260,288,'Joined: '+(s.massA+s.massB)+' kg at '+signed(fmt(v.velocity))+' m/s');
+  b+=text(260,170,'After latching')+A.scene(after)+arrow(260,200,260+14*v.velocity,200,'#087f76')+text(260,288,'Joined: '+(s.massA+s.massB)+' kg at '+fmt(v.velocity)+' m/s');
  }else if(track==='physics-1'&&index===3){
   title='Radius and perpendicular force about a fixed axis';description='Top view. The radius is drawn at 150 pixels per m and the force at 10 pixels per N, from the edge of the mass. A rightward radius and an upward force perpendicular to it give a counterclockwise torque, shown by the curved arrow.';
   // The rod, the mass and the axle are drawn; quantities are named by their symbols beside them and given in full

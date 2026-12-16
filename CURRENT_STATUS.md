@@ -1,3 +1,43 @@
+## 2026-12-16 · Minus signs: numbers the pages draw take "−", three formulas read as a book writes them, and tests keep it so
+
+- **What:**
+  - The second spot-check listed hyphens used as minus signs in the Pre-Algebra signed-number readouts. A survey of the site found the same fault on 16 pages.
+    - JavaScript writes "-" when it turns a number into text.
+    - Figures, readouts, slider values, ticks and labels were built straight from numbers, often beside text that writes "−".
+  - Every drawing file now writes numbers shown to a reader with "−". Coordinates and path data keep plain numbers.
+    - The files: `assets/course-models.js` (`num`, `terms`), `assets/course-graphs.js`, `assets/physics-models.js`, `assets/physics-foundation-models.js`, `assets/quant-models.js`, `assets/foundation-graphs.js` (`shown`) and `intuition/lab.js`.
+    - Also the drawing files of Calculus, Think in Motion, Visual Algebra (aa01) and Linear Algebra (ab01).
+    - Also the covers built by `scripts/build-course-illustrations.cjs` and `scripts/build-advanced-hub-covers.cjs`.
+  - **Three formulas:**
+    - Algebra I's legend "y = 2x + -3" is now "y = 2x − 3".
+    - The physics legend "x = 4 + (-3)t" is now "x = 4 − 3t".
+    - Pre-calculus's (af01) vertex form shows the values substituted, then the simplest form: "y = −2(x − (−3))² + 0 = −2(x + 3)²".
+    - Pre-Algebra's "−3 + (−6) = −9" and the matrix guide's "(1) × (2) + (−1) × (1)" keep their brackets.
+  - **Unchanged:**
+    - Question banks. Their text already used "−", and figures are drawn from the stored numbers, so no new bank versions.
+    - Learner answers and drafts.
+    - The Number Theory and project answer keys.
+    - The Algorithms code listings.
+    - Answer parsing.
+  - **Found by the new tests, beyond the survey:**
+    - Question figures in Foundations, Diagnostics, Projects and saved reports: 19 questions, including matrix descriptions read by screen readers and a payoff table.
+    - The Pre-Algebra, Algebra II and Linear Algebra covers on the homepage.
+    - An older fault in the Integrated Science fox lab. Since 2026-11-25 the close-up drew its lines with the display formatter ("−2,720"), which SVG cannot read. In 519 of the lab's 1,716 settings, a line that should have shown was missing. Its path data now uses plain numbers.
+  - The record is `review/minus-signs-20261216.md`. The spot-check item now has an update.
+- **Checked:**
+  - **`tests/minus-signs.test.cjs`** (in `npm test`) checks:
+    - the course labs, found by what their pages load: 12 pages, 8,638 states;
+    - the graphics audit's figures;
+    - every question figure, matrix and table that the four pages loading `foundation-graphs.js` can show: 128 drawings.
+    - Each check also fails on a true minus in path data or coordinates.
+    - The formatter and the three formula rules have unit checks.
+  - **`scripts/test-minus-signs-browser.cjs`** (`npm run test:minus:browser`, in CI's Intuition Lab job) drives the Intuition Lab and six module pages through 653 states. It finds the pages by the drawing scripts they load.
+  - **Before and after:**
+    - On the site before this work (`8473ad8`), the four checks report 2,427, 746, 70 and 2,604 places. On the fixed site they report none.
+    - Putting back one old file makes the matching check fail: Intuition's formatter with 129 places, `foundation-graphs.js` with 70.
+  - **Tests that expected "-"** now expect "−": new-subjects (sin θ = −1), ad01's flow tests, the graphics audit (−2000) and flow-review's matrix description.
+  - **Builds and runs:** `npm test`; Explain's build check; the probability data check; the static build; the source ledger; all 23 browser suites CI runs, with Inter and with CI's fallback font.
+
 ## 2026-12-15 · Knowledge map: roads go around labels and an arrow joins connected tabs; the Algorithms route map explains its numbers, and a label moves
 
 - **What:**

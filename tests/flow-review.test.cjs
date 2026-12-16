@@ -269,9 +269,11 @@ test('the on-page foundation report shows each question’s given table, matrix 
   const h=harness('foundation');h.controller.select(module);h.finish();const html=h.host.innerHTML,tasks=h.engine.tasks(h.controller.current());
   assert.match(html,/YOUR FOUNDATION REPORT/);
   const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+  // A number is shown with a true minus sign, as the question shows it (review/minus-signs-20261216.md).
+  const shown=v=>typeof v==='number'?String(v).replace(/^-/,'−'):String(v);
   for(const t of tasks){
-   if(t.table)for(const header of t.table.headers)assert(html.includes('>'+esc(header)+'<'),module+' '+t.id+' table header '+header);
-   if(t.matrix)assert(html.includes('aria-label="Matrix rows: '+esc(t.matrix.map(r=>r.join(', ')).join('; '))+'"'),module+' '+t.id+' matrix');
+   if(t.table)for(const header of t.table.headers)assert(html.includes('>'+esc(shown(header))+'<'),module+' '+t.id+' table header '+header);
+   if(t.matrix)assert(html.includes('aria-label="Matrix rows: '+esc(t.matrix.map(r=>r.map(shown).join(', ')).join('; '))+'"'),module+' '+t.id+' matrix');
    if(t.visual)assert(html.includes(esc(t.visual.description)),module+' '+t.id+' visual');
   }
   assert(tasks.some(t=>t.table||t.matrix||t.visual));

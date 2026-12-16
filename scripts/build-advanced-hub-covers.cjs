@@ -16,7 +16,7 @@ module.exports = function advancedCovers({svg,text,line,dot,vector,colors}) {
   for(const [x,y,value] of [[238,55,'1.5'],[286,55,'0.5'],[238,78,'0.5'],[286,78,'1.5']])p+=text(x,y,value,colors.ink,'middle');
   p+='<path d="M223 36H218V84H223M303 36H308V84H303" stroke="#354961" stroke-width="1.5" fill="none"/>';
   p+=text(185,111,'Au = 2u',colors.linear)+text(185,138,'Av = v',colors.curve);
-  const ab01=svg('linear','Eigenvectors of a linear transformation','The matrix A=[1.5,0.5;0.5,1.5] transforms the dashed unit circle into an ellipse. For unit vectors u=(1,1)/sqrt(2) and v=(1,-1)/sqrt(2), the arrows show Au=2u and Av=v. The x and y axes use the same scale.',p);
+  const ab01=svg('linear','Eigenvectors of a linear transformation','The matrix A=[1.5,0.5;0.5,1.5] transforms the dashed unit circle into an ellipse. For unit vectors u=(1,1)/sqrt(2) and v=(1,−1)/sqrt(2), the arrows show Au=2u and Av=v. The x and y axes use the same scale.',p);
   // Residuals are orthogonal to both 1 and x: the displayed line is the exact OLS fit.
   const residuals=[.7,-.9,.3,.8,-.6,-.2,-.5,.4].map((e,i)=>e+(i+1-4.5)/28),X=x=>32+20*x,Y=y=>137-12*y;
   p=text(12,21,'Regression &amp; residuals',colors.statistics);
