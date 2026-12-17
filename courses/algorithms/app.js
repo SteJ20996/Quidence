@@ -7,6 +7,9 @@ const $=id=>document.getElementById(id),esc=s=>String(s??'').replace(/[&<>"']/g,
 // The page is in English only; text is held as {en}.
 const lc=()=>'en';
 const tx=v=>v&&typeof v==='object'&&!Array.isArray(v)?(v[lc()]??v.en??''):String(v??'');
+// A teach note marks the program's own text with backticks. That text is set in the code font, as the listing is,
+// and keeps the listing's characters: idx = -1, not idx = −1.
+const noteHtml=s=>String(s).split('`').map((t,i)=>i%2?`<code>${esc(t)}</code>`:esc(t)).join('');
 const fmt=(s,v={})=>String(s).replace(/\{(\w+)\}/g,(m,k)=>k in v?v[k]:m);
 const plain=html=>{const d=document.createElement('div');d.innerHTML=html;return d.textContent;};
 const reduced=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -267,7 +270,7 @@ function predictBox(ask){return `<div class="predict" role="group" aria-labelled
 function codeBlock(){const a=alg(),c=a.code[state.lang],e=step(),on=new Set(e&&e.line>=0?c.map[e.line]:[]),fresh=cur.teach>=0?new Set(c.map[cur.teach]):null;
  return `<pre class="code" id="code-listing" role="group" data-no-frac aria-label="${esc(u('codeIn',{lang:LANG_NAMES[state.lang]}))}">${c.lines.map((l,i)=>`<div class="${on.has(i+1)?'cur':''}${fresh&&fresh.has(i+1)?' new':''}"><span class="n" aria-hidden="true">${i+1}</span>${esc(l)}</div>`).join('')}</pre>`;}
 function teachBlock(){const a=alg(),i=cur.teach,s=a.teach[i];
- return `<div class="teach"><span class="eyebrow">${esc(u('guide',{i:i+1,n:a.teach.length}))}</span><p><strong>${esc(u('logic'))}</strong> ${esc(tx(s.step))}</p><p class="mono" data-no-frac>${esc(a.pseudo[lc()][i].trim())}</p><p><strong>${LANG_NAMES[state.lang]}:</strong> ${esc(tx(s[state.lang]))} ${esc(u('newCode'))}</p><div class="row"><button type="button" id="t-prev"${i?'':' disabled'}>${esc(u('prevLine'))}</button><button type="button" class="primary" id="t-next"${i<a.teach.length-1?'':' disabled'}>${esc(u('nextLine'))}</button></div></div>`;}
+ return `<div class="teach"><span class="eyebrow">${esc(u('guide',{i:i+1,n:a.teach.length}))}</span><p><strong>${esc(u('logic'))}</strong> ${esc(tx(s.step))}</p><p class="mono" data-no-frac>${esc(a.pseudo[lc()][i].trim())}</p><p><strong>${LANG_NAMES[state.lang]}:</strong> ${noteHtml(tx(s[state.lang]))} ${esc(u('newCode'))}</p><div class="row"><button type="button" id="t-prev"${i?'':' disabled'}>${esc(u('prevLine'))}</button><button type="button" class="primary" id="t-next"${i<a.teach.length-1?'':' disabled'}>${esc(u('nextLine'))}</button></div></div>`;}
 
 /* ---------------- The workbench ---------------- */
 function inputsHtml(){const a=alg(),i=cur.input,btn=(id,k,x='')=>`<button type="button" id="${id}"${x}>${esc(u(k))}</button>`;

@@ -40,8 +40,17 @@ async function main(){
   await page.locator('#skip').uncheck();
   // The guide teaches each line in all three languages.
   for(const lang of ['python','java','matlab']){await page.locator(`[data-lang="${lang}"]`).click();await page.locator('#b-teach').click();
-   for(let i=0;i<A.ALGS['bubble-sort'].teach.length;i++){assert.match(await page.locator('.teach .eyebrow').textContent(),new RegExp(`line ${i+1} of`));assert.deepEqual(await page.locator('.code div.new .n').allTextContents(),A.ALGS['bubble-sort'].code[lang].map[i].map(String));if(i<A.ALGS['bubble-sort'].teach.length-1)await page.locator('#t-next').click();}
+   for(let i=0;i<A.ALGS['bubble-sort'].teach.length;i++){assert.match(await page.locator('.teach .eyebrow').textContent(),new RegExp(`line ${i+1} of`));assert.deepEqual(await page.locator('.code div.new .n').allTextContents(),A.ALGS['bubble-sort'].code[lang].map[i].map(String));
+    // The note's quoted code is set in the listing's font, and its backticks never show.
+    const note=page.locator('.teach p').nth(2),spans=(A.ALGS['bubble-sort'].teach[i][lang].en.match(/`[^`]*`/g)||[]).map(x=>x.slice(1,-1));
+    assert.ok(!(await note.textContent()).includes('`'),lang+' line '+(i+1));assert.deepEqual(await note.locator('code').allTextContents(),spans,lang+' line '+(i+1));
+    if(spans.length)assert.equal(await note.locator('code').first().evaluate(e=>getComputedStyle(e).fontFamily),await page.locator('.code').evaluate(e=>getComputedStyle(e).fontFamily));
+    if(i<A.ALGS['bubble-sort'].teach.length-1)await page.locator('#t-next').click();}
    await page.locator('#b-teach').click();}
+  // Code in a note is not mathematics: the Java midpoint keeps its slash instead of being drawn as a fraction.
+  await open('binary-search');await page.locator('[data-lang="java"]').click();await page.locator('#b-teach').click();await page.locator('#t-next').click();await page.locator('#t-next').click();
+  assert.deepEqual(await page.locator('.teach p').nth(2).locator('code').allTextContents(),['low + (high - low) / 2']);assert.equal(await page.locator('.teach .q-frac').count(),0);
+  await page.locator('#b-teach').click();await open('bubble-sort');
   await page.locator('[data-lang="python"]').click();
   // Invalid input is explained and changes nothing.
   await page.locator('#in-list').fill('3, x, 5');await page.locator('#in-apply').click();assert.match(await page.locator('[role="alert"]').textContent(),/2 to 12 whole numbers/);

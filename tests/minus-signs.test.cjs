@@ -99,12 +99,13 @@ test('lessons, questions and page text write a true minus, not a hyphen-minus',a
  let pages=0,strings=0,sentences=0;
  const check=(where,text)=>{for(const part of pageText(text))for(const hit of hyphenMinuses(part))found.add(where+': '+hit);};
  // What a reader never sees: ids, and stored values and answer keys, which are compared with what a learner enters and
- // keep its form (an option [value, label] stores its value and shows its label). Algorithms keeps its code listings,
- // and the notes on them, under the language's name; the notes quote the listing's code, which keeps "-".
- const UNSEEN=new Set(['id','value','answer','accepted','correct','python','java','matlab']);
+ // keep its form (an option [value, label] stores its value and shows its label). Algorithms keeps its code listings
+ // under `code`, and the notes on them mark the code they quote with backticks, which the guide sets in the code font:
+ // code keeps "-". A backtick shows as a backtick anywhere else, so only the Algorithms notes may hold one.
+ const UNSEEN=new Set(['id','value','answer','accepted','correct','code']),CODE_MARKS=new Set(['courses/algorithms/core.js']),marked=new Set();
  const pass=(v,visited)=>{if(typeof v==='string'){seen.add(v);return;}if(!v||typeof v!=='object'||visited.has(v))return;visited.add(v);Object.values(v).forEach(x=>pass(x,visited));};
  const walk=(v,file,key,where,visited)=>{
-  if(typeof v==='string'){seen.add(v);strings++;check(file+' '+where,v);return;}
+  if(typeof v==='string'){seen.add(v);strings++;if(v.includes('`'))marked.add(file);check(file+' '+where,v.replace(/`[^`]*`/g,' '));return;}
   if(!v||typeof v!=='object'||visited.has(v))return;visited.add(v);
   if(Array.isArray(v)){v.forEach((x,i)=>{if(key==='options'&&Array.isArray(x)){pass(x[0],visited);x.slice(1).forEach((y,j)=>walk(y,file,'',where+'.'+i+'.'+(j+1),visited));}else walk(x,file,key,where+'.'+i,visited);});return;}
   for(const[k,x]of Object.entries(v))if(UNSEEN.has(k))pass(x,visited);else walk(x,file,k,where?where+'.'+k:k,visited);
@@ -118,6 +119,7 @@ test('lessons, questions and page text write a true minus, not a hyphen-minus',a
   if(data===undefined)continue;
   dataFiles.add(file);walk(data,file,'','',new WeakSet());
  }
+ assert.deepEqual([...marked].filter(f=>!CODE_MARKS.has(f)),[],'backticks would show as written');assert.ok(marked.has('courses/algorithms/core.js'));
  // Then the sentences in every published script that were not read above as data: two words of three letters or more,
  // side by side. The scripts' other strings (paths, styles, class names, stored values) are not sentences.
  for(const file of published.filter(f=>/\.m?js$/.test(f)))for(const s of literals(fs.readFileSync(path.join(root,file),'utf8'),file)){

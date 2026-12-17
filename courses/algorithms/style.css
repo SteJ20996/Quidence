@@ -183,6 +183,7 @@ tr.last td{background:var(--mark-soft)}
 .code div.cur{background:var(--mark);color:var(--on-mark)}.code div.cur .n{color:var(--on-mark)}
 .code div.new{background:var(--ok-soft);box-shadow:inset 4px 0 0 var(--ok)}
 .teach{display:grid;gap:10px;border-top:1px solid var(--line);padding-top:12px;font-size:14px}
+.teach code{font-family:var(--mono);font-size:13px;background:#eef3f5;border-radius:4px;padding:1px 4px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 .challenges{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:14px}
 .ch{border:1px solid var(--line);border-radius:12px;padding:15px;display:grid;gap:10px;align-content:start;background:var(--q-paper,#fff);min-width:0;font-size:14px}
 .ch .kind{font-size:10.5px;letter-spacing:1.2px;text-transform:uppercase;font-weight:600;color:var(--flow)}

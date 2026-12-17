@@ -183,7 +183,7 @@ It leaves alone a hyphen in a word, a name or an id (x-axis, t-test, QP-50, aa-f
 
 - **In pages:** code, keyboard input, sample output and text areas. A text area holds the learner's own text.
 - **Ids, stored values and answer keys:** an id (`id`) is never shown. Stored values and answer keys (`value`, `answer`, `accepted`, `correct`, and the value of an option written as [value, label]) are compared with what a learner enters, so they keep its form, like the learner's own input. A report that lists a learner's selections shows each option's label instead, and labels are read.
-- **The Algorithms listings and the notes on them,** kept under the language's name (`python`, `java`, `matlab`). The notes quote the listing's code: "MATLAB sets idx = -1 first", "j = j - 1". These five notes are set in the reading font, not the code font.
+- **The Algorithms listings,** kept under `code`. The notes on them are read; since 2026-12-17 they mark the code they quote, which the guide sets in the code font and which keeps "-" ("MATLAB sets `idx = -1` first"). The test reads each note without its marked code. See `algorithms-guide-code-20261217.md`.
 
 **Checked with planted faults.** Eight faults were put into a scratch copy of the site. The test listed those eight and nothing else; the bank question was listed twice, once under each of the two published files that export it:
 
