@@ -1,3 +1,23 @@
+## 2026-12-16 · Minus signs in text: a test now reads lessons, questions and page text
+
+- **What:**
+  - The minus-sign tests read what drawing code produces, so a "-3" typed into a lesson sentence or a new question would not have failed them. A new test in `tests/minus-signs.test.cjs` reads that text.
+  - It reads what the static release publishes (`files()` in `scripts/build-static-release.cjs`), so a new page, bank or script is read once it is published:
+    - every page's text, reader attributes and search descriptions: 39 pages;
+    - every string in the data the pages load (the course `data.json` files, scripts that export their data, ES modules): 131 files, 143,412 strings;
+    - the sentences written into the code of every published script: 5,972 sentences in 166 scripts.
+  - The rule, `hyphenMinuses()` in `scripts/minus-signs.cjs`, finds a hyphen written as a sign (−3, −x, 10^−3, or before a template's value) or between two terms (x − 2, 3x−2). Hyphens in words, ids, dates and ranges are left alone.
+  - **Left out:**
+    - code and text areas in pages;
+    - ids, stored values and answer keys;
+    - the Algorithms listings and their notes, which quote the code.
+  - No content changed: the site has no such place.
+  - The record `review/minus-signs-20261216.md` has a new section, "Text written by hand", and updated gaps.
+- **Checked:**
+  - **Planted faults.** Eight faults were put into a scratch copy: a page sentence, a `data.json` prompt, a bank question, an option label, an ES module, a string in a data module's function, a sentence in page code, and a hyphen before a template's value. The test listed all eight. A `<code>` span and an answer key in the same copy were not reported.
+  - Unit checks for the rule, the page reader and the script reader.
+  - `npm test`; `npm run test:minus:browser`, since the drawing reader it shares changed.
+
 ## 2026-12-16 · Minus signs: numbers the pages draw take "−", three formulas read as a book writes them, and tests keep it so
 
 - **What:**

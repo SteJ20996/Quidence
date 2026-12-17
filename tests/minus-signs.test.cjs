@@ -3,11 +3,12 @@
 // hyphen-minus, and a figure, readout or label built straight from a number showed "-3" in course labs, question
 // figures and the modules (review/minus-signs-20261216.md). These tests draw what the pages draw and read the text a
 // reader sees or hears: the text, SVG text and aria-labels. Path data keeps its hyphen-minus, which SVG needs, and is
-// not read.
+// not read. A further test reads the text written by hand (lessons, questions and page prose), where a "-3" typed
+// into a sentence would show the same way.
 // scripts/test-minus-signs-browser.cjs checks the pages that draw in the browser: the Intuition Lab and the modules.
-const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
+const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),url=require('node:url');
 const G=require('../assets/course-graphs.js'),M=require('../assets/course-models.js'),A=require('../scripts/audit-graphics.cjs');
-const {hyphenNegatives,readerText}=require('../scripts/minus-signs.cjs');
+const {hyphenNegatives,readerText,hyphenMinuses,pageText,literals}=require('../scripts/minus-signs.cjs');
 const root=path.join(__dirname,'..');
 
 // The pages that draw with a drawer, found by what they load rather than listed: a module that borrows the course labs
@@ -89,6 +90,47 @@ test('every figure, matrix and table a question can show signs its negative numb
  assert.deepEqual([...found].slice(0,40),[],found.size+' places');
 });
 
+// Text written by hand: what each published page writes, every string in the data the pages load (banks, lessons,
+// projects, the Intuition Lab, the contest problems), and the sentences written into the scripts' own code. The pages,
+// data and scripts are the static release's own list (scripts/build-static-release.cjs), so a new page, bank or script
+// is read once it is published.
+test('lessons, questions and page text write a true minus, not a hyphen-minus',async()=>{
+ const published=require('../scripts/build-static-release.cjs').files(),found=new Set(),seen=new Set(),dataFiles=new Set(),codeFiles=new Set();
+ let pages=0,strings=0,sentences=0;
+ const check=(where,text)=>{for(const part of pageText(text))for(const hit of hyphenMinuses(part))found.add(where+': '+hit);};
+ // What a reader never sees: ids, and stored values and answer keys, which are compared with what a learner enters and
+ // keep its form (an option [value, label] stores its value and shows its label). Algorithms keeps its code listings,
+ // and the notes on them, under the language's name; the notes quote the listing's code, which keeps "-".
+ const UNSEEN=new Set(['id','value','answer','accepted','correct','python','java','matlab']);
+ const pass=(v,visited)=>{if(typeof v==='string'){seen.add(v);return;}if(!v||typeof v!=='object'||visited.has(v))return;visited.add(v);Object.values(v).forEach(x=>pass(x,visited));};
+ const walk=(v,file,key,where,visited)=>{
+  if(typeof v==='string'){seen.add(v);strings++;check(file+' '+where,v);return;}
+  if(!v||typeof v!=='object'||visited.has(v))return;visited.add(v);
+  if(Array.isArray(v)){v.forEach((x,i)=>{if(key==='options'&&Array.isArray(x)){pass(x[0],visited);x.slice(1).forEach((y,j)=>walk(y,file,'',where+'.'+i+'.'+(j+1),visited));}else walk(x,file,key,where+'.'+i,visited);});return;}
+  for(const[k,x]of Object.entries(v))if(UNSEEN.has(k))pass(x,visited);else walk(x,file,k,where?where+'.'+k:k,visited);
+ };
+ for(const file of published){
+  const full=path.join(root,file),source=/\.(html|json|m?js)$/.test(file)?fs.readFileSync(full,'utf8'):'';let data;
+  if(file.endsWith('.html')){pages++;check(file,source);continue;}
+  if(file.endsWith('.json'))data=JSON.parse(source);
+  else if(file.endsWith('.js')&&/module\.exports/.test(source))data=require(full);
+  else if(file.endsWith('.mjs')&&/^\s*export\s/m.test(source))data={...await import(url.pathToFileURL(full).href)};
+  if(data===undefined)continue;
+  dataFiles.add(file);walk(data,file,'','',new WeakSet());
+ }
+ // Then the sentences in every published script that were not read above as data: two words of three letters or more,
+ // side by side. The scripts' other strings (paths, styles, class names, stored values) are not sentences.
+ for(const file of published.filter(f=>/\.m?js$/.test(f)))for(const s of literals(fs.readFileSync(path.join(root,file),'utf8'),file)){
+  if(seen.has(s)||!/[A-Za-z]{3,}\s+[A-Za-z]{3,}/.test(pageText(s).join('\n')))continue;
+  sentences++;codeFiles.add(file);check(file+' (a sentence in its code)',s);
+ }
+ assert.ok(pages>=39,'pages read: '+pages);
+ for(const f of ['assets/challenge-bank.js','assets/foundation-bank.js','assets/project-bank.js','courses/contest-problems/bank.js','courses/pre-algebra/content.js','courses/number-theory/data.json','courses/coordinate-geometry/lessons.mjs','intuition/data.js','modules/ad01/dist/content.js'])assert.ok(dataFiles.has(f),f+' is read as data');
+ for(const f of ['modules/aa01/dist/app.js','modules/ad01/dist/think/app.js','explain/core.js'])assert.ok(codeFiles.has(f),'the sentences in '+f+' are read');
+ assert.ok(strings>100000&&sentences>4000,`strings read as data: ${strings}; sentences in code: ${sentences}`);
+ assert.deepEqual([...found].slice(0,40),[],found.size+' places');
+});
+
 test('a reader is shown a true minus; path data keeps the hyphen-minus SVG needs',()=>{
  assert.equal(M.num(-3),'−3');assert.equal(M.num(-0.25),'−0.25');assert.equal(M.num(2.5),'2.5');assert.equal(M.num(-0),'0');assert.equal(M.num(-0.0001),'0');
  const g=M.cartesian('t',[{label:'y = x',fn:x=>x}],{xmin:-4,xmax:4,ymin:-4,ymax:4});
@@ -96,6 +138,18 @@ test('a reader is shown a true minus; path data keeps the hyphen-minus SVG needs
  assert.deepEqual(findings('x','<svg><path d="M-3 4L2 -1"/><text x="-2" y="3">−1</text></svg>'),[]);assert.deepEqual(findings('x','<path d="M−3 4"/>'),['x: a true minus in d="M−3 4"']);
  const hits=hyphenNegatives('x = -3 · (-4) · 2026-12-16 · x-axis · QP-50 · 1-2 · −5 · 10⁻³');assert.equal(hits.length,2);assert.ok(hits[0].startsWith('x = -3')&&hits[1].includes('(-4)'));
  assert.deepEqual(readerText('<svg aria-label="From -2"><path d="M-3 4"/><text>-1</text></svg>'),['From -2','-1']);
+});
+
+test('in text, a hyphen written for a minus is found and other hyphens are left alone',()=>{
+ for(const t of ['x = -3','(-4)','10^-3','-x + 1','(-b ± √d)','-(a + b)','-√2','x - 2','5 - 3','(a + b) - c','3x-2','x-2','(x+1)-2','x²-1','e.g. -3 °C'])assert.equal(hyphenMinuses(t).length,1,t);
+ for(const t of ['2026-12-16','x-axis','t-test','p-value','QP-50','aa-f11','p1-c01','1-5','10:30-11:00','1-D','3D-printed','COVID-19','x- and y-axes','well-known','the result - a surprise - is','−5','score 5-3','- item','x < 3 and y > 2'])assert.deepEqual(hyphenMinuses(t),[],t);
+ // A page's code, keyboard input and text areas are not prose; the description a search engine shows is.
+ assert.deepEqual(pageText('<meta name="description" content="Start at -3"><p>Set <code>x = -1</code> first.</p><textarea>-2</textarea><p>x < 3 and y > -2</p>'),['Start at -3','Set   first.','x < 3 and y > -2']);
+ // A script's strings as it holds them: escapes read, comments and regular expressions passed over, and a template's
+ // values marked, so a hyphen typed before one is found.
+ const src="// 'not a string' -3\nconst a='It\\u2019s -3',b=\"x\",c=`Move to -${n} and ${'inner'}`,r=/['\"]/g,d=a/2/1;\n/* 'x' */";
+ const strings=literals(src,'sample.js');assert.deepEqual(strings.slice(0,3),['It’s -3','x','inner']);assert.deepEqual(hyphenMinuses(strings[3]),['Move to -${…} and ${…}']);
+ assert.throws(()=>literals("const a='open\n';",'sample.js'),/lost its place in sample\.js at line 1/);
 });
 
 test('rules are written as a book writes them: no + −, no 1x, no 0 terms',()=>{
