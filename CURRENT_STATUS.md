@@ -1,3 +1,18 @@
+## 2026-12-17 · Algorithms guide: quoted code is set in the code font
+
+- **What:**
+  - The line-by-line guide's notes quote the Python, Java and MATLAB listings, but they were set in the reading font. Code read as prose: "MATLAB sets idx = -1 first" showed a hyphen where the site's prose writes "−". Some code was written as mathematics instead ("low + (high − low) / 2"). The fraction renderer drew that Java midpoint as a stacked fraction.
+  - The notes in `courses/algorithms/core.js` now mark the code they quote with backticks. 224 of the 294 notes carry 310 marked spans. The guide (`noteHtml()` in `courses/algorithms/app.js`, `.teach code` in `style.css`) sets them in the listing's font, on the listing's grey, and the fraction renderer leaves them alone.
+  - Code keeps the listing's characters: seven notes now quote it exactly (`low + (high - low) / 2`, `amount = amount - c`, `u + v - c`, `c stays -1`, `idx was set to -1`, `a[n - p - 1]`, `2 * width`). Two short rewordings let a type stand as code ("`int` values", "`char` values"). Values stated as mathematics stay prose with "−" ("gives 1, …, n − 1").
+  - The minus-sign test now reads the notes without their marked code, and skips only the listings (under `code`).
+  - The record is `review/algorithms-guide-code-20261217.md`. `review/minus-signs-20261216.md` is updated.
+- **Checked:**
+  - **A new unit test** checks that marks are closed and that code holds the listing's characters. It also checks that no note leaves code (a name followed by a bracket, or an operator) outside the marks; that check would have flagged 88 of the old notes.
+  - **The Algorithms browser suite** checks the guide in three languages: marked code shows in the listing's font, with no backtick on screen, and the Java midpoint is no longer drawn as a fraction.
+  - **Planted faults:** a hyphen in a note's prose and an unmarked `best = a[i]` were both reported.
+  - Screenshots of eight notes at 1280 and 320 px, before and after: no overflow.
+  - `npm test`; all browser suites in Inter and in CI's fallback font.
+
 ## 2026-12-16 · Minus signs in text: a test now reads lessons, questions and page text
 
 - **What:**

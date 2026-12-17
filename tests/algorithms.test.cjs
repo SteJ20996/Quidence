@@ -359,3 +359,21 @@ test('the route map places each algorithm beside or below the ones it builds on,
  const order=rows.map(y=>A.MAP.nodes.filter(n=>n[3]===y).sort((p,q)=>p[2]-q[2]).map(n=>n[0]));
  assert.ok(order.some(r=>r.some((n,i)=>i&&n<r[i-1])),'a row whose numbers are out of order');
 });
+
+// The guide's notes quote the listing. Quoted code is marked with backticks and set in the code font, as the listing
+// is, so it keeps the listing's characters ("idx = -1", "2 * width") while the prose around it writes mathematics
+// ("n − 1", "2 to the power n"). Code left outside the marks would show as prose, and the fraction renderer would draw
+// a slash in it as a fraction.
+test('the guide sets the code it quotes in the code font',()=>{
+ const CODE=/[A-Za-z_]\w*[\[(]|==|!=|>=|<=|&&|\|\||\+\+|--|[-+*/]=|\/\/|~=|<<|>>/;
+ assert.ok(['best = a[i] replaces it','Use == to compare','width *= 2 doubles it','// rounds down'].every(t=>CODE.test(t)));
+ assert.ok(!['p = 1, …, n − 1','A tuple (disk, from, to) records the move','2ⁿ: the bit 1 moved n places left'].some(t=>CODE.test(t)));
+ let marked=0;
+ for(const k of A.ORDER)A.ALGS[k].teach.forEach((t,i)=>{
+  assert.ok(!t.step.en.includes('`'),k+' logic line '+(i+1)+' is prose');
+  for(const lang of ['python','java','matlab']){const s=t[lang].en,where=`${k} ${lang} line ${i+1}: ${s}`;
+   assert.equal((s.match(/`/g)||[]).length%2,0,'unclosed mark in '+where);
+   for(const [,c] of s.matchAll(/`([^`]*)`/g)){marked++;assert.ok(c.trim()===c&&c,'empty or padded code in '+where);assert.doesNotMatch(c,/[−×÷“”‘’]/,'code keeps the listing’s characters in '+where);}
+   assert.doesNotMatch(s.replace(/`[^`]*`/g,' '),CODE,'code outside the marks in '+where);}});
+ assert.ok(marked>300,'code spans: '+marked);
+});
