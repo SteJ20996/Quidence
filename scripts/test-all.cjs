@@ -25,7 +25,7 @@ const decisions=spawnSync(process.execPath,['--test',path.join(__dirname,'../tes
 
 const englishOnly=spawnSync(process.execPath,['--test',path.join(__dirname,'../tests/english-only.test.cjs')],{stdio:'inherit'});if(englishOnly.status!==0)process.exit(englishOnly.status??1);
 
-const seo=spawnSync(process.execPath,["--test",path.join(__dirname,"../tests/seo.test.cjs")],{stdio:"inherit"});if(seo.status!==0)process.exit(seo.status??1);
+const seo=spawnSync(process.execPath,["--test",path.join(__dirname,"../tests/seo.test.cjs"),path.join(__dirname,"../tests/handouts.test.cjs")],{stdio:"inherit"});if(seo.status!==0)process.exit(seo.status??1);
 
 const themes=spawnSync(process.execPath,['--test',path.join(__dirname,'../tests/themes.test.cjs')],{stdio:'inherit'});if(themes.status!==0)process.exit(themes.status??1);
 const dialogue=spawnSync(process.execPath,['--test',path.join(__dirname,'../tests/dialogue-language.test.cjs'),path.join(__dirname,'../tests/calculus-dialogue.test.mjs'),path.join(__dirname,'../tests/calculus-recorder.test.mjs')],{stdio:'inherit'});if(dialogue.status!==0)process.exit(dialogue.status??1);

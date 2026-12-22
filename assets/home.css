@@ -320,4 +320,5 @@ html[data-ui-theme="studio"] body[data-q-theme].quidence-home .subject-card.cros
 html[data-ui-theme="studio"] body[data-q-theme].quidence-home .subject-card.cross .course-bridge-label{grid-column:2;grid-row:4;align-self:center;margin:0;font-size:11px}
 html[data-ui-theme="studio"] body[data-q-theme].quidence-home .subject-card.cross .card-more{grid-row:5}
 /* In Learning Atlas the single project card fills its row on narrow screens instead of sitting beside an empty column. */
-
+/* Free handouts: one line under the course cards, in every appearance. The other appearances lay the cards out as one grid. */
+.quidence-home .catalogue-handouts{grid-column:1/-1;order:9998;display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:14px 3px;font-size:14px;color:var(--q-ink)}

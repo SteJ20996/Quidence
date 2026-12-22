@@ -1,3 +1,16 @@
+## 2026-12-22 · 免費線性代數講義：下載頁做好了，PDF 還沒放進來
+
+- **內容：**
+  - 新頁面 `handouts/linear-algebra/` 提供八份線性代數講義的 PDF，免費下載，不用登入。首頁的課程卡片下方（四種外觀都有）和 Linear Algebra 頁都有連結。
+  - `scripts/prepare-handouts.py` 產生要發佈的 PDF：寫入標題、作者、主題、語言，第一頁加一行連回下載頁的文字。
+  - 靜態發佈只接受 `handouts/` 底下的 PDF；`_headers` 讓瀏覽器能用內建的檢視器打開它們。
+  - **PDF 還沒放進儲存庫。**有些例題的數字和一本已出版的教科書相同，要不要先換掉由站主決定。PDF 放進來以前，`tests/handouts.test.cjs` 會失敗，所以這個分支的 `npm test` 是刻意不通過的。
+  - 紀錄寫在 `review/handouts-linear-algebra-20261222.md`。
+- **檢查：**以下是 PDF 還在的時候跑的：
+  - `npm test` 在 `assets/atlas-home.js` 最後一個小修改之前跑過；`tests/handouts.test.cjs` 在那之後跑過。
+  - 新頁面和首頁連結在 1280、360、320 px、四種外觀下：沒有溢出、沒有無障礙問題、沒有頁面錯誤，下載正常。
+  - 寫這則紀錄時，瀏覽器測試還在跑。
+
 ## 2026-12-17 · Algorithms 逐行講解：引用的程式碼改用程式字型
 
 - **內容：**

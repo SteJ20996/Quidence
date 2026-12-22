@@ -4,13 +4,14 @@ const path = require('node:path');
 const {CONTENT_SECURITY_POLICY} = require('../backend/security.cjs');
 const root = path.resolve(__dirname, '..');
 const roots = ['index.html', 'assets', 'account', 'data-use', 'records', 'reports',
-  'foundations', 'diagnostics', 'projects', 'intuition', 'cross-disciplinary', 'checks', 'explain',
+  'foundations', 'diagnostics', 'projects', 'intuition', 'cross-disciplinary', 'checks', 'explain', 'handouts',
   ...['pre-algebra', 'algebra-1', 'geometry', 'algebra-2', 'basic-logic', 'physics', 'physics-1', 'physics-2', 'integrated-science', 'quantitative', 'number-theory', 'coordinate-geometry', 'discrete-math', 'probability', 'algorithms', 'contest-problems'].map(id => 'courses/' + id),
   ...['aa01', 'ab01', 'ac01', 'ad01', 'ae01', 'af01'].map(id => 'modules/' + id + '/dist')];
 const types = /\.(?:html|js|mjs|css|svg|png|webp|woff|ico|webmanifest)$/;
 const excluded = new Set(['assets/account-app.js', 'assets/sync-client.js']);
 function allowed(file) {
-  return (types.test(file) || ['assets/fonts/Nunito-OFL.txt','assets/fonts/SourceSerif4-OFL.txt','explain/assets/Nunito-OFL.txt'].includes(file) || ['courses/number-theory/data.json', 'courses/discrete-math/data.json', 'courses/probability/data.json', 'cross-disciplinary/data.json'].includes(file)) && !excluded.has(file) &&
+  // PDFs are published only as handouts, so a PDF left in another folder does not reach the site.
+  return (types.test(file) || /^handouts\/[a-z-]+\/[a-z0-9-]+\.pdf$/.test(file) || ['assets/fonts/Nunito-OFL.txt','assets/fonts/SourceSerif4-OFL.txt','explain/assets/Nunito-OFL.txt'].includes(file) || ['courses/number-theory/data.json', 'courses/discrete-math/data.json', 'courses/probability/data.json', 'cross-disciplinary/data.json'].includes(file)) && !excluded.has(file) &&
     !file.split('/').some(part => part.startsWith('.')) &&
     !file.startsWith('modules/ab01/dist/beta01/') &&
     (!file.startsWith('modules/aa01/dist/sketch-lab/') || file.endsWith('/math.js'));
@@ -47,6 +48,8 @@ function headers() {
   return '/*\n  Content-Security-Policy: ' + CONTENT_SECURITY_POLICY +
     '\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: same-origin' +
     '\n  X-Frame-Options: SAMEORIGIN\n  Cache-Control: no-cache\n' +
+    // Some browsers apply a page's policy to their own PDF viewer and then show an empty page, so PDFs go without one.
+    '\n/handouts/*.pdf\n  ! Content-Security-Policy\n' +
     ['account', 'records', 'reports'].map(route => '\n/' + route + '/*\n  X-Robots-Tag: noindex, follow\n').join('');
 }
 function build(output = path.join(root, 'static-release')) {

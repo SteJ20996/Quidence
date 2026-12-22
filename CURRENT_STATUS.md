@@ -1,3 +1,16 @@
+## 2026-12-22 · Free linear algebra handouts: the download page is built, the PDFs are not added yet
+
+- **What:**
+  - A new page, `handouts/linear-algebra/`, offers the owner's eight linear algebra handouts as free PDFs, with no sign-in. The homepage links to it under the course cards in all four appearances, and so does the Linear Algebra page.
+  - `scripts/prepare-handouts.py` makes the published PDFs: title, author, subject, language, and one line on page 1 that links back to the page.
+  - The static release accepts PDFs only under `handouts/`, and `_headers` lets browsers show them in their own viewer.
+  - **The PDFs are not in the repository yet.** Some examples share their numbers with a published textbook, and the owner decides whether to change them first. `tests/handouts.test.cjs` fails until the PDFs are added, so `npm test` fails on this branch on purpose.
+  - The record is `review/handouts-linear-algebra-20261222.md`.
+- **Checked:** with the PDFs in place, before they were left out:
+  - `npm test` before the last small change to `assets/atlas-home.js`, and `tests/handouts.test.cjs` after it.
+  - The page and the homepage link at 1280, 360 and 320 px in all four appearances: no overflow, no accessibility problem, no page error. The download works.
+  - The browser suites were still running when this entry was written.
+
 ## 2026-12-17 · Algorithms guide: quoted code is set in the code font
 
 - **What:**

@@ -38,6 +38,7 @@ const PAGES={
   '/modules/ad01/dist/think/':{en:['Calculus · Think in motion','Explore a claim about velocity and acceleration through graphs and your own explanation. This dialogue activity is English only.'],fixedLocale:'en'},
   '/modules/ac01/dist/projects/':{en:['Game Theory Projects and Cases','Explore food-truck choices, shared maintenance and a missed deadline with payoff models and evidence-based plans.'],sitemap:true},
   '/':{en:['Mathematics and Science Learning','Explore the mathematics knowledge map, choose introductory lessons, and test your understanding with multi-part problems.'],sitemap:true},
+  '/handouts/linear-algebra/':{en:['Free Linear Algebra Handouts (PDF) with Answers','Download eight free linear algebra handouts, from row reduction to the SVD, with 245 worked examples and 587 practice problems with answers. No account needed.'],sitemap:true},
   '/data-use/':{en:['Data Use and Local Records','Learn how Quidence keeps answers and reports in your browser during public testing and how to export or delete them.'],sitemap:true},
   '/account/':{en:['Account','Account information during public testing.'],noindex:true},
   '/records/':{en:['Manage Local Records','Export, restore, or delete learning records stored in this browser.'],noindex:true},
