@@ -6,10 +6,10 @@
   - The static release accepts PDFs only under `handouts/`, and `_headers` lets browsers show them in their own viewer.
   - **The PDFs are not in the repository yet.** Some examples share their numbers with a published textbook, and the owner decides whether to change them first. `tests/handouts.test.cjs` fails until the PDFs are added, so `npm test` fails on this branch on purpose.
   - The record is `review/handouts-linear-algebra-20261222.md`.
-- **Checked:** with the PDFs in place, before they were left out:
-  - `npm test` before the last small change to `assets/atlas-home.js`, and `tests/handouts.test.cjs` after it.
+- **Checked:** with the PDFs in place on disk; they are not in the commit:
+  - `npm test` passes.
   - The page and the homepage link at 1280, 360 and 320 px in all four appearances: no overflow, no accessibility problem, no page error. The download works.
-  - The browser suites were still running when this entry was written.
+  - All 23 browser suites pass, with the Inter font and with the fallback font that CI uses.
 
 ## 2026-12-17 · Algorithms guide: quoted code is set in the code font
 

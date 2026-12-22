@@ -6,10 +6,10 @@
   - 靜態發佈只接受 `handouts/` 底下的 PDF；`_headers` 讓瀏覽器能用內建的檢視器打開它們。
   - **PDF 還沒放進儲存庫。**有些例題的數字和一本已出版的教科書相同，要不要先換掉由站主決定。PDF 放進來以前，`tests/handouts.test.cjs` 會失敗，所以這個分支的 `npm test` 是刻意不通過的。
   - 紀錄寫在 `review/handouts-linear-algebra-20261222.md`。
-- **檢查：**以下是 PDF 還在的時候跑的：
-  - `npm test` 在 `assets/atlas-home.js` 最後一個小修改之前跑過；`tests/handouts.test.cjs` 在那之後跑過。
+- **檢查：**以下是 PDF 放在磁碟上時跑的，PDF 沒有提交：
+  - `npm test` 通過。
   - 新頁面和首頁連結在 1280、360、320 px、四種外觀下：沒有溢出、沒有無障礙問題、沒有頁面錯誤，下載正常。
-  - 寫這則紀錄時，瀏覽器測試還在跑。
+  - 23 套瀏覽器測試全部通過，Inter 字型和 CI 用的替代字型各跑一次。
 
 ## 2026-12-17 · Algorithms 逐行講解：引用的程式碼改用程式字型
 
