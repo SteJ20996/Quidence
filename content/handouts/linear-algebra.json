@@ -2,13 +2,12 @@
  "subject": "Linear Algebra",
  "folder": "linear-algebra",
  "url": "https://www.quidence.com/handouts/linear-algebra/",
- "stamp": "Free handouts with full answers: www.quidence.com/handouts/linear-algebra",
  "handouts": [
   {
    "number": 1,
    "title": "Linear Systems and Row Reduction",
    "file": "linear-algebra-1-linear-systems-and-row-reduction.pdf",
-   "original": "Linear_Algebra_Handout_01_Linear_Systems_and_Row_Reduction.pdf",
+   "original": "linear-algebra/Linear_Algebra_Handout_01_Linear_Systems_and_Row_Reduction.pdf",
    "pages": 60,
    "examples": 23,
    "problems": 66,
@@ -18,7 +17,7 @@
    "number": 2,
    "title": "Vectors, Span and Linear Independence",
    "file": "linear-algebra-2-vectors-span-and-independence.pdf",
-   "original": "Linear_Algebra_Handout_02_Vectors_Span_and_Independence.pdf",
+   "original": "linear-algebra/Linear_Algebra_Handout_02_Vectors_Span_and_Independence.pdf",
    "pages": 66,
    "examples": 27,
    "problems": 70,
@@ -28,7 +27,7 @@
    "number": 3,
    "title": "Linear Transformations and Matrix Algebra",
    "file": "linear-algebra-3-linear-transformations-and-matrix-algebra.pdf",
-   "original": "Linear_Algebra_Handout_03_Linear_Transformations_and_Matrix_Algebra.pdf",
+   "original": "linear-algebra/Linear_Algebra_Handout_03_Linear_Transformations_and_Matrix_Algebra.pdf",
    "pages": 56,
    "examples": 32,
    "problems": 76,
@@ -38,7 +37,7 @@
    "number": 4,
    "title": "Inverses and Determinants",
    "file": "linear-algebra-4-inverses-and-determinants.pdf",
-   "original": "Linear_Algebra_Handout_04_Inverses_and_Determinants.pdf",
+   "original": "linear-algebra/Linear_Algebra_Handout_04_Inverses_and_Determinants.pdf",
    "pages": 67,
    "examples": 36,
    "problems": 80,
@@ -48,7 +47,7 @@
    "number": 5,
    "title": "Vector Spaces, Basis and Dimension",
    "file": "linear-algebra-5-vector-spaces-basis-and-dimension.pdf",
-   "original": "Linear_Algebra_Handout_05_Vector_Spaces_Basis_and_Dimension.pdf",
+   "original": "linear-algebra/Linear_Algebra_Handout_05_Vector_Spaces_Basis_and_Dimension.pdf",
    "pages": 71,
    "examples": 37,
    "problems": 78,
@@ -58,7 +57,7 @@
    "number": 6,
    "title": "Eigenvalues and Diagonalization",
    "file": "linear-algebra-6-eigenvalues-and-diagonalization.pdf",
-   "original": "Linear_Algebra_Handout_06_Eigenvalues_and_Diagonalization.pdf",
+   "original": "linear-algebra/Linear_Algebra_Handout_06_Eigenvalues_and_Diagonalization.pdf",
    "pages": 63,
    "examples": 30,
    "problems": 72,
@@ -68,7 +67,7 @@
    "number": 7,
    "title": "Orthogonality and Least Squares",
    "file": "linear-algebra-7-orthogonality-and-least-squares.pdf",
-   "original": "Linear_Algebra_Handout_07_Orthogonality_and_Least_Squares.pdf",
+   "original": "linear-algebra/Linear_Algebra_Handout_07_Orthogonality_and_Least_Squares.pdf",
    "pages": 60,
    "examples": 31,
    "problems": 75,
@@ -78,11 +77,55 @@
    "number": 8,
    "title": "Symmetric Matrices and the Singular Value Decomposition",
    "file": "linear-algebra-8-symmetric-matrices-and-svd.pdf",
-   "original": "Linear_Algebra_Handout_08_Symmetric_Matrices_and_SVD.pdf",
+   "original": "linear-algebra/Linear_Algebra_Handout_08_Symmetric_Matrices_and_SVD.pdf",
    "pages": 49,
    "examples": 29,
    "problems": 70,
    "topics": "The Spectral Theorem, quadratic forms, singular values, the SVD, the pseudoinverse, low-rank approximation and principal component analysis."
+  }
+ ],
+ "exams": [
+  {
+   "title": "Midterm 1",
+   "covers": "Handouts 1–4",
+   "exam": {
+    "file": "linear-algebra-midterm-1.pdf",
+    "original": "linear-algebra/exams/Linear_Algebra_Midterm_1_Handouts_1-4.pdf",
+    "pages": 13
+   },
+   "key": {
+    "file": "linear-algebra-midterm-1-answer-key.pdf",
+    "original": "linear-algebra/exams/Linear_Algebra_Midterm_1_Answer_Key.pdf",
+    "pages": 13
+   }
+  },
+  {
+   "title": "Midterm 2",
+   "covers": "Handouts 5–8",
+   "exam": {
+    "file": "linear-algebra-midterm-2.pdf",
+    "original": "linear-algebra/exams/Linear_Algebra_Midterm_2_Handouts_5-8.pdf",
+    "pages": 12
+   },
+   "key": {
+    "file": "linear-algebra-midterm-2-answer-key.pdf",
+    "original": "linear-algebra/exams/Linear_Algebra_Midterm_2_Answer_Key.pdf",
+    "pages": 10
+   }
+  },
+  {
+   "title": "Final Exam",
+   "covers": "Handouts 1–8",
+   "exam": {
+    "file": "linear-algebra-final-exam.pdf",
+    "original": "linear-algebra/exams/Linear_Algebra_Final_Exam_Handouts_1-8.pdf",
+    "pages": 14
+   },
+   "key": {
+    "file": "linear-algebra-final-exam-answer-key.pdf",
+    "original": "linear-algebra/exams/Linear_Algebra_Final_Exam_Answer_Key.pdf",
+    "pages": 15
+   }
   }
  ]
 }

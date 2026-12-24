@@ -1,0 +1,185 @@
+{
+ "subject": "Calculus",
+ "folder": "calculus",
+ "url": "https://www.quidence.com/handouts/calculus/",
+ "handouts": [
+  {
+   "number": 1,
+   "group": "AB",
+   "title": "Limits and Continuity",
+   "file": "calculus-ab-1-limits-and-continuity.pdf",
+   "original": "calculus/Calculus_AB_Handout_01_Limits_and_Continuity.pdf",
+   "pages": 62,
+   "examples": 38,
+   "topics": "Limits from graphs, tables and algebra, asymptotes, continuity and the Intermediate Value Theorem."
+  },
+  {
+   "number": 2,
+   "group": "AB",
+   "title": "The Derivative: Definition and Basic Rules",
+   "file": "calculus-ab-2-the-derivative-definition-and-basic-rules.pdf",
+   "original": "calculus/Calculus_AB_Handout_02_Derivative_Definition_and_Basic_Rules.pdf",
+   "pages": 60,
+   "examples": 43,
+   "topics": "Rates of change, the definition of the derivative, the product and quotient rules, and the derivatives of all six trig functions."
+  },
+  {
+   "number": 3,
+   "group": "AB",
+   "title": "The Chain Rule, Implicit and Inverse Functions",
+   "file": "calculus-ab-3-the-chain-rule-implicit-and-inverse-functions.pdf",
+   "original": "calculus/Calculus_AB_Handout_03_Chain_Implicit_and_Inverse.pdf",
+   "pages": 63,
+   "examples": 44,
+   "topics": "Composite functions and the Chain Rule, implicit differentiation, inverse functions, inverse trig functions and higher-order derivatives."
+  },
+  {
+   "number": 4,
+   "group": "AB",
+   "title": "Derivatives in Context",
+   "file": "calculus-ab-4-derivatives-in-context.pdf",
+   "original": "calculus/Calculus_AB_Handout_04_Contextual_Applications.pdf",
+   "pages": 81,
+   "examples": 52,
+   "topics": "Rates of change with units, straight-line motion, related rates, linear approximation and L’Hôpital’s Rule."
+  },
+  {
+   "number": 5,
+   "group": "AB",
+   "title": "Analyzing Functions",
+   "file": "calculus-ab-5-analyzing-functions.pdf",
+   "original": "calculus/Calculus_AB_Handout_05_Analytical_Applications.pdf",
+   "pages": 105,
+   "examples": 64,
+   "topics": "The Mean Value Theorem, extreme values, the First and Second Derivative Tests, concavity, curve sketching and optimization."
+  },
+  {
+   "number": 6,
+   "group": "AB",
+   "title": "Integration and Accumulation",
+   "file": "calculus-ab-6-integration-and-accumulation.pdf",
+   "original": "calculus/Calculus_AB_Handout_06_Integration_and_Accumulation.pdf",
+   "pages": 102,
+   "examples": 72,
+   "topics": "Riemann and trapezoidal sums, the definite integral, the Fundamental Theorem of Calculus, antiderivatives and substitution."
+  },
+  {
+   "number": 7,
+   "group": "AB",
+   "title": "Differential Equations",
+   "file": "calculus-ab-7-differential-equations.pdf",
+   "original": "calculus/Calculus_AB_Handout_07_Differential_Equations.pdf",
+   "pages": 99,
+   "examples": 59,
+   "topics": "Checking solutions, slope fields, separation of variables, particular solutions, and exponential growth and decay."
+  },
+  {
+   "number": 8,
+   "group": "AB",
+   "title": "Applications of Integration",
+   "file": "calculus-ab-8-applications-of-integration.pdf",
+   "original": "calculus/Calculus_AB_Handout_08_Applications_of_Integration.pdf",
+   "pages": 127,
+   "examples": 71,
+   "topics": "Average value, motion with integrals, net change, areas between curves, and volumes by cross sections, discs and washers."
+  },
+  {
+   "number": 9,
+   "group": "BC",
+   "title": "BC Topics in Integration and Differential Equations",
+   "file": "calculus-bc-9-bc-topics-in-integration-and-differential-equations.pdf",
+   "original": "calculus/Calculus_BC_Handout_09_BC_Topics_in_Units_6-8.pdf",
+   "pages": 127,
+   "examples": 76,
+   "topics": "Integration by parts, partial fractions, improper integrals, Euler’s method, logistic models and arc length."
+  },
+  {
+   "number": 10,
+   "group": "BC",
+   "title": "Parametric Equations, Polar Coordinates and Vector-Valued Functions",
+   "file": "calculus-bc-10-parametric-equations-polar-coordinates-and-vector-valued-functions.pdf",
+   "original": "calculus/Calculus_BC_Handout_10_Parametric_Polar_and_Vector_Functions.pdf",
+   "pages": 123,
+   "examples": 74,
+   "topics": "Slopes and lengths of parametric curves, motion in the plane, polar curves and polar area."
+  },
+  {
+   "number": 11,
+   "group": "BC",
+   "title": "Sequences, Infinite Series and Convergence Tests",
+   "file": "calculus-bc-11-sequences-infinite-series-and-convergence-tests.pdf",
+   "original": "calculus/Calculus_BC_Handout_11_Sequences_Series_and_Convergence_Tests.pdf",
+   "pages": 137,
+   "examples": 77,
+   "topics": "Partial sums, geometric and telescoping series, the convergence tests, absolute and conditional convergence, and choosing a test."
+  },
+  {
+   "number": 12,
+   "group": "BC",
+   "title": "Taylor Polynomials and Power Series",
+   "file": "calculus-bc-12-taylor-polynomials-and-power-series.pdf",
+   "original": "calculus/Calculus_BC_Handout_12_Taylor_Polynomials_and_Power_Series.pdf",
+   "pages": 131,
+   "examples": 74,
+   "topics": "Taylor and Maclaurin polynomials, the Lagrange error bound, power series and their intervals of convergence, and new series from known ones."
+  }
+ ],
+ "exams": [
+  {
+   "title": "AB Midterm 1",
+   "covers": "Handouts 1–4",
+   "exam": {
+    "file": "calculus-ab-midterm-1.pdf",
+    "original": "calculus/exams/Calculus_AB_Midterm_Units_1-4.pdf",
+    "pages": 11
+   },
+   "key": {
+    "file": "calculus-ab-midterm-1-answer-key.pdf",
+    "original": "calculus/exams/Calculus_AB_Midterm_Units_1-4_Answer_Key.pdf",
+    "pages": 4
+   }
+  },
+  {
+   "title": "AB Midterm 2",
+   "covers": "Handouts 5–8",
+   "exam": {
+    "file": "calculus-ab-midterm-2.pdf",
+    "original": "calculus/exams/Calculus_AB_Midterm_Units_5-8.pdf",
+    "pages": 13
+   },
+   "key": {
+    "file": "calculus-ab-midterm-2-answer-key.pdf",
+    "original": "calculus/exams/Calculus_AB_Midterm_Units_5-8_Answer_Key.pdf",
+    "pages": 5
+   }
+  },
+  {
+   "title": "AB Final Exam",
+   "covers": "Handouts 1–8",
+   "exam": {
+    "file": "calculus-ab-final-exam.pdf",
+    "original": "calculus/exams/Calculus_AB_Final_Exam.pdf",
+    "pages": 10
+   },
+   "key": {
+    "file": "calculus-ab-final-exam-answer-key.pdf",
+    "original": "calculus/exams/Calculus_AB_Final_Exam_Answer_Key.pdf",
+    "pages": 5
+   }
+  },
+  {
+   "title": "BC Final Exam",
+   "covers": "Handouts 1–12",
+   "exam": {
+    "file": "calculus-bc-final-exam.pdf",
+    "original": "calculus/exams/Calculus_BC_Final_Exam.pdf",
+    "pages": 13
+   },
+   "key": {
+    "file": "calculus-bc-final-exam-answer-key.pdf",
+    "original": "calculus/exams/Calculus_BC_Final_Exam_Answer_Key.pdf",
+    "pages": 7
+   }
+  }
+ ]
+}

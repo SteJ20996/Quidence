@@ -1,5 +1,7 @@
 # Linear algebra handouts: free download page (2026-12-22)
 
+> **Superseded on 2026-12-24:** the PDFs were added unchanged, together with calculus, statistics and the exams. See `review/handouts-20261224.md`. The rest of this record describes 2026-12-22.
+
 The owner's eight linear algebra handouts are to be free downloads on the site, with no sign-in. This record covers the page, the PDF files and the checks of the handouts.
 
 **State: the page is built. The PDFs are not in the repository yet.** Some examples share their numbers with a published textbook (see "Sources"). The owner decides whether those examples get new numbers first. Until the PDFs are added, `tests/handouts.test.cjs` fails, so this work cannot pass CI or be published by mistake.
