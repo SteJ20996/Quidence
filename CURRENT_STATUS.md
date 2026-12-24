@@ -1,3 +1,28 @@
+## 2026-12-24 · Free handouts and practice exams for calculus, statistics and linear algebra
+
+- **What:**
+  - Three download pages, `handouts/calculus/`, `handouts/statistics/` and `handouts/linear-algebra/`, offer the owner's 30 handouts and 10 exams with answers, 47 PDFs in all. They are free, with no sign-in. The homepage and the three subject pages link to them.
+  - The PDFs are copied byte for byte from the owner's handouts repository, as the owner decided. This replaces the plan of 2026-12-22 to add a title and a link to page 1.
+  - `scripts/build-handouts.cjs` builds the pages from `content/handouts/*.json`, and `--from <folder>` copies the PDFs first.
+  - The answers in the exams were not checked, and known slips in the handouts are unchanged. The record is `review/handouts-20261224.md`.
+- **Checked:**
+  - `npm test` passes, and all 47 PDFs download as the same file as the original.
+  - The three pages at 1280, 360 and 320 px in all four appearances: no overflow, no accessibility problem, no page error.
+  - All 23 browser suites pass, with the Inter font and with the fallback font that CI uses.
+
+## 2026-12-22 · Free linear algebra handouts: the download page is built, the PDFs are not added yet
+
+- **What:**
+  - A new page, `handouts/linear-algebra/`, offers the owner's eight linear algebra handouts as free PDFs, with no sign-in. The homepage links to it under the course cards in all four appearances, and so does the Linear Algebra page.
+  - `scripts/prepare-handouts.py` makes the published PDFs: title, author, subject, language, and one line on page 1 that links back to the page.
+  - The static release accepts PDFs only under `handouts/`, and `_headers` lets browsers show them in their own viewer.
+  - **The PDFs are not in the repository yet.** Some examples share their numbers with a published textbook, and the owner decides whether to change them first. `tests/handouts.test.cjs` fails until the PDFs are added, so `npm test` fails on this branch on purpose.
+  - The record is `review/handouts-linear-algebra-20261222.md`.
+- **Checked:** with the PDFs in place on disk; they are not in the commit:
+  - `npm test` passes.
+  - The page and the homepage link at 1280, 360 and 320 px in all four appearances: no overflow, no accessibility problem, no page error. The download works.
+  - All 23 browser suites pass, with the Inter font and with the fallback font that CI uses.
+
 ## 2026-12-17 · Algorithms guide: quoted code is set in the code font
 
 - **What:**

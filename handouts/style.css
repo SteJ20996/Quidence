@@ -1,0 +1,12 @@
+/* Handout pages. They share the plain page styles (assets/account.css) and the appearance themes. */
+.handout-totals{font-weight:600}
+.handout-list{list-style:none;margin:20px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:18px}
+.handout{display:flex;flex-direction:column;min-width:0;padding:20px;border:1px solid var(--q-line,#d5dfd7);border-radius:14px}
+.handout h3{margin:0;font-size:19px;line-height:1.35}
+.handout-number{display:block;margin-bottom:4px;font-size:13px;font-weight:600;color:var(--q-muted,#53666b)}
+.handout p{margin:10px 0 0}
+.handout .handout-facts{font-size:13px;color:var(--q-muted,#53666b)}
+/* The buttons share a line across a row of cards, however long the topics are. */
+.handout .q-link-row{margin-top:auto;padding-top:16px}
+html[data-ui-theme] body[data-q-theme] .handout .handout-download{background:var(--q-mint);border-color:var(--q-primary)}
+html[data-ui-theme] body[data-q-theme] .handout .handout-download:hover{background:var(--q-paper)}
