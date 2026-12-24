@@ -8,7 +8,7 @@
 - **Checked:**
   - `npm test` passes, and all 47 PDFs download as the same file as the original.
   - The three pages at 1280, 360 and 320 px in all four appearances: no overflow, no accessibility problem, no page error.
-  - The 23 browser suites were still running when this entry was written.
+  - All 23 browser suites pass, with the Inter font and with the fallback font that CI uses.
 
 ## 2026-12-22 · Free linear algebra handouts: the download page is built, the PDFs are not added yet
 
