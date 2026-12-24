@@ -4,7 +4,7 @@
   - 三個下載頁 `handouts/calculus/`、`handouts/statistics/`、`handouts/linear-algebra/`，提供站主的 30 份講義和 10 份附解答的考卷，共 47 個 PDF，免費下載，不用登入。首頁和三個科目頁都有連結。
   - PDF 照站主的決定，從講義庫原樣複製，一個位元都沒改。12 月 22 日原本打算在第一頁加標題和連結，已取消。
   - `scripts/build-handouts.cjs` 依 `content/handouts/*.json` 產生頁面；加上 `--from <資料夾>` 會先複製 PDF。
-  - 考卷的答案沒有核對，講義裡已知的小錯也沒有改。紀錄寫在 `review/handouts-20261224.md`。
+  - 微積分、統計講義和 10 份考卷的答案都重算過，站主在講義庫改了 23 處，這裡換成改好的 20 個 PDF。還有一些不影響答案的用字沒有改。紀錄寫在 `review/handouts-20261224.md`。
 - **檢查：**
   - `npm test` 通過；47 個 PDF 下載後都和原檔相同。
   - 三個頁面在 1280、360、320 px、四種外觀下：沒有溢出、沒有無障礙問題、沒有頁面錯誤。
