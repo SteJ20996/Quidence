@@ -7,7 +7,7 @@
   - The PDFs are unchanged. The record is `review/handouts-20261224.md`.
 - **Checked:**
   - The three pages with the lists closed, one open and all open, at 1280, 360 and 320 px in all four appearances: no overflow, no accessibility problem, no page error.
-  - `npm test` passes. The 23 browser suites were still running at this commit.
+  - `npm test` passes, and so do all 23 browser suites, with the Inter font and with the fallback font that CI uses. The local history stress test passes too.
 
 ## 2026-12-24 · Free handouts and practice exams for calculus, statistics and linear algebra
 
