@@ -1,3 +1,16 @@
+## 2026-12-25 · Six topic pages, and the subject name in the course headings
+
+- **What:**
+  - Six new pages each explain one idea and sit under the handouts: Gram–Schmidt, least squares, diagonalization, determinants, chi-square tests, and confidence intervals for a proportion. Each has the steps, a full example and five or six practice problems with answers, 32 in all. They link to the matching handout and to the tools on the site. The linear algebra and statistics handout pages list them.
+  - The text and the formulas are in the HTML, so the pages work without scripts. `scripts/build-topics.cjs` builds them from `content/topics/`.
+  - On 21 course and project pages the small label that names the subject is now part of the main heading. The pages look the same as before.
+  - Pages with one fixed address now name it in the HTML. Before, a script added it.
+  - The 32 problems are in the source ledger as not cleared. The record is `review/topic-pages-20261225.md`.
+- **Checked:**
+  - `tests/topics.test.cjs` computes every example and every answer again.
+  - A new browser suite, `npm run test:handouts:browser`, checks the nine handout and topic pages in four appearances at four widths.
+  - `npm test` passes, and so do all 24 browser suites that CI runs, with the Inter font and with the fallback font. The local history stress test passes too.
+
 ## 2026-12-25 · Search setup guide rewritten for the English-only site
 
 - **What:**

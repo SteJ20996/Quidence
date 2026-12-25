@@ -17,6 +17,7 @@
    - `https://www.quidence.com/handouts/calculus/`
    - `https://www.quidence.com/handouts/statistics/`
    - `https://www.quidence.com/handouts/linear-algebra/`
+   - 六個主題頁，例如 `https://www.quidence.com/handouts/linear-algebra/gram-schmidt/`。網址都在 sitemap 裡，路徑比講義頁多一層。
 
    測試結果應該是：網頁可以存取、沒有 `noindex`，而且渲染後的 HTML 裡，canonical 就是同一個網址。
 8. 再檢查 `https://www.quidence.com/reports/`。這一頁應該顯示被 `noindex` 排除，這是正確的，不要要求收錄。
@@ -36,9 +37,11 @@
 ## 網站已經做好的設定
 
 - **`robots.txt`：** 允許檢索公開頁面和它們的 CSS、JS，列出 sitemap，禁止檢索 `/api/`。
-- **`sitemap.xml`：** 列出首頁、各課程、三個講義頁、Intuition Lab、跨科專題、賽局理論專題和資料使用說明，目前 28 個網址。清單由 `assets/seo-config.js` 產生，新增公開頁面時改那裡。
+- **`sitemap.xml`：** 列出首頁、各課程、三個講義頁、六個主題頁、Intuition Lab、跨科專題、賽局理論專題和資料使用說明，目前 34 個網址。清單由 `assets/seo-config.js` 產生，新增公開頁面時改那裡。
 - **標題和描述：** 每頁都有自己的英文標題和描述，直接寫在 HTML 裡。
-- **canonical：** 每頁只有一個標準網址，會去掉 `?lang=`、版本號、追蹤參數和 `#` 後面的部分，只在活動頁保留有效的 `module` 參數。舊的 `?lang=es` 連結仍然顯示英文，標準網址是不帶參數的那一頁。
+- **canonical：** 每頁只有一個標準網址，會去掉 `?lang=`、版本號、追蹤參數和 `#` 後面的部分，只在活動頁保留有效的 `module` 參數。網址固定的頁面直接寫在 HTML 裡，活動頁的標準網址要看 `module` 參數，所以由 JavaScript 加上。舊的 `?lang=es` 連結仍然顯示英文，標準網址是不帶參數的那一頁。
+- **課程頁的大標題：** 科目名稱和標語在同一個 `<h1>` 裡，看起來跟原本一樣。
+- **主題頁：** 每頁只講一個主題，有說明、完整例題、附答案的練習題，並連到講義和互動工具。內容和公式都在 HTML 裡，不用執行 JavaScript 就讀得到。
 - **不收錄的頁面：** `/account/`、`/records/`、`/reports/` 在 HTML 和 `X-Robots-Tag` 回應標頭裡都標了 `noindex`。`robots.txt` 沒有擋這三頁，因為 Google 要讀得到頁面，才看得到 `noindex`。活動頁沒有帶有效的 `module` 時，也會標 `noindex`。
 - **講義 PDF：** Google 可以收錄 PDF。PDF 沒有列在 sitemap，由講義頁連過去；每課的連結都寫出課名。
 - **不做的事：** 沒有第三方追蹤程式，不讀取學生的答案，也不會改動存在瀏覽器裡的紀錄。
@@ -47,7 +50,7 @@
 
 ## 目前的限制
 
-- **canonical 是由 JavaScript 加上的。** Google 接受這種做法，但建議直接寫在 HTML 裡。當初這樣做是因為同一份 HTML 要顯示兩種語言，現在只有英文，這個理由已經不在了。固定網址的頁面可以改成直接寫進 HTML，目前還沒有做。
+- **主題頁只有六個，是試驗。** 先看兩三個月的曝光和點擊，再決定要不要增加。一次大量產生內容相近的頁面，可能違反 Google 的垃圾內容政策。
 - **14 個線性代數 PDF 的檔案屬性裡沒有標題。** 搜尋結果可能會用別的文字當標題。PDF 照原檔複製，要改的話要在講義庫裡改。
 - **提交不等於收錄。** Google 說檢索可能要幾天到幾週，而且 sitemap 和 Request indexing 都不保證收錄或排名。
 
@@ -63,7 +66,7 @@ npm test
 rm -rf static-release && npm run build:static
 ```
 
-第二次 `build:seo` 是確認用的，應該顯示 `"changed":0`。SEO 檔案過期時，`build:static` 會停下來。改的是講義頁的話，先執行 `node scripts/build-handouts.cjs`。
+第二次 `build:seo` 是確認用的，應該顯示 `"changed":0`。SEO 檔案過期時，`build:static` 會停下來。改的是講義頁的話，先執行 `node scripts/build-handouts.cjs`。改的是主題頁的話，內容在 `content/topics/`，先執行 `node scripts/build-topics.cjs`，再執行 `node scripts/build-source-ledger.cjs`。
 
 合併進 `main` 以後，Cloudflare 會自動建置並部署，不用手動上傳。
 
@@ -72,7 +75,7 @@ rm -rf static-release && npm run build:static
 每隔幾週看一次：
 
 - **Page indexing：** 哪些頁面已經收錄，沒收錄的原因是什麼。
-- **Performance：** 曝光、點擊和搜尋詞。可以用網址篩選 `/handouts/`，單獨看講義頁。
+- **Performance：** 曝光、點擊和搜尋詞。可以用網址篩選 `/handouts/`，單獨看講義頁和主題頁。
 
 早期曝光少，不代表設定有錯。先確認頁面有沒有被收錄，再決定要不要補內容。
 
@@ -85,5 +88,6 @@ rm -rf static-release && npm run build:static
 - [canonical](https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls)
 - [JavaScript 網頁的基本設定](https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics)
 - [noindex](https://developers.google.com/search/docs/crawling-indexing/block-indexing)
+- [Google 搜尋的垃圾內容政策](https://developers.google.com/search/docs/essentials/spam-policies)
 - [可以收錄的檔案類型](https://developers.google.com/search/docs/crawling-indexing/indexable-file-types)
 - [Cloudflare：Always Use HTTPS](https://developers.cloudflare.com/ssl/edge-certificates/additional-options/always-use-https/)

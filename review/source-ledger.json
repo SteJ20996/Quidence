@@ -37355,6 +37355,934 @@
       "automatedReference": "review/project-math-audit.json"
     },
     {
+      "id": "topic-practice:ab01:dg-1",
+      "family": "topic-practice",
+      "module": "ab01",
+      "taskId": "dg-1",
+      "title": "Diagonalizing a matrix: dg-1",
+      "bankVersion": "topics-v1",
+      "availability": "active",
+      "fingerprint": "ab4e49289d26c396b19e844bc06b204b085d14e529d8a1252140b559a484344d",
+      "fingerprintScope": "task definition excluding provenance label",
+      "sourceFiles": [
+        {
+          "path": "content/topics/linear-algebra.cjs",
+          "sha256": "72c415979dbccfbf2c18d11bd8ce36cd06b97ffea0b9cc3ff4556391dbb32246"
+        }
+      ],
+      "sourceReview": {
+        "status": "not-cleared",
+        "reviewer": null,
+        "evidence": [],
+        "next": "Compare wording, scene, data, solution and every diagram against known inspirations; document human edits and permissions where needed."
+      },
+      "mathematicsReview": {
+        "status": "not-human-certified",
+        "automatedReference": "tests/topics.test.cjs"
+      },
+      "automatedReference": "tests/topics.test.cjs",
+      "sourceConcern": "A standard kind of exercise, written with an AI tool and with numbers chosen for Quidence. It has not been compared with textbooks or a public problem collection."
+    },
+    {
+      "id": "topic-practice:ab01:dg-2",
+      "family": "topic-practice",
+      "module": "ab01",
+      "taskId": "dg-2",
+      "title": "Diagonalizing a matrix: dg-2",
+      "bankVersion": "topics-v1",
+      "availability": "active",
+      "fingerprint": "75fc2d0042381cd2793afe77f5bcfa88790478cfca0b73e1c79e831bda0f8706",
+      "fingerprintScope": "task definition excluding provenance label",
+      "sourceFiles": [
+        {
+          "path": "content/topics/linear-algebra.cjs",
+          "sha256": "72c415979dbccfbf2c18d11bd8ce36cd06b97ffea0b9cc3ff4556391dbb32246"
+        }
+      ],
+      "sourceReview": {
+        "status": "not-cleared",
+        "reviewer": null,
+        "evidence": [],
+        "next": "Compare wording, scene, data, solution and every diagram against known inspirations; document human edits and permissions where needed."
+      },
+      "mathematicsReview": {
+        "status": "not-human-certified",
+        "automatedReference": "tests/topics.test.cjs"
+      },
+      "automatedReference": "tests/topics.test.cjs",
+      "sourceConcern": "A standard kind of exercise, written with an AI tool and with numbers chosen for Quidence. It has not been compared with textbooks or a public problem collection."
+    },
+    {
+      "id": "topic-practice:ab01:dg-3",
+      "family": "topic-practice",
+      "module": "ab01",
+      "taskId": "dg-3",
+      "title": "Diagonalizing a matrix: dg-3",
+      "bankVersion": "topics-v1",
+      "availability": "active",
+      "fingerprint": "97985b243f8bb40c7e3f0a114d08ff00d88c63d998e7a8c505f3c28005c802a2",
+      "fingerprintScope": "task definition excluding provenance label",
+      "sourceFiles": [
+        {
+          "path": "content/topics/linear-algebra.cjs",
+          "sha256": "72c415979dbccfbf2c18d11bd8ce36cd06b97ffea0b9cc3ff4556391dbb32246"
+        }
+      ],
+      "sourceReview": {
+        "status": "not-cleared",
+        "reviewer": null,
+        "evidence": [],
+        "next": "Compare wording, scene, data, solution and every diagram against known inspirations; document human edits and permissions where needed."
+      },
+      "mathematicsReview": {
+        "status": "not-human-certified",
+        "automatedReference": "tests/topics.test.cjs"
+      },
+      "automatedReference": "tests/topics.test.cjs",
+      "sourceConcern": "A standard kind of exercise, written with an AI tool and with numbers chosen for Quidence. It has not been compared with textbooks or a public problem collection."
+    },
+    {
+      "id": "topic-practice:ab01:dg-4",
+      "family": "topic-practice",
+      "module": "ab01",
+      "taskId": "dg-4",
+      "title": "Diagonalizing a matrix: dg-4",
+      "bankVersion": "topics-v1",
+      "availability": "active",
+      "fingerprint": "76c3e72d6c1c7f2405603f15e74e019d45908e0d9dc746ca9001772d01ce2da4",
+      "fingerprintScope": "task definition excluding provenance label",
+      "sourceFiles": [
+        {
+          "path": "content/topics/linear-algebra.cjs",
+          "sha256": "72c415979dbccfbf2c18d11bd8ce36cd06b97ffea0b9cc3ff4556391dbb32246"
+        }
+      ],
+      "sourceReview": {
+        "status": "not-cleared",
+        "reviewer": null,
+        "evidence": [],
+        "next": "Compare wording, scene, data, solution and every diagram against known inspirations; document human edits and permissions where needed."
+      },
+      "mathematicsReview": {
+        "status": "not-human-certified",
+        "automatedReference": "tests/topics.test.cjs"
+      },
+      "automatedReference": "tests/topics.test.cjs",
+      "sourceConcern": "A standard kind of exercise, written with an AI tool and with numbers chosen for Quidence. It has not been compared with textbooks or a public problem collection."
+    },
+    {
+      "id": "topic-practice:ab01:dg-5",
+      "family": "topic-practice",
+      "module": "ab01",
+      "taskId": "dg-5",
+      "title": "Diagonalizing a matrix: dg-5",
+      "bankVersion": "topics-v1",
+      "availability": "active",
+      "fingerprint": "f5b2430623f3b1a8f236b9f58ca7ae82b1eb9f9682bc2a33584f9ec60883df1b",
+      "fingerprintScope": "task definition excluding provenance label",
+      "sourceFiles": [
+        {
+          "path": "content/topics/linear-algebra.cjs",
+          "sha256": "72c415979dbccfbf2c18d11bd8ce36cd06b97ffea0b9cc3ff4556391dbb32246"
+        }
+      ],
+      "sourceReview": {
+        "status": "not-cleared",
+        "reviewer": null,
+        "evidence": [],
+        "next": "Compare wording, scene, data, solution and every diagram against known inspirations; document human edits and permissions where needed."
+      },
+      "mathematicsReview": {
+        "status": "not-human-certified",
+        "automatedReference": "tests/topics.test.cjs"
+      },
+      "automatedReference": "tests/topics.test.cjs",
+      "sourceConcern": "A standard kind of exercise, written with an AI tool and with numbers chosen for Quidence. It has not been compared with textbooks or a public problem collection."
+    },
+    {
+      "id": "topic-practice:ab01:dt-1",
+      "family": "topic-practice",
+      "module": "ab01",
+      "taskId": "dt-1",
+      "title": "Determinants of matrices: dt-1",
+      "bankVersion": "topics-v1",
+      "availability": "active",
+      "fingerprint": "0b9e6ce4d4d9d504ab315354d0463d4fec942c17662cf6e576748c8de72f6806",
+      "fingerprintScope": "task definition excluding provenance label",
+      "sourceFiles": [
+        {
+          "path": "content/topics/linear-algebra.cjs",
+          "sha256": "72c415979dbccfbf2c18d11bd8ce36cd06b97ffea0b9cc3ff4556391dbb32246"
+        }
+      ],
+      "sourceReview": {
+        "status": "not-cleared",
+        "reviewer": null,
+        "evidence": [],
+        "next": "Compare wording, scene, data, solution and every diagram against known inspirations; document human edits and permissions where needed."
+      },
+      "mathematicsReview": {
+        "status": "not-human-certified",
+        "automatedReference": "tests/topics.test.cjs"
+      },
+      "automatedReference": "tests/topics.test.cjs",
+      "sourceConcern": "A standard kind of exercise, written with an AI tool and with numbers chosen for Quidence. It has not been compared with textbooks or a public problem collection."
+    },
+    {
+      "id": "topic-practice:ab01:dt-2",
+      "family": "topic-practice",
+      "module": "ab01",
+      "taskId": "dt-2",
+      "title": "Determinants of matrices: dt-2",
+      "bankVersion": "topics-v1",
+      "availability": "active",
+      "fingerprint": "fc78939714b12ccd303a16b3b77a1fdee0b9c34683b55ef341a3e9217bc3b34e",
+      "fingerprintScope": "task definition excluding provenance label",
+      "sourceFiles": [
+        {
+          "path": "content/topics/linear-algebra.cjs",
+          "sha256": "72c415979dbccfbf2c18d11bd8ce36cd06b97ffea0b9cc3ff4556391dbb32246"
+        }
+      ],
+      "sourceReview": {
+        "status": "not-cleared",
+        "reviewer": null,
+        "evidence": [],
+        "next": "Compare wording, scene, data, solution and every diagram against known inspirations; document human edits and permissions where needed."
+      },
+      "mathematicsReview": {
+        "status": "not-human-certified",
+        "automatedReference": "tests/topics.test.cjs"
+      },
+      "automatedReference": "tests/topics.test.cjs",
+      "sourceConcern": "A standard kind of exercise, written with an AI tool and with numbers chosen for Quidence. It has not been compared with textbooks or a public problem collection."
+    },
+    {
+      "id": "topic-practice:ab01:dt-3",
+      "family": "topic-practice",
+      "module": "ab01",
+      "taskId": "dt-3",
+      "title": "Determinants of matrices: dt-3",
+      "bankVersion": "topics-v1",
+      "availability": "active",
+      "fingerprint": "00a66bf7f3994a3f728eb011319850327a4074957190e6dda55d6f627e60654e",
+      "fingerprintScope": "task definition excluding provenance label",
+      "sourceFiles": [
+        {
+          "path": "content/topics/linear-algebra.cjs",
+          "sha256": "72c415979dbccfbf2c18d11bd8ce36cd06b97ffea0b9cc3ff4556391dbb32246"
+        }
+      ],
+      "sourceReview": {
+        "status": "not-cleared",
+        "reviewer": null,
+        "evidence": [],
+        "next": "Compare wording, scene, data, solution and every diagram against known inspirations; document human edits and permissions where needed."
+      },
+      "mathematicsReview": {
+        "status": "not-human-certified",
+        "automatedReference": "tests/topics.test.cjs"
+      },
+      "automatedReference": "tests/topics.test.cjs",
+      "sourceConcern": "A standard kind of exercise, written with an AI tool and with numbers chosen for Quidence. It has not been compared with textbooks or a public problem collection."
+    },
+    {
+      "id": "topic-practice:ab01:dt-4",
+      "family": "topic-practice",
+      "module": "ab01",
+      "taskId": "dt-4",
+      "title": "Determinants of matrices: dt-4",
+      "bankVersion": "topics-v1",
+      "availability": "active",
+      "fingerprint": "948089c744781b2b009d1c124e8d44274f19014df81d74c9eae0fe16190ab1ab",
+      "fingerprintScope": "task definition excluding provenance label",
+      "sourceFiles": [
+        {
+          "path": "content/topics/linear-algebra.cjs",
+          "sha256": "72c415979dbccfbf2c18d11bd8ce36cd06b97ffea0b9cc3ff4556391dbb32246"
+        }
+      ],
+      "sourceReview": {
+        "status": "not-cleared",
+        "reviewer": null,
+        "evidence": [],
+        "next": "Compare wording, scene, data, solution and every diagram against known inspirations; document human edits and permissions where needed."
+      },
+      "mathematicsReview": {
+        "status": "not-human-certified",
+        "automatedReference": "tests/topics.test.cjs"
+      },
+      "automatedReference": "tests/topics.test.cjs",
+      "sourceConcern": "A standard kind of exercise, written with an AI tool and with numbers chosen for Quidence. It has not been compared with textbooks or a public problem collection."
+    },
+    {
+      "id": "topic-practice:ab01:dt-5",
+      "family": "topic-practice",
+      "module": "ab01",
+      "taskId": "dt-5",
+      "title": "Determinants of matrices: dt-5",
+      "bankVersion": "topics-v1",
+      "availability": "active",
+      "fingerprint": "7cdaf4da21a3001d05dbb9d980909fac516313d628ce61277c43155774708d85",
+      "fingerprintScope": "task definition excluding provenance label",
+      "sourceFiles": [
+        {
+          "path": "content/topics/linear-algebra.cjs",
+          "sha256": "72c415979dbccfbf2c18d11bd8ce36cd06b97ffea0b9cc3ff4556391dbb32246"
+        }
+      ],
+      "sourceReview": {
+        "status": "not-cleared",
+        "reviewer": null,
+        "evidence": [],
+        "next": "Compare wording, scene, data, solution and every diagram against known inspirations; document human edits and permissions where needed."
+      },
+      "mathematicsReview": {
+        "status": "not-human-certified",
+        "automatedReference": "tests/topics.test.cjs"
+      },
+      "automatedReference": "tests/topics.test.cjs",
+      "sourceConcern": "A standard kind of exercise, written with an AI tool and with numbers chosen for Quidence. It has not been compared with textbooks or a public problem collection."
+    },
+    {
+      "id": "topic-practice:ab01:dt-6",
+      "family": "topic-practice",
+      "module": "ab01",
+      "taskId": "dt-6",
+      "title": "Determinants of matrices: dt-6",
+      "bankVersion": "topics-v1",
+      "availability": "active",
+      "fingerprint": "8a532a0d984218f0c26f511b2b18f565ed3c411d13c63107d9e1aa54635670b6",
+      "fingerprintScope": "task definition excluding provenance label",
+      "sourceFiles": [
+        {
+          "path": "content/topics/linear-algebra.cjs",
+          "sha256": "72c415979dbccfbf2c18d11bd8ce36cd06b97ffea0b9cc3ff4556391dbb32246"
+        }
+      ],
+      "sourceReview": {
+        "status": "not-cleared",
+        "reviewer": null,
+        "evidence": [],
+        "next": "Compare wording, scene, data, solution and every diagram against known inspirations; document human edits and permissions where needed."
+      },
+      "mathematicsReview": {
+        "status": "not-human-certified",
+        "automatedReference": "tests/topics.test.cjs"
+      },
+      "automatedReference": "tests/topics.test.cjs",
+      "sourceConcern": "A standard kind of exercise, written with an AI tool and with numbers chosen for Quidence. It has not been compared with textbooks or a public problem collection."
+    },
+    {
+      "id": "topic-practice:ab01:gs-1",
+      "family": "topic-practice",
+      "module": "ab01",
+      "taskId": "gs-1",
+      "title": "The Gram–Schmidt process: gs-1",
+      "bankVersion": "topics-v1",
+      "availability": "active",
+      "fingerprint": "514d4858b1f53284409d13e6e65e0c2df8364faae9bd856fd8851d9e8b3de6d3",
+      "fingerprintScope": "task definition excluding provenance label",
+      "sourceFiles": [
+        {
+          "path": "content/topics/linear-algebra.cjs",
+          "sha256": "72c415979dbccfbf2c18d11bd8ce36cd06b97ffea0b9cc3ff4556391dbb32246"
+        }
+      ],
+      "sourceReview": {
+        "status": "not-cleared",
+        "reviewer": null,
+        "evidence": [],
+        "next": "Compare wording, scene, data, solution and every diagram against known inspirations; document human edits and permissions where needed."
+      },
+      "mathematicsReview": {
+        "status": "not-human-certified",
+        "automatedReference": "tests/topics.test.cjs"
+      },
+      "automatedReference": "tests/topics.test.cjs",
+      "sourceConcern": "A standard kind of exercise, written with an AI tool and with numbers chosen for Quidence. It has not been compared with textbooks or a public problem collection."
+    },
+    {
+      "id": "topic-practice:ab01:gs-2",
+      "family": "topic-practice",
+      "module": "ab01",
+      "taskId": "gs-2",
+      "title": "The Gram–Schmidt process: gs-2",
+      "bankVersion": "topics-v1",
+      "availability": "active",
+      "fingerprint": "73edb669f903b91911a5fb0de25adf87b4cb7a585c65dfce91f4b47bd8e29ccb",
+      "fingerprintScope": "task definition excluding provenance label",
+      "sourceFiles": [
+        {
+          "path": "content/topics/linear-algebra.cjs",
+          "sha256": "72c415979dbccfbf2c18d11bd8ce36cd06b97ffea0b9cc3ff4556391dbb32246"
+        }
+      ],
+      "sourceReview": {
+        "status": "not-cleared",
+        "reviewer": null,
+        "evidence": [],
+        "next": "Compare wording, scene, data, solution and every diagram against known inspirations; document human edits and permissions where needed."
+      },
+      "mathematicsReview": {
+        "status": "not-human-certified",
+        "automatedReference": "tests/topics.test.cjs"
+      },
+      "automatedReference": "tests/topics.test.cjs",
+      "sourceConcern": "A standard kind of exercise, written with an AI tool and with numbers chosen for Quidence. It has not been compared with textbooks or a public problem collection."
+    },
+    {
+      "id": "topic-practice:ab01:gs-3",
+      "family": "topic-practice",
+      "module": "ab01",
+      "taskId": "gs-3",
+      "title": "The Gram–Schmidt process: gs-3",
+      "bankVersion": "topics-v1",
+      "availability": "active",
+      "fingerprint": "9bb3fe7c13c7a58d1da89febc372ed6822b72588949f03ccbe75915097935b1f",
+      "fingerprintScope": "task definition excluding provenance label",
+      "sourceFiles": [
+        {
+          "path": "content/topics/linear-algebra.cjs",
+          "sha256": "72c415979dbccfbf2c18d11bd8ce36cd06b97ffea0b9cc3ff4556391dbb32246"
+        }
+      ],
+      "sourceReview": {
+        "status": "not-cleared",
+        "reviewer": null,
+        "evidence": [],
+        "next": "Compare wording, scene, data, solution and every diagram against known inspirations; document human edits and permissions where needed."
+      },
+      "mathematicsReview": {
+        "status": "not-human-certified",
+        "automatedReference": "tests/topics.test.cjs"
+      },
+      "automatedReference": "tests/topics.test.cjs",
+      "sourceConcern": "A standard kind of exercise, written with an AI tool and with numbers chosen for Quidence. It has not been compared with textbooks or a public problem collection."
+    },
+    {
+      "id": "topic-practice:ab01:gs-4",
+      "family": "topic-practice",
+      "module": "ab01",
+      "taskId": "gs-4",
+      "title": "The Gram–Schmidt process: gs-4",
+      "bankVersion": "topics-v1",
+      "availability": "active",
+      "fingerprint": "55b2292dd91ffcc274869754fcca6dc7bbf449532ce645de5795bc29be801e57",
+      "fingerprintScope": "task definition excluding provenance label",
+      "sourceFiles": [
+        {
+          "path": "content/topics/linear-algebra.cjs",
+          "sha256": "72c415979dbccfbf2c18d11bd8ce36cd06b97ffea0b9cc3ff4556391dbb32246"
+        }
+      ],
+      "sourceReview": {
+        "status": "not-cleared",
+        "reviewer": null,
+        "evidence": [],
+        "next": "Compare wording, scene, data, solution and every diagram against known inspirations; document human edits and permissions where needed."
+      },
+      "mathematicsReview": {
+        "status": "not-human-certified",
+        "automatedReference": "tests/topics.test.cjs"
+      },
+      "automatedReference": "tests/topics.test.cjs",
+      "sourceConcern": "A standard kind of exercise, written with an AI tool and with numbers chosen for Quidence. It has not been compared with textbooks or a public problem collection."
+    },
+    {
+      "id": "topic-practice:ab01:gs-5",
+      "family": "topic-practice",
+      "module": "ab01",
+      "taskId": "gs-5",
+      "title": "The Gram–Schmidt process: gs-5",
+      "bankVersion": "topics-v1",
+      "availability": "active",
+      "fingerprint": "b22ed72dbfc7c267c5f18a85413069ad40a9390c6dcdb76681e9cb16ef3537e4",
+      "fingerprintScope": "task definition excluding provenance label",
+      "sourceFiles": [
+        {
+          "path": "content/topics/linear-algebra.cjs",
+          "sha256": "72c415979dbccfbf2c18d11bd8ce36cd06b97ffea0b9cc3ff4556391dbb32246"
+        }
+      ],
+      "sourceReview": {
+        "status": "not-cleared",
+        "reviewer": null,
+        "evidence": [],
+        "next": "Compare wording, scene, data, solution and every diagram against known inspirations; document human edits and permissions where needed."
+      },
+      "mathematicsReview": {
+        "status": "not-human-certified",
+        "automatedReference": "tests/topics.test.cjs"
+      },
+      "automatedReference": "tests/topics.test.cjs",
+      "sourceConcern": "A standard kind of exercise, written with an AI tool and with numbers chosen for Quidence. It has not been compared with textbooks or a public problem collection."
+    },
+    {
+      "id": "topic-practice:ab01:ls-1",
+      "family": "topic-practice",
+      "module": "ab01",
+      "taskId": "ls-1",
+      "title": "Least-squares solutions: ls-1",
+      "bankVersion": "topics-v1",
+      "availability": "active",
+      "fingerprint": "73c35346dc049fac359ee7846fffac3616eb406dc1a98098a7120d992e4ffa4d",
+      "fingerprintScope": "task definition excluding provenance label",
+      "sourceFiles": [
+        {
+          "path": "content/topics/linear-algebra.cjs",
+          "sha256": "72c415979dbccfbf2c18d11bd8ce36cd06b97ffea0b9cc3ff4556391dbb32246"
+        }
+      ],
+      "sourceReview": {
+        "status": "not-cleared",
+        "reviewer": null,
+        "evidence": [],
+        "next": "Compare wording, scene, data, solution and every diagram against known inspirations; document human edits and permissions where needed."
+      },
+      "mathematicsReview": {
+        "status": "not-human-certified",
+        "automatedReference": "tests/topics.test.cjs"
+      },
+      "automatedReference": "tests/topics.test.cjs",
+      "sourceConcern": "A standard kind of exercise, written with an AI tool and with numbers chosen for Quidence. It has not been compared with textbooks or a public problem collection."
+    },
+    {
+      "id": "topic-practice:ab01:ls-2",
+      "family": "topic-practice",
+      "module": "ab01",
+      "taskId": "ls-2",
+      "title": "Least-squares solutions: ls-2",
+      "bankVersion": "topics-v1",
+      "availability": "active",
+      "fingerprint": "c715eec86ce835ff722f4c16e21943e79f1d3679839d2a97bacf9695ea086e51",
+      "fingerprintScope": "task definition excluding provenance label",
+      "sourceFiles": [
+        {
+          "path": "content/topics/linear-algebra.cjs",
+          "sha256": "72c415979dbccfbf2c18d11bd8ce36cd06b97ffea0b9cc3ff4556391dbb32246"
+        }
+      ],
+      "sourceReview": {
+        "status": "not-cleared",
+        "reviewer": null,
+        "evidence": [],
+        "next": "Compare wording, scene, data, solution and every diagram against known inspirations; document human edits and permissions where needed."
+      },
+      "mathematicsReview": {
+        "status": "not-human-certified",
+        "automatedReference": "tests/topics.test.cjs"
+      },
+      "automatedReference": "tests/topics.test.cjs",
+      "sourceConcern": "A standard kind of exercise, written with an AI tool and with numbers chosen for Quidence. It has not been compared with textbooks or a public problem collection."
+    },
+    {
+      "id": "topic-practice:ab01:ls-3",
+      "family": "topic-practice",
+      "module": "ab01",
+      "taskId": "ls-3",
+      "title": "Least-squares solutions: ls-3",
+      "bankVersion": "topics-v1",
+      "availability": "active",
+      "fingerprint": "d7b8ebb832562ff08d1e4a4b8c8eae0df020451de2939ca205f40fd63a64865a",
+      "fingerprintScope": "task definition excluding provenance label",
+      "sourceFiles": [
+        {
+          "path": "content/topics/linear-algebra.cjs",
+          "sha256": "72c415979dbccfbf2c18d11bd8ce36cd06b97ffea0b9cc3ff4556391dbb32246"
+        }
+      ],
+      "sourceReview": {
+        "status": "not-cleared",
+        "reviewer": null,
+        "evidence": [],
+        "next": "Compare wording, scene, data, solution and every diagram against known inspirations; document human edits and permissions where needed."
+      },
+      "mathematicsReview": {
+        "status": "not-human-certified",
+        "automatedReference": "tests/topics.test.cjs"
+      },
+      "automatedReference": "tests/topics.test.cjs",
+      "sourceConcern": "A standard kind of exercise, written with an AI tool and with numbers chosen for Quidence. It has not been compared with textbooks or a public problem collection."
+    },
+    {
+      "id": "topic-practice:ab01:ls-4",
+      "family": "topic-practice",
+      "module": "ab01",
+      "taskId": "ls-4",
+      "title": "Least-squares solutions: ls-4",
+      "bankVersion": "topics-v1",
+      "availability": "active",
+      "fingerprint": "d30630ad1d72d2f89dab0c747ea22231ead539c4e2e8254ab4d2fbc0f82f42cc",
+      "fingerprintScope": "task definition excluding provenance label",
+      "sourceFiles": [
+        {
+          "path": "content/topics/linear-algebra.cjs",
+          "sha256": "72c415979dbccfbf2c18d11bd8ce36cd06b97ffea0b9cc3ff4556391dbb32246"
+        }
+      ],
+      "sourceReview": {
+        "status": "not-cleared",
+        "reviewer": null,
+        "evidence": [],
+        "next": "Compare wording, scene, data, solution and every diagram against known inspirations; document human edits and permissions where needed."
+      },
+      "mathematicsReview": {
+        "status": "not-human-certified",
+        "automatedReference": "tests/topics.test.cjs"
+      },
+      "automatedReference": "tests/topics.test.cjs",
+      "sourceConcern": "A standard kind of exercise, written with an AI tool and with numbers chosen for Quidence. It has not been compared with textbooks or a public problem collection."
+    },
+    {
+      "id": "topic-practice:ab01:ls-5",
+      "family": "topic-practice",
+      "module": "ab01",
+      "taskId": "ls-5",
+      "title": "Least-squares solutions: ls-5",
+      "bankVersion": "topics-v1",
+      "availability": "active",
+      "fingerprint": "5dc11cc62bbdf865fb445b24ee1e26f8952e2ae341a51a38ab87a8680384c656",
+      "fingerprintScope": "task definition excluding provenance label",
+      "sourceFiles": [
+        {
+          "path": "content/topics/linear-algebra.cjs",
+          "sha256": "72c415979dbccfbf2c18d11bd8ce36cd06b97ffea0b9cc3ff4556391dbb32246"
+        }
+      ],
+      "sourceReview": {
+        "status": "not-cleared",
+        "reviewer": null,
+        "evidence": [],
+        "next": "Compare wording, scene, data, solution and every diagram against known inspirations; document human edits and permissions where needed."
+      },
+      "mathematicsReview": {
+        "status": "not-human-certified",
+        "automatedReference": "tests/topics.test.cjs"
+      },
+      "automatedReference": "tests/topics.test.cjs",
+      "sourceConcern": "A standard kind of exercise, written with an AI tool and with numbers chosen for Quidence. It has not been compared with textbooks or a public problem collection."
+    },
+    {
+      "id": "topic-practice:ae01:ci-1",
+      "family": "topic-practice",
+      "module": "ae01",
+      "taskId": "ci-1",
+      "title": "Confidence interval for a proportion: ci-1",
+      "bankVersion": "topics-v1",
+      "availability": "active",
+      "fingerprint": "c4532527863dec0eb67db4555328489acc2fe9c3d206962e54fafae82457aad7",
+      "fingerprintScope": "task definition excluding provenance label",
+      "sourceFiles": [
+        {
+          "path": "content/topics/statistics.cjs",
+          "sha256": "fa4888efd4c71a15a2fbeaccd15279653fee5d897f51b8516f6a30fdb64b1acd"
+        }
+      ],
+      "sourceReview": {
+        "status": "not-cleared",
+        "reviewer": null,
+        "evidence": [],
+        "next": "Compare wording, scene, data, solution and every diagram against known inspirations; document human edits and permissions where needed."
+      },
+      "mathematicsReview": {
+        "status": "not-human-certified",
+        "automatedReference": "tests/topics.test.cjs"
+      },
+      "automatedReference": "tests/topics.test.cjs",
+      "sourceConcern": "A standard kind of exercise, written with an AI tool and with numbers chosen for Quidence. It has not been compared with textbooks or a public problem collection."
+    },
+    {
+      "id": "topic-practice:ae01:ci-2",
+      "family": "topic-practice",
+      "module": "ae01",
+      "taskId": "ci-2",
+      "title": "Confidence interval for a proportion: ci-2",
+      "bankVersion": "topics-v1",
+      "availability": "active",
+      "fingerprint": "9d0b23b5e38c8da7e24a3f9785fa5d04acd3b0477d0544ee15d3482f11c9a336",
+      "fingerprintScope": "task definition excluding provenance label",
+      "sourceFiles": [
+        {
+          "path": "content/topics/statistics.cjs",
+          "sha256": "fa4888efd4c71a15a2fbeaccd15279653fee5d897f51b8516f6a30fdb64b1acd"
+        }
+      ],
+      "sourceReview": {
+        "status": "not-cleared",
+        "reviewer": null,
+        "evidence": [],
+        "next": "Compare wording, scene, data, solution and every diagram against known inspirations; document human edits and permissions where needed."
+      },
+      "mathematicsReview": {
+        "status": "not-human-certified",
+        "automatedReference": "tests/topics.test.cjs"
+      },
+      "automatedReference": "tests/topics.test.cjs",
+      "sourceConcern": "A standard kind of exercise, written with an AI tool and with numbers chosen for Quidence. It has not been compared with textbooks or a public problem collection."
+    },
+    {
+      "id": "topic-practice:ae01:ci-3",
+      "family": "topic-practice",
+      "module": "ae01",
+      "taskId": "ci-3",
+      "title": "Confidence interval for a proportion: ci-3",
+      "bankVersion": "topics-v1",
+      "availability": "active",
+      "fingerprint": "53a042b2a5e8fbe53dc4a4950e3509b64918094385d8d7386efed53a26531eca",
+      "fingerprintScope": "task definition excluding provenance label",
+      "sourceFiles": [
+        {
+          "path": "content/topics/statistics.cjs",
+          "sha256": "fa4888efd4c71a15a2fbeaccd15279653fee5d897f51b8516f6a30fdb64b1acd"
+        }
+      ],
+      "sourceReview": {
+        "status": "not-cleared",
+        "reviewer": null,
+        "evidence": [],
+        "next": "Compare wording, scene, data, solution and every diagram against known inspirations; document human edits and permissions where needed."
+      },
+      "mathematicsReview": {
+        "status": "not-human-certified",
+        "automatedReference": "tests/topics.test.cjs"
+      },
+      "automatedReference": "tests/topics.test.cjs",
+      "sourceConcern": "A standard kind of exercise, written with an AI tool and with numbers chosen for Quidence. It has not been compared with textbooks or a public problem collection."
+    },
+    {
+      "id": "topic-practice:ae01:ci-4",
+      "family": "topic-practice",
+      "module": "ae01",
+      "taskId": "ci-4",
+      "title": "Confidence interval for a proportion: ci-4",
+      "bankVersion": "topics-v1",
+      "availability": "active",
+      "fingerprint": "9a6f16e784ccc7f8106927dd57bd08c2fd654400cef1b2add6129f47c3453fce",
+      "fingerprintScope": "task definition excluding provenance label",
+      "sourceFiles": [
+        {
+          "path": "content/topics/statistics.cjs",
+          "sha256": "fa4888efd4c71a15a2fbeaccd15279653fee5d897f51b8516f6a30fdb64b1acd"
+        }
+      ],
+      "sourceReview": {
+        "status": "not-cleared",
+        "reviewer": null,
+        "evidence": [],
+        "next": "Compare wording, scene, data, solution and every diagram against known inspirations; document human edits and permissions where needed."
+      },
+      "mathematicsReview": {
+        "status": "not-human-certified",
+        "automatedReference": "tests/topics.test.cjs"
+      },
+      "automatedReference": "tests/topics.test.cjs",
+      "sourceConcern": "A standard kind of exercise, written with an AI tool and with numbers chosen for Quidence. It has not been compared with textbooks or a public problem collection."
+    },
+    {
+      "id": "topic-practice:ae01:ci-5",
+      "family": "topic-practice",
+      "module": "ae01",
+      "taskId": "ci-5",
+      "title": "Confidence interval for a proportion: ci-5",
+      "bankVersion": "topics-v1",
+      "availability": "active",
+      "fingerprint": "1d3a2953656d3a5848b183480d3813b10fd305ef505f51676eb006e7122415dd",
+      "fingerprintScope": "task definition excluding provenance label",
+      "sourceFiles": [
+        {
+          "path": "content/topics/statistics.cjs",
+          "sha256": "fa4888efd4c71a15a2fbeaccd15279653fee5d897f51b8516f6a30fdb64b1acd"
+        }
+      ],
+      "sourceReview": {
+        "status": "not-cleared",
+        "reviewer": null,
+        "evidence": [],
+        "next": "Compare wording, scene, data, solution and every diagram against known inspirations; document human edits and permissions where needed."
+      },
+      "mathematicsReview": {
+        "status": "not-human-certified",
+        "automatedReference": "tests/topics.test.cjs"
+      },
+      "automatedReference": "tests/topics.test.cjs",
+      "sourceConcern": "A standard kind of exercise, written with an AI tool and with numbers chosen for Quidence. It has not been compared with textbooks or a public problem collection."
+    },
+    {
+      "id": "topic-practice:ae01:ci-6",
+      "family": "topic-practice",
+      "module": "ae01",
+      "taskId": "ci-6",
+      "title": "Confidence interval for a proportion: ci-6",
+      "bankVersion": "topics-v1",
+      "availability": "active",
+      "fingerprint": "181ff9d7e2f44ddc267d163ff25a2ad889f05743abf15e4b5cf81ffa541a8b42",
+      "fingerprintScope": "task definition excluding provenance label",
+      "sourceFiles": [
+        {
+          "path": "content/topics/statistics.cjs",
+          "sha256": "fa4888efd4c71a15a2fbeaccd15279653fee5d897f51b8516f6a30fdb64b1acd"
+        }
+      ],
+      "sourceReview": {
+        "status": "not-cleared",
+        "reviewer": null,
+        "evidence": [],
+        "next": "Compare wording, scene, data, solution and every diagram against known inspirations; document human edits and permissions where needed."
+      },
+      "mathematicsReview": {
+        "status": "not-human-certified",
+        "automatedReference": "tests/topics.test.cjs"
+      },
+      "automatedReference": "tests/topics.test.cjs",
+      "sourceConcern": "A standard kind of exercise, written with an AI tool and with numbers chosen for Quidence. It has not been compared with textbooks or a public problem collection."
+    },
+    {
+      "id": "topic-practice:ae01:cs-1",
+      "family": "topic-practice",
+      "module": "ae01",
+      "taskId": "cs-1",
+      "title": "Chi-square tests: homogeneity or independence?: cs-1",
+      "bankVersion": "topics-v1",
+      "availability": "active",
+      "fingerprint": "7f40520c4834870a7294b021bffc610939bb68415a9e7d1671c6c8eac0d95cf6",
+      "fingerprintScope": "task definition excluding provenance label",
+      "sourceFiles": [
+        {
+          "path": "content/topics/statistics.cjs",
+          "sha256": "fa4888efd4c71a15a2fbeaccd15279653fee5d897f51b8516f6a30fdb64b1acd"
+        }
+      ],
+      "sourceReview": {
+        "status": "not-cleared",
+        "reviewer": null,
+        "evidence": [],
+        "next": "Compare wording, scene, data, solution and every diagram against known inspirations; document human edits and permissions where needed."
+      },
+      "mathematicsReview": {
+        "status": "not-human-certified",
+        "automatedReference": "tests/topics.test.cjs"
+      },
+      "automatedReference": "tests/topics.test.cjs",
+      "sourceConcern": "A standard kind of exercise, written with an AI tool and with numbers chosen for Quidence. It has not been compared with textbooks or a public problem collection."
+    },
+    {
+      "id": "topic-practice:ae01:cs-2",
+      "family": "topic-practice",
+      "module": "ae01",
+      "taskId": "cs-2",
+      "title": "Chi-square tests: homogeneity or independence?: cs-2",
+      "bankVersion": "topics-v1",
+      "availability": "active",
+      "fingerprint": "89a58dec04f66bc838b1d0837994413c9e69381c155b017fb0f7ba61e4c31bc5",
+      "fingerprintScope": "task definition excluding provenance label",
+      "sourceFiles": [
+        {
+          "path": "content/topics/statistics.cjs",
+          "sha256": "fa4888efd4c71a15a2fbeaccd15279653fee5d897f51b8516f6a30fdb64b1acd"
+        }
+      ],
+      "sourceReview": {
+        "status": "not-cleared",
+        "reviewer": null,
+        "evidence": [],
+        "next": "Compare wording, scene, data, solution and every diagram against known inspirations; document human edits and permissions where needed."
+      },
+      "mathematicsReview": {
+        "status": "not-human-certified",
+        "automatedReference": "tests/topics.test.cjs"
+      },
+      "automatedReference": "tests/topics.test.cjs",
+      "sourceConcern": "A standard kind of exercise, written with an AI tool and with numbers chosen for Quidence. It has not been compared with textbooks or a public problem collection."
+    },
+    {
+      "id": "topic-practice:ae01:cs-3",
+      "family": "topic-practice",
+      "module": "ae01",
+      "taskId": "cs-3",
+      "title": "Chi-square tests: homogeneity or independence?: cs-3",
+      "bankVersion": "topics-v1",
+      "availability": "active",
+      "fingerprint": "ce1624b7af4e08a4e31fd697c7fdbf85723c846e722fdbc7365635a022e5c003",
+      "fingerprintScope": "task definition excluding provenance label",
+      "sourceFiles": [
+        {
+          "path": "content/topics/statistics.cjs",
+          "sha256": "fa4888efd4c71a15a2fbeaccd15279653fee5d897f51b8516f6a30fdb64b1acd"
+        }
+      ],
+      "sourceReview": {
+        "status": "not-cleared",
+        "reviewer": null,
+        "evidence": [],
+        "next": "Compare wording, scene, data, solution and every diagram against known inspirations; document human edits and permissions where needed."
+      },
+      "mathematicsReview": {
+        "status": "not-human-certified",
+        "automatedReference": "tests/topics.test.cjs"
+      },
+      "automatedReference": "tests/topics.test.cjs",
+      "sourceConcern": "A standard kind of exercise, written with an AI tool and with numbers chosen for Quidence. It has not been compared with textbooks or a public problem collection."
+    },
+    {
+      "id": "topic-practice:ae01:cs-4",
+      "family": "topic-practice",
+      "module": "ae01",
+      "taskId": "cs-4",
+      "title": "Chi-square tests: homogeneity or independence?: cs-4",
+      "bankVersion": "topics-v1",
+      "availability": "active",
+      "fingerprint": "9441abdb1746130182cd4e33874bc36d4121d8aeb23a49decbe23fda75fde3d8",
+      "fingerprintScope": "task definition excluding provenance label",
+      "sourceFiles": [
+        {
+          "path": "content/topics/statistics.cjs",
+          "sha256": "fa4888efd4c71a15a2fbeaccd15279653fee5d897f51b8516f6a30fdb64b1acd"
+        }
+      ],
+      "sourceReview": {
+        "status": "not-cleared",
+        "reviewer": null,
+        "evidence": [],
+        "next": "Compare wording, scene, data, solution and every diagram against known inspirations; document human edits and permissions where needed."
+      },
+      "mathematicsReview": {
+        "status": "not-human-certified",
+        "automatedReference": "tests/topics.test.cjs"
+      },
+      "automatedReference": "tests/topics.test.cjs",
+      "sourceConcern": "A standard kind of exercise, written with an AI tool and with numbers chosen for Quidence. It has not been compared with textbooks or a public problem collection."
+    },
+    {
+      "id": "topic-practice:ae01:cs-5",
+      "family": "topic-practice",
+      "module": "ae01",
+      "taskId": "cs-5",
+      "title": "Chi-square tests: homogeneity or independence?: cs-5",
+      "bankVersion": "topics-v1",
+      "availability": "active",
+      "fingerprint": "49bf2996aef1676c06206a4046ad6a4efb48b20ea854492ab622b688472a9be3",
+      "fingerprintScope": "task definition excluding provenance label",
+      "sourceFiles": [
+        {
+          "path": "content/topics/statistics.cjs",
+          "sha256": "fa4888efd4c71a15a2fbeaccd15279653fee5d897f51b8516f6a30fdb64b1acd"
+        }
+      ],
+      "sourceReview": {
+        "status": "not-cleared",
+        "reviewer": null,
+        "evidence": [],
+        "next": "Compare wording, scene, data, solution and every diagram against known inspirations; document human edits and permissions where needed."
+      },
+      "mathematicsReview": {
+        "status": "not-human-certified",
+        "automatedReference": "tests/topics.test.cjs"
+      },
+      "automatedReference": "tests/topics.test.cjs",
+      "sourceConcern": "A standard kind of exercise, written with an AI tool and with numbers chosen for Quidence. It has not been compared with textbooks or a public problem collection."
+    },
+    {
       "id": "visual-algebra:aa01:C1",
       "family": "visual-algebra",
       "module": "aa01",

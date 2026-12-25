@@ -39,7 +39,7 @@ test('sitemap includes canonical public entries and excludes workspaces and vers
 test('the owner guide matches the sitemap and the English-only site',()=>{
   const guide=fs.readFileSync(path.join(root,'SEO_SETUP.md'),'utf8'),listed=[...fs.readFileSync(path.join(root,'sitemap.xml'),'utf8').matchAll(/<loc>([^<]+)/g)].map(m=>m[1]);
   assert.equal(Number(guide.match(/目前 (\d+) 個網址/)[1]),listed.length);
-  for(const url of ['/','/handouts/calculus/','/handouts/statistics/','/handouts/linear-algebra/'])assert(guide.includes('`'+SEO.ORIGIN+url+'`')&&listed.includes(SEO.ORIGIN+url),url);
+  for(const url of ['/','/handouts/linear-algebra/gram-schmidt/','/handouts/calculus/','/handouts/statistics/','/handouts/linear-algebra/'])assert(guide.includes('`'+SEO.ORIGIN+url+'`')&&listed.includes(SEO.ORIGIN+url),url);
   assert.doesNotMatch(guide,/hreflang|西語|\?lang=en/);
 });
 test('private noindex survives without JavaScript and valid activities have no initial blocking rule',()=>{
@@ -50,7 +50,9 @@ test('private noindex survives without JavaScript and valid activities have no i
   for(const file of release.files().filter(f=>f.endsWith('.html'))){
     const html=fs.readFileSync(path.join(root,file),'utf8');
     assert.equal([...html.matchAll(/src="[^"]*\/seo\.js\?/g)].length,1,file);assert.equal([...html.matchAll(/src="[^"]*\/seo-config\.js\?/g)].length,1,file);
-    assert.doesNotMatch(html,/<link[^>]+rel="canonical"/,file+' must not hard-code a canonical link');
+    // Pages with one address name it in the HTML. The address of an activity depends on ?module=, so only seo.js can name it.
+    const page=SEO.resolve('/'+file.replace(/index\.html$/,'')),links=[...html.matchAll(/<link[^>]+rel="canonical"[^>]*href="([^"]*)"/g)].map(m=>m[1]);
+    assert.deepEqual(links,SEO.PAGES[page.pathname]&&!page.noindex?[page.canonical]:[],file);
   }
   assert.equal(buildSEO(true).changed,0);
 });
