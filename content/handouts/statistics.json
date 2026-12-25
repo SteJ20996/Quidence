@@ -10,7 +10,19 @@
    "original": "statistics/Statistics_Handout_01_One_Variable_Data.pdf",
    "pages": 36,
    "examples": 17,
-   "topics": "Categorical and quantitative variables, graphs, shape, center and spread, boxplots, outliers and comparing groups."
+   "topics": "Categorical and quantitative variables, graphs, shape, center and spread, boxplots, outliers and comparing groups.",
+   "answers": 29,
+   "lessons": [
+    ["What Is Statistics?", 2],
+    ["Displaying Categorical Data", 4],
+    ["Displaying Quantitative Data", 8],
+    ["Describing a Distribution", 12],
+    ["Measuring Center: Mean and Median", 15],
+    ["Measuring Spread: Range, IQR and Standard Deviation", 17],
+    ["Five-Number Summary, Boxplots and Outliers", 19],
+    ["Comparing Distributions", 22]
+   ],
+   "lessonsCheckedIn": "3896992af1f209901c9e391952cdebb24b2ba5f3cfd5e02fd20741d308fd5428"
   },
   {
    "number": 2,
@@ -19,7 +31,19 @@
    "original": "statistics/Statistics_Handout_02_Normal_Distribution.pdf",
    "pages": 36,
    "examples": 21,
-   "topics": "Percentiles, z-scores, changing the data, density curves, the 68–95–99.7 rule and normal calculations."
+   "topics": "Percentiles, z-scores, changing the data, density curves, the 68–95–99.7 rule and normal calculations.",
+   "answers": 32,
+   "lessons": [
+    ["Measuring Position: Percentiles", 2],
+    ["z-Scores: Measuring Position in Standard Deviations", 5],
+    ["How Changing the Data Changes the Summary", 7],
+    ["Density Curves", 9],
+    ["Normal Distributions and the 68–95–99.7 Rule", 12],
+    ["Finding Normal Proportions", 16],
+    ["Working Backward: From a Proportion to a Value", 21],
+    ["Is the Distribution Close to Normal?", 24]
+   ],
+   "lessonsCheckedIn": "5fa5fefcf7e09f61a11056b21a7b69423f1cd3af522a7f6084754f89e097c782"
   },
   {
    "number": 3,
@@ -28,7 +52,19 @@
    "original": "statistics/Statistics_Handout_03_Two_Variable_Data_and_Regression.pdf",
    "pages": 36,
    "examples": 16,
-   "topics": "Two-way tables, scatterplots, correlation, the least-squares line, residuals, computer output and transformations."
+   "topics": "Two-way tables, scatterplots, correlation, the least-squares line, residuals, computer output and transformations.",
+   "answers": 31,
+   "lessons": [
+    ["Two Categorical Variables: Two-Way Tables", 2],
+    ["Two Quantitative Variables: Scatterplots", 5],
+    ["Correlation", 9],
+    ["The Least-Squares Regression Line", 13],
+    ["Residuals, Residual Plots, s and r-squared", 17],
+    ["Reading Computer Regression Output", 19],
+    ["Outliers, High-Leverage Points and Influential Points", 22],
+    ["Curved Data: Transforming to a Straight Line", 24]
+   ],
+   "lessonsCheckedIn": "cc2b77b1b49579c7199ae6c3a5040031d97742f9cd85a17667ef818eea9d0114"
   },
   {
    "number": 4,
@@ -37,7 +73,20 @@
    "original": "statistics/Statistics_Handout_04_Collecting_Data.pdf",
    "pages": 36,
    "examples": 18,
-   "topics": "Random samples, bias in surveys, observational studies, experiments, blocking and matched pairs, and what a study can conclude."
+   "topics": "Random samples, bias in surveys, observational studies, experiments, blocking and matched pairs, and what a study can conclude.",
+   "answers": 30,
+   "lessons": [
+    ["Populations, Samples, Parameters and Statistics", 2],
+    ["Simple Random Samples", 4],
+    ["Other Random Sampling Methods", 6],
+    ["Bias in Sampling and Sampling Variability", 9],
+    ["Observational Studies, Experiments and Confounding", 12],
+    ["The Language of Experiments", 15],
+    ["Principles of Design and the Completely Randomized Design", 17],
+    ["Blocking and Matched Pairs", 19],
+    ["Statistical Significance, Scope of Inference and Ethics", 22]
+   ],
+   "lessonsCheckedIn": "67cb9aea271ba6be166033af9116b3b1da63a71508ae467f221627a8e74944b7"
   },
   {
    "number": 5,
@@ -46,7 +95,20 @@
    "original": "statistics/Statistics_Handout_05_Probability.pdf",
    "pages": 34,
    "examples": 18,
-   "topics": "Simulation, probability rules, Venn diagrams, conditional probability, tree diagrams and independence."
+   "topics": "Simulation, probability rules, Venn diagrams, conditional probability, tree diagrams and independence.",
+   "answers": 29,
+   "lessons": [
+    ["Randomness, Probability and the Law of Large Numbers", 2],
+    ["Simulation", 4],
+    ["Probability Models and Equally Likely Outcomes", 7],
+    ["Basic Probability Rules", 9],
+    ["Two-Way Tables, Venn Diagrams and the General Addition Rule", 12],
+    ["Conditional Probability", 14],
+    ["The General Multiplication Rule and Tree Diagrams", 16],
+    ["Independence", 19],
+    ["“At Least One” and Reversing a Condition", 22]
+   ],
+   "lessonsCheckedIn": "f3945455157acb91cdff6eebf0074666e29a9300f96605ff0e775729c9378f21"
   },
   {
    "number": 6,
@@ -55,7 +117,21 @@
    "original": "statistics/Statistics_Handout_06_Random_Variables_Binomial_Geometric.pdf",
    "pages": 34,
    "examples": 22,
-   "topics": "Probability distributions, expected value, standard deviation, combining random variables, and the binomial and geometric distributions."
+   "topics": "Probability distributions, expected value, standard deviation, combining random variables, and the binomial and geometric distributions.",
+   "answers": 29,
+   "lessons": [
+    ["Random Variables and Probability Distributions", 2],
+    ["The Mean (Expected Value) of a Random Variable", 5],
+    ["The Standard Deviation of a Random Variable", 7],
+    ["Continuous Random Variables", 9],
+    ["Transforming a Random Variable", 10],
+    ["Combining Random Variables", 13],
+    ["The Binomial Setting and the Binomial Formula", 16],
+    ["Binomial Probabilities with a Calculator", 18],
+    ["Mean and Standard Deviation of a Binomial Distribution", 21],
+    ["The Geometric Distribution", 24]
+   ],
+   "lessonsCheckedIn": "b75287ae3feffd72f36aabb87d4d617bce61b7031c2e10219d01fddfb103cba0"
   },
   {
    "number": 7,
@@ -64,7 +140,20 @@
    "original": "statistics/Statistics_Handout_07_Sampling_Distributions.pdf",
    "pages": 28,
    "examples": 15,
-   "topics": "Sampling variability, bias, sample proportions, sample means, the central limit theorem and differences between two groups."
+   "topics": "Sampling variability, bias, sample proportions, sample means, the central limit theorem and differences between two groups.",
+   "answers": 24,
+   "lessons": [
+    ["Parameters and Statistics", 2],
+    ["Sampling Variability and Sampling Distributions", 3],
+    ["Bias and Variability of a Statistic", 6],
+    ["The Sampling Distribution of a Sample Proportion", 9],
+    ["Normal Calculations with a Sample Proportion", 11],
+    ["The Sampling Distribution of a Sample Mean", 13],
+    ["The Central Limit Theorem", 16],
+    ["The Difference of Two Sample Proportions", 18],
+    ["The Difference of Two Sample Means", 20]
+   ],
+   "lessonsCheckedIn": "2b8992062d19bc7435de42d265c0368f7091118bc9f9a1e9a47b6e9d7b15f96e"
   },
   {
    "number": 8,
@@ -73,7 +162,20 @@
    "original": "statistics/Statistics_Handout_08_Inference_for_Proportions.pdf",
    "pages": 33,
    "examples": 18,
-   "topics": "Confidence intervals, significance tests, errors and power for one proportion and for a difference of proportions."
+   "topics": "Confidence intervals, significance tests, errors and power for one proportion and for a difference of proportions.",
+   "answers": 27,
+   "lessons": [
+    ["The Idea of a Confidence Interval", 2],
+    ["A Confidence Interval for a Proportion", 5],
+    ["Margin of Error and Sample Size", 7],
+    ["The Logic of Significance Tests", 10],
+    ["A Significance Test for a Proportion", 13],
+    ["Type I and Type II Errors and Power", 15],
+    ["Intervals and Tests Together", 17],
+    ["Confidence Intervals for a Difference of Proportions", 18],
+    ["Significance Tests for a Difference of Proportions", 21]
+   ],
+   "lessonsCheckedIn": "7b985d705a750f301bfe237dd68a11bf79fabe562f1b01d6bb963b1aeb6294f4"
   },
   {
    "number": 9,
@@ -82,7 +184,20 @@
    "original": "statistics/Statistics_Handout_09_Inference_for_Means.pdf",
    "pages": 34,
    "examples": 18,
-   "topics": "The t distributions, intervals and tests for one mean, paired data and a difference of means."
+   "topics": "The t distributions, intervals and tests for one mean, paired data and a difference of means.",
+   "answers": 28,
+   "lessons": [
+    ["From z to t", 2],
+    ["A Confidence Interval for a Mean", 4],
+    ["Margin of Error and Sample Size", 7],
+    ["A Significance Test for a Mean", 9],
+    ["Paired Data", 12],
+    ["A Confidence Interval for a Difference of Means", 15],
+    ["A Significance Test for a Difference of Means", 17],
+    ["Choosing the Right Procedure", 20],
+    ["Errors, Power and Robustness", 22]
+   ],
+   "lessonsCheckedIn": "149e7b0a7c039dec7cafc28b6c39ec2fe391b031c877d768f4d7d2ec57ecc99a"
   },
   {
    "number": 10,
@@ -91,7 +206,20 @@
    "original": "statistics/Statistics_Handout_10_Chi_Square_and_Inference_for_Slope.pdf",
    "pages": 42,
    "examples": 18,
-   "topics": "Goodness of fit, homogeneity and independence, and intervals and tests for the slope of a regression line."
+   "topics": "Goodness of fit, homogeneity and independence, and intervals and tests for the slope of a regression line.",
+   "answers": 35,
+   "lessons": [
+    ["Observed and Expected Counts", 2],
+    ["The Chi-Square Distributions", 4],
+    ["The Chi-Square Test for Goodness of Fit", 7],
+    ["Two-Way Tables and Expected Counts", 10],
+    ["The Chi-Square Test for Homogeneity", 12],
+    ["The Chi-Square Test for Independence", 16],
+    ["The Regression Model and Its Conditions", 19],
+    ["A Confidence Interval for the Slope", 24],
+    ["A Significance Test for the Slope", 26]
+   ],
+   "lessonsCheckedIn": "5998955ed81e1f6978da14ddaa969eb7c51852d4913259082dd5e0cc3e757a21"
   }
  ],
  "exams": [

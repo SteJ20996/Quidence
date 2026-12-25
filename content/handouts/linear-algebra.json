@@ -11,7 +11,22 @@
    "pages": 60,
    "examples": 23,
    "problems": 66,
-   "topics": "Elimination, echelon forms, pivots and free variables, parametric solutions, and systems from traffic networks, chemistry and curve fitting."
+   "topics": "Elimination, echelon forms, pivots and free variables, parametric solutions, and systems from traffic networks, chemistry and curve fitting.",
+   "answers": 38,
+   "lessons": [
+    ["Why Matrices?", 3],
+    ["Linear Equations and Their Solutions", 7],
+    ["Solving by Elimination", 9],
+    ["Matrix Notation", 12],
+    ["Elementary Row Operations", 14],
+    ["Echelon Form and Reduced Echelon Form", 17],
+    ["The Row Reduction Algorithm", 20],
+    ["Free Variables and Parametric Solutions", 23],
+    ["Existence and Uniqueness", 26],
+    ["Applications", 30],
+    ["Summary and Mixed Review", 35]
+   ],
+   "lessonsCheckedIn": "011074cd076ed0cca4cce072b841b6fcf56660b5f2cd1bf0588d3b4eac5d8f36"
   },
   {
    "number": 2,
@@ -21,7 +36,23 @@
    "pages": 66,
    "examples": 27,
    "problems": 70,
-   "topics": "Vectors as arrows and columns, linear combinations, span, the matrix equation Ax = b, homogeneous systems and independence."
+   "topics": "Vectors as arrows and columns, linear combinations, span, the matrix equation Ax = b, homogeneous systems and independence.",
+   "answers": 46,
+   "lessons": [
+    ["Vectors in ℝ², ℝ³ and ℝⁿ", 3],
+    ["Adding Vectors and Multiplying by Scalars", 6],
+    ["Linear Combinations", 9],
+    ["Span", 14],
+    ["The Matrix Equation Ax = b", 17],
+    ["When Do the Columns of A Span ℝᵐ?", 22],
+    ["Homogeneous Systems and Parametric Vector Form", 24],
+    ["Solution Sets of Ax = b", 28],
+    ["Linear Independence", 32],
+    ["Independence at a Glance: Special Cases", 36],
+    ["Applications", 39],
+    ["Summary and Mixed Review", 43]
+   ],
+   "lessonsCheckedIn": "4905ed8c8b90c6ca8f7a8e14eb67b51ef22bb80907984cb0a838bb6983306a84"
   },
   {
    "number": 3,
@@ -31,7 +62,24 @@
    "pages": 56,
    "examples": 32,
    "problems": 76,
-   "topics": "Rotations, reflections, projections, stretches and shears, one-to-one and onto, matrix products and the transpose."
+   "topics": "Rotations, reflections, projections, stretches and shears, one-to-one and onto, matrix products and the transpose.",
+   "answers": 43,
+   "lessons": [
+    ["Transformations: Functions That Move Vectors", 3],
+    ["Matrix Transformations: A Moves Space", 5],
+    ["Linear Transformations", 9],
+    ["The Standard Matrix of a Linear Transformation", 12],
+    ["Geometry of the Plane I: Rotations and Reflections", 15],
+    ["Geometry of the Plane II: Projections, Stretches and Shears", 18],
+    ["One-to-One and Onto", 22],
+    ["Matrix Operations: Equality, Sums and Scalar Multiples", 27],
+    ["Matrix Multiplication as Composition", 30],
+    ["Properties of Matrix Multiplication", 33],
+    ["The Transpose", 35],
+    ["Applications", 38],
+    ["Summary and Mixed Review", 40]
+   ],
+   "lessonsCheckedIn": "0b92b7759eda68ee8f1bca624bc1148e8174f96a130c1017d37d5bce7b08dfbe"
   },
   {
    "number": 4,
@@ -41,7 +89,25 @@
    "pages": 67,
    "examples": 36,
    "problems": 80,
-   "topics": "Inverse matrices, elementary matrices, the Invertible Matrix Theorem, LU factorization, determinants and Cramer’s rule."
+   "topics": "Inverse matrices, elementary matrices, the Invertible Matrix Theorem, LU factorization, determinants and Cramer’s rule.",
+   "answers": 49,
+   "lessons": [
+    ["Undoing a Transformation", 3],
+    ["The Inverse of a 2 × 2 Matrix", 6],
+    ["Rules for Inverses", 9],
+    ["Elementary Matrices", 11],
+    ["Finding A⁻¹ by Row Reduction", 15],
+    ["The Invertible Matrix Theorem", 19],
+    ["LU Factorization", 23],
+    ["Determinants: Area, Volume and Orientation", 26],
+    ["Computing Determinants: Cofactor Expansion", 29],
+    ["Row Operations and Determinants", 33],
+    ["Determinants of Products, Transposes and Inverses", 37],
+    ["Cramer’s Rule and a Formula for A⁻¹", 39],
+    ["Applications: Areas, Volumes and Codes", 43],
+    ["Summary and Mixed Review", 46]
+   ],
+   "lessonsCheckedIn": "e097f2734b2ec55034c2dd2fc50934e6041aa659bae5cdc15f74d59aa41bb0da"
   },
   {
    "number": 5,
@@ -51,7 +117,25 @@
    "pages": 71,
    "examples": 37,
    "problems": 78,
-   "topics": "Subspaces, null space and column space, bases, coordinates, dimension, rank and change of basis."
+   "topics": "Subspaces, null space and column space, bases, coordinates, dimension, rank and change of basis.",
+   "answers": 50,
+   "lessons": [
+    ["Subspaces of ℝⁿ", 3],
+    ["Vector Spaces Beyond ℝⁿ", 7],
+    ["The Null Space of a Matrix", 9],
+    ["The Column Space and the Row Space", 13],
+    ["Kernel and Range of a Linear Transformation", 18],
+    ["Linearly Independent Sets and Bases", 21],
+    ["Bases for Nul A, Col A and Row A", 24],
+    ["Coordinate Systems", 28],
+    ["The Dimension of a Vector Space", 32],
+    ["Rank and the Rank Theorem", 35],
+    ["Rank and the Invertible Matrix Theorem", 37],
+    ["Change of Basis", 40],
+    ["Applications: Counting the Free Choices", 44],
+    ["Summary and Mixed Review", 48]
+   ],
+   "lessonsCheckedIn": "7a6ae06f3adf1f50aa4db7bfb1257db68678f1b4549280f9081ed2918813254d"
   },
   {
    "number": 6,
@@ -61,7 +145,23 @@
    "pages": 63,
    "examples": 30,
    "problems": 72,
-   "topics": "Eigenvectors, the characteristic equation, similarity, diagonalization, complex eigenvalues, dynamical systems and Markov chains."
+   "topics": "Eigenvectors, the characteristic equation, similarity, diagonalization, complex eigenvalues, dynamical systems and Markov chains.",
+   "answers": 45,
+   "lessons": [
+    ["Eigenvectors and Eigenvalues", 3],
+    ["Eigenspaces", 8],
+    ["The Characteristic Equation", 12],
+    ["Similar Matrices", 17],
+    ["Diagonalization", 19],
+    ["When Diagonalization Fails: Multiplicities", 23],
+    ["Powers of a Matrix", 27],
+    ["Eigenvectors and Linear Transformations", 29],
+    ["Complex Eigenvalues", 32],
+    ["Discrete Dynamical Systems", 36],
+    ["Markov Chains", 39],
+    ["Summary and Mixed Review", 43]
+   ],
+   "lessonsCheckedIn": "7bf0b566389bc4890f576ee5564082dc6e865ab7124e43af10bb8b9e9ed3d3b6"
   },
   {
    "number": 7,
@@ -71,7 +171,24 @@
    "pages": 60,
    "examples": 31,
    "problems": 75,
-   "topics": "Dot products, orthogonal complements, projections, Gram–Schmidt, QR factorization, and fitting lines and curves to data."
+   "topics": "Dot products, orthogonal complements, projections, Gram–Schmidt, QR factorization, and fitting lines and curves to data.",
+   "answers": 47,
+   "lessons": [
+    ["The Dot Product, Length and Distance", 3],
+    ["Orthogonal Vectors and Angles", 6],
+    ["Orthogonal Complements", 9],
+    ["Orthogonal Sets and Orthonormal Bases", 13],
+    ["Orthogonal Projection onto a Line", 17],
+    ["Orthogonal Projection onto a Subspace", 20],
+    ["Orthogonal Matrices", 24],
+    ["The Gram–Schmidt Process", 27],
+    ["The QR Factorization", 30],
+    ["Least-Squares Problems", 33],
+    ["Fitting Lines and Curves to Data", 38],
+    ["Inner Product Spaces", 42],
+    ["Summary and Mixed Review", 45]
+   ],
+   "lessonsCheckedIn": "68dcc7087a7c49e75967b20282b16a4c42499e264ac7bb2bc060fb45d895c215"
   },
   {
    "number": 8,
@@ -81,7 +198,23 @@
    "pages": 49,
    "examples": 29,
    "problems": 70,
-   "topics": "The Spectral Theorem, quadratic forms, singular values, the SVD, the pseudoinverse, low-rank approximation and principal component analysis."
+   "topics": "The Spectral Theorem, quadratic forms, singular values, the SVD, the pseudoinverse, low-rank approximation and principal component analysis.",
+   "answers": 39,
+   "lessons": [
+    ["Symmetric Matrices", 3],
+    ["Orthogonal Diagonalization and the Spectral Theorem", 6],
+    ["The Spectral Decomposition", 10],
+    ["Quadratic Forms", 13],
+    ["Change of Variable and the Principal Axes", 15],
+    ["Classifying Quadratic Forms", 18],
+    ["Constrained Optimization", 21],
+    ["Singular Values", 23],
+    ["The Singular Value Decomposition", 26],
+    ["The SVD, the Four Subspaces and the Pseudoinverse", 30],
+    ["Applications: Low-Rank Approximation and Principal Components", 33],
+    ["Summary and Mixed Review", 37]
+   ],
+   "lessonsCheckedIn": "b8a0bd4d92ace7d5b1eb3d49a5c0ceb70464aa870d6d17b208d744f74fde5f28"
   }
  ],
  "exams": [

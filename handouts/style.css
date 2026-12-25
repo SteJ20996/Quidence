@@ -10,3 +10,18 @@
 .handout .q-link-row{margin-top:auto;padding-top:16px}
 html[data-ui-theme] body[data-q-theme] .handout .handout-download{background:var(--q-mint);border-color:var(--q-primary)}
 html[data-ui-theme] body[data-q-theme] .handout .handout-download:hover{background:var(--q-paper)}
+/* The list of lessons in a handout, set like a contents page. Each row opens the PDF at its page. */
+.handout-lessons{margin-top:16px}
+.handout-lessons ol{margin:12px 0 0;padding-left:28px}
+.handout-lessons li{margin-top:6px}
+.handout-lessons li::marker{font-size:14px;color:var(--q-muted,#53666b)}
+.handout .handout-lessons p{margin:6px 0 0 28px}
+html[data-ui-theme] body[data-q-theme] .handout-page{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:6px 12px;border:1px solid color-mix(in srgb,currentColor 28%,transparent);border-radius:var(--q-link-chip-radius);line-height:1.35;color:var(--q-primary);text-decoration:none}
+html[data-ui-theme="studio"] body[data-q-theme] .handout-page{border-radius:12px}
+html[data-ui-theme] body[data-q-theme] .handout-page:hover{border-color:currentColor;background:color-mix(in srgb,currentColor 10%,transparent)}
+.handout-at{font-size:13px;color:var(--q-muted,#53666b);white-space:nowrap}
+/* On a phone the page number stands under the title, so a long word has the whole row. */
+@media(max-width:480px){html[data-ui-theme] body[data-q-theme] .handout-page{display:block}.handout-at{display:block;margin-top:2px}}
+/* An open list makes its card taller. The other cards in the row keep their own height. */
+.handout-list:has(.handout-lessons[open]){align-items:start}
+.handout-hidden{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
