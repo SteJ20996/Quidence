@@ -119,3 +119,5 @@ jobs:
         run: npm run test:intuition:browser
       - name: Check that the Intuition Lab and module pictures sign negative numbers with a true minus
         run: npm run test:minus:browser
+      - name: Check the handout and topic pages on phones and desktops in every appearance
+        run: npm run test:handouts:browser

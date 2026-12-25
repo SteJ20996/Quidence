@@ -40,6 +40,11 @@ const COPY={
   links:[['../../modules/ab01/dist/','Start Linear Algebra'],['../../modules/ab01/dist/matrix.html','Open the Matrix Explorer'],['../../intuition/#transforms','Test your intuition']],
   nav:['../../modules/ab01/dist/','Linear Algebra activities']}
 };
+// Some subjects have topic pages, built by build-topics.cjs, which reads this file too.
+const topics=id=>{const file=path.join(root,'content/topics',id+'.cjs');if(!fs.existsSync(file))return '';
+ return `<section aria-labelledby="topic-heading"><h2 id="topic-heading">Read one topic on the web</h2>
+<p>These short pages each explain one topic, with a worked example and practice problems with answers.</p>
+<p class="q-link-row">${require(file).map(t=>`<a class="q-link-button" href="${t.id}/">${esc(t.link)} ${arrow}</a>`).join('')}</p></section>\n`;};
 const arrow='<span aria-hidden="true">→</span>',out='<span aria-hidden="true">↗</span>';
 function build(id){
  const S=load(id),T=COPY[id],folder=path.join(root,'handouts',S.folder);
@@ -67,7 +72,7 @@ ${T.how.map(p=>`<p>${esc(p)}</p>`).join('\n')}</section>
 <ol class="handout-list">
 ${S.handouts.map(card).join('\n')}
 </ol></section>
-<section aria-labelledby="exam-heading"><h2 id="exam-heading">Practice exams</h2>
+${topics(id)}<section aria-labelledby="exam-heading"><h2 id="exam-heading">Practice exams</h2>
 <p>${esc(T.exams)}</p>
 <ul class="handout-list">
 ${S.exams.map(exam).join('\n')}
@@ -95,4 +100,4 @@ function write(from){
  }
 }
 if(require.main===module){const i=process.argv.indexOf('--from');write(i>0?path.resolve(process.argv[i+1]):null);}
-module.exports={SUBJECTS,load,files,sum,build};
+module.exports={SUBJECTS,COPY,load,files,sum,build};

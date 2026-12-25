@@ -3,3 +3,6 @@
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
 
 .gp-hub+p{margin-top:28px}.gp-timeline{border-left:3px solid var(--q-control,#65818a);padding:0 0 0 24px;margin:24px 0;list-style:circle}.gp-timeline li{padding:8px 0}
+/* The label that names the subject is part of the heading and keeps its own look. */
+h1:has(>.gp-eyebrow){margin-top:0}h1>.gp-eyebrow{display:block;margin:0 0 16px;font-family:system-ui,sans-serif;line-height:1.6}
+html[data-ui-theme="paper"] h1>.gp-eyebrow{font-family:"Quidence Nunito",ui-rounded,"Trebuchet MS",sans-serif}

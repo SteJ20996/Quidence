@@ -60,5 +60,6 @@ test('all course dashboard links and AC01 local assets resolve within the projec
  const catalog=require('../../../assets/course-catalog.js'),links=Array.from(hub.matchAll(/class="subject-link" href="([^"]+)"/g),m=>m[1]);
  assert.deepEqual(links.slice().sort(),[...Object.values(catalog.COURSES).map(c=>c.course),...Object.values(catalog.CROSS.projects).map(p=>p.course)].sort());
  links.forEach(l=>assert.ok(fs.existsSync(path.join(root,l.split('?')[0],'index.html'))));
- const entry=fs.readFileSync(path.join(__dirname,'../dist/index.html'),'utf8');for(const m of entry.matchAll(/(?:href|src)="([^"]+)"/g)){if(m[1]==='./')continue;assert.ok(fs.existsSync(path.resolve(__dirname,'../dist',m[1].split(/[?#]/)[0])),m[1]);}
+ // The canonical link holds the page's own public address, checked in tests/seo.test.cjs. Every other link is a local file.
+ const entry=fs.readFileSync(path.join(__dirname,'../dist/index.html'),'utf8').replace(/<link rel="canonical"[^>]*>/,'');for(const m of entry.matchAll(/(?:href|src)="([^"]+)"/g)){if(m[1]==='./')continue;assert.ok(fs.existsSync(path.resolve(__dirname,'../dist',m[1].split(/[?#]/)[0])),m[1]);}
 });

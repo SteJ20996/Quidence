@@ -38,7 +38,8 @@
     "test:intuition:browser": "node scripts/test-intuition-browser.cjs",
     "test:two-tabs:browser": "node scripts/test-two-tabs-browser.cjs",
     "test:phone-graphs:browser": "node scripts/test-phone-graphs-browser.cjs",
-    "test:minus:browser": "node scripts/test-minus-signs-browser.cjs"
+    "test:minus:browser": "node scripts/test-minus-signs-browser.cjs",
+    "test:handouts:browser": "node scripts/test-handouts-browser.cjs"
   },
   "devDependencies": {
     "playwright": "1.62.1"

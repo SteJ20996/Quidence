@@ -1,0 +1,88 @@
+/* Topic pages: one idea from the handouts, with an example and practice. They also load handouts/style.css. */
+.topic{max-width:900px}
+.topic .t-path{margin:0 0 10px;font-size:15px}
+.topic h1{margin:0}
+.topic section>h2{margin-top:0}
+.topic section :is(p,li){max-width:70ch}
+.topic section .t-problem{max-width:none}
+.t-list{margin:14px 0;padding-left:26px;line-height:1.65}
+.t-list li{margin-top:8px}
+/* Mathematics. Fractions, roots and matrices are drawn with CSS, so they need no script and no special font. */
+.t-math i,.t-shown i{font-style:italic}
+.t-keep,.t-hold{white-space:nowrap}
+.t-hold:has(.t-math:not(.t-keep)){white-space:normal}
+.topic :is(sub,sup){font-size:.72em;line-height:0}
+.t-shown{display:block;margin:16px 0;padding-left:16px;border-left:3px solid var(--q-line,#d5dfd7);font-size:1.08em;line-height:2.1}
+.t-gap{display:inline-block;width:1.4em}
+.t-quiet{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.t-frac{position:relative;display:inline-flex;flex-direction:column;vertical-align:middle;margin:0 .15em;text-align:center;line-height:1.2;font-size:.92em;white-space:nowrap}
+.t-top{padding:0 .25em .12em;border-bottom:.075em solid currentColor}
+.t-bottom{padding:.12em .25em 0}
+.t-root{position:relative;display:inline-flex;align-items:stretch;vertical-align:middle;line-height:1.2;white-space:nowrap}
+.t-sign{position:relative;width:.62em;margin-left:.1em;color:transparent;overflow:hidden}
+.t-sign::before{content:"";position:absolute;inset:0;background:var(--q-ink,#193d35);clip-path:polygon(0 60%,24% 52%,50% 84%,88% 0,100% 0,100% .075em,95% .075em,55% 100%,44% 100%,18% 61%,3% 66%)}
+.t-under{display:inline-flex;align-items:center;gap:.25em;padding:.12em .15em 0;border-top:.075em solid currentColor}
+.t-grid{position:relative;display:inline-grid;gap:.2em .8em;margin:.25em .3em;padding:.3em .6em;vertical-align:middle;text-align:center;line-height:1.25;white-space:nowrap}
+.t-cols-1{grid-template-columns:auto}.t-cols-2{grid-template-columns:repeat(2,auto)}.t-cols-3{grid-template-columns:repeat(3,auto)}.t-cols-4{grid-template-columns:repeat(4,auto)}
+/* Square brackets for a matrix, single bars for a determinant. */
+.t-grid::before,.t-grid::after{content:"";position:absolute;top:0;bottom:0;width:.35em;border:.1em solid currentColor}
+.t-grid::before{left:0;border-right:0}
+.t-grid::after{right:0;border-left:0}
+.t-det::before,.t-det::after{border-top:0;border-bottom:0}
+/* Tables */
+.t-table{border-collapse:collapse;margin:18px 0;line-height:1.45}
+.t-table caption{padding-bottom:8px;text-align:left;font-weight:600}
+.t-table :is(th,td){padding:9px 14px;border:1px solid var(--q-line,#d5dfd7);text-align:left;vertical-align:top}
+.t-table thead th{background:var(--q-mint,#e1ece7)}
+.t-numbers :is(td,thead th){text-align:right;font-variant-numeric:tabular-nums}
+/* Figures */
+.t-figure{margin:22px 0;max-width:430px}
+.t-figure svg{display:block;width:100%;height:auto}
+.t-figure figcaption{margin-top:8px;font-size:15px;line-height:1.55;color:var(--q-muted,#53666b)}
+.t-figure text{font-size:15px;fill:var(--q-ink,#193d35)}
+.t-figure path{fill:none;stroke-width:2.4}
+.t-figure .t-vector{font-weight:700}.t-figure .t-letter{font-style:italic}.t-figure .t-low{font-size:11px}
+.t-figure .t-strong{font-weight:700}
+.t-figure .t-tick{font-size:13px;fill:var(--q-muted,#53666b)}
+.t-figure .t-ink{stroke:var(--q-ink,#193d35)}
+.t-figure .t-one{stroke:#1f5fa8}.t-figure text.t-one{fill:#1f5fa8;stroke:none}
+.t-figure .t-two{stroke:#b04a12}.t-figure text.t-two{fill:#b04a12;stroke:none}
+.t-figure .t-ink.t-head{fill:var(--q-ink,#193d35);stroke:none}.t-figure .t-one.t-head{fill:#1f5fa8;stroke:none}.t-figure .t-two.t-head{fill:#b04a12;stroke:none}
+.t-figure .t-thin{stroke:var(--q-ink,#193d35);stroke-width:1.4}
+.t-figure .t-dash{stroke:#b04a12;stroke-width:2;stroke-dasharray:6 5}
+.t-figure .t-shadow{stroke:#1f5fa8;stroke-width:9;opacity:.25}
+.t-figure .t-rule{stroke:var(--q-line,#d5dfd7);stroke-width:1}
+.t-figure .t-axis{stroke:var(--q-ink,#193d35);stroke-width:1.6}
+.t-figure .t-error{stroke:#b04a12;stroke-width:3}
+.t-figure .t-dot{fill:var(--q-ink,#193d35)}
+.t-figure .t-area{fill:var(--q-mint,#e1ece7);stroke:var(--q-control,#79858c);stroke-width:1.4}
+/* Practice */
+.t-problems{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:18px}
+.t-problem{padding:18px 20px;border:1px solid var(--q-line,#d5dfd7);border-radius:14px}
+.t-problem h3{margin:0;font-size:18px}
+.t-problem p{margin:10px 0 0}
+.t-problem details{margin-top:14px}
+.t-problem summary{width:fit-content;padding:6px 2px;font-weight:600;color:var(--q-primary,#1b5e50)}
+.t-name{display:none}
+@media(max-width:560px){
+ .t-words,.t-words :is(tbody,tr,th,td){display:block}
+ .t-words thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ .t-words tr{margin-top:12px;border:1px solid var(--q-line,#d5dfd7);border-radius:10px;overflow:hidden}
+ .t-words tbody :is(th,td){border:0}
+ .t-words tbody th{background:var(--q-mint,#e1ece7)}
+ .t-words .t-name{display:block;font-weight:600}
+}
+@media(max-width:480px){
+ .topic{padding:0 12px}
+ .topic section{padding:20px 14px}
+ .t-problem{padding:16px 12px}
+ .t-shown{padding-left:10px;font-size:1em}
+ .t-table :is(th,td){padding:7px 8px;font-size:14px}
+ .t-numbers :is(th,td){padding:7px 4px;font-size:13px}
+}
+@media(max-width:340px){
+ .topic{padding:0 8px}
+ .t-problem{padding:16px 10px}
+}
+/* The Paper Explorer font has the same letters for 400 to 700, so bold there needs its heavier file. */
+html[data-ui-theme="paper"] .topic :is(b,strong,th,caption,.t-vector,.t-strong,.t-name,summary){font-weight:800}

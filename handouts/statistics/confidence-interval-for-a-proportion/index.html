@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head><script src="../../../assets/seo-config.js?v=18627568a23c" defer></script><script src="../../../assets/seo.js?v=8a21ff77c560" defer></script><script src="../../../assets/themes.js?v=1145b864c7f1"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title data-no-translate>Confidence Interval for a Proportion: Practice with Answers · Quidence</title>
+<link rel="stylesheet" href="../../../assets/i18n.css?v=a9ed6b756f62"><script src="../../../assets/i18n.js?v=b55de58679fd" defer></script><script src="../../../assets/brand.js?v=5e1e8e8106d6" defer></script>
+<link rel="icon" type="image/png" sizes="32x32" href="../../../assets/favicon-32.png?v=1702287fff8a"><link rel="icon" href="../../../assets/favicon.svg?v=165d01ace11e" type="image/svg+xml" sizes="any"><link rel="apple-touch-icon" sizes="180x180" href="../../../assets/apple-touch-icon.png?v=796ca31342cc">
+<link rel="stylesheet" href="../../../assets/account.css"><link rel="stylesheet" href="../../../assets/brand.css?v=658c14704058"><link rel="stylesheet" href="../../../assets/color-review.css?v=32071cbe6e5e">
+<meta name="theme-color" content="#153f44">
+<link rel="stylesheet" href="../../style.css?v=3d31736e980b">
+<link rel="stylesheet" href="../../topic.css?v=4ce08c0cb9f4">
+<meta name="description" data-no-translate content="Build and interpret a confidence interval for a proportion, check its conditions and choose a sample size: a full example and six practice problems with worked answers.">
+<link rel="stylesheet" href="../../../assets/themes.css?v=b8716c6a6ba5">
+<link rel="stylesheet" href="../../../assets/paper-explorer.css?v=f7235b2e4fbd">
+<link rel="stylesheet" href="../../../assets/learning-atlas.css?v=13e4d420b647">
+<link rel="stylesheet" href="../../../assets/geometric-studio.css?v=48527791b2f4">
+<link rel="stylesheet" href="../../../assets/appearance-layout.css?v=496f9f297afc">
+<link rel="canonical" href="https://www.quidence.com/handouts/statistics/confidence-interval-for-a-proportion/">
+</head>
+<body data-q-theme="mist-teal" data-q-ui="course"><header class="q-brand-header"><a href="../../../" class="q-brand" aria-label="Quidence home"><img class="q-brand-logo" src="../../../assets/quidence-logo-light.svg?v=f221ab3e9b1a" alt="Quidence" width="1227" height="310" decoding="async" data-logo-light-src="../../../assets/quidence-logo-light.svg?v=f221ab3e9b1a" data-logo-dark-src="../../../assets/quidence-logo-dark.svg?v=e9b1122a7d0e"></a><nav><a href="../../../?view=courses">All subjects</a> <a href="../../../modules/ae01/dist/">Statistics activities</a></nav></header>
+<main class="topic">
+<p class="t-path"><a href="../">Free statistics handouts</a></p>
+<h1>Confidence interval for a proportion</h1>
+<p>A confidence interval gives a range of believable values for the proportion of a whole population. This page has the steps, a full example and six practice problems with answers.</p>
+<section aria-labelledby="part-1"><h2 id="part-1">What it tells you</h2>
+<p>You want to know a proportion <span class="t-math t-keep"><i>p</i></span> of a population, but you only have a sample. The sample proportion <span class="t-math t-keep"><i>p̂</i></span> is a good guess, and it is almost never exactly right. A confidence interval adds a margin of error on both sides:</p>
+<div class="t-shown"><i>p̂</i> ± <i>z</i>* <span class="t-root"><span class="t-sign">√</span><span class="t-under"><span class="t-quiet">(</span><span class="t-frac"><span class="t-top"><span class="t-quiet">(</span><i>p̂</i><span class="t-keep">(1 − <i>p̂</i>)</span><span class="t-quiet">)</span></span><span class="t-quiet">/</span><span class="t-bottom"><i>n</i></span></span><span class="t-quiet">)</span></span></span></div>
+<p>The number <span class="t-math t-keep"><i>z</i>*</span> depends on the confidence level.</p>
+<table class="t-table t-numbers"><caption>Common critical values</caption><thead><tr><th scope="col">Confidence level</th><th scope="col">90%</th><th scope="col">95%</th><th scope="col">99%</th></tr></thead><tbody><tr><th scope="row"><span class="t-math t-keep"><i>z</i>*</span></th><td>1.645</td><td>1.960</td><td>2.576</td></tr></tbody></table></section>
+<section aria-labelledby="part-2"><h2 id="part-2">The steps</h2>
+<ol class="t-list">
+<li><strong>State</strong> which proportion you are estimating, and the confidence level.</li>
+<li><strong>Check</strong> the conditions. The sample is random. When you sample without replacement, it is at most 10% of the population. There are at least 10 successes and at least 10 failures in the sample.</li>
+<li><strong>Compute</strong> <span class="t-hold"><span class="t-math t-keep"><i>p̂</i></span>,</span> the standard error <span class="t-math"><span class="t-root"><span class="t-sign">√</span><span class="t-under"><span class="t-quiet">(</span><span class="t-frac"><span class="t-top"><span class="t-quiet">(</span><i>p̂</i><span class="t-keep">(1 − <i>p̂</i>)</span><span class="t-quiet">)</span></span><span class="t-quiet">/</span><span class="t-bottom"><i>n</i></span></span><span class="t-quiet">)</span></span></span></span> and the margin of error.</li>
+<li><strong>Interpret</strong> the interval in context: “We are 95% confident that the interval from … to … captures the proportion of all …”</li>
+</ol></section>
+<section aria-labelledby="part-3"><h2 id="part-3">Worked example: a new bus route</h2>
+<p><strong>In a random sample of 250 adults in a large city, 140 support a new bus route. Find a 95% confidence interval for the proportion of all adults in the city who support it. Is there convincing evidence that more than half of them do?</strong></p>
+<p><strong>Check.</strong> The sample is random, and 250 is less than 10% of the adults in a large city. There are 140 successes and 110 failures, both at least 10.</p>
+<p><strong>Compute.</strong> <span class="t-hold"><span class="t-math"><i>p̂</i> = <span class="t-frac"><span class="t-top">140</span><span class="t-quiet">/</span><span class="t-bottom">250</span></span> = 0.56</span>.</span> The standard error is</p>
+<div class="t-shown"><span class="t-root"><span class="t-sign">√</span><span class="t-under"><span class="t-quiet">(</span><span class="t-frac"><span class="t-top"><span class="t-quiet">(</span>0.56 · 0.44<span class="t-quiet">)</span></span><span class="t-quiet">/</span><span class="t-bottom">250</span></span><span class="t-quiet">)</span></span></span> = 0.0314</div>
+<p>The margin of error is <span class="t-hold"><span class="t-math">1.96 · 0.0314 = 0.0615</span>,</span> so the interval is <span class="t-hold"><span class="t-math t-keep">0.56 ± 0.0615</span>,</span> or 0.498 to 0.622.</p>
+<p><strong>Interpret.</strong> We are 95% confident that the interval from 0.498 to 0.622 captures the proportion of all adults in the city who support the new route.</p>
+<p><strong>The question about half.</strong> The interval contains 0.5 and values just below it, so these are still believable values of <span class="t-hold"><span class="t-math t-keep"><i>p</i></span>.</span> The sample does not give convincing evidence that more than half of the adults support the route, even though 56% of the sample does.</p></section>
+<section aria-labelledby="part-4"><h2 id="part-4">Common mistakes</h2>
+<ul class="t-list">
+<li><strong>Saying that <span class="t-math t-keep"><i>p</i></span> has a 95% chance of being in this interval.</strong> The proportion <span class="t-math t-keep"><i>p</i></span> is a fixed number, and the interval from 0.498 to 0.622 either contains it or does not. The 95% describes the method: in the long run, about 95% of the intervals made this way capture <span class="t-hold"><span class="t-math t-keep"><i>p</i></span>.</span></li>
+<li><strong>Making a statement about the sample.</strong> You already know that 56% of the sample supports the route. The interval is about all adults in the city.</li>
+<li><strong>Rounding too early.</strong> Keep at least four decimal places until the last step.</li>
+<li><strong>Trusting the margin of error too much.</strong> It only covers chance in random sampling. It does not correct a biased sample or a badly worded question.</li>
+</ul></section>
+<section aria-labelledby="practice"><h2 id="practice">Practice problems</h2>
+<p>Try each problem on paper before you open the answer.</p>
+<ol class="t-problems">
+<li class="t-problem" id="ci-1"><h3>Problem 1</h3>
+<p>In a random sample of 120 students at a large university, 72 have a part-time job. Find a 90% confidence interval for the proportion of all students there who have one.</p>
+<details><summary>Show the answer<span class="handout-hidden"> to problem 1</span></summary>
+<p>There are 72 successes and 48 failures, and 120 is less than 10% of the students at a large university. <span class="t-hold"><span class="t-math t-keep"><i>p̂</i> = 0.6</span>,</span> and the standard error is <span class="t-hold"><span class="t-math"><span class="t-root"><span class="t-sign">√</span><span class="t-under"><span class="t-quiet">(</span><span class="t-frac"><span class="t-top"><span class="t-quiet">(</span>0.6 · 0.4<span class="t-quiet">)</span></span><span class="t-quiet">/</span><span class="t-bottom">120</span></span><span class="t-quiet">)</span></span></span> = 0.0447</span>.</span> The margin of error is <span class="t-hold"><span class="t-math">1.645 · 0.0447 = 0.0736</span>.</span> The interval is 0.526 to 0.674. We are 90% confident that it captures the proportion of all students at the university who have a part-time job.</p>
+</details></li>
+<li class="t-problem" id="ci-2"><h3>Problem 2</h3>
+<p>A 95% confidence interval for the proportion of a town’s households that recycle is 0.61 to 0.69. Say whether each statement is right. (a) About 95% of the households recycle. (b) We are 95% confident that the interval from 0.61 to 0.69 captures the proportion of all the town’s households that recycle. (c) If we took many samples of the same size, about 95% of the sample proportions would be between 0.61 and 0.69.</p>
+<details><summary>Show the answer<span class="handout-hidden"> to problem 2</span></summary>
+<p>(a) Wrong. The 95% is the confidence level, not the proportion. (b) Right. (c) Wrong. Other samples would give other intervals. About 95% of those intervals would capture the true proportion, but nothing says that 95% of the sample proportions fall in this one.</p>
+</details></li>
+<li class="t-problem" id="ci-3"><h3>Problem 3</h3>
+<p>You want a 95% confidence interval with a margin of error of at most 3 percentage points. (a) How large a sample do you need if you know nothing about <span class="t-hold"><span class="t-math t-keep"><i>p</i></span>?</span> (b) What if an earlier study suggests that <span class="t-math t-keep"><i>p</i></span> is about 0.2?</p>
+<details><summary>Show the answer<span class="handout-hidden"> to problem 3</span></summary>
+<p>Solve <span class="t-math">1.96 <span class="t-root"><span class="t-sign">√</span><span class="t-under"><span class="t-quiet">(</span><span class="t-frac"><span class="t-top"><span class="t-quiet">(</span><i>p</i><span class="t-keep">(1 − <i>p</i>)</span><span class="t-quiet">)</span></span><span class="t-quiet">/</span><span class="t-bottom"><i>n</i></span></span><span class="t-quiet">)</span></span></span> ≤ 0.03</span> for <span class="t-hold"><span class="t-math t-keep"><i>n</i></span>.</span> (a) Use 0.5, which gives the largest possible margin: <span class="t-hold"><span class="t-math"><i>n</i> ≥ <span class="t-frac"><span class="t-top"><span class="t-quiet">(</span>1.96<sup>2</sup> · 0.25<span class="t-quiet">)</span></span><span class="t-quiet">/</span><span class="t-bottom">0.03<sup>2</sup></span></span> = 1067.1</span>,</span> so you need 1068 people. (b) <span class="t-hold"><span class="t-math"><i>n</i> ≥ <span class="t-frac"><span class="t-top"><span class="t-quiet">(</span>1.96<sup>2</sup> · 0.16<span class="t-quiet">)</span></span><span class="t-quiet">/</span><span class="t-bottom">0.03<sup>2</sup></span></span> = 682.95</span>,</span> so you need 683 people. Always round up.</p>
+</details></li>
+<li class="t-problem" id="ci-4"><h3>Problem 4</h3>
+<p>Why should you not use this interval in each case? (a) In a random sample of 150 light bulbs from a large shipment, 8 are broken. (b) A school has 400 students, and 60 of them are chosen at random without replacement. (c) A website asks its visitors to vote, and 5,000 do.</p>
+<details><summary>Show the answer<span class="handout-hidden"> to problem 4</span></summary>
+<p>(a) There are only 8 successes, and you need at least 10. (b) The sample is 15% of the population, more than 10%, so the formula for the standard error is not right. (c) The sample is not random. People choose to take part, and a large number of votes does not repair that.</p>
+</details></li>
+<li class="t-problem" id="ci-5"><h3>Problem 5</h3>
+<p>What happens to the margin of error (a) if you take 4 times as many people and <span class="t-math t-keep"><i>p̂</i></span> stays the same? (b) if you change from 95% to 99% confidence with the same sample?</p>
+<details><summary>Show the answer<span class="handout-hidden"> to problem 5</span></summary>
+<p>(a) It is cut in half, because <span class="t-math t-keep"><i>n</i></span> is under a square root and <span class="t-hold"><span class="t-math t-keep"><span class="t-root"><span class="t-sign">√</span><span class="t-under">4</span></span> = 2</span>.</span> (b) It becomes larger by the factor <span class="t-hold"><span class="t-math"><span class="t-frac"><span class="t-top">2.576</span><span class="t-quiet">/</span><span class="t-bottom">1.960</span></span> = 1.31</span>,</span> so the interval is about 31% wider. More confidence costs precision.</p>
+</details></li>
+<li class="t-problem" id="ci-6"><h3>Problem 6</h3>
+<p>A confidence interval for a proportion runs from 0.42 to 0.50. Find <span class="t-math t-keep"><i>p̂</i></span> and the margin of error.</p>
+<details><summary>Show the answer<span class="handout-hidden"> to problem 6</span></summary>
+<p><span class="t-math t-keep"><i>p̂</i></span> is the middle of the interval: <span class="t-hold"><span class="t-math"><span class="t-frac"><span class="t-top"><span class="t-quiet">(</span>0.42 + 0.50<span class="t-quiet">)</span></span><span class="t-quiet">/</span><span class="t-bottom">2</span></span> = 0.46</span>.</span> The margin of error is half of its width: <span class="t-hold"><span class="t-math"><span class="t-frac"><span class="t-top"><span class="t-quiet">(</span>0.50 − 0.42<span class="t-quiet">)</span></span><span class="t-quiet">/</span><span class="t-bottom">2</span></span> = 0.04</span>.</span></p>
+</details></li>
+</ol></section>
+<section aria-labelledby="next"><h2 id="next">Keep going</h2>
+<p>Handout 8 of the free statistics handouts, “Inference for Proportions”, covers this topic from page 5. It has more examples and more practice problems, all with answers.</p>
+<p class="q-link-row"><a class="q-link-button" href="../statistics-8-inference-for-proportions.pdf#page=5" target="_blank" rel="noopener">Open handout 8 at page 5 (PDF) <span aria-hidden="true">↗</span></a><a class="q-link-button" href="../">All 10 statistics handouts <span aria-hidden="true">→</span></a><a class="q-link-button" href="../../../modules/ae01/dist/">Start Statistics <span aria-hidden="true">→</span></a><a class="q-link-button" href="../../../courses/probability/">Start Probability <span aria-hidden="true">→</span></a></p></section>
+<section aria-labelledby="topics"><h2 id="topics">More topic pages</h2>
+<p class="q-link-row"><a class="q-link-button" href="../../linear-algebra/gram-schmidt/">Gram–Schmidt process <span aria-hidden="true">→</span></a><a class="q-link-button" href="../../linear-algebra/least-squares/">Least-squares solutions <span aria-hidden="true">→</span></a><a class="q-link-button" href="../../linear-algebra/diagonalization/">Diagonalizing a matrix <span aria-hidden="true">→</span></a><a class="q-link-button" href="../../linear-algebra/determinants/">Determinants <span aria-hidden="true">→</span></a><a class="q-link-button" href="../chi-square-tests/">Chi-square tests: homogeneity or independence <span aria-hidden="true">→</span></a></p></section>
+<section aria-labelledby="about"><h2 id="about">About this page</h2>
+<p>This page was written with the help of an AI tool. A program worked out the results again from the numbers in each problem. The studies in the examples are made up. If you find a mistake, email <a href="mailto:hello@quidence.com?subject=Confidence%20interval%20for%20a%20proportion">hello@quidence.com</a> with the number of the problem.</p></section>
+</main></body></html>

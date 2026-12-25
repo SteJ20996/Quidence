@@ -22,6 +22,9 @@ function buildSEO(check=false){
     const description='<meta name="description" data-no-translate content="'+escape(metadata.description)+'">';
     if(/<meta\b[^>]*\bname="description"[^>]*>/.test(html))html=html.replace(/<meta\b[^>]*\bname="description"[^>]*>/,description);
     else html=html.replace('</head>',description+'\n</head>');
+    // A page with one address names it in the HTML, so a search engine does not need to run the script to see it.
+    // The activity pages take a subject in ?module=, so seo.js adds the link there. Private pages have none.
+    if(config.PAGES[metadata.pathname]&&!metadata.noindex)html=html.replace('</head>','<link rel="canonical" href="'+escape(metadata.canonical)+'">\n</head>');
     const scripts=['seo-config.js','seo.js'].map(name=>'<script src="'+prefix+name+'?v='+digest('assets/'+name)+'" defer></script>').join('');
     html=html.replace(/<head\b[^>]*>/,tag=>tag+scripts);
     if(config.PAGES[metadata.pathname]?.noindex)html=html.replace('</head>','<meta name="robots" content="noindex, follow">\n</head>');
