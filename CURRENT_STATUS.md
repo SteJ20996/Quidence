@@ -1,3 +1,14 @@
+## 2026-12-25 · Handout pages: every handout lists its lessons
+
+- **What:**
+  - Each of the 30 handout cards has a list that opens to show its lessons with their pages, 325 in all, and the page where the answers start. Each row opens the PDF at that page.
+  - `scripts/check-handout-lessons.cjs` checks every title and page against the PDFs. `npm test` fails when a PDF is replaced and its list has not been checked again.
+  - The download and open buttons carry the title of the document in hidden text, for screen readers and search engines.
+  - The PDFs are unchanged. The record is `review/handouts-20261224.md`.
+- **Checked:**
+  - The three pages with the lists closed, one open and all open, at 1280, 360 and 320 px in all four appearances: no overflow, no accessibility problem, no page error.
+  - `npm test` passes, and so do all 23 browser suites, with the Inter font and with the fallback font that CI uses. The local history stress test passes too.
+
 ## 2026-12-24 · Free handouts and practice exams for calculus, statistics and linear algebra
 
 - **What:**

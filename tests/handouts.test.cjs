@@ -25,6 +25,33 @@ test('the pages are up to date with the lists and the real file sizes, and every
   for(const href of [...main.matchAll(/href="(\.\.\/\.\.\/[^"#?]*)/g)].map(m=>m[1])){const target=path.join(root,'handouts',id,href);assert(fs.existsSync(href.endsWith('/')?path.join(target,'index.html'):target),id+' '+href);}
  }
 });
+test('every handout lists its lessons, and each one opens the PDF at its page',()=>{
+ const {createHash}=require('node:crypto');let count=0;
+ for(const {id,S}of subjects){
+  const html=page(id);
+  for(const h of S.handouts){
+   const pages=[...h.lessons.map(l=>l[1]),h.answers];count+=h.lessons.length;
+   assert(pages.every((p,i)=>Number.isInteger(p)&&p>(i?pages[i-1]:1)&&p<=h.pages),h.file+' pages out of order');
+   for(const [title,at]of h.lessons){
+    assert.equal(title,title.trim());assert.doesNotMatch(title,/'/,title);
+    assert(html.includes(`<a class="handout-page" href="${h.file}#page=${at}" target="_blank" rel="noopener"><span>${title.replaceAll('&','&amp;')}</span> <span class="handout-at">page ${at}</span></a>`),h.file+' '+title);
+   }
+   assert(html.includes(`href="${h.file}#page=${h.answers}" target="_blank" rel="noopener"><span>Answers</span>`),h.file+' answers');
+   // The page numbers were read from one exact PDF. A new PDF may move them.
+   assert.equal(createHash('sha256').update(fs.readFileSync(path.join(root,'handouts',id,h.file))).digest('hex'),h.lessonsCheckedIn,h.file+' changed. Check its lesson list, then run node scripts/check-handout-lessons.cjs --write');
+  }
+ }
+ assert.equal(count,325);
+});
+test('the check of the lesson lists reports a wrong page, title or order',()=>{
+ const {problems,letters}=require('../scripts/check-handout-lessons.cjs');
+ const S={folder:'statistics'},text=[['title'],['part1simulation','sometimeswe'],['part2arulethatruns','overtwolines','text'],['answerswithsteps']];
+ const h={file:'x.pdf',lessons:[['Simulation',2],['A Rule That Runs Over Two Lines',3]],answers:4};
+ assert.deepEqual(problems(S,h,text),[]);
+ for(const [change,expected]of [[{lessons:[['Simulation',3],h.lessons[1]]},/Simulation/],[{lessons:[['Simulations',2],h.lessons[1]]},/Simulations/],[{lessons:[h.lessons[1],h.lessons[0]].map((l,i)=>[l[0],i+2])},/Simulation|Rule/],[{answers:3},/answers do not start/]])assert.match(problems(S,{...h,...change},text).join('\n'),expected);
+ assert.equal(problems({folder:'calculus'},{file:'y.pdf',lessons:[['Continuity',1]],answers:2},[['lesson2','continuity'],['answersandsolutions']]).length,1);
+ assert.equal(letters('Derivatives of eˣ'),'derivativesofex');
+});
 test('the search description matches the page',()=>{
  const seo=require('../assets/seo-config.js');
  for(const {id,S}of subjects){

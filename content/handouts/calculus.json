@@ -11,7 +11,21 @@
    "original": "calculus/Calculus_AB_Handout_01_Limits_and_Continuity.pdf",
    "pages": 62,
    "examples": 38,
-   "topics": "Limits from graphs, tables and algebra, asymptotes, continuity and the Intermediate Value Theorem."
+   "topics": "Limits from graphs, tables and algebra, asymptotes, continuity and the Intermediate Value Theorem.",
+   "answers": 56,
+   "lessons": [
+    ["Why Limits? Average and Instantaneous Change", 5],
+    ["The Idea of a Limit and Limit Notation", 9],
+    ["Limits from Graphs, One-Sided Limits, and When Limits Do Not Exist", 12],
+    ["Estimating Limits from Tables", 17],
+    ["Limit Laws and Direct Substitution", 21],
+    ["Algebraic Techniques for the Form 0/0", 25],
+    ["The Squeeze Theorem and Trigonometric Limits", 30],
+    ["Limits Involving Infinity and Asymptotes", 35],
+    ["Continuity", 41],
+    ["The Intermediate Value Theorem", 46]
+   ],
+   "lessonsCheckedIn": "f9fda080bddc81f40562f8e8ac7c6d21feaabf5d4cb9f8650fadb48f25496cd3"
   },
   {
    "number": 2,
@@ -21,7 +35,22 @@
    "original": "calculus/Calculus_AB_Handout_02_Derivative_Definition_and_Basic_Rules.pdf",
    "pages": 60,
    "examples": 43,
-   "topics": "Rates of change, the definition of the derivative, the product and quotient rules, and the derivatives of all six trig functions."
+   "topics": "Rates of change, the definition of the derivative, the product and quotient rules, and the derivatives of all six trig functions.",
+   "answers": 54,
+   "lessons": [
+    ["Average and Instantaneous Rate of Change", 5],
+    ["The Derivative at a Point", 9],
+    ["Tangent Lines and Local Linearity", 14],
+    ["The Derivative as a Function", 18],
+    ["Estimating Derivatives from Tables and Graphs", 21],
+    ["Differentiability and Continuity", 26],
+    ["The Power Rule and the Sum Rules", 30],
+    ["Derivatives of sin x, cos x, eˣ, and ln x", 34],
+    ["The Product Rule", 38],
+    ["The Quotient Rule", 41],
+    ["Derivatives of tan x, cot x, sec x, and csc x", 44]
+   ],
+   "lessonsCheckedIn": "c9374509c9bf7b0af472b44bb1f0c32199f8acf9fd9d563fd24b153e745f34ff"
   },
   {
    "number": 3,
@@ -31,7 +60,22 @@
    "original": "calculus/Calculus_AB_Handout_03_Chain_Implicit_and_Inverse.pdf",
    "pages": 63,
    "examples": 44,
-   "topics": "Composite functions and the Chain Rule, implicit differentiation, inverse functions, inverse trig functions and higher-order derivatives."
+   "topics": "Composite functions and the Chain Rule, implicit differentiation, inverse functions, inverse trig functions and higher-order derivatives.",
+   "answers": 56,
+   "lessons": [
+    ["Composite Functions", 5],
+    ["The Chain Rule", 9],
+    ["Longer Chains and Mixed Rules", 14],
+    ["The Chain Rule with Tables, Graphs, and Units", 18],
+    ["Exponential and Logarithmic Functions with Any Base", 22],
+    ["Implicit Differentiation", 26],
+    ["Second Derivatives by Implicit Differentiation", 31],
+    ["Derivatives of Inverse Functions", 34],
+    ["Derivatives of Inverse Trigonometric Functions", 38],
+    ["Choosing the Right Method", 42],
+    ["Higher-Order Derivatives", 45]
+   ],
+   "lessonsCheckedIn": "ee664a1aea5100821c9f01e867131196f5f0fc1cf154330f3659d1936d659ee9"
   },
   {
    "number": 4,
@@ -41,7 +85,21 @@
    "original": "calculus/Calculus_AB_Handout_04_Contextual_Applications.pdf",
    "pages": 81,
    "examples": 52,
-   "topics": "Rates of change with units, straight-line motion, related rates, linear approximation and L’Hôpital’s Rule."
+   "topics": "Rates of change with units, straight-line motion, related rates, linear approximation and L’Hôpital’s Rule.",
+   "answers": 69,
+   "lessons": [
+    ["The Derivative as a Rate of Change", 4],
+    ["Estimating Rates from Tables and Graphs", 9],
+    ["Straight-Line Motion: Position and Velocity", 15],
+    ["Acceleration, Speeding Up, and Slowing Down", 22],
+    ["Rates of Change in Other Contexts", 29],
+    ["Related Rates: The Idea", 35],
+    ["Related Rates: Distances and Triangles", 40],
+    ["Related Rates: Cones, Angles, and More", 46],
+    ["Local Linearity and Linear Approximation", 51],
+    ["L’Hôpital’s Rule", 57]
+   ],
+   "lessonsCheckedIn": "9d8a6532321d078fa41192c89f1c3f243f6e0592d7173f51732e657fa0e904f5"
   },
   {
    "number": 5,
@@ -51,7 +109,23 @@
    "original": "calculus/Calculus_AB_Handout_05_Analytical_Applications.pdf",
    "pages": 105,
    "examples": 64,
-   "topics": "The Mean Value Theorem, extreme values, the First and Second Derivative Tests, concavity, curve sketching and optimization."
+   "topics": "The Mean Value Theorem, extreme values, the First and Second Derivative Tests, concavity, curve sketching and optimization.",
+   "answers": 85,
+   "lessons": [
+    ["The Mean Value Theorem", 5],
+    ["Extreme Values and Critical Points", 10],
+    ["Increasing and Decreasing Functions", 16],
+    ["The First Derivative Test", 22],
+    ["Absolute Extrema on a Closed Interval", 28],
+    ["Concavity and Points of Inflection", 33],
+    ["The Second Derivative Test", 40],
+    ["Sketching Graphs of Functions and Their Derivatives", 45],
+    ["Connecting f, f′, and f″", 53],
+    ["Introduction to Optimization", 60],
+    ["Solving Optimization Problems", 65],
+    ["Behaviors of Implicit Relations", 72]
+   ],
+   "lessonsCheckedIn": "dba437181d25ab2ffca4b460e2d7553024a50f448d6eae7df00dcfd5cccc73fb"
   },
   {
    "number": 6,
@@ -61,7 +135,23 @@
    "original": "calculus/Calculus_AB_Handout_06_Integration_and_Accumulation.pdf",
    "pages": 102,
    "examples": 72,
-   "topics": "Riemann and trapezoidal sums, the definite integral, the Fundamental Theorem of Calculus, antiderivatives and substitution."
+   "topics": "Riemann and trapezoidal sums, the definite integral, the Fundamental Theorem of Calculus, antiderivatives and substitution.",
+   "answers": 87,
+   "lessons": [
+    ["Exploring Accumulation of Change", 4],
+    ["Approximating Areas with Riemann Sums", 10],
+    ["The Trapezoidal Rule", 16],
+    ["Riemann Sums, Summation Notation, and Definite Integral Notation", 22],
+    ["The Fundamental Theorem of Calculus and Accumulation Functions", 29],
+    ["Interpreting the Behavior of Accumulation Functions Involving Area", 36],
+    ["Applying Properties of Definite Integrals", 41],
+    ["Finding Antiderivatives and Indefinite Integrals: Basic Rules and Notation", 48],
+    ["The Fundamental Theorem of Calculus Part 2 and Definite Integrals", 55],
+    ["Integrating Using Substitution", 61],
+    ["Substitution in Definite Integrals", 67],
+    ["Long Division, Completing the Square, and Choosing a Method", 73]
+   ],
+   "lessonsCheckedIn": "7488b5c58cf03df6d5b743a35fa9122b83cd64899947e37515487a988f9ff68e"
   },
   {
    "number": 7,
@@ -71,7 +161,20 @@
    "original": "calculus/Calculus_AB_Handout_07_Differential_Equations.pdf",
    "pages": 99,
    "examples": 59,
-   "topics": "Checking solutions, slope fields, separation of variables, particular solutions, and exponential growth and decay."
+   "topics": "Checking solutions, slope fields, separation of variables, particular solutions, and exponential growth and decay.",
+   "answers": 81,
+   "lessons": [
+    ["Modeling Situations with Differential Equations", 6],
+    ["Verifying Solutions for Differential Equations", 13],
+    ["Sketching Slope Fields", 20],
+    ["Reasoning Using Slope Fields", 28],
+    ["Reading a Differential Equation Without Solving It", 36],
+    ["Separation of Variables: General Solutions", 44],
+    ["Particular Solutions Using Initial Conditions and Separation of Variables", 50],
+    ["Exponential Models with Differential Equations", 58],
+    ["More Models and Putting It All Together", 64]
+   ],
+   "lessonsCheckedIn": "0622f0cf2a3da803652e5e86cd11dcef82aaefc4a2973f9609dd298854c45f88"
   },
   {
    "number": 8,
@@ -81,7 +184,23 @@
    "original": "calculus/Calculus_AB_Handout_08_Applications_of_Integration.pdf",
    "pages": 127,
    "examples": 71,
-   "topics": "Average value, motion with integrals, net change, areas between curves, and volumes by cross sections, discs and washers."
+   "topics": "Average value, motion with integrals, net change, areas between curves, and volumes by cross sections, discs and washers.",
+   "answers": 103,
+   "lessons": [
+    ["Finding the Average Value of a Function on an Interval", 6],
+    ["Connecting Position, Velocity, and Acceleration of Functions Using Integrals", 14],
+    ["Using Accumulation Functions and Definite Integrals in Applied Contexts", 22],
+    ["Finding the Area Between Curves Expressed as Functions of x", 30],
+    ["Finding the Area Between Curves Expressed as Functions of y", 37],
+    ["Finding the Area Between Curves That Intersect at More Than Two Points", 43],
+    ["Volumes with Cross Sections: Squares and Rectangles", 50],
+    ["Volumes with Cross Sections: Triangles and Semicircles", 58],
+    ["Volume with Disc Method: Revolving Around the x- or y-Axis", 66],
+    ["Volume with Disc Method: Revolving Around Other Axes", 72],
+    ["Volume with Washer Method: Revolving Around the x- or y-Axis", 79],
+    ["Volume with Washer Method: Revolving Around Other Axes, and Putting It All Together", 88]
+   ],
+   "lessonsCheckedIn": "d7d06f891159ec73d140be1c82d62d914130499df9bfdca8e720485ce1fc1dbe"
   },
   {
    "number": 9,
@@ -91,7 +210,23 @@
    "original": "calculus/Calculus_BC_Handout_09_BC_Topics_in_Units_6-8.pdf",
    "pages": 127,
    "examples": 76,
-   "topics": "Integration by parts, partial fractions, improper integrals, Euler’s method, logistic models and arc length."
+   "topics": "Integration by parts, partial fractions, improper integrals, Euler’s method, logistic models and arc length.",
+   "answers": 106,
+   "lessons": [
+    ["Integration by Parts", 6],
+    ["Repeated Integration by Parts and the Tabular Method", 13],
+    ["Integrating Rational Functions with Partial Fractions", 21],
+    ["Partial Fractions, Long Division, and Choosing a Technique", 28],
+    ["Improper Integrals with Infinite Limits", 35],
+    ["Improper Integrals with Infinite Discontinuities", 42],
+    ["Euler’s Method", 50],
+    ["Euler’s Method: Accuracy, Concavity, and AP Questions", 57],
+    ["Logistic Models", 66],
+    ["Logistic Models: Fastest Growth and the Solution Formula", 74],
+    ["Arc Length of a Curve y = f(x)", 83],
+    ["More Arc Length: Curves x = g(y), Arc Length Functions, and AP Questions", 91]
+   ],
+   "lessonsCheckedIn": "2666d576b559bc5546be0dd0466c2577182f6d695f9fc61c5eac45ca79ba8fe6"
   },
   {
    "number": 10,
@@ -101,7 +236,23 @@
    "original": "calculus/Calculus_BC_Handout_10_Parametric_Polar_and_Vector_Functions.pdf",
    "pages": 123,
    "examples": 74,
-   "topics": "Slopes and lengths of parametric curves, motion in the plane, polar curves and polar area."
+   "topics": "Slopes and lengths of parametric curves, motion in the plane, polar curves and polar area.",
+   "answers": 103,
+   "lessons": [
+    ["Parametric Equations and Their Graphs", 5],
+    ["Derivatives of Parametric Equations", 12],
+    ["Second Derivatives of Parametric Equations", 19],
+    ["Arc Length of Parametric Curves", 28],
+    ["Vector-Valued Functions and Their Derivatives", 35],
+    ["Integrating Vector-Valued Functions", 42],
+    ["Planar Motion: Velocity, Acceleration, and Speed", 48],
+    ["Planar Motion: Displacement, Position, and Distance Traveled", 56],
+    ["Polar Coordinates and Polar Graphs", 64],
+    ["Derivatives of Polar Curves", 73],
+    ["Area of a Polar Region", 82],
+    ["Area Between Two Polar Curves and AP Questions", 89]
+   ],
+   "lessonsCheckedIn": "59f55a9b1b4b27565566bc128452b4b852d417154eee9a4320750b4969f77893"
   },
   {
    "number": 11,
@@ -111,7 +262,24 @@
    "original": "calculus/Calculus_BC_Handout_11_Sequences_Series_and_Convergence_Tests.pdf",
    "pages": 137,
    "examples": 77,
-   "topics": "Partial sums, geometric and telescoping series, the convergence tests, absolute and conditional convergence, and choosing a test."
+   "topics": "Partial sums, geometric and telescoping series, the convergence tests, absolute and conditional convergence, and choosing a test.",
+   "answers": 115,
+   "lessons": [
+    ["Sequences", 6],
+    ["Limits of Sequences", 14],
+    ["Infinite Series and Partial Sums", 22],
+    ["Geometric Series", 31],
+    ["The nth Term Test for Divergence", 40],
+    ["The Integral Test", 46],
+    ["The Harmonic Series and p-Series", 54],
+    ["The Comparison Tests", 61],
+    ["The Alternating Series Test", 69],
+    ["The Ratio Test", 77],
+    ["Absolute and Conditional Convergence", 84],
+    ["The Alternating Series Error Bound", 91],
+    ["Choosing a Convergence Test", 97]
+   ],
+   "lessonsCheckedIn": "2a633cd9c4d2b6830d612f91ca19b254be24abf8804b6417209fd8743e329c18"
   },
   {
    "number": 12,
@@ -121,7 +289,23 @@
    "original": "calculus/Calculus_BC_Handout_12_Taylor_Polynomials_and_Power_Series.pdf",
    "pages": 131,
    "examples": 74,
-   "topics": "Taylor and Maclaurin polynomials, the Lagrange error bound, power series and their intervals of convergence, and new series from known ones."
+   "topics": "Taylor and Maclaurin polynomials, the Lagrange error bound, power series and their intervals of convergence, and new series from known ones.",
+   "answers": 106,
+   "lessons": [
+    ["Polynomial Approximations", 6],
+    ["Taylor Polynomials Centered at x = a", 13],
+    ["The Lagrange Error Bound", 21],
+    ["Taylor and Maclaurin Series", 29],
+    ["Error Bounds for Taylor Approximations: How Many Terms?", 36],
+    ["Power Series", 44],
+    ["Finding the Radius of Convergence", 51],
+    ["The Interval of Convergence", 58],
+    ["Representing Functions as Power Series", 66],
+    ["Differentiating and Integrating Power Series", 73],
+    ["New Series from Known Ones", 81],
+    ["Putting It All Together: AP Taylor and Power Series Questions", 90]
+   ],
+   "lessonsCheckedIn": "13f2fe9fb6fe3b9cbf76729fd54de814e190dea47c23eb3092fc96a2d7f6fc2e"
   }
  ],
  "exams": [
