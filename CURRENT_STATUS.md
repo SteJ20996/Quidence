@@ -4,7 +4,7 @@
   - Three download pages, `handouts/calculus/`, `handouts/statistics/` and `handouts/linear-algebra/`, offer the owner's 30 handouts and 10 exams with answers, 47 PDFs in all. They are free, with no sign-in. The homepage and the three subject pages link to them.
   - The PDFs are copied byte for byte from the owner's handouts repository, as the owner decided. This replaces the plan of 2026-12-22 to add a title and a link to page 1.
   - `scripts/build-handouts.cjs` builds the pages from `content/handouts/*.json`, and `--from <folder>` copies the PDFs first.
-  - The answers in the calculus and statistics handouts and in the 10 exams were solved again. The owner corrected 23 points in the handouts repository, and the 20 corrected PDFs are copied here. Some optional wording points remain. The record is `review/handouts-20261224.md`.
+  - The answers in the calculus and statistics handouts and in the 10 exams were solved again. The owner corrected 23 points in the handouts repository, and the 20 corrected PDFs are copied here. On 2026-12-25 the owner replaced eight problems, which updates five PDFs (Calculus 4, 9, 10 and 12, and Statistics 6). Some optional wording points remain. The record is `review/handouts-20261224.md`.
 - **Checked:**
   - `npm test` passes, and all 47 PDFs download as the same file as the original.
   - The three pages at 1280, 360 and 320 px in all four appearances: no overflow, no accessibility problem, no page error.
