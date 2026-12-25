@@ -1,3 +1,12 @@
+## 2026-12-25 · Search setup guide rewritten for the English-only site
+
+- **What:**
+  - `SEO_SETUP.md` still described the Spanish version, 26 addresses and manual uploads. It now matches the site: English only, 28 addresses in the sitemap, the three handout pages, and automatic deployment after a merge.
+  - The steps for Google Search Console were checked against Google's current help pages.
+  - The guide names one open setting for the owner: `http://www.quidence.com` is served without a redirect to `https`. Cloudflare's "Always Use HTTPS" fixes it.
+  - A new test compares the guide with the sitemap, so the guide cannot fall behind unnoticed.
+- **Checked:** `npm test` passes, and every link in the guide opens. No page of the site changed.
+
 ## 2026-12-25 · Handout pages: every handout lists its lessons
 
 - **What:**

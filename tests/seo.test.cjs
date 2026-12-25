@@ -36,6 +36,12 @@ test('sitemap includes canonical public entries and excludes workspaces and vers
   const robots=fs.readFileSync(path.join(root,'robots.txt'),'utf8');assert.match(robots,/Sitemap: https:\/\/www\.quidence\.com\/sitemap\.xml/);
   assert.doesNotMatch(robots,/Disallow: \/(?:reports|records|account|assets)\//);
 });
+test('the owner guide matches the sitemap and the English-only site',()=>{
+  const guide=fs.readFileSync(path.join(root,'SEO_SETUP.md'),'utf8'),listed=[...fs.readFileSync(path.join(root,'sitemap.xml'),'utf8').matchAll(/<loc>([^<]+)/g)].map(m=>m[1]);
+  assert.equal(Number(guide.match(/目前 (\d+) 個網址/)[1]),listed.length);
+  for(const url of ['/','/handouts/calculus/','/handouts/statistics/','/handouts/linear-algebra/'])assert(guide.includes('`'+SEO.ORIGIN+url+'`')&&listed.includes(SEO.ORIGIN+url),url);
+  assert.doesNotMatch(guide,/hreflang|西語|\?lang=en/);
+});
 test('private noindex survives without JavaScript and valid activities have no initial blocking rule',()=>{
   for(const route of ['account','records','reports']){
     const html=fs.readFileSync(path.join(root,route,'index.html'),'utf8');assert.match(html,/<meta name="robots" content="noindex, follow">/);assert(SEO.resolve('/'+route+'/').noindex);
