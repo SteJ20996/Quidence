@@ -1,60 +1,89 @@
-# Quidence 基礎 SEO 設定
+# Quidence 搜尋引擎設定
 
-本輪以 `https://www.quidence.com` 為正式主站，保留現有課程路徑、語言選擇和本機學生紀錄。沒有替你部署、提交 Google 索引或修改 Cloudflare DNS。
+正式主站是 `https://www.quidence.com`，只有英文。這份說明分兩部分：網站已經做好的設定，以及需要你用自己的帳號完成的步驟。內容在 2026-12-25 對照程式、線上回應和 Google 官方文件核對過。
 
-## 已完成的程式碼設定
+## 需要你完成的步驟
 
-- `robots.txt` 允許檢索公開頁面及其 CSS/JS，列出 sitemap，禁止檢索 `/api/`。報告工作區保持可檢索，讓搜尋引擎看到 `noindex`。
-- `sitemap.xml` 列出首頁、11 門課程、資料使用說明的英文和西語版本，共 26 個標準網址。不收錄帳戶、個人紀錄、報告工作區、內部模組工具頁、歷史物理入口或未發布預覽。
-- 語言版本沿用 `?lang=en` 和 `?lang=es`。這兩個網址可直接選擇語言，不依賴上次的語言偏好。`hreflang` 的 `en`、`es`、`es-MX` 互相對應；兩個西語標記指向同一份拉美西語內容。
-- 標準網址保留活動的 `module` 參數及語言，去除版本號、追蹤參數和 hash。不會把所有學科的測試頁歸到同一個無課程參數的網址。
-- 標題、描述和分享資訊區分課程及語言。帳戶、紀錄和報告頁在原始 HTML 中即含 `noindex`，靜態部署包也包含相應 `X-Robots-Tag` 規則。
-- 不增加第三方追蹤腳本，不讀取學生答案，不修改 localStorage，也不自動轉址到另一網域。
+### 1. Google Search Console
 
-## 目前階段的限制
+1. 開啟 https://search.google.com/search-console ，登入你自己的 Google 帳號。
+2. 如果已經有 `quidence.com` 這個資源，直接用它，跳到第 6 步。沒有的話，選 **Add property → Domain**，填 `quidence.com`，不要加 `https://` 或 `www`。
+3. 複製 Google 給你的 TXT 值。Google 有時會給 CNAME，照畫面上的類型做。
+4. 在 Cloudflare 開啟 `quidence.com` → DNS → Records → Add record。Type 選 `TXT`，Name 填 `@`，Content 貼上完整的 `google-site-verification=...`，TTL 用 Auto。其他 DNS 紀錄都不要動。
+5. 回到 Search Console 按 **Verify**。新紀錄可能要兩三天才生效，失敗的話晚點再按。驗證成功後，這筆紀錄要一直留著，刪掉就會失去驗證。
+6. 在 **Sitemaps** 提交 `https://www.quidence.com/sitemap.xml`。
+7. 在最上方的 **URL Inspection** 逐一貼上下面的網址，按 **Test live URL** 檢查，再按 **Request indexing**：
+   - `https://www.quidence.com/`
+   - `https://www.quidence.com/handouts/calculus/`
+   - `https://www.quidence.com/handouts/statistics/`
+   - `https://www.quidence.com/handouts/linear-algebra/`
 
-現有靜態託管透過 JavaScript 翻譯同一份 HTML，因此 canonical 與 hreflang 在渲染後產生，原始 HTML 不寫死一個隨後被西語覆蓋的英文 canonical。Google 支援 JavaScript 產生這些資訊，但實際效果須在 Search Console 的 URL Inspection 中檢查“渲染後的 HTML”。未來可在課程介紹完成後產生獨立英文／西語靜態頁面，讓資訊直接出現在初始回應裡；本輪不遷移網址或學生紀錄。
+   測試結果應該是：網頁可以存取、沒有 `noindex`，而且渲染後的 HTML 裡，canonical 就是同一個網址。
+8. 再檢查 `https://www.quidence.com/reports/`。這一頁應該顯示被 `noindex` 排除，這是正確的，不要要求收錄。
 
-Google 可以選擇不同的 canonical；canonical 和 sitemap 都不保證收錄或排名。`noindex` 不是隱私存取控制。目前學生答案只存在各自瀏覽器中，本輪也不會把它們發布到任何公開網址。
+每天能檢查和要求收錄的網址有上限，所以只挑重要的頁面，其餘交給 sitemap。同一個網址重複要求不會比較快。
 
-## 本機維護與部署
+### 2. Cloudflare：把 http 轉到 https
 
-修改 SEO 設定或重新產生首頁／課程頁後，按順序執行：
+2026-12-25 檢查時，`http://www.quidence.com` 沒有轉到 `https`，會用沒加密的連線送出整頁。不帶 `www` 的 `quidence.com` 則正常轉到 `https://www.quidence.com`，並保留路徑和參數。
+
+在 Cloudflare 開啟 SSL/TLS → Edge Certificates，打開 **Always Use HTTPS**。如果看不到這個選項，先確認 SSL/TLS 的加密模式不是 Off。
+
+打開以前要知道：學習紀錄存在瀏覽器裡，`http` 和 `https` 各存一份。如果有人一直用 `http://www.quidence.com` 作答，轉址以後他會看不到那邊的紀錄。紀錄不會被刪除，但也沒辦法從網站匯出。你自己用過 `http` 網址作答的話，先匯出再打開這個設定。
+
+`.org` 和 `.app` 兩個網域不在這份設定的範圍內，不要替它們加上永久轉址。
+
+## 網站已經做好的設定
+
+- **`robots.txt`：** 允許檢索公開頁面和它們的 CSS、JS，列出 sitemap，禁止檢索 `/api/`。
+- **`sitemap.xml`：** 列出首頁、各課程、三個講義頁、Intuition Lab、跨科專題、賽局理論專題和資料使用說明，目前 28 個網址。清單由 `assets/seo-config.js` 產生，新增公開頁面時改那裡。
+- **標題和描述：** 每頁都有自己的英文標題和描述，直接寫在 HTML 裡。
+- **canonical：** 每頁只有一個標準網址，會去掉 `?lang=`、版本號、追蹤參數和 `#` 後面的部分，只在活動頁保留有效的 `module` 參數。舊的 `?lang=es` 連結仍然顯示英文，標準網址是不帶參數的那一頁。
+- **不收錄的頁面：** `/account/`、`/records/`、`/reports/` 在 HTML 和 `X-Robots-Tag` 回應標頭裡都標了 `noindex`。`robots.txt` 沒有擋這三頁，因為 Google 要讀得到頁面，才看得到 `noindex`。活動頁沒有帶有效的 `module` 時，也會標 `noindex`。
+- **講義 PDF：** Google 可以收錄 PDF。PDF 沒有列在 sitemap，由講義頁連過去；每課的連結都寫出課名。
+- **不做的事：** 沒有第三方追蹤程式，不讀取學生的答案，也不會改動存在瀏覽器裡的紀錄。
+
+`noindex` 只是請搜尋引擎不要收錄，不能用來保護隱私。
+
+## 目前的限制
+
+- **canonical 是由 JavaScript 加上的。** Google 接受這種做法，但建議直接寫在 HTML 裡。當初這樣做是因為同一份 HTML 要顯示兩種語言，現在只有英文，這個理由已經不在了。固定網址的頁面可以改成直接寫進 HTML，目前還沒有做。
+- **14 個線性代數 PDF 的檔案屬性裡沒有標題。** 搜尋結果可能會用別的文字當標題。PDF 照原檔複製，要改的話要在講義庫裡改。
+- **提交不等於收錄。** Google 說檢索可能要幾天到幾週，而且 sitemap 和 Request indexing 都不保證收錄或排名。
+
+## 修改頁面以後
+
+改了標題、描述或新增頁面後，依序執行：
 
 ```bash
 npm run build:seo
 npm run version:activities
 npm run build:seo
-npm run test:seo
 npm test
-npm run build:static
+rm -rf static-release && npm run build:static
 ```
 
-第二次 `build:seo` 是冪等整理檢查；建置腳本會拒絕遺漏或過期的 SEO 檔案。`static-release/` 必須是新的空輸出位置，只將其中的檔案部署到現有 Cloudflare Worker。ZIP 根目錄應直接包含 `index.html`、`robots.txt`、`sitemap.xml`、`assets/` 等。
+第二次 `build:seo` 是確認用的，應該顯示 `"changed":0`。SEO 檔案過期時，`build:static` 會停下來。改的是講義頁的話，先執行 `node scripts/build-handouts.cjs`。
 
-`_headers` 的效果取決於託管設定，應上線後檢查實際回應；報告頁另有 HTML `noindex`，不完全依賴回應標頭。
+合併進 `main` 以後，Cloudflare 會自動建置並部署，不用手動上傳。
 
-## Google Search Console：需要你完成的帳號步驟
+## 之後怎麼看成效
 
-1. 開啟 https://search.google.com/search-console ，使用你自己的 Google 帳號。
-2. Add property 選擇 **Domain**，填 `quidence.com`，不填協定或 `www`。若已有這個 Domain property，直接使用它。
-3. 複製 Google 實際給出的 TXT 值，不使用範例或佔位驗證碼。
-4. 在 Cloudflare 中開啟 `quidence.com` → DNS → Records → Add record。Type 選 `TXT`，Name 填 `@`，Content 貼上完整的 `google-site-verification=...`，TTL 使用 Auto。保留所有原有 DNS、郵件和網站紀錄。
-5. 返回 Search Console 點選 Verify，成功後保留這個 TXT 紀錄。
-6. 部署本輪網站包並確認主站恢復正常開放後，在 Sitemaps 提交 `https://www.quidence.com/sitemap.xml`。只提交正式公開內容，暫時關閉的課程先從設定中移除或延後提交。
-7. 用 URL Inspection 檢查首頁、微積分和數論的英／西語網址，例如 `https://www.quidence.com/courses/number-theory/?lang=es`。執行 Test live URL，檢查頁面可存取、渲染後正文是西語、canonical 指向同一西語網址，且正常課程沒有 `noindex`。
-8. 對照檢查 `/reports/` 應當不參與收錄。公開課程確認正常後才請求索引。
+每隔幾週看一次：
 
-主網域的 Cloudflare 轉址繼續使用現有規則，另行確認裸網域轉址到 `www.quidence.com` 時保留原路徑和 query。不要把 `.org` 或 `.app` 加上永久轉址，本輪沒有改變它們的用途。
+- **Page indexing：** 哪些頁面已經收錄，沒收錄的原因是什麼。
+- **Performance：** 曝光、點擊和搜尋詞。可以用網址篩選 `/handouts/`，單獨看講義頁。
 
-## 後續觀察
+早期曝光少，不代表設定有錯。先確認頁面有沒有被收錄，再決定要不要補內容。
 
-記錄正式部署日期。每隔幾週查看 Page indexing、Performance 中的曝光、點擊和搜尋詞，分別查看英文／西語網址。早期曝光少不能直接說明設定失效；先確認檢索、渲染和收錄狀態，再改善課程介紹與原創講解。
+## 官方文件
 
-## 官方依據
-
-- [Google：canonical](https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls)
-- [Google：JavaScript SEO](https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics)
-- [Google：雙語版本與 hreflang](https://developers.google.com/search/docs/specialty/international/localized-versions)
-- [Google：noindex](https://developers.google.com/search/docs/crawling-indexing/block-indexing)
-- [Search Console：網域驗證](https://support.google.com/webmasters/answer/9008080)
+- [驗證網站擁有權](https://support.google.com/webmasters/answer/9008080)
+- [Sitemaps 報告](https://support.google.com/webmasters/answer/7451001)
+- [URL Inspection](https://support.google.com/webmasters/answer/9012289)
+- [要求 Google 重新檢索](https://developers.google.com/search/docs/crawling-indexing/ask-google-to-recrawl)
+- [canonical](https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls)
+- [JavaScript 網頁的基本設定](https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics)
+- [noindex](https://developers.google.com/search/docs/crawling-indexing/block-indexing)
+- [可以收錄的檔案類型](https://developers.google.com/search/docs/crawling-indexing/indexable-file-types)
+- [Cloudflare：Always Use HTTPS](https://developers.cloudflare.com/ssl/edge-certificates/additional-options/always-use-https/)
