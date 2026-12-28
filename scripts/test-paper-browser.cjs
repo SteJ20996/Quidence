@@ -43,12 +43,12 @@ async function main(){
   assert.equal(await page.evaluate(key=>localStorage.getItem(key),LOCALE),'es','saved language preference left in place');
   await page.goto(origin+'/');await english('home');
   const shots=path.join(__dirname,'../review/paper-screenshots');fs.mkdirSync(shots,{recursive:true});
-  for(const width of [320,375,768,920,1024,1199,1280,1440,1512]){
+  for(const width of [320,375,768,920,1024,1199,1280,1364,1440,1512]){
    await page.setViewportSize({width,height:1000});await page.evaluate(()=>document.fonts.ready);
    for(const [category,count]of [['all',25],['school',6],['further',9],['science',3],['cs',1],['contest',1],['business',1],['cross',4]]){
     await page.locator('button[data-home-view="courses"]').click();await page.locator('button[data-category="'+category+'"]').click();assert.equal(await page.locator('.subject-card:visible').count(),count);
-    const bounds=await page.evaluate(()=>({overflow:document.documentElement.scrollWidth-innerWidth,links:[...document.querySelectorAll('.subject-card:not([hidden])>.q-paper-entry')].map(e=>{const a=e.getBoundingClientRect(),b=e.closest('.subject-card').getBoundingClientRect();return a.left>=b.left&&a.right<=b.right+1&&e.scrollWidth<=e.clientWidth+1;}),header:[...document.querySelector('.qh-site-header').children].filter(e=>getComputedStyle(e).display!=='none').map(e=>{const r=e.getBoundingClientRect();return r.left>=0&&r.right<=innerWidth+1;})}));
-    assert(bounds.overflow<=1,width+' overflow');assert(bounds.links.every(Boolean),width+' clipped links');assert(bounds.header.every(Boolean),width+' clipped header');result.categories++;
+    const bounds=await page.evaluate(()=>({overflow:document.documentElement.scrollWidth-innerWidth,bar:[...document.querySelectorAll('.q-categories button')].every(e=>e.getBoundingClientRect().right<=e.parentElement.getBoundingClientRect().right+1),links:[...document.querySelectorAll('.subject-card:not([hidden])>.q-paper-entry')].map(e=>{const a=e.getBoundingClientRect(),b=e.closest('.subject-card').getBoundingClientRect();return a.left>=b.left&&a.right<=b.right+1&&e.scrollWidth<=e.clientWidth+1;}),header:[...document.querySelector('.qh-site-header').children].filter(e=>getComputedStyle(e).display!=='none').map(e=>{const r=e.getBoundingClientRect();return r.left>=0&&r.right<=innerWidth+1;})}));
+    assert(bounds.overflow<=1,width+' overflow');assert(bounds.bar,width+' category bar past its column');assert(bounds.links.every(Boolean),width+' clipped links');assert(bounds.header.every(Boolean),width+' clipped header');result.categories++;
    }
    await page.locator('button[data-category="all"]').click();
    if([375,1512].includes(width))await page.screenshot({path:path.join(shots,'paper-en-'+width+'.png'),fullPage:width===1512});

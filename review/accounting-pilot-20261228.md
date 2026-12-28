@@ -49,6 +49,7 @@ Every lesson, number, name and question was written for Quidence with an AI tool
   - The first version never said that something can be neither, nor that the shop is separate from its owner. Both are now in lesson 1.
   - "Expenses in the month they help" became "used up". Account, entry, balance and accumulated depreciation are now explained where they first matter.
 - **The page.** `scripts/test-accounting-browser.cjs` plays the four lessons and all three parts of the practice, with right and wrong answers, in four appearances and at 320, 375 and 1280 px. It checks contrast, names, page width and keyboard scrolling, two open tabs, and a saved record that cannot be read, which is kept.
+- **The homepage.** The eighth category tab made the bar too wide in two appearances: in Learning Atlas the whole page scrolled sideways between about 700 and 800 px, and in Paper Explorer the last tab ran past its column between about 1,360 and 1,440 px. A first check at a few widths had missed both. The bar was then measured every 4 px from 600 to 1,500 px after the fix, and the browser suites now check it.
 
 ## What is still open
 
