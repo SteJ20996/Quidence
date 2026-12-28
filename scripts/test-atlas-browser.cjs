@@ -15,7 +15,7 @@ async function main(){
   const links=()=>page.locator('.subject-card').evaluateAll(es=>Object.fromEntries(es.map(e=>[e.dataset.subject,[...e.querySelectorAll('a')].map(a=>a.getAttribute('href'))])));
   await page.goto(origin+'/?lang=en');await english();const originalLinks=await links();
   await chooseTheme(page,'atlas');await page.evaluate(()=>document.fonts.ready);
-  assert.deepEqual(await page.locator('.q-atlas-group').evaluateAll(es=>es.map(e=>[e.dataset.atlasGroup,e.querySelectorAll('.subject-card').length])),[['school',6],['further',9],['science',3],['cs',1],['contest',1],['cross',4]]);
+  assert.deepEqual(await page.locator('.q-atlas-group').evaluateAll(es=>es.map(e=>[e.dataset.atlasGroup,e.querySelectorAll('.subject-card').length])),[['school',6],['further',9],['science',3],['cs',1],['contest',1],['business',1],['cross',4]]);
   // Every card has the size of a School Mathematics card, and Science's three courses share one row.
   for(const [width,columns] of [[1440,4],[1180,3],[900,4],[390,2]]){
    await page.setViewportSize({width,height:1000});await page.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));
@@ -39,11 +39,11 @@ async function main(){
   const shots=path.join(__dirname,'../review/atlas-screenshots');fs.mkdirSync(shots,{recursive:true});
   for(const width of [320,375,600,768,1000,1024,1280,1281,1512]){
    await page.setViewportSize({width,height:1000});await page.evaluate(()=>document.fonts.ready);
-   for(const [category,count]of [['all',24],['school',6],['further',9],['science',3],['cs',1],['contest',1],['cross',4]]){
+   for(const [category,count]of [['all',25],['school',6],['further',9],['science',3],['cs',1],['contest',1],['business',1],['cross',4]]){
     await page.locator('button[data-home-view="courses"]').click();await page.locator('button[data-category="'+category+'"]').click();assert.equal(await page.locator('.subject-card:visible').count(),count);assert.equal(await page.locator('.q-atlas-group:visible').count(),category==='all'?6:1);
     const bounds=await page.evaluate(()=>({overflow:document.documentElement.scrollWidth-innerWidth,links:[...document.querySelectorAll('.subject-card:not([hidden])>.q-paper-entry')].map(e=>{const a=e.getBoundingClientRect(),b=e.closest('.subject-card').getBoundingClientRect();return a.left>=b.left&&a.right<=b.right+1&&e.scrollWidth<=e.clientWidth+1&&(innerWidth>700||a.height>=44);}),header:[...document.querySelector('.qh-site-header').children].filter(e=>getComputedStyle(e).display!=='none').map(e=>{const r=e.getBoundingClientRect();return r.left>=0&&r.right<=innerWidth+1;})}));
     assert(bounds.overflow<=1,width+' overflow '+bounds.overflow);assert(bounds.links.every(Boolean),width+' clipped links/touch targets');assert(bounds.header.every(Boolean),width+' clipped header');result.categories++;
-    await page.locator('button[data-home-view="map"]').click();assert.equal(await page.locator('#cartoon-knowledge-map .map-panel').count(),['all','cross'].includes(category)?5:1);assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));result.mapViews++;
+    await page.locator('button[data-home-view="map"]').click();assert.equal(await page.locator('#cartoon-knowledge-map .map-panel').count(),['all','cross'].includes(category)?6:1);assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));result.mapViews++;
    }
    await page.locator('button[data-category="all"]').click();await page.locator('button[data-home-view="courses"]').click();
    if([375,1512].includes(width))await page.screenshot({path:path.join(shots,'atlas-en-'+width+'.png')});

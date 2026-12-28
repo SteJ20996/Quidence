@@ -1,3 +1,17 @@
+## 2026-12-28 · Financial Accounting: a pilot of four lessons and a shop's books
+
+- **What:**
+  - A new course, `courses/accounting/`, in a new homepage group, Business. The lessons cover what a business has and owes, how the three statements connect, debits and credits, and which month revenue and expenses belong to.
+  - The practice has three parts: sort 12 items into asset, liability or neither; keep one month of an invented bike shop's books, 17 events; and find what is wrong in 10 entries of the next month. After a wrong entry the page says which part to look at again: the account, the time, up or down, the side, or the amount.
+  - The course is on both maps, in the sitemap (35 addresses) and in all four appearances. The practice keeps its own record in the browser.
+  - All 51 questions are in the source ledger as not cleared. The record is `review/accounting-pilot-20261228.md`.
+  - `SEO_SETUP.md` now says that `http` pages are redirected to `https`, and describes how Google adds its own record through Cloudflare.
+- **Checked:**
+  - `tests/accounting.test.cjs` compares every entry, balance and statement with a second key written by hand.
+  - A second AI reader answered the 51 questions without the key, and all its answers agree. Its 19 comments led to clearer wording, above all where an advance payment was called a liability.
+  - The new browser suite `npm run test:accounting:browser` plays the lessons and the whole practice.
+- **Open:** no accounting teacher has read the course. The tests show that the numbers add up, not that every event is classified the way a teacher would do it.
+
 ## 2026-12-25 · Six topic pages, and the subject name in the course headings
 
 - **What:**

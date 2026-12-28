@@ -1,0 +1,77 @@
+'use strict';
+// Plays the Financial Accounting page in a real browser: every step of the four lessons with its model, and the whole
+// practice, answered, checked, saved, reloaded and carried on, at desktop and phone widths, with no page errors.
+const assert=require('node:assert/strict');
+const {chromium}=require('playwright'),{createServer}=require('../backend/server.cjs'),{pageProblems}=require('./accessibility-audit.cjs');
+const A=require('../assets/accounting-core.js'),B=require('../assets/accounting-books.js'),C=require('../courses/accounting/content.js');
+(async()=>{
+ const server=createServer();await new Promise(r=>server.listen(0,'127.0.0.1',r));const origin='http://127.0.0.1:'+server.address().port,url=origin+'/courses/accounting/';
+ const browser=await chromium.launch(),errors=[];
+ const open=async(theme,width)=>{const context=await browser.newContext({viewport:{width,height:900},reducedMotion:'reduce'});await context.addInitScript(t=>localStorage.setItem('quidence_ui_theme_v1',t),theme);
+  const page=await context.newPage();page.setDefaultTimeout(10000);page.on('pageerror',e=>errors.push(`${theme} ${width}: ${e.message}`));page.on('console',m=>{if(m.type()==='error')errors.push(`${theme} ${width}: ${m.text()}`);});return{context,page};};
+ // Nothing runs off the screen, no broken number shows, and the page passes the accessibility checks as it is now.
+ const tidy=async(page,where,selector)=>{
+  assert(await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth)<=1,where+' overflows');
+  const text=await page.locator(selector).innerText();assert.doesNotMatch(text,/undefined|NaN|Infinity/,where);assert.doesNotMatch(text,/(^|[\s(])-\$?\d/m,where+': a hyphen shown as a minus sign');
+  assert.deepEqual(await pageProblems(page),[],where);};
+ async function lessons(theme,width){
+  const {context,page}=await open(theme,width);await page.goto(url);
+  for(const [i,l]of C.LESSONS.entries()){const where=`${theme} ${width} lesson ${i+1}`;
+   await page.locator(`[data-action="open"][data-index="${i}"]`).first().click();
+   await page.locator('#answer-form input[value="unsure"]').check();await page.locator('#answer-form [name="explanation"]').fill('A first idea.');await page.locator('#answer-form button[type="submit"]').click();await page.locator('[data-action="next"]').click();
+   for(let step=0;step<4;step++){
+    await page.locator('#step-prediction').fill('My guess');await page.locator('[data-action="save-step-prediction"]').click();
+    await page.locator('#lab-graphs .books-table').first().waitFor();if(step<3)await page.locator('[data-action="next-step"]').click();}
+   // The last choice of every control, and back again.
+   for(const c of l.controls){const box=page.locator(`[data-lab="${c.name}"]`);if(c.options){for(const o of c.options)await box.selectOption(Array.isArray(o)?o[0]:o.value);}else for(const v of[c.min,c.max])await box.evaluate((e,v)=>{e.value=v;e.dispatchEvent(new Event('input',{bubbles:true}));e.dispatchEvent(new Event('change',{bubbles:true}));},String(v));}
+   await tidy(page,where,'#lab-graphs');}
+  // The link at the end of a lesson's page leads to the practice on this same page.
+  assert.equal(await page.locator('a[href="#books-practice"]').evaluateAll(as=>as.every(a=>a.target!=='_blank')),true);
+  await context.close();
+ }
+ async function practice(theme,width,level){
+  const {context,page}=await open(theme,width),where=`${theme} ${width}`,H=page.locator('#books-practice'),act=n=>H.locator(`[data-bp="${n}"]`).click(),record=()=>page.evaluate(k=>JSON.parse(localStorage.getItem(k)),B.SCHEMA);
+  const focused=()=>page.evaluate(()=>{const e=document.activeElement;return e.hasAttribute('data-bp-feedback')?'feedback':e.id||e.name||e.tagName;});
+  await page.goto(url);await act('start-sort');assert.equal(await focused(),'bp-prompt');
+  // An answer without a reason is not checked, and the message says what is missing.
+  await H.locator(`[name="bp-choice"][value="${B.SORT[0].answer}"]`).check();await act('check');assert.match(await H.locator('.quick-error').textContent(),/Write why/);assert.equal(await focused(),'bp-reason');
+  for(const [i,s]of B.SORT.entries()){const miss=i===3;await H.locator(`[name="bp-choice"][value="${miss?'asset':s.answer}"]`).check();if(i%2)await H.locator('[name="bp-unsure"]').check();else await H.locator('#bp-reason').fill('Because of who owes whom.');await act('check');
+   assert.equal(await focused(),'feedback');assert.match(await H.locator('[data-bp-feedback]').innerText(),miss?/^Not yet\./:/^Right\./);if(miss)await tidy(page,where+' sort',"#books-practice");await act('next');}
+  assert.match(await H.locator('.quick-result').innerText(),/11 of 12 right/);
+  // Part 2: a wrong month, a wrong direction, two wrong sides, and an entry shown after two misses.
+  await act('go-books');await H.locator(`[name="bp-level"][value="${level}"]`).check();await act('start-books');
+  const post=async(x,change={})=>{const e=x.entry.lines;if(await H.locator('[name="bp-equity"]').count())await H.locator(`[name="bp-equity"][value="${B.equityMove(x)}"]`).check();
+   for(const n of[0,1]){const l={account:e[n].account,direction:A.directionFor(e[n].account,e[n].side),side:e[n].side,...change[n]};await H.locator(`[name="bp-account-${n}"]`).selectOption(l.account);await H.locator(`[name="bp-direction-${n}"]`).selectOption(l.direction);if(level==='sides')await H.locator(`[name="bp-side-${n}"]`).selectOption(l.side);}
+   if(x.ask)await H.locator('[name="bp-amount"]').fill(change.amount||A.money(B.amountOf(x)));await act('check');assert.equal(await focused(),'feedback');return(await H.locator('[data-bp-feedback]').innerText()).split('\n')[0];};
+  for(const [i,x]of B.ENTRIES.entries()){
+   if(i===3){assert.match(await post(x,{0:{account:'rent'}}),/^Look at the date\./);assert.equal(await H.locator('.books-line.look-again').count(),1);assert.match(await H.locator('.books-predicted').innerText(),/stays the same/);assert.equal(await H.locator('[data-bp="show"]').count(),0);
+    assert.match(await post(x,{1:{direction:'up'}}),/^Look at up or down\./);await tidy(page,where+' books','#books-practice');await act('show');assert.equal(await focused(),'feedback');assert.match(await H.locator('[data-bp-feedback]').innerText(),/^Here is the entry\./);await act('next');continue;}
+   if(i===4&&level==='sides')assert.match(await post(x,{0:{side:'credit'},1:{side:'debit'}}),/^Look at debit and credit\./);
+   if(i===13)assert.match(await post(x,{amount:'180'}),/^Look at the amount\./);
+   assert.match(await post(x),/^Posted\./,x.id);
+   if(i===8){// Reloading in the middle of the month goes on with the same event.
+    await page.reload();await H.locator('[data-bp-part="books"]').click();assert.match(await H.locator('[data-bp-form]').innerText(),/^Event 10 of 17/);}else await act('next');}
+  const end=await H.locator('.quick-result').innerText();assert.match(end,/The books for March are finished/);assert.match(end,/made \$365 in March/);assert(await H.locator('.books-so-far table').count()>=4);await tidy(page,where+' statements','#books-practice');
+  // Part 3.
+  await H.locator('[data-bp-part="mistakes"]').click();await act('start-mistakes');
+  for(const m of B.MISTAKES){await H.locator(`[name="bp-what"][value="${m.what}"]`).check();await H.locator(`[name="bp-income"][value="${B.incomeAnswer(m)}"]`).check();await H.locator('[name="bp-unsure"]').check();await act('check');assert.match(await H.locator('[data-bp-feedback]').innerText(),/^Right\./,m.id);if(m.id==='m10')await tidy(page,where+' mistakes','#books-practice');await act('next');}
+  assert.match(await H.locator('.quick-result').innerText(),/10 of 10 right/);
+  const saved=await record();assert(B.hydrate(saved));assert.equal(saved.sort[0].answers.length,12);assert.equal(saved.mistakes[0].answers.length,10);assert.equal(B.summary(saved.books[0]).posted,17);assert.equal(B.summary(saved.books[0]).shown,1);
+  // Every choice can be tapped: at least 24 px high, radio buttons clear of the edge of their box.
+  await act('start-mistakes');const small=await H.locator('.answer-option').evaluateAll(es=>es.filter(e=>{const r=e.getBoundingClientRect(),i=e.querySelector('input').getBoundingClientRect();return r.height<44||i.left-r.left<4;}).map(e=>e.textContent));assert.deepEqual(small,[],where+' small choices');
+  await context.close();
+ }
+ async function twoTabs(){
+  const {context,page}=await open('studio',1280);await page.goto(url);const other=await context.newPage();await other.goto(url);
+  await page.locator('#books-practice [data-bp="start-sort"]').click();const kept=await page.evaluate(k=>localStorage.getItem(k),B.SCHEMA);assert(kept);
+  await other.locator('#books-practice [data-bp="start-sort"]').click();assert.match(await other.locator('#books-practice .quick-error').innerText(),/changed in another tab/);assert.equal(await other.evaluate(k=>localStorage.getItem(k),B.SCHEMA),kept);await context.close();
+  // A record that cannot be read is left as it is.
+  const broken=await browser.newContext(),p=await broken.newPage();await p.addInitScript(k=>localStorage.setItem(k,'{broken'),B.SCHEMA);await p.goto(url);await p.locator('#books-practice [data-bp="start-sort"]').click();assert.equal(await p.evaluate(k=>localStorage.getItem(k),B.SCHEMA),'{broken');await broken.close();
+ }
+ try{
+  const jobs=[()=>lessons('classic',1280),()=>lessons('atlas',320),()=>practice('studio',1280,'sides'),()=>practice('paper',320,'effects'),()=>practice('classic',375,'sides'),twoTabs];
+  // Two at a time.
+  await Promise.all([0,1].map(async()=>{while(jobs.length)await jobs.shift()();}));
+  assert.deepEqual(errors,[]);console.log(JSON.stringify({accounting:'passed',lessons:2,practice:3}));
+ }finally{await browser.close();server.close();}
+})().catch(e=>{console.error(e);process.exit(1);});

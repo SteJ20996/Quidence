@@ -20,7 +20,7 @@ const states=[...pages,'/?view=courses','/?view=map','/?view=intuition','/?view=
  // Checks for several subjects, including a check taken in parts.
  ...'integrated-science quantitative algebra-1 number-theory algorithms probability'.split(' ').flatMap(m=>['/diagnostics/?module='+m,'/foundations/?module='+m]),
  // Walks: open a random lesson of a course, answer its first question, then open a few of its steps.
- ...'integrated-science quantitative pre-algebra algebra-1 geometry algebra-2 basic-logic physics-1 physics-2'.split(' ').map(c=>'walk:/courses/'+c+'/')];
+ ...'integrated-science quantitative pre-algebra algebra-1 geometry algebra-2 basic-logic physics-1 physics-2 accounting'.split(' ').map(c=>'walk:/courses/'+c+'/')];
 const THEMES=['classic','paper','atlas','studio'],WIDTHS=[320,390,768,1024,1366,1920];
 function checks(){
   const out={overflow:document.documentElement.scrollWidth-innerWidth,clipped:[],overlaps:[],small:[],brokenImages:[],lowContrast:[],offscreen:[]};

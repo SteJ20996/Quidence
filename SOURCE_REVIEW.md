@@ -28,6 +28,12 @@
 
 使用者提供的 Drive 原件 `Buenas Preguntas de Matemáticas .pdf`（SHA-256 `cc60bc9a6baf650069d5b88e9ead77216f8b0bb93ffd70ab24b15eec9163790a`）已成功讀取，共 162 頁。混合手寫、圖形和多語言排版，文字抽取不是完整的內容/來源比對。原件存放在儲存庫之外；未提交原件或真實學生匯出。需使用者標記自編內容與外部摘錄、給出 Q11/P4 開發參考頁及已知出處；審核結論仍未清除。
 
+## 2026-12-28 會計學試作（Financial Accounting）
+
+四課課文、十二道課內題、十二個分類項目、十七件記帳事件和十道找錯題，都是由本專案用 AI 工具自行撰寫，店名、人名和數字都是虛構的。寫作時沒有打開任何會計課本，也刻意不使用 OpenStax 的會計課本：它的授權是 CC BY-NC-SA，不允許商業使用，改作要用同一授權。
+
+課文講的是一般會計知識，例如會計恆等式、借貸規則、應計基礎，不是特定作品的表述。題目沒有和課本或題庫比對過，也沒有會計老師審過，在來源清冊裡全部是未核可。依據、限制和待辦寫在 `review/accounting-pilot-20261228.md`。
+
 ## 2026-11-17 量化推理（Quantitative Reasoning）第一部分
 
 四課課文、十二道選擇題與九種快速回合題型都由本專案自行撰寫。沒有抄錄量化面試題書，例如 Zhou《A Practical Guide to Quantitative Finance Interviews》或 Mosteller《Fifty Challenging Problems in Probability》。數字與情境（餐巾紙、狗食、腳踏車零件、藥物副作用等）均為原創。

@@ -52,6 +52,11 @@ b+='<path d="M236 30V40M226 26h20" stroke="#6542c0" stroke-width="3" stroke-line
 for(let k=0;k<12;k++){const a=k*Math.PI/6,r1=k%3?40:36;b+=`<path d="M${(236+r1*Math.sin(a)).toFixed(1)} ${(88-r1*Math.cos(a)).toFixed(1)}L${(236+43*Math.sin(a)).toFixed(1)} ${(88-43*Math.cos(a)).toFixed(1)}" class="axis" stroke-width="1.4"/>`;}
 b+='<path d="M236 88V56" stroke="#142236" stroke-width="2.4" stroke-linecap="round"/><path d="M236 88 262 102" stroke="#a84324" stroke-width="2.4" stroke-linecap="round"/><circle cx="236" cy="88" r="3.5" fill="#142236"/>';
 out['contest-problems']=wrap('Contest Problem Solving','A column of five answer bubbles, A to E, with C filled in, beside a stopwatch.',b);
+// Financial Accounting: one account page with a left and a right side of equal total, beside a stack of coins.
+b='<rect x="30" y="18" width="180" height="128" rx="8" fill="#ffffff" stroke="#8595ac" stroke-width="1.6"/><path d="M44 34H104" class="axis" stroke-width="1.6"/><path d="M44 48H196M120 48V134" stroke="#142236" stroke-width="2.4"/>';
+b+='<rect x="54" y="60" width="52" height="20" rx="3" fill="#e2f3ef" stroke="#087f76" stroke-width="2"/><rect x="54" y="86" width="52" height="30" rx="3" fill="#e2f3ef" stroke="#087f76" stroke-width="2"/><rect x="134" y="60" width="52" height="38" rx="3" fill="#f1edf9" stroke="#6542c0" stroke-width="2"/><rect x="134" y="104" width="52" height="12" rx="3" fill="#fbe9e3" stroke="#a84324" stroke-width="2"/><path d="M54 126H106M134 126H186" stroke="#142236" stroke-width="2"/>';
+for(let i=0;i<5;i++)b+=`<ellipse cx="260" cy="${132-13*i}" rx="28" ry="9" fill="#fbf1d9" stroke="#a8823a" stroke-width="2"/>`;
+out.accounting=wrap('Financial Accounting','One page of an account with a left and a right side. The blocks on the two sides add up to the same height. A stack of coins stands beside it.',b);
 return out;}
 function build(){for(const[id,svg]of Object.entries(covers()))fs.writeFileSync(path.join(folder,id+'.svg'),svg);}
 if(require.main===module)build();module.exports={covers,build};

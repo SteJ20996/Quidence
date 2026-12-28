@@ -48,7 +48,7 @@ function findings(where,...texts){const out=[];for(const t of texts){for(const p
 test('every course lab and question figure signs its negative numbers with a true minus',()=>{
  const pages=labPages(),found=new Set();let drawn=0;
  assert.ok(pages.length>=12,'course lab pages found: '+pages.join(', '));
- for(const id of ['courses/pre-algebra','courses/physics-2','courses/integrated-science','courses/quantitative','modules/af01/dist','modules/ae01/dist'])assert.ok(pages.includes(id),id);
+ for(const id of ['courses/pre-algebra','courses/physics-2','courses/integrated-science','courses/quantitative','courses/accounting','modules/af01/dist','modules/ae01/dist'])assert.ok(pages.includes(id),id);
  for(const page of pages){
   const C=require(path.join(root,page,'content.js'));
   C.LESSONS.forEach((lesson,i)=>{

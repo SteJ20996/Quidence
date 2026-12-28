@@ -121,3 +121,5 @@ jobs:
         run: npm run test:minus:browser
       - name: Check the handout and topic pages on phones and desktops in every appearance
         run: npm run test:handouts:browser
+      - name: Play the four accounting lessons and the whole bookkeeping practice
+        run: npm run test:accounting:browser

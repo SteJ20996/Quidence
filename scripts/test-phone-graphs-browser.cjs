@@ -19,7 +19,7 @@ const {chromium}=require('playwright'),{createServer}=require('../backend/server
 // axes (M.cartesian), and Algebra II's chart failed with nothing reporting it (review/course-art-20261205.md, "The
 // shared axes' titles at 320 px, fixed"). The older Introductory Physics page (courses/physics/) draws with the same
 // course graphs but did not load the label fitter, so its pictures were not fitted on a phone, until "Every choice".
-const COURSES=['integrated-science','quantitative','physics-1','physics-2','pre-algebra','algebra-1','algebra-2','basic-logic','geometry','physics'];
+const COURSES=['integrated-science','quantitative','physics-1','physics-2','pre-algebra','algebra-1','algebra-2','basic-logic','geometry','physics','accounting'];
 const PAGES=['/courses/coordinate-geometry/','/explain/','/modules/ad01/dist/think/','/modules/ab01/dist/vectors.html','/courses/probability/','/courses/number-theory/','/courses/discrete-math/'];
 const SUBJECTS=['linear','statistics','precalculus','game-theory','geometry','algebra-2'];
 // Smallest label sizes allowed, in screen pixels. Words need a little more room than numbers and single letters.
