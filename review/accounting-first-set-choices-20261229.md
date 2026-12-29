@@ -17,7 +17,7 @@ The six questions ask the same thing, with the same numbers. Their choices are n
 | Lesson 3, question 2: a payment recorded in the wrong account | The totals agree, the bill still shows as unpaid | The totals differ, the bill shows as paid. The totals agree, the bill shows as paid |
 | Lesson 4, question 1: insurance on December 31 | $1,800 | $2,400: no adjusting entry. $2,000: two months counted from October 1 to December 31 |
 
-The other six questions of the first set, the whole second set and the practice are as they were.
+The other questions of the first set, the second set and the practice did not change here. Four of them got a simpler sentence later the same day (below).
 
 ## Answers that were already saved
 
@@ -40,7 +40,23 @@ Two AI readers answered the questions without the key: the first read the whole 
 - **A missing fact.** Neither the published question nor the first draft said when the insurance starts. Both readers asked for it.
 - **Choices that no beginner would pick.** Two amounts were tried for the question on paying a supplier, the debt that is left and everything the shop has. One reader each called them weak. The question now offers the two half-finished calculations instead.
 
-The last of these edits came after the second reading, so nobody without the key has read them: the choices of the question on paying a supplier, the wording about cash, and the insurance question with its start date and its $2,000. The amounts are recomputed in the tests.
+The last of these edits came after the second reading: the choices of the question on paying a supplier, the wording about cash, and the insurance question with its start date and its $2,000. The amounts are recomputed in the tests, and a third reader has read them since (below).
+
+## Later the same day: three sentences that were hard to follow
+
+The first reader had named three published sentences that a beginner would find hard. The owner asked for them to be made simpler. They are new versions too (content version `accounting-3`), and the published wordings stay for the answers given to them.
+
+| Question | Before | Now |
+| --- | --- | --- |
+| Lesson 1, question 2, the right choice | A repair that a customer has already paid $150 for and the shop has not done yet | A $150 repair that a customer has already paid for, but the shop has not done yet |
+| Lesson 4, first thought | When is the $1,000 revenue? | When does the $1,000 count as revenue? |
+| Lesson 4, question 2 | wages that its helper has earned and not yet been paid | wages that its helper has earned but has not been paid yet |
+
+Two things went with them. The first thought of lesson 4 in the second set asked "when is the $120 revenue?" and has the same new wording. In question 2 of lesson 4 one wrong choice still had a reason beside it ("Nothing, because no cash has been paid."); it now reads "Nothing is wrong with them."
+
+A third AI reader answered the whole current first set and the question from the second set, without the key. All 13 answers agree with it. This reading also covers the three questions that had been edited after the second one. The first proposal for lesson 1, "A repair still to be done, for which a customer has already paid $150", was the only wording that this reader would have had to read twice, so it was replaced. The sentence that stands there now has not been read by anybody else.
+
+The practice has two things to sort with a sentence like the one in lesson 1 ("… has paid for and the shop has not done yet"). They are as published: no reader stopped at them.
 
 ## What was checked
 
@@ -53,5 +69,4 @@ The last of these edits came after the second reading, so nobody without the key
 
 - **No accounting teacher has read these questions.** AI readers are of the same kind as the tool that wrote them, and can share its mistakes.
 - That a wrong choice stands for a real mistake is a judgement, not a finding. No learner's answers have been looked at. If nobody ever picks a choice, it does not help.
-- In question 2 of lesson 4, one of the two wrong choices still has a reason beside it ("Nothing, because no cash has been paid."). It rules out one choice, not the answer, so it was left as published. The first reader also found three published sentences hard to follow: the customer's repair in lesson 1, "When is the $1,000 revenue?" and "has earned and not yet been paid" in lesson 4.
 - The choices with amounts still put the right one in the middle in four of the six such questions, counting both sets.
