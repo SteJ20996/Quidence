@@ -157,7 +157,8 @@ function summary(run){
  return{posted:p.at,first:Object.values(first).filter(Boolean).length,shown,kinds,equity,asked};
 }
 const at=x=>typeof x==='string'&&Number.isFinite(Date.parse(x));
-const reasoned=a=>typeof a.reason==='string'&&a.reason.length<=TEXT_LIMIT&&typeof a.unsure==='boolean'&&(a.unsure||a.reason.trim()!=='');
+// A reason is asked for and kept, never required: an empty one is a reason not written.
+const reasoned=a=>typeof a.reason==='string'&&a.reason.length<=TEXT_LIMIT&&typeof a.unsure==='boolean'&&(a.shownAt===undefined||at(a.shownAt));
 // Reads a saved record. Anything that does not fit is refused as a whole and left in storage as it is.
 function hydrate(value){
  try{

@@ -3,7 +3,7 @@
 // The practice panel on the Financial Accounting page. view(record, ui) is a pure function of the saved record and the
 // panel's temporary state; mount() wires it to the page and to the browser's storage. Attempts are only ever added.
 const node=typeof module==='object'&&module.exports;
-const B=node?require('./accounting-books.js'):root.QuidenceAccountingBooks,A=node?require('./accounting-core.js'):root.QuidenceAccountingCore,T=node?require('./accounting-models.js'):root.QuidenceAccountingModels;
+const B=node?require('./accounting-books.js'):root.QuidenceAccountingBooks,A=node?require('./accounting-core.js'):root.QuidenceAccountingCore,T=node?require('./accounting-models.js'):root.QuidenceAccountingModels,F=node?require('./check-flow.js'):root.QuidenceCheckFlow;
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const {ACCOUNTS,money}=A,PARTS=[['sort','1. Have it or owe it?'],['books','2. Keep the books'],['mistakes','3. Find the mistake']];
 const ITEMS={sort:B.SORT,mistakes:B.MISTAKES},SHOW_AFTER=2;
@@ -16,7 +16,7 @@ const rightCount=(part,run)=>run.answers.filter((a,i)=>RIGHT[part](a,i)).length;
 const EQUITY=[['up','It goes up'],['down','It goes down'],['same','It stays the same']];
 
 const radios=(name,legend,options,chosen,off,cls='quick-choices')=>`<fieldset class="${cls}"><legend>${esc(legend)}</legend>${options.map(([v,l])=>`<label class="answer-option"><input type="radio" name="${name}" value="${esc(v)}" ${chosen===v?'checked':''} ${off?'disabled':''}> ${esc(l)}</label>`).join('')}</fieldset>`;
-const reason=(d,off)=>`<div class="books-reason"><label for="bp-reason">Why? One sentence is enough.</label><textarea id="bp-reason" name="bp-reason" rows="2" maxlength="${B.TEXT_LIMIT}" ${off?'disabled':''}>${esc(d.reason||'')}</textarea><label class="answer-option"><input type="checkbox" name="bp-unsure" ${d.unsure?'checked':''} ${off?'disabled':''}> I’m not sure yet</label></div>`;
+const reason=(d,off,due)=>`<div class="books-reason"><label for="bp-reason">Why? One sentence is enough.</label><textarea id="bp-reason" name="bp-reason" rows="2" maxlength="${B.TEXT_LIMIT}"${due===undefined||!d.reason?.trim()||due?'':' readonly'}${due?' class="q-why-due"':''}>${esc(d.reason||'')}</textarea><label class="answer-option"><input type="checkbox" name="bp-unsure" ${d.unsure?'checked':''} ${off?'disabled':''}> I’m not sure yet</label></div>`;
 const errorText=ui=>ui.error?`<p class="quick-error" role="alert">${esc(ui.error)}</p>`:'';
 const action=(name,text,primary=true)=>`<button type="button" class="btn${primary?' primary':''}" data-bp="${name}">${esc(text)}</button>`;
 const feedback=(good,title,html)=>`<div class="quick-feedback ${good?'good':'miss'}" tabindex="-1" data-bp-feedback><strong>${esc(title)}.</strong> ${html}</div>`;
@@ -28,7 +28,8 @@ function history(record,part){
  return`<details class="books-details"><summary>Rounds you have finished</summary>${T.books('Your last rounds',part==='books'?['Date','Right the first time','Shown']:['Date','Right'],rows,part==='books'?'three':'statement')}</details>`;
 }
 
-// Parts 1 and 3: one question at a time, then the check, then the next question.
+// Parts 1 and 3: one question at a time. The first Check saves the answer and asks for a reason if none is written; the
+// second goes on. The answer opens as soon as the learner asks for it.
 function quiz(record,ui,part){
  const items=ITEMS[part],run=last(record)(part),open=run&&(run.answers.length<items.length||ui.answered);
  const intro=part==='sort'?'Twelve things in and around the shop. For each one, ask two questions. Is it the shop’s own, and still useful to it? Does the shop still have to pay or do something for someone? If both answers are no, it is neither one.':'Ten entries from the shop’s April books, already written by someone else. Some are right. Say what is wrong, if anything, and what it does to April’s net income.';
@@ -42,8 +43,10 @@ function quiz(record,ui,part){
  const answered=ui.answered,i=answered?run.answers.length-1:run.answers.length,item=items[i],d=answered?run.answers[i]:ui.draft||{},off=!!answered;
  const question=part==='sort'?radios('bp-choice','For the shop, this is…',B.KINDS,d.choice,off):`${T.journal('What was written, in dollars',item.is)}${radios('bp-what','What is wrong?',B.FAULTS,d.what,off)}${radios('bp-income','With this entry as it is written, April’s net income is…',B.INCOME,d.income,off)}`;
  let check='';
- if(answered){const ok=RIGHT[part](d,i);check=feedback(ok,ok?'Right':part==='mistakes'&&d.what===item.what?'You found what is wrong. Look again at net income':'Not yet',`${esc(answerText(part,i))} ${esc(item.why)}${part==='mistakes'?corrected(item):''}`)+`<div class="actions">${action('next',i+1<items.length?'Next →':'See how it went →')}</div>`;}
- return`<form data-bp-form novalidate><p class="tiny">${i+1} of ${items.length}${item.date?' · '+esc(item.date):''}</p><p class="quick-prompt" id="bp-prompt" tabindex="-1">${esc(item.text)}</p>${question}${reason(d,off)}${answered?check:`${errorText(ui)}<div class="actions">${action('check','Check')}</div>`}</form>`;
+ if(answered){const ok=RIGHT[part](d,i);const flow={next:i+1<items.length?'for the next one':'to see how it went',nextLabel:i+1<items.length?'Next →':'See how it went →',reason:!!d.reason.trim(),shown:!!ui.shown};
+  flow.answer=ui.shown?F.answer({result:ok?'correct':'revisit',title:ok?'Right.':part==='mistakes'&&d.what===item.what?'You found what is wrong. Look again at net income.':'Not yet.',body:`<p>${esc(answerText(part,i))} ${esc(item.why)}</p>${part==='mistakes'?corrected(item):''}`}):'';
+  check=F.panel(flow)+`<div class="actions"><button type="button" class="btn primary" data-bp="next" data-q-check${ui.shown?'':' aria-describedby="q-check-note"'}>${F.button(flow)}</button></div>`;}
+ return`<form data-bp-form novalidate><p class="tiny">${i+1} of ${items.length}${item.date?' · '+esc(item.date):''}</p><p class="quick-prompt" id="bp-prompt" tabindex="-1">${esc(item.text)}</p>${question}${reason(d,off,answered?!ui.shown&&!d.reason.trim():undefined)}${answered?check:`${errorText(ui)}<div class="actions">${action('check','Check')}</div>`}</form>`;
 }
 function answerText(part,i){
  if(part==='sort')return({asset:'It is an asset.',liability:'It is a liability.',neither:'It is neither one.'})[B.SORT[i].answer];
@@ -115,8 +118,16 @@ function mount(host,storage=root.QuidenceStorage||root.localStorage,now=()=>Date
   if(part==='sort'&&!d.choice)return fail(d,'Choose one answer.','input[name="bp-choice"]');
   if(part==='mistakes'&&!d.what)return fail(d,'Say what is wrong, or that nothing is.','input[name="bp-what"]');
   if(part==='mistakes'&&!d.income)return fail(d,'Say what the entry does to net income.','input[name="bp-income"]');
-  if(!d.unsure&&!d.reason.trim())return fail(d,'Write why in a few words, or choose “I’m not sure yet”.','#bp-reason');
-  const r=run();r.answers.push({item:ITEMS[part][r.answers.length].id,...d,at:stamp()});persist();reset({answered:true});render('[data-bp-feedback]');
+  const r=run();r.answers.push({item:ITEMS[part][r.answers.length].id,...d,at:stamp()});persist();reset({answered:true});render('[data-q-check]');
+ }
+ // A reason written after the first Check joins the answer it explains; a reason already saved is never changed.
+ function addReason(){
+  const a=ui.answered&&ui.part!=='books'&&run().answers.at(-1),text=a&&!a.reason.trim()?(field('bp-reason')?.value||'').slice(0,B.TEXT_LIMIT):'';
+  if(text.trim()){a.reason=text;if(a.shownAt)a.reasonAfterAnswer=true;persist();}
+ }
+ function openAnswer(){
+  if(!ui.answered||ui.part==='books')return;addReason();const a=run().answers.at(-1);if(!a.shownAt){a.shownAt=stamp();persist();}
+  ui.shown=true;render();F.settle(host,true);
  }
  function checkEntry(){
   const r=run(),p=B.progress(r),item=B.ENTRIES[p.at],first=p.current.find(x=>x.type==='try');
@@ -129,15 +140,16 @@ function mount(host,storage=root.QuidenceStorage||root.localStorage,now=()=>Date
   reset(B.diagnose(item,entry,r.level).ok?{answered:{type:'try',index:p.at}}:{});render('[data-bp-feedback]');
  }
  host.addEventListener('click',ev=>{
+  if(ev.target.closest?.('[data-q-answer]')){ev.preventDefault();openAnswer();return;}
   const tab=ev.target.closest?.('[data-bp-part]');
-  if(tab){ui.part=tab.dataset.bpPart;reset();render(`[data-bp-part="${ui.part}"]`);return;}
+  if(tab){addReason();ui.part=tab.dataset.bpPart;reset();render(`[data-bp-part="${ui.part}"]`);return;}
   const act=ev.target.closest?.('[data-bp]')?.dataset.bp;if(!act)return;ev.preventDefault();
   if(act==='start-sort'||act==='start-mistakes'){record[ui.part].push({set:B.SET,startedAt:stamp(),answers:[]});persist();reset();render('#bp-prompt');}
   if(act==='start-books'||act==='restart-books'){const level=act==='start-books'?val('bp-level')||'effects':run().level;ui.level=level;record.books.push({set:B.SET,level,startedAt:stamp(),actions:[]});persist();reset();render('#bp-prompt');}
   if(act==='go-books'){ui.part='books';reset();render('[data-bp-part="books"]');}
   if(act==='check'){if(ui.part==='books')checkEntry();else checkQuiz();}
   if(act==='show'){const r=run(),p=B.progress(r);r.actions.push({type:'show',entry:B.ENTRIES[p.at].id,at:stamp()});persist();reset({answered:{type:'show',index:p.at}});render('[data-bp-feedback]');}
-  if(act==='next'){reset();const r=run(),done=ui.part==='books'?B.progress(r).done:r.answers.length===ITEMS[ui.part].length;render(done?'[data-bp-feedback]':'#bp-prompt');}
+  if(act==='next'){addReason();reset();const r=run(),done=ui.part==='books'?B.progress(r).done:r.answers.length===ITEMS[ui.part].length;render(done?'[data-bp-feedback]':'#bp-prompt');}
  });
  host.addEventListener('submit',ev=>ev.preventDefault());
  host.addEventListener('change',ev=>{const n=ev.target.dataset?.bpAccount;if(n!==undefined){const p=host.querySelector('#bp-gloss-'+n);if(p)p.textContent=gloss(ev.target.value);}if(ev.target.name==='bp-level')ui.level=ev.target.value;});

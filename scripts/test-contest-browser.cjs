@@ -48,19 +48,22 @@ async function main(){
   assert.match(await page.locator('#result').textContent(),/Right: 6 points\..*Following the 1\/4 rule, you answered\./);
   assert.equal(await page.locator('#result').evaluate(e=>e===document.activeElement),true,'the result takes focus');
   assert.match(await page.locator('.route-item[data-problem="f02"] .route-sub').textContent(),/Right · 6 points/);
-  assert.equal(await page.locator('#work .step').count(),BANK.problems.f02.steps.length,'a right answer shows the solution');
-  // A hint, a blind guess and a blank: the private guess is kept, and the solution waits behind a summary.
+  assert.equal(await page.locator('#work .step').count(),0,'the solution waits to be asked for');
+  await page.locator('[data-q-answer]').click();assert.match(await page.locator('#work .q-answer').textContent(),/The answer is \(/);
+  assert.equal(await page.locator('#work .step').count(),BANK.problems.f02.steps.length,'the link opens the solution');
+  // A hint, a blind guess and a blank: the private guess is kept, and the solution waits behind a link.
   await page.locator('.route-item[data-problem="f03"]').click();await page.locator('#hint').click();assert.match(await page.locator('.hint').textContent(),/Count back three steps/);
   await page.locator('input[name="choice"][value="A"]').check();await page.locator('input[name="sure"][value="20"]').check();
   assert.match(await page.locator('.rule').textContent(),/The 1\/4 rule says: leave it blank\./);
   await page.locator('#blank').click();
   assert.match(await page.locator('#result').textContent(),/Left blank: 1\.5 points\..*private guess \(A\) was wrong.*Following the 1\/4 rule, you left it blank\..*You used the hint\./);
-  assert.equal(await page.locator('#sol').evaluate(e=>e.open),false);
+  assert.equal(await page.locator('[data-q-answer]').count(),1);assert.equal(await page.locator('#work .q-answer').count(),0);
   await page.locator('#retry').click();await page.locator('input[name="choice"][value="B"]').check();await page.locator('input[name="sure"][value="95"]').check();await page.locator('#submit').click();
   assert.equal(await page.locator('.history li').count(),2);assert.match(await page.locator('.route-item[data-problem="f03"] .route-sub').textContent(),/Blank · 1\.5 points/,'the first attempt counts');
   // A wrong answer at "down to two" says what a blank would have given.
   await page.locator('.route-item[data-problem="f04"]').click();await page.locator('input[name="choice"][value="B"]').check();await page.locator('input[name="sure"][value="50"]').check();await page.locator('#submit').click();
-  assert.match(await page.locator('#result').textContent(),/Not this time: 0 points\. The answer is \(C\)\..*A blank would have given 1\.5 points\./);
+  assert.match(await page.locator('#result').textContent(),/Not this time: 0 points\..*A blank would have given 1\.5 points\./);assert.doesNotMatch(await page.locator('#work').textContent(),/The answer is/);
+  await page.locator('[data-q-answer]').click();assert.match(await page.locator('#work .q-answer').textContent(),/The answer is \(C\)\./);
   // The page remembers the problem in its address.
   await page.locator('.route-item[data-problem="f05"]').click();assert.equal(new URL(page.url()).hash,'#f05');assert.equal(await page.locator('#work .figure svg[data-fit-labels]').count(),1);
 
@@ -192,7 +195,7 @@ async function main(){
     if(p.figure)assert.ok(await rp.locator('#work .figure svg').evaluate(s=>{const r=s.getBoundingClientRect();return r.width>100&&r.height>60&&r.right<=innerWidth;}),'figure '+id);
     if(p.kind==='example'){await rp.locator('#all-steps').click();assert.equal(await rp.locator('#work .step').count(),p.steps.length,id);result[key]++;}
     else{await rp.locator('input[name="choice"][value="'+p.answer+'"]').check();await rp.locator('input[name="sure"][value="95"]').check();await rp.locator('#submit').click();
-     assert.match(await rp.locator('#result').textContent(),/Right: 6 points\./,id);}
+     assert.match(await rp.locator('#result').textContent(),/Right: 6 points\./,id);await rp.locator('[data-q-answer]').click();}
     // Fractions are drawn stacked and roots with a bar, in the statement, the choices, the steps and the trap
     // (review/fraction-survey-20261207.md). There is no exception: t02's “(count/36)²”, with a word over the bar, was
     // rewritten as (c/36)² in contest-thinking-4.

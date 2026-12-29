@@ -57,14 +57,14 @@ test('both complete lesson flows preserve original reasoning, survive reload, an
     assert.equal(h.app.querySelector('[name="explanation"]').value, '先比较单位；p = m₁v₁ + m₂v₂。');
     for (let i = 0; i < h.C.LESSONS.length; i++) {
       if (i) { h.click('continue'); h.choose('unsure'); h.input('explanation', '先写假设，再检查变化。'); }
-      h.submit(); h.click('next');
+      h.submit(); h.submit();
       for (let step = 0; step < 4; step++) {
         const list = h.app.querySelector('[class="simple-list activity-list"]');
         assert.equal(list.children.length, 3);
         h.click('next-step');
       }
       for (const task of h.C.LESSONS[i].checks) {
-        h.choose(task.correct[0]); h.input('explanation', '用公式和图核对。'); h.submit(); h.click('next');
+        h.choose(task.correct[0]); h.input('explanation', '用公式和图核对。'); h.submit(); h.submit();
       }
     }
     h.click('continue');

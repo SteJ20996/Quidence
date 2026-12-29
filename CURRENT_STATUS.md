@@ -1,3 +1,15 @@
+## 2026-12-29 · Check, a link to the answer, and no required reasons
+
+- **What:**
+  - On every page with questions, a written reason is no longer required. The first Check saves the answer and asks for the reason in bold; the second Check goes on with or without one.
+  - After the first Check a link, "Want to see the answer?", opens the answer and a short explanation at once. Before, most checks showed answers only in the final report.
+  - A reason added after the first Check belongs to the same answer. Reports still show whether an answer was opened first. Earlier saved records load unchanged.
+  - Timed contest sets still show no answers until the end, and a wrong bookkeeping entry still names the part to look at again. The full list of differences, and what research does and does not support, is in `review/check-and-answer-flow-20261229.md`.
+- **Checked:**
+  - The new browser suite `npm run test:check-flow:browser` plays the steps on 26 kinds of question page at three widths, in the standard appearance and one of the other three. It runs in CI.
+  - `npm test` passes, and so do all 27 browser suites, with the Inter font and with the fallback font. CI runs all of them except the history stress test, which runs only locally.
+- **Open:** learners may now skip reasons. No study found here tests a reason that is asked for once and can then be left out, and Quidence has no site-wide count that would show it.
+
 ## 2026-12-28 · Financial Accounting: a pilot of four lessons and a shop's books
 
 - **What:**

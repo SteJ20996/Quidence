@@ -49,6 +49,19 @@ function submit(state,id,phase){
  const entry={at:new Date().toISOString(),answer:clone(r.draft),result:score(t,r.draft),support:{phase,lessonSeen:state.lessons[li].seenSteps.length>0,feedbackSeen:r.feedbackSeen,otherHelp:r.draft.otherHelp}};
  r.submissions.push(entry);r.status='submitted';log(state,'answer_submitted',{taskId:id,submission:r.submissions.length});return true;
 }
+// A learner may ask for the answer as soon as an answer of their own is saved. The record says so, and anything saved
+// afterwards is marked as following feedback; the answers given before it stay as they were.
+function answerShown(state,id){return state.events.some(e=>e.type==='answer_shown'&&e.taskId===id);}
+function showAnswer(state,id){
+ const r=state.records[id];if(!r||!r.submissions.length)return false;
+ if(!answerShown(state,id))log(state,'answer_shown',{taskId:id,submission:r.submissions.length});
+ r.feedbackSeen=true;return true;
+}
+// Writing the reason after the first Check adds an entry to the history. It is the same answer, not another attempt.
+const reasonAdded=(before,now)=>!!before&&!before.answer.explanation.trim()&&!!now.answer.explanation.trim()&&JSON.stringify(before.answer.choices)===JSON.stringify(now.answer.choices);
+function attempts(state,id){const list=state.records[id]?.submissions||[];return list.filter((s,i)=>!reasonAdded(list[i-1],s)).length;}
+// Leaving a checked question with only its reason newly written keeps that reason with the answer.
+function keepReason(state,id,phase){const r=state.records[id],s=r?.submissions.at(-1);return!!s&&r.status==='draft'&&reasonAdded(s,{answer:r.draft})&&submit(state,id,phase);}
 function lessonDone(state,index){return state.lessons[index].reviewed&&C.LESSONS[index].checks.every(t=>state.records[t.id]?.status==='submitted');}
 function allDone(state){return C.LESSONS.every((_,i)=>lessonDone(state,i));}
 function last(state,id){return state.records[id]?.submissions.at(-1)||null;}
@@ -73,8 +86,8 @@ function hydrate(raw){
 }
 function exportRecord(state){
  if(!allDone(state))throw new Error('Finish all four lessons before exporting the complete report.');
- return{...clone(state),taskDefinitions:clone(C.LESSONS),games:clone(C.GAMES),note:'Initial predictions and checks after instruction are separate observations. Revisions and help remain in history. Optional explanations need human review. No validated mastery, behavior, effort, or AI-use inference.'};
+ return{...clone(state),taskDefinitions:clone(C.LESSONS),games:clone(C.GAMES),note:'Initial predictions and checks after instruction are separate observations. Revisions and help remain in history. Written explanations need human review, and a learner may leave them out; an answer_shown event marks where the learner opened the answer. No validated mastery, behavior, effort, or AI-use inference.'};
 }
-const api={SCHEMA,TASKS,bestResponses,dominant,deviation,equilibria,valid,score,fresh,record,update,submit,log,lessonDone,allDone,last,hydrate,exportRecord};
+const api={SCHEMA,TASKS,bestResponses,dominant,deviation,equilibria,valid,score,fresh,record,update,submit,showAnswer,answerShown,attempts,reasonAdded,keepReason,log,lessonDone,allDone,last,hydrate,exportRecord};
 if(typeof module==='object'&&module.exports)module.exports=api;else root.AC01Engine=api;
 })(typeof window==='undefined'?globalThis:window);

@@ -228,11 +228,11 @@ test('the complete course flow saves answers and reasoning, reloads, shows the p
   const lesson=C.LESSONS[i];if(i){h.click('continue');h.choose('unsure');h.input('explanation','A first guess from the factors.');}
   assert.equal(/id="lesson-notice-title"/.test(h.app.innerHTML),Boolean(C.LESSONS[i].notice),'lesson notice on '+C.LESSONS[i].short);
   assert.match(h.app.innerHTML,new RegExp('class="lesson-unit">'+(i<4?'Part 1 · Fast estimates':i<8?'Part 2 · Probability shortcuts':'Part 3 · Decisions under uncertainty')+'<'));
-  h.submit();h.click('next');const before=JSON.stringify(h.saved().records);
+  h.submit();h.submit();const before=JSON.stringify(h.saved().records);
   for(const c of lesson.controls)h.lab(c.name,c.options?c.options[c.options.length-1][0]:c.max);
   assert.doesNotMatch(h.app.innerHTML,/NaN/);assert.equal(JSON.stringify(h.saved().records),before,'Moving a slider is not an answer');
   for(let j=0;j<4;j++)h.click('next-step');
-  for(const task of lesson.checks){h.choose(task.correct[0]);h.input('explanation','The model shows it: '+task.explanation.slice(0,40));h.submit();h.click('next');}
+  for(const task of lesson.checks){h.choose(task.correct[0]);h.input('explanation','The model shows it: '+task.explanation.slice(0,40));h.submit();h.submit();}
  }
  h.click('continue');assert.equal(h.saved().view,'summary');assert(h.E.hydrate(h.saved()));
  assert(Policy.valid(h.E.SCHEMA,map.get(h.E.SCHEMA)));assert.equal(map.get('physics_beta01_session_v1'),'another subject remains untouched');

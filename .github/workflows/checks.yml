@@ -99,6 +99,8 @@ jobs:
         run: npm run test:reviewed:browser
       - name: Check Game Theory projects, cases, exports and record preservation
         run: npm run test:game-projects:browser
+      - name: Press Check, ask for the answer and go on, on every kind of question page
+        run: npm run test:check-flow:browser
 
   browser-intuition-lab:
     runs-on: ubuntu-latest

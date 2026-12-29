@@ -55,7 +55,7 @@ async function main(){
     for(const f of t.fields){if(f.kind==='number')await page.locator('[data-f-field="'+f.id+'"]').fill(String(f.answer));else await page.locator('[data-f-field="'+f.id+'"][data-f-option="'+f.options.findIndex(o=>o.value===f.answer)+'"]').check();}
     await page.locator('[data-f-explanation]').fill(RAW+' '+t.id);await page.locator('[data-f-explanation]').blur();
     if(i===0){const before=await page.evaluate(key=>localStorage.getItem(key),E.SCHEMA);await chooseTheme(page,'paper');await page.reload();await english(module+' after reload');assert.equal(await page.evaluate(key=>localStorage.getItem(key),E.SCHEMA),before);assert.equal(await page.locator('[data-f-explanation]').inputValue(),RAW+' '+t.id);await page.locator('[data-f-not-studied]').check();await page.locator('[data-f-not-studied]').uncheck();}
-    await page.locator('button[type="submit"]').click();await page.locator('[data-f-action="next"]').click();result.questions++;
+    await page.locator('button[type="submit"]').click();await page.locator('[data-q-check]').click();result.questions++;
    }
    const portfolio=await page.evaluate(key=>JSON.parse(localStorage.getItem(key)),E.SCHEMA),s=E.session(E.hydrate(portfolio),module);assert(E.done(s));assert.equal(s.view,'report');for(const t of tasks){assert.equal(E.last(s,t).answer.explanation,RAW+' '+t.id);assert.equal(E.last(s,t).objective.state,'matched');}
    const dl=page.waitForEvent('download');await page.locator('[data-f-action="export-json"]').click();const d=await dl,report=JSON.parse(fs.readFileSync(await d.path(),'utf8'));assert.equal(report.taskDefinitions.length,15);assert.equal(report.session.module,module);

@@ -40,7 +40,8 @@
     "test:phone-graphs:browser": "node scripts/test-phone-graphs-browser.cjs",
     "test:minus:browser": "node scripts/test-minus-signs-browser.cjs",
     "test:handouts:browser": "node scripts/test-handouts-browser.cjs",
-    "test:accounting:browser": "node scripts/test-accounting-browser.cjs"
+    "test:accounting:browser": "node scripts/test-accounting-browser.cjs",
+    "test:check-flow:browser": "node scripts/test-check-flow-browser.cjs"
   },
   "devDependencies": {
     "playwright": "1.62.1"

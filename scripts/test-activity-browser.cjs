@@ -198,7 +198,7 @@ async function checkRestoredGameTheory(page, origin, width) {
   assert.equal(await page.locator('[name="choice"][value="b"]').isChecked(), true);
   assert.equal(await page.locator('#explanation').inputValue(), explanation);
   await page.locator('#answer-form button[type="submit"]').click();
-  await page.locator('[data-action="next"]').click();
+  await page.locator('[data-q-check]').click();
   await page.locator('#row-choice').selectOption('0');
   await page.locator('#col-choice').selectOption('1');
   assert.equal(await page.locator('.payoffs td.selected .payoff-a').textContent(), '0');
@@ -256,7 +256,7 @@ async function checkHomepage(browser, origin, capture, errors, failures) {
           await page.locator('[data-f-unsure]').check();
           await page.locator('[data-f-explanation]').fill('I need help relating the quantities and the graph.');
           await page.locator('[data-f-answer] button[type="submit"]').click();
-          await page.locator('[data-f-action="next"]').click();
+          await page.locator('[data-q-check]').click();
         }
         await page.locator('.report-learning-focus').waitFor();
         assert.equal(await page.locator('.report-learning-focus .student-work').textContent(), request);
@@ -331,7 +331,7 @@ async function checkQuantityNames(page, origin, width) {
   await page.locator('#answer-form input[value="unsure"]').check();
   await page.locator('#answer-form textarea[name="explanation"]').fill('Not sure.');
   await page.locator('#answer-form button[type="submit"]').click();
-  await page.locator('[data-action="next"]').click();
+  await page.locator('[data-q-check]').click();
   assert.equal(await page.locator('#app').getAttribute('data-frac-letters'), 'V Req R1 R2 Ii Ri');
   const formula = page.locator('#lab-formula');
   assert.equal(await formula.textContent(), 'Series: Req = R1+R2; parallel: 1/Req = 1/R1+1/R2. I = V/Req; P = VI.');

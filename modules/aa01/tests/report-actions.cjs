@@ -47,7 +47,7 @@ function load(goal){
   }};
   if(goal){const S=require('../../../assets/report-store.js'),map=new Map([['cluevera_learning_goal_v1',JSON.stringify(goal)]]),storage={getItem:k=>map.get(k)??null,setItem:(k,v)=>map.set(k,v)};window.QuidenceReportStore={prepare:(m,p,id)=>S.prepare(m,p,id,storage),save:(m,p,id)=>S.save(m,p,id,storage),appendNotice(){}};}
   const URL={createObjectURL(blob){const id='blob:'+blobs.size;blobs.set(id,blob);return id;},revokeObjectURL:id=>blobs.delete(id)};
-  const context={window,document,crypto,structuredClone,Date,Blob,URL,setInterval(){},setTimeout:(callback,delay)=>timers.push({callback,delay}),console};vm.createContext(context);
+  const context={window,document,crypto,structuredClone,Date,Blob,URL,setInterval(){},setTimeout:(callback,delay)=>timers.push({callback,delay}),console};vm.createContext(context);vm.runInContext(require('node:fs').readFileSync(require('node:path').join(__dirname,'../../../assets/check-flow.js'),'utf8'),context);
   vm.runInContext(fs.readFileSync(path.join(root,'../../assets/report-tools.js'),'utf8'),context);
   for(const file of ['rubric.js','reason-evidence.js','reasoning.js','adaptive.js','sketch-lab/math.js','integrated.js'])vm.runInContext(fs.readFileSync(path.join(root,'dist',file),'utf8'),context);
   const source=fs.readFileSync(path.join(root,'dist/app.js'),'utf8').replace('  registerPageTools();','  window.testOnly={state,renderReport};\n  registerPageTools();');vm.runInContext(source,context);

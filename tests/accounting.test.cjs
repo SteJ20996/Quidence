@@ -82,10 +82,10 @@ test('the twelve lesson questions have one right answer each, recomputed where t
 test('the lessons run from the prediction to the report through the shared course page',()=>{
  const h=harness('accounting');
  for(const [i,l]of h.C.LESSONS.entries()){
-  h.click('open',i);h.choose(l.predict.correct[0]);h.input('explanation','Because the shop owes it.');h.submit();h.click('next');
+  h.click('open',i);h.choose(l.predict.correct[0]);h.input('explanation','Because the shop owes it.');h.submit();h.submit();
   assert.equal(h.app.querySelector('#lab-graphs'),null,'the model waits for a prediction');
   for(let j=0;j<4;j++){h.click('skip-step-prediction');const drawn=h.app.querySelector('#lab-graphs').innerHTML;assert.match(drawn,/books-table/);clean(drawn+h.app.innerHTML,`lesson ${i+1}, step ${j+1}`);h.click('next-step');}
-  for(const q of l.checks){h.choose(q.correct[0]);h.input('explanation','My reason.');h.submit();clean(h.app.innerHTML,q.id);h.click('next');}
+  for(const q of l.checks){h.choose(q.correct[0]);h.input('explanation','My reason.');h.submit();clean(h.app.innerHTML,q.id);h.submit();}
   clean(h.app.innerHTML,`lesson ${i+1}, review`);h.click('continue');}
  assert.equal(h.saved().view,'summary');assert(h.E.hydrate(h.saved()));clean(h.app.innerHTML,'summary');
 });
@@ -122,19 +122,21 @@ test('a record keeps the answers only, and results are worked out from it',()=>{
  const w=B.summary(B.hydrate(wrong).books[0]);assert.deepEqual([w.posted,w.first,w.shown,w.kinds.account],[3,2,1,1]);
 });
 test('a record that does not fit is refused as a whole',()=>{
- const broken=[r=>{r.schema='other';},r=>{r.version=2;},r=>{r.sort='';},r=>{r.sort[0].set=2;},r=>{r.sort[0].answers[0].choice='both';},r=>{r.sort[0].answers[0].item='s2';},r=>{r.sort[0].answers[0].reason=' ';},r=>{r.sort[0].answers[0].reason='x'.repeat(B.TEXT_LIMIT+1);},r=>{r.sort[0].answers.push(r.sort[0].answers[0]);},r=>{r.mistakes[0].answers[0].income='up';},r=>{r.books[0].level='hard';},r=>{r.books[0].actions[0].entry='b2';},r=>{r.books[0].actions[0].lines.pop();},r=>{r.books[0].actions[0].equity='';},r=>{r.books[0].actions[0].at='soon';},r=>{r.books[0].actions[0].lines[0].account='constructor';},r=>{r.books[0].actions[0].type='edit';}];
+ const broken=[r=>{r.schema='other';},r=>{r.version=2;},r=>{r.sort='';},r=>{r.sort[0].set=2;},r=>{r.sort[0].answers[0].choice='both';},r=>{r.sort[0].answers[0].item='s2';},r=>{r.sort[0].answers[0].reason=null;},r=>{delete r.sort[0].answers[0].reason;},r=>{r.sort[0].answers[0].shownAt='soon';},r=>{r.sort[0].answers[0].reason='x'.repeat(B.TEXT_LIMIT+1);},r=>{r.sort[0].answers.push(r.sort[0].answers[0]);},r=>{r.mistakes[0].answers[0].income='up';},r=>{r.books[0].level='hard';},r=>{r.books[0].actions[0].entry='b2';},r=>{r.books[0].actions[0].lines.pop();},r=>{r.books[0].actions[0].equity='';},r=>{r.books[0].actions[0].at='soon';},r=>{r.books[0].actions[0].lines[0].account='constructor';},r=>{r.books[0].actions[0].type='edit';}];
  for(const [i,change]of broken.entries()){const r=full();change(r);assert.equal(B.hydrate(r),null,'change '+i);}
  for(const x of['{broken','null','[]',null,undefined,5])assert.equal(B.hydrate(x),null);
 });
 test('the panel shows each question, check and result, and writes nothing a learner typed as markup',()=>{
  const empty=B.fresh();for(const part of['sort','books','mistakes'])clean(P.view(empty,{part}),part);
- for(const n of[0,1,5,12]){const r=B.fresh();r.sort.push(run(n,B.SORT,(s,i)=>({choice:i===2?'neither':s.answer})));const html=P.view(r,{part:'sort'});clean(html,'sort '+n);assert.match(html,n===12?/11 of 12 right/:new RegExp(`${n+1} of 12`));if(n&&n<12)clean(P.view(r,{part:'sort',answered:true}),'sort answered');}
- B.MISTAKES.forEach((m,i)=>{const r=B.fresh();r.mistakes.push(run(i+1,B.MISTAKES,x=>({what:x.what,income:B.incomeAnswer(x)})));const html=P.view(r,{part:'mistakes',answered:true});clean(html,m.id);assert.match(html,/<strong>Right\./);assert.equal(/What should have been written/.test(html),!!m.right,m.id);
+ for(const n of[0,1,5,12]){const r=B.fresh();r.sort.push(run(n,B.SORT,(s,i)=>({choice:i===2?'neither':s.answer})));const html=P.view(r,{part:'sort'});clean(html,'sort '+n);assert.match(html,n===12?/11 of 12 right/:new RegExp(`${n+1} of 12`));if(n&&n<12){const asked=P.view(r,{part:'sort',answered:true}),open=P.view(r,{part:'sort',answered:true,shown:true});clean(asked,'sort answered');clean(open,'sort answer opened');assert.match(asked,/Want to see the answer\?/);assert.doesNotMatch(asked,/id="q-answer"/,'The answer waits until the learner asks');assert.match(open,/id="q-answer"/);}}
+ B.MISTAKES.forEach((m,i)=>{const r=B.fresh();r.mistakes.push(run(i+1,B.MISTAKES,x=>({what:x.what,income:B.incomeAnswer(x)})));const html=P.view(r,{part:'mistakes',answered:true,shown:true});clean(html,m.id);assert.match(html,/Right\./);assert.equal(/What should have been written/.test(html),!!m.right,m.id);
   // The effect named under the right entry agrees with the answer about net income.
   const off=B.incomeOff(m);if(off)assert(html.includes(`et income is ${A.money(Math.abs(off))} too ${off>0?'high':'low'}`),m.id);});
  for(const level of['effects','sides'])for(let n=0;n<=17;n++){const r=full(level);r.books[0].actions=r.books[0].actions.slice(0,n);const html=P.view(r,{part:'books'});clean(html,'books '+n);assert.match(html,n===17?/The books for March are finished/:new RegExp(`Event ${n+1} of 17`));assert.equal(/Which side\?/.test(html),n<17&&level==='sides');if(n)clean(P.view(r,{part:'books',answered:{type:'try',index:n-1}}),'posted '+n);}
  const done=P.view(full(),{part:'books'});for(const s of['$365','$300','10,130','5,965'])assert(done.includes(s),s);
- const evil=B.fresh();evil.sort.push(run(1,B.SORT,()=>({choice:'asset',reason:'<img src=x onerror=alert(1)>'})));assert.doesNotMatch(P.view(evil,{part:'sort',answered:true}),/<img/);
+ const evil=B.fresh();evil.sort.push(run(1,B.SORT,()=>({choice:'asset',reason:'<img src=x onerror=alert(1)>'})));for(const shown of[false,true])assert.doesNotMatch(P.view(evil,{part:'sort',answered:true,shown}),/<img/);
+ // A reason is asked for after an answer without one, and an answer never waits for it.
+ const quiet=B.fresh();quiet.sort.push(run(1,B.SORT,()=>({choice:'asset',reason:''})));assert(B.hydrate(quiet),'An answer without a reason is a full answer');assert.match(P.view(quiet,{part:'sort',answered:true}),/Now say why/);assert.doesNotMatch(P.view(quiet,{part:'sort'}),/optional|required/i);
 });
 test('a saved record from another tab, an unreadable one and blocked storage are never written over',()=>{
  const host=()=>({innerHTML:'',events:{},addEventListener(k,f){this.events[k]=f;},querySelector:()=>null,querySelectorAll:()=>[]}),click=(h,name)=>h.events.click({target:{closest:s=>s==='[data-bp]'?{dataset:{bp:name}}:null},preventDefault(){}}),box=map=>({getItem:k=>map.has(k)?map.get(k):null,setItem:(k,v)=>map.set(k,v)});

@@ -74,7 +74,7 @@ test('the complete physics lesson flow saves formulas and Chinese reasoning with
   for (let i = 0; i < C.LESSONS.length; i++) {
     const lesson = C.LESSONS[i];
     if (i) { h.click('continue'); h.choose('unsure'); h.input('explanation', '先看模型假设。'); }
-    h.submit(); h.click('next');
+    h.submit(); h.submit();
     const before = JSON.stringify(h.saved().records);
     const control = lesson.controls[0]; h.lab(control.name, control.max);
     assert.equal(JSON.stringify(h.saved().records), before);
@@ -91,7 +91,7 @@ test('the complete physics lesson flow saves formulas and Chinese reasoning with
     }
     for (const task of lesson.checks) {
       h.choose(task.correct[0]); h.input('explanation', 'Δx/Δt; Fnet = ma; E = Pt。按题目条件核对。');
-      h.submit(); h.click('next');
+      h.submit(); h.submit();
     }
   }
   h.click('continue');

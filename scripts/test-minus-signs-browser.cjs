@@ -54,7 +54,7 @@ function read(selector){
    if(loads.includes('intuition/lab.js')){
     for(const d of D){
      await p.goto(url+'#'+d.id,{waitUntil:'load'});await p.waitForSelector('#predict-form,#to-explore',{timeout:8000});
-     if(await p.$('#predict-form')){await p.check('#predict-form input[name=prediction][value="0"]');await p.evaluate(()=>document.querySelector('#predict-form').requestSubmit());}else await p.click('#to-explore');
+     if(await p.$('#predict-form')){await p.check('#predict-form input[name=prediction][value="0"]');await p.fill('#reason','A first idea.');await p.evaluate(()=>document.querySelector('#predict-form').requestSubmit());}else await p.click('#to-explore');
      await p.waitForSelector('#variable',{timeout:8000});
      const [lo,hi,st]=d.range;for(let v=lo;v<=hi+1e-9;v=Math.round((v+st)*1e6)/1e6){await p.evaluate(v=>{const s=document.querySelector('#variable');s.value=String(v);s.dispatchEvent(new Event('input',{bubbles:true}));},v);await check(p,`${page}#${d.id} value ${v}`,'#app');}
      await p.evaluate(v=>{const s=document.querySelector('#variable');s.value=String(v);s.dispatchEvent(new Event('input',{bubbles:true}));s.dispatchEvent(new Event('change',{bubbles:true}));},lo);

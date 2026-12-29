@@ -8,15 +8,15 @@ function harness(saved,{saving=true,start=true,hash=''}={}){
  if(saved!==undefined)store.set(KEY,saved);
  const document={body,getElementById:id=>body.querySelector('#'+id),querySelector:s=>body.querySelector(s),querySelectorAll:s=>body.querySelectorAll(s),createElement:t=>new Element(t),modelContext:{registerTool(t,options){registry[t.name]=t;options?.signal.addEventListener('abort',()=>{if(registry[t.name]===t)delete registry[t.name];});}}};
  const context={AbortController,performance:{now:()=>0},requestAnimationFrame:f=>(frames.push(f),frames.length),cancelAnimationFrame(){},document,localStorage:{getItem:k=>store.get(k)||null,setItem(k,v){if(!saving)throw Error('Saving denied');store.set(k,v);}},crypto,structuredClone,console,Blob,URL:{createObjectURL:b=>(blobs.push(b),'blob:test'),revokeObjectURL(){}},setTimeout:f=>(timers.push(f),timers.length),clearTimeout(){},window:{location:{hash,pathname:'/',search:''},scrollTo(){},matchMedia:()=>({matches:true})}};
- context.window.document=document;context.window.localStorage=context.localStorage;vm.createContext(context);vm.runInContext(fs.readFileSync(require('node:path').join(__dirname,'../../../assets/report-tools.js'),'utf8'),context);vm.runInContext(fs.readFileSync(require('node:path').join(__dirname,'../../../assets/report-store.js'),'utf8'),context);
+ context.window.document=document;context.window.localStorage=context.localStorage;vm.createContext(context);vm.runInContext(require('node:fs').readFileSync(require('node:path').join(__dirname,'../../../assets/check-flow.js'),'utf8'),context);vm.runInContext(fs.readFileSync(require('node:path').join(__dirname,'../../../assets/report-tools.js'),'utf8'),context);vm.runInContext(fs.readFileSync(require('node:path').join(__dirname,'../../../assets/report-store.js'),'utf8'),context);
  for(const file of ['matrix-methods.js','matrix-guide-engine.js','matrix-guide.js','learning-engine.js','student-materials.js','learning-advice.js','learning.js'])vm.runInContext(fs.readFileSync('dist/'+file,'utf8'),context);
  if(start&&!registry.read_ab01_learning.execute({}).blockedLoad&&registry.read_ab01_learning.execute({}).phase==='intro'&&!hash)document.getElementById('begin-learning').click();
  return{document,registry,store,blobs,frames,timers,E:context.window.AB01Learning,state:()=>JSON.parse(store.get(KEY)),read:()=>registry.read_ab01_learning.execute({}),stage:a=>registry.stage_ab01_learning_answer.execute(a),submit:()=>registry.submit_ab01_learning_answer.execute({}),show:i=>registry.show_matrix_walkthrough_step.execute({step:i}),click:id=>{const e=document.getElementById(id);assert(e,'Missing '+id);e.click();},input(id,value){const e=document.getElementById(id);assert(e,'Missing '+id);e.value=String(value);e.oninput({target:e});}};
 }
 function canonical(t){return{...(t.kind!=='choice'?{values:Array.from(t.answer)}:{}),...(t.options?{choice:t.kind==='choice'?t.answer:t.choiceAnswer}:{})};}
-function completePre(h){for(const t of h.E.TASKS.pre){h.stage(canonical(t));h.submit();h.click('next');}}
+function completePre(h){for(const t of h.E.TASKS.pre){h.stage(canonical(t));h.submit();h.click('submit');}}
 function completeLesson(h){for(let i=0;i<4;i++)h.show(i);h.input('checkpoint-x',2);h.input('checkpoint-y',2);h.click('checkpoint-submit');for(let i=4;i<7;i++)h.show(i);h.click('lesson-next');}
-function answerPhase(h,phase){for(const t of h.E.TASKS[phase]){h.stage(canonical(t));h.submit();h.click('next');}}
+function answerPhase(h,phase){for(const t of h.E.TASKS[phase]){h.stage(canonical(t));h.submit();h.click('submit');}}
 (async()=>{
  let h=harness(undefined,{start:false});
  assert.equal(h.read().phase,'intro');assert.equal(h.read().taskId,null);assert.deepEqual(h.state().records,{});
@@ -36,8 +36,8 @@ function answerPhase(h,phase){for(const t of h.E.TASKS[phase]){h.stage(canonical
  assert.equal(h.document.getElementById('hint'),null);
  h.stage({values:[2,-1]});h.submit();
  assert.equal(h.read().evidence.pre[0].first,undefined,'The page tool must not expose correctness during a no-feedback check.');
- h.input('answer-0','');h.click('next');assert.equal(h.state().index,0);assert.equal(h.state().records['pre-1'].status,'draft');
- assert.equal(h.submit().ok,false);h.stage({values:[2,-1]});h.submit();h.click('next');
+ h.input('answer-0','');h.click('submit');assert.equal(h.state().index,0);assert.equal(h.state().records['pre-1'].status,'draft');
+ assert.equal(h.submit().ok,false);h.stage({values:[2,-1]});h.submit();h.click('submit');
  h.click('skip');h.click('not-studied');
  assert.equal(h.state().stage,'lesson');assert.equal(h.state().records['pre-2'].status,'skipped');assert.equal(h.state().records['pre-3'].status,'not-studied');
  assert.equal(h.document.getElementById('matrix-methods').hidden,true);assert.throws(()=>h.show(6),'The guide page tool must follow the same prediction gate as the visible buttons.');
@@ -60,12 +60,12 @@ function answerPhase(h,phase){for(const t of h.E.TASKS[phase]){h.stage(canonical
  const p=h.state().records['practice-1'];
  assert.equal(p.submissions.length,2);assert.equal(p.submissions[0].score['Column coordinates'],false);assert.equal(p.submissions[1].score['Column coordinates'],true);
  assert.equal(p.submissions[0].support.systemHint,true);assert.equal(p.submissions[0].support.feedbackBeforeThisSubmission,false);assert.equal(p.submissions[1].support.feedbackBeforeThisSubmission,true);
- h.click('next');h.stage({values:[5,2],choice:0,explanation:'I keep the original counts.',otherHelp:true});h.submit();h.click('next');
+ h.click('submit');h.stage({values:[5,2],choice:0,explanation:'I keep the original counts.',otherHelp:true});h.submit();h.click('submit');
  assert.equal(h.state().stage,'post');assert.equal(h.document.getElementById('hint'),null);assert.equal(h.document.getElementById('task-feedback'),null);
- h.click('matrix-link');h.stage({values:[-1,0]});h.submit();h.click('next');
+ h.click('matrix-link');h.stage({values:[-1,0]});h.submit();h.click('submit');
  assert.equal(h.state().records['post-1'].submissions[0].support.moduleOpenedInPhase,true);
  h.store.set('cluevera_learning_goal_v1',JSON.stringify({schema:'cluevera_learning_goal_v1',subject:'ab01',text:'Connect matrix columns to the picture.',includeInReport:true}));
- h.stage({values:[5,1],choice:0,explanation:'2*2+1*1=5; 0*2+1*1=1'});h.submit();assert.equal(h.read().evidence.post[1].last,undefined);h.click('next');h.click('skip');
+ h.stage({values:[5,1],choice:0,explanation:'2*2+1*1=5; 0*2+1*1=1'});h.submit();assert.equal(h.read().evidence.post[1].last,undefined);h.click('submit');h.click('skip');
  assert.equal(h.state().stage,'report');assert.equal(JSON.parse(h.store.get('cluevera_saved_reports_v1')).items[0].module,'ab01');
  const originalAnswers=JSON.stringify(h.state().records),practice=h.document.querySelector('[data-coach-review="coefficients"]'),solution=h.document.querySelector('[data-coach-solution="coefficients"]');
  practice.open=true;practice.ontoggle();solution.open=true;solution.ontoggle();
@@ -104,6 +104,10 @@ function answerPhase(h,phase){for(const t of h.E.TASKS[phase]){h.stage(canonical
  h.click('reset');h.click('confirm-reset');assert.equal(h.state().stage,'intro');assert.deepEqual(h.state().lesson.visited,[],'Disposing the old guide must not write steps into the new session.');assert.equal(h.store.get(LEGACY),'untouched legacy record');
  h=harness();h.click('matrix-link');h.stage({values:[2,-1]});h.submit();assert(h.state().records['pre-1'].submissions[0].support.priorInstruction,'Opening teaching before the pre-check is recorded as exposure.');
  h=harness();completePre(h);completeLesson(h);answerPhase(h,'practice');answerPhase(h,'post');assert.equal(h.state().stage,'report');
+ // Check, reason and answer: the first Check stays and asks why, the link opens the answer at once, the second goes on.
+ const page=()=>h.document.getElementById('learning-app').innerHTML;h=harness();h.stage({values:[2,1]});h.click('submit');assert.equal(h.state().index,0);assert(page().includes('Now say why, in a sentence or a calculation.'));assert(page().includes('Want to see the answer?'));assert(!page().includes('id="q-answer"'));
+ h.document.querySelector('[data-q-answer]').click();assert(page().includes('id="q-answer"'));assert(page().includes('Not this time.'));assert.equal(h.state().index,0);h.click('submit');assert.equal(h.state().index,1);assert.equal(h.state().records['pre-1'].submissions.length,1);
+ h.stage(canonical(h.E.TASKS.pre[1]));h.click('submit');h.click('submit');assert.equal(h.state().index,2,'No reason is needed to go on');assert.equal(h.state().records['pre-2'].submissions[0].support.answersOpenedInPhase,true,'An opened answer counts as help for the rest of the check.');
  h=harness('{unreadable');assert(h.read().blockedLoad);assert.equal(h.store.get(KEY),'{unreadable');assert.throws(()=>h.stage({values:[2,-1]}));h.click('download-raw');assert.equal(await h.blobs.at(-1).text(),'{unreadable');
  h=harness(undefined,{saving:false});assert(h.document.getElementById('learning-storage').textContent.includes('unavailable'));h.stage({values:[2,-1]});assert.equal(h.submit().ok,true,'Session remains usable when browser saving fails.');
  // The checkpoint asks for the exact point (2, 2); (2.004, 1.996) is not it.

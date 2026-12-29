@@ -43,3 +43,5 @@ html[data-ui-theme="classic"] body[data-q-ui="coordinate-projects"] .site-header
 #projects{scroll-margin-top:24px}
 /* The model card's label is the card's heading (h2), so the page's headings go in order; it keeps a label's look in every appearance. */
 html body[data-q-theme] .model-top h2.eyebrow{font-family:inherit;font-weight:900;color:var(--q-primary)}
+/* This page is set in Nunito in every appearance; see --q-strong in assets/appearance-layout.css. */
+:root{--q-strong:900}

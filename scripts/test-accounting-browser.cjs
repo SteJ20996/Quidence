@@ -18,7 +18,7 @@ const A=require('../assets/accounting-core.js'),B=require('../assets/accounting-
   const {context,page}=await open(theme,width);await page.goto(url);
   for(const [i,l]of C.LESSONS.entries()){const where=`${theme} ${width} lesson ${i+1}`;
    await page.locator(`[data-action="open"][data-index="${i}"]`).first().click();
-   await page.locator('#answer-form input[value="unsure"]').check();await page.locator('#answer-form [name="explanation"]').fill('A first idea.');await page.locator('#answer-form button[type="submit"]').click();await page.locator('[data-action="next"]').click();
+   await page.locator('#answer-form input[value="unsure"]').check();await page.locator('#answer-form [name="explanation"]').fill('A first idea.');await page.locator('#answer-form button[type="submit"]').click();await page.locator('[data-q-check]').click();
    for(let step=0;step<4;step++){
     await page.locator('#step-prediction').fill('My guess');await page.locator('[data-action="save-step-prediction"]').click();
     await page.locator('#lab-graphs .books-table').first().waitFor();if(step<3)await page.locator('[data-action="next-step"]').click();}
@@ -33,10 +33,10 @@ const A=require('../assets/accounting-core.js'),B=require('../assets/accounting-
   const {context,page}=await open(theme,width),where=`${theme} ${width}`,H=page.locator('#books-practice'),act=n=>H.locator(`[data-bp="${n}"]`).click(),record=()=>page.evaluate(k=>JSON.parse(localStorage.getItem(k)),B.SCHEMA);
   const focused=()=>page.evaluate(()=>{const e=document.activeElement;return e.hasAttribute('data-bp-feedback')?'feedback':e.id||e.name||e.tagName;});
   await page.goto(url);await act('start-sort');assert.equal(await focused(),'bp-prompt');
-  // An answer without a reason is not checked, and the message says what is missing.
-  await H.locator(`[name="bp-choice"][value="${B.SORT[0].answer}"]`).check();await act('check');assert.match(await H.locator('.quick-error').textContent(),/Write why/);assert.equal(await focused(),'bp-reason');
-  for(const [i,s]of B.SORT.entries()){const miss=i===3;await H.locator(`[name="bp-choice"][value="${miss?'asset':s.answer}"]`).check();if(i%2)await H.locator('[name="bp-unsure"]').check();else await H.locator('#bp-reason').fill('Because of who owes whom.');await act('check');
-   assert.equal(await focused(),'feedback');assert.match(await H.locator('[data-bp-feedback]').innerText(),miss?/^Not yet\./:/^Right\./);if(miss)await tidy(page,where+' sort',"#books-practice");await act('next');}
+  // The first Check keeps the answer, asks for a missing reason and offers the answer; the next one goes on either way.
+  for(const [i,s]of B.SORT.entries()){const miss=i===3;await H.locator(`[name="bp-choice"][value="${miss?'asset':s.answer}"]`).check();if(i%2)await H.locator('[name="bp-unsure"]').check();else if(i)await H.locator('#bp-reason').fill('Because of who owes whom.');await act('check');
+   assert.equal(await focused(),'BUTTON');assert.equal(await H.locator('.q-answer').count(),0);if(!i)assert.match(await H.locator('#q-check-note').innerText(),/Now say why/);
+   if(i%3===0){await H.locator('[data-q-answer]').click();assert.match(await H.locator('.q-answer').innerText(),miss?/^Not yet\./:/^Right\./);if(miss)await tidy(page,where+' sort',"#books-practice");}await act('next');}
   assert.match(await H.locator('.quick-result').innerText(),/11 of 12 right/);
   // Part 2: a wrong month, a wrong direction, two wrong sides, and an entry shown after two misses.
   await act('go-books');await H.locator(`[name="bp-level"][value="${level}"]`).check();await act('start-books');
@@ -54,7 +54,7 @@ const A=require('../assets/accounting-core.js'),B=require('../assets/accounting-
   const end=await H.locator('.quick-result').innerText();assert.match(end,/The books for March are finished/);assert.match(end,/made \$365 in March/);assert(await H.locator('.books-so-far table').count()>=4);await tidy(page,where+' statements','#books-practice');
   // Part 3.
   await H.locator('[data-bp-part="mistakes"]').click();await act('start-mistakes');
-  for(const m of B.MISTAKES){await H.locator(`[name="bp-what"][value="${m.what}"]`).check();await H.locator(`[name="bp-income"][value="${B.incomeAnswer(m)}"]`).check();await H.locator('[name="bp-unsure"]').check();await act('check');assert.match(await H.locator('[data-bp-feedback]').innerText(),/^Right\./,m.id);if(m.id==='m10')await tidy(page,where+' mistakes','#books-practice');await act('next');}
+  for(const m of B.MISTAKES){await H.locator(`[name="bp-what"][value="${m.what}"]`).check();await H.locator(`[name="bp-income"][value="${B.incomeAnswer(m)}"]`).check();await H.locator('[name="bp-unsure"]').check();await act('check');await H.locator('[data-q-answer]').click();assert.match(await H.locator('.q-answer').innerText(),/^Right\./,m.id);if(m.id==='m10')await tidy(page,where+' mistakes','#books-practice');await act('next');}
   assert.match(await H.locator('.quick-result').innerText(),/10 of 10 right/);
   const saved=await record();assert(B.hydrate(saved));assert.equal(saved.sort[0].answers.length,12);assert.equal(saved.mistakes[0].answers.length,10);assert.equal(B.summary(saved.books[0]).posted,17);assert.equal(B.summary(saved.books[0]).shown,1);
   // Every choice can be tapped: at least 24 px high, radio buttons clear of the edge of their box.
