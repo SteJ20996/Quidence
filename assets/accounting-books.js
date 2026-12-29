@@ -4,14 +4,14 @@
 // which part of it to look at again. Three parts: tell assets from liabilities, keep one month of a shop's books, and
 // find what is wrong with entries that are already written. Totals come from assets/accounting-core.js.
 // A saved record holds only what the learner chose and wrote. Results are worked out again each time it is read, so a
-// question, an answer or an order below never changes under a saved record: a new set gets a new SET number.
+// question, an answer or an order below never changes under a saved record: new questions get a set number of their own.
 const A=typeof module==='object'&&module.exports?require('./accounting-core.js'):root.QuidenceAccountingCore;
-const SCHEMA='quidence_accounting_books_v1',SET=1,TEXT_LIMIT=1000;
+const SCHEMA='quidence_accounting_books_v1',TEXT_LIMIT=1000;
 const {ACCOUNTS,TYPES}=A,e=A.entry;
 
 const SHOP={name:'Pebble Lane Bike Repair',owner:'Noor'};
 // 1. Is it something the shop has, something it owes, or neither?
-const KINDS=[['asset','An asset: the shop owns it, or has a right to it'],['liability','A liability: the shop still owes it'],['neither','Neither one']];
+const KINDS=[['asset','An asset: it belongs to the shop, or the shop has a right to it'],['liability','A liability: the shop still has to pay it or do it'],['neither','Neither one']];
 const SORT=[
  {id:'s1',text:'Cash in the shop’s drawer',answer:'asset',why:'The shop has it and can use it whenever it likes.'},
  {id:'s2',text:'A bank loan that the shop took out to buy tools',answer:'liability',why:'The shop has to pay the bank back.'},
@@ -99,11 +99,100 @@ const MISTAKES=[
  {id:'m9',date:'April 30',text:'In March the shop paid $1,800 for three months of rent. April is over, so the second month is used up.',is:e('rent','prepaidRent',1800),right:e('rent','prepaidRent',600),what:'amount',why:'One month of three is 1,800 ÷ 3 = 600. As written, April carries the cost of all three months.'},
  {id:'m10',date:'April 30',text:'The helper has earned $200 that will be paid in May.',is:e('wagesPayable','wages',200),right:e('wages','wagesPayable',200),what:'swapped',why:'Wages Expense went up, so it is debited. Wages Payable is a liability and went up, so it is credited. As written, the entry lowers the expense by $200 when it should raise it by $200.'}
 ];
+// The second set: another invented shop, with the same accounts. A round that is started again changes over to it, so
+// the learner meets new questions; the round after that comes back to the first set.
+const SHOP2={name:'Cedar Row Instrument Repair',owner:'Ines'};
+const SORT2=[
+ {id:'t1',text:'Strings and glue on the shop’s shelf, not used yet',answer:'asset',why:'The shop has them and will use them. They become an expense when they are used up.'},
+ {id:'t2',text:'Last month’s electricity bill, not paid yet',answer:'liability',why:'The shop has already used the electricity and still has to pay for it.'},
+ {id:'t3',text:'The electricity bill of the month before, already paid',answer:'neither',why:'The electricity is used up and the bill is settled. Nothing is left, and nothing is owed. It was an expense.'},
+ {id:'t4',text:'A new workbench in the shop that is not paid for yet: the bench itself, not its bill',answer:'asset',why:'The shop has the bench and can use it, even though it is not paid for. The unpaid bill is a second, separate thing, and that one is a liability.'},
+ {id:'t5',text:'A loan from Ines’s sister that the shop has to pay back next year',answer:'liability',why:'A loan from family is still a loan. The shop has to pay it back.'},
+ {id:'t6',text:'Money that a theater still has to pay the shop for a finished repair',answer:'asset',why:'The theater owes it, and the shop has a right to it.'},
+ {id:'t7',text:'Four repairs that a music school has paid for and the shop has not done yet',answer:'liability',why:'The shop owes the school this work. The money it received is an asset, and the work it still has to do is the liability.'},
+ {id:'t8',text:'A deposit that the landlord has to give back when the shop moves out',answer:'asset',why:'The landlord is holding the money, but the shop has a right to get it back.'},
+ {id:'t9',text:'A loan that Ines, the owner, took out privately for a car that the shop never uses',answer:'neither',why:'Ines owes that money privately. The books of the shop leave out what its owner has and owes outside the shop.'},
+ {id:'t10',text:'A $50 gift card that the shop sold and nobody has used yet',answer:'liability',why:'The shop has the $50 and owes whoever brings the card $50 worth of repairs.'},
+ {id:'t11',text:'Eight more months of insurance, already paid',answer:'asset',why:'Those months are still ahead, and the shop has a right to be covered in them.'},
+ {id:'t12',text:'New lamps that the shop plans to order next week',answer:'neither',why:'So far this is only a plan. The shop does not have the lamps, and it does not owe anything for them.'}
+];
+const ENTRIES2=[
+ {id:'d1',date:'June 1',text:'Ines opens the shop and puts $5,000 of personal savings into its new bank account.',entry:e('cash','capital',5000,'financing'),
+  traps:{revenue:[ACCOUNT,'The shop has not done any work for this money. It came from the owner.'],note:[ACCOUNT,'This is not a loan. The shop does not have to pay it back.']},
+  why:'The shop has $5,000 and owes nothing for it, so all of it is the owner’s part.'},
+ {id:'d2',date:'June 1',text:'Ines also brings a workbench and tools from home. From today they belong to the shop. Together they are worth $1,800.',entry:e('equipment','capital',1800),
+  traps:{cash:[ACCOUNT,'No money moves here. What does the shop have now that it did not have before?'],supplies:[ACCOUNT,'Supplies are used up within weeks or months. A workbench and tools are used for years.'],revenue:[ACCOUNT,'The shop did not earn these by doing repairs. They came from the owner.'],payable:[ACCOUNT,'The shop did not buy these, so it owes nobody for them.'],note:[ACCOUNT,'This is not a loan. The shop does not have to give the tools back.']},
+  why:'An owner can put in things as well as money. The shop has more, owes nothing more, and no cash moved.'},
+ {id:'d3',date:'June 1',text:'A bank lends the shop $4,000, to be paid back over three years.',entry:e('cash','note',4000,'financing'),
+  traps:{revenue:[ACCOUNT,'The shop did not earn this money. It has to be paid back.'],capital:[ACCOUNT,'This money did not come from the owner, and it has to be paid back.'],payable:[ACCOUNT,'That account is for suppliers’ bills. The bank loan has an account of its own.'],interestPayable:[PERIOD,'Interest builds up as time passes, and the loan is only starting today. This is the loan itself.']},
+  why:'The shop has more cash and owes the same amount more. The owner’s part stays the same.'},
+ {id:'d4',date:'June 1',text:'The shop pays $1,000 in cash for two months of rent: June and July.',entry:e('prepaidRent','cash',1000,'operating'),
+  traps:{rent:[PERIOD,'It is the first day of June, and neither month is over. What does the shop have for its money today?']},
+  why:'Today the shop has two months of space ahead of it, and that is an asset. Each month that passes turns half of it into an expense.'},
+ {id:'d5',date:'June 3',text:'Strings, felt and glue for $640 arrive. The supplier’s bill is due in two weeks.',entry:e('supplies','payable',640),
+  traps:{cash:[PERIOD,'No cash has moved yet. The bill is due in two weeks.'],suppliesUsed:[PERIOD,'The supplies have only just arrived. They become an expense when they are used.'],note:[ACCOUNT,'That account is for the bank loan. This is a supplier’s bill.'],equipment:[ACCOUNT,'Equipment lasts for years. Strings and glue are used up.']},
+  why:'The shop has more supplies and owes for all of them, so the owner’s part stays the same.'},
+ {id:'d6',date:'June 6',text:'A youth orchestra pays $1,500 in cash for the repair of ten instruments. The shop has not started the work.',entry:e('cash','unearned',1500,'operating'),
+  traps:{revenue:[PERIOD,'The money is here, but no instrument is repaired yet. When does the shop earn it?'],receivable:[ACCOUNT,'The orchestra has paid, so it owes the shop nothing. Who owes whom now?'],payable:[ACCOUNT,'The shop does owe something, but it is work, not a supplier’s bill. There is an account for that.'],note:[ACCOUNT,'The orchestra did not lend the shop money. The shop owes it ten repairs.']},
+  why:'The shop has $1,500 more cash and owes ten repairs. Each repair that it finishes will turn part of this into revenue.'},
+ {id:'d7',date:'June 10',text:'The shop finishes a repair for a theater and sends the theater a bill for $750.',entry:e('receivable','revenue',750),
+  traps:{cash:[PERIOD,'The theater has not paid yet. What does the shop have in the meantime?'],unearned:[PERIOD,'The repair is finished, so the shop has earned this and owes the theater nothing.'],payable:[ACCOUNT,'Payable means that the shop owes someone. Here the theater owes the shop.']},
+  why:'The work is done, so this is revenue of June. Until the theater pays, the shop has a right to the money.'},
+ {id:'d8',date:'June 12',text:'The shop finishes repairs for several customers. They pick up their instruments the same day and pay $1,100 in cash.',entry:e('cash','revenue',1100,'operating'),
+  traps:{receivable:[ACCOUNT,'These customers have paid, so they owe the shop nothing.'],unearned:[PERIOD,'The work is finished, so the shop has earned this money and owes nothing for it.'],capital:[ACCOUNT,'This money came from customers, not from the owner. The shop earned it.']},
+  why:'The shop earned this money and owes nothing for it, so the owner’s part grows.'},
+ {id:'d9',date:'June 17',text:'The shop pays the whole $640 bill from June 3 in cash.',entry:e('payable','cash',640,'operating'),
+  traps:{supplies:[PERIOD,'The supplies were recorded on June 3, when they arrived. What does this payment settle?'],suppliesUsed:[PERIOD,'Paying a bill does not use anything up. The supplies were recorded on June 3.']},
+  why:'The shop has $640 less cash and owes $640 less. The owner’s part stays the same.'},
+ {id:'d10',date:'June 23',text:'The theater pays $450 of its $750 bill in cash.',entry:e('cash','receivable',450,'operating'),
+  traps:{revenue:[PERIOD,'The revenue was recorded on June 10, when the repair was finished. Recording it again would count it twice.'],unearned:[PERIOD,'The repair is already done, so the shop owes the theater nothing.']},
+  why:'Part of what the theater owed has turned into cash. The theater still owes $300.'},
+ {id:'d11',date:'June 26',text:'The shop pays $550 in cash for the rent of the apartment where Ines lives.',entry:e('withdrawals','cash',550,'financing'),
+  traps:{rent:[ACCOUNT,'This is the rent of Ines’s home, not of the shop. It does not help the shop do repairs.'],prepaidRent:[ACCOUNT,'The shop gets nothing for this money. The apartment is Ines’s home.'],wages:[ACCOUNT,'Ines is the owner, not an employee. This money is for the owner’s private life.'],capital:[ACCOUNT,'Ines’s part of the shop does get smaller. These books collect what the owner takes out in an account of its own, so that it can be seen.']},
+  why:'Paying the owner’s private bill is the same as handing the owner the cash. It is not an expense of the shop, so it will not lower net income.'},
+ {id:'d12',date:'June 30',text:'The shop has finished four of the ten repairs that the orchestra paid $1,500 for. Each repair has the same price.',entry:e('unearned','revenue',600),ask:true,
+  traps:{cash:[PERIOD,'The cash came in and was recorded on June 6. Nothing is paid today.'],receivable:[ACCOUNT,'The orchestra owes nothing: it paid on June 6. What did the shop owe the orchestra, and how much of it is done?']},
+  amountHint:'Ten repairs cost $1,500. How much is one of them, and how many are done?',why:'1,500 ÷ 10 = 150 for each repair, and 4 × 150 = 600 is earned. The shop still owes six repairs, or $900.'},
+ {id:'d13',date:'June 30',text:'June is over, so one of the two months of rent paid on June 1 is used up.',entry:e('rent','prepaidRent',500),ask:true,
+  traps:{cash:[PERIOD,'The cash was paid and recorded on June 1. Nothing is paid today.']},
+  amountHint:'The $1,000 paid for two equal months. How much is one of them?',why:'1,000 ÷ 2 = 500. June’s half is now an expense, and July’s half is still prepaid.'},
+ {id:'d14',date:'June 30',text:'The shop bought $640 of supplies this month. A count shows that $230 of them are left.',entry:e('suppliesUsed','supplies',410),ask:true,
+  traps:{payable:[ACCOUNT,'The supplier’s bill has nothing to do with how much is used. It was paid on June 17.'],cash:[PERIOD,'No cash moves when supplies are taken from the shelf.']},
+  amountHint:'The $230 is what is left. The expense is what was used.',why:'640 − 230 = 410 of supplies were used, so they are an expense. The $230 on the shelf is still an asset.'},
+ {id:'d15',date:'June 30',text:'A new helper worked six days in June and earned $60 a day. The first payday is July 6.',entry:e('wages','wagesPayable',360),ask:true,
+  traps:{cash:[PERIOD,'No cash moves until July 6. What does the shop owe on June 30 because of this work?'],payable:[ACCOUNT,'That account is for suppliers’ bills. Pay that is owed has an account of its own.'],withdrawals:[ACCOUNT,'That account is for what the owner takes out. This is a helper’s pay.']},
+  amountHint:'Six days at $60 a day.',why:'6 × 60 = 360. The helper worked in June, so the expense belongs to June, although the cash leaves in July.'},
+ {id:'d16',date:'June 30',text:'The workbench and tools were worth $1,800 on June 1. They should last 60 months and be worth nothing after that, and each month carries the same part of the $1,800. Record June’s part.',entry:e('depreciation','accumulated',30),ask:true,
+  traps:{equipment:[ACCOUNT,'The equipment’s value in the books does go down. But these books keep the original $1,800 in view and collect the used-up part in an account beside it.'],cash:[PERIOD,'No cash moves, today or on June 1. The tools came from the owner.'],suppliesUsed:[ACCOUNT,'That account is for supplies. The used-up part of equipment has an expense account of its own.']},
+  amountHint:'Spread $1,800 evenly over 60 months.',why:'1,800 ÷ 60 = 30 for each month. Accumulated Depreciation goes up and is taken away from Equipment on the balance sheet.'},
+ {id:'d17',date:'June 30',text:'The bank charges 0.6% interest a month on the $4,000 loan. June’s interest will be paid in July.',entry:e('interest','interestPayable',24),ask:true,
+  traps:{cash:[PERIOD,'No cash moves until July. What does the shop owe on June 30?'],note:[ACCOUNT,'The loan itself is still $4,000. Interest that is owed has an account of its own.']},
+  amountHint:'0.6% of $4,000. One percent would be $40.',why:'0.6% of 4,000 is 24. The shop had the use of the money in June, so the cost belongs to June.'}
+];
+const MISTAKES2=[
+ {id:'n1',date:'July 3',text:'The theater pays the last $300 of the bill that the shop sent it in June.',is:e('cash','receivable',300),right:null,what:'none',why:'The revenue was recorded in June, when the repair was finished. The payment only turns what the theater owed into cash.'},
+ {id:'n2',date:'July 7',text:'The shop buys $300 of supplies and pays in cash.',is:e('cash','supplies',300),right:e('supplies','cash',300),what:'swapped',why:'Supplies are an asset and went up, so they are debited. Cash is an asset and went down, so it is credited. No revenue or expense is in this entry, so net income is right even though the entry is wrong.'},
+ {id:'n3',date:'July 9',text:'Ines puts another $1,000 of personal savings into the shop.',is:e('cash','revenue',1000),right:e('cash','capital',1000),what:'account',why:'The shop did not earn this money. It came from the owner, so it belongs in Owner’s Capital. As written, July looks $1,000 more profitable than it was.'},
+ {id:'n4',date:'July 13',text:'A choir pays $350 in cash for repairs that the shop will do in September.',is:e('cash','receivable',350),right:e('cash','unearned',350),what:'account',why:'Accounts Receivable is what customers owe the shop, and the choir owes it nothing. The shop owes the choir the work, so the account is Unearned Revenue. Net income is right, because none of this is revenue before September.'},
+ {id:'n5',date:'July 20',text:'Ines takes $400 in cash out of the shop for personal use.',is:e('wages','cash',400),right:e('withdrawals','cash',400),what:'account',why:'Ines is the owner, not an employee, and the money is for personal use. It makes the owner’s part smaller, but it is not an expense of the shop.'},
+ {id:'n6',date:'July 31',text:'The shop has finished three more repairs for the orchestra. In June the orchestra paid $1,500 for ten repairs, $150 each, and four of them were finished in June.',is:e('unearned','revenue',900),right:e('unearned','revenue',450),what:'amount',why:'July’s work is three repairs, and 3 × 150 = 450. As written, the shop counts all six repairs that were left after June, but it still owes the orchestra three of them.'},
+ {id:'n7',date:'July 31',text:'July is over. In June the shop paid $1,000 for two months of rent, June and July.',is:e('rent','prepaidRent',500),right:null,what:'none',why:'One month of two is 1,000 ÷ 2 = 500. No cash moves in July, because the rent was paid in June.'},
+ {id:'n8',date:'July 31',text:'The shop had $230 of supplies on July 1 and bought $300 more during the month. A count shows $180 of supplies left.',is:e('suppliesUsed','supplies',180),right:e('suppliesUsed','supplies',350),what:'amount',why:'The expense is what was used: 230 + 300 − 180 = 350. As written, it is what is left on the shelf, so the expense is $170 too low.'},
+ {id:'n9',date:'July 31',text:'Another month of the equipment’s cost is used up: $30.',is:e('accumulated','depreciation',30),right:e('depreciation','accumulated',30),what:'swapped',why:'Depreciation Expense went up, so it is debited. Accumulated Depreciation is taken away from an asset and went up, so it is credited. As written, the entry lowers the expense by $30 when it should raise it by $30, so the expense is $60 too low.'},
+ {id:'n10',date:'July 31',text:'The shop pays back $400 of its bank loan in cash. This is part of the loan itself, not interest.',is:e('interest','cash',400),right:e('note','cash',400),what:'account',why:'Paying back a loan lowers cash and lowers what the shop owes. It is not an expense. Only the interest, the price of borrowing, is one.'}
+];
+// month and next: the month of part 2 and the one after it, which part 3 looks at.
+const SETS=[
+ {set:1,shop:SHOP,month:'March',opens:'March 1',ends:'March 31',next:'April',sort:SORT,books:ENTRIES,mistakes:MISTAKES},
+ {set:2,shop:SHOP2,month:'June',opens:'June 1',ends:'June 30',next:'July',sort:SORT2,books:ENTRIES2,mistakes:MISTAKES2}
+];
+const bank=n=>SETS.find(s=>s.set===n);
+// The set that the next round of a part takes: the first one to begin with, then the other one each time.
+const nextSet=runs=>runs.length?SETS.length-runs.at(-1).set+1:1;
 // The effect of a written entry on this month's net income, against the right one.
 function incomeOff(item){const net=x=>A.incomeStatement([x]).netIncome;return item.right?net(item.is)-net(item.right):0;}
 const incomeAnswer=item=>{const d=incomeOff(item);return d>0?'high':d<0?'low':'right';};
 
-const ENTRY=Object.fromEntries(ENTRIES.map((x,i)=>[x.id,i]));
 // What an entry does to the owner's equity: 'up', 'down' or 'same'.
 function equityMove(item){const d=A.totals([item.entry]).equity;return d>0?'up':d<0?'down':'same';}
 const amountOf=item=>item.entry.lines[0].amount;
@@ -146,14 +235,14 @@ const KIND_TITLE={account:'Look at the accounts',period:'Look at the date',direc
 function fresh(){return{schema:SCHEMA,version:1,sort:[],books:[],mistakes:[]};}
 // Where a run of the books stands: how many entries are posted, and which attempts belong to the one being worked on.
 function progress(run){
- let at=0;const results=[];
- for(const a of run.actions){const item=ENTRIES[at],r=a.type==='show'?null:diagnose(item,a,run.level);
+ let at=0;const results=[],entries=bank(run.set).books;
+ for(const a of run.actions){const item=entries[at],r=a.type==='show'?null:diagnose(item,a,run.level);
   results.push({...a,index:at,result:r});if(a.type==='show'||r.ok)at++;}
- return{at,done:at===ENTRIES.length,results,posted:ENTRIES.slice(0,at).map(x=>x.entry),current:results.filter(r=>r.index===at)};
+ return{at,done:at===entries.length,results,posted:entries.slice(0,at).map(x=>x.entry),current:results.filter(r=>r.index===at)};
 }
 function summary(run){
- const p=progress(run),first={},kinds={account:0,period:0,direction:0,side:0,amount:0};let shown=0,equity=0,asked=0;
- for(const r of p.results){if(r.type==='show'){shown++;continue;}if(!(r.index in first)){first[r.index]=r.result.ok;asked++;if(r.equity===equityMove(ENTRIES[r.index]))equity++;}if(!r.result.ok)kinds[r.result.kind]++;}
+ const p=progress(run),entries=bank(run.set).books,first={},kinds={account:0,period:0,direction:0,side:0,amount:0};let shown=0,equity=0,asked=0;
+ for(const r of p.results){if(r.type==='show'){shown++;continue;}if(!(r.index in first)){first[r.index]=r.result.ok;asked++;if(r.equity===equityMove(entries[r.index]))equity++;}if(!r.result.ok)kinds[r.result.kind]++;}
  return{posted:p.at,first:Object.values(first).filter(Boolean).length,shown,kinds,equity,asked};
 }
 const at=x=>typeof x==='string'&&Number.isFinite(Date.parse(x));
@@ -164,21 +253,22 @@ function hydrate(value){
  try{
   const v=typeof value==='string'?JSON.parse(value):value;
   if(!v||v.schema!==SCHEMA||v.version!==1||!['sort','books','mistakes'].every(k=>Array.isArray(v[k])))return null;
-  const runs=(list,items,ok)=>list.every(r=>r&&r.set===SET&&at(r.startedAt)&&Array.isArray(r.answers)&&r.answers.length<=items.length&&r.answers.every((a,i)=>a&&a.item===items[i].id&&at(a.at)&&reasoned(a)&&ok(a)));
-  if(!runs(v.sort,SORT,a=>KINDS.some(([k])=>k===a.choice)))return null;
-  if(!runs(v.mistakes,MISTAKES,a=>FAULTS.some(([k])=>k===a.what)&&INCOME.some(([k])=>k===a.income)))return null;
+  const runs=(part,ok)=>v[part].every(r=>{const items=r&&bank(r.set)?.[part];return items&&at(r.startedAt)&&Array.isArray(r.answers)&&r.answers.length<=items.length&&r.answers.every((a,i)=>a&&a.item===items[i].id&&at(a.at)&&reasoned(a)&&ok(a));});
+  if(!runs('sort',a=>KINDS.some(([k])=>k===a.choice)))return null;
+  if(!runs('mistakes',a=>FAULTS.some(([k])=>k===a.what)&&INCOME.some(([k])=>k===a.income)))return null;
   for(const r of v.books){
-   if(!r||r.set!==SET||!at(r.startedAt)||!LEVELS.some(([k])=>k===r.level)||!Array.isArray(r.actions))return null;
+   const entries=r&&bank(r.set)?.books;
+   if(!entries||!at(r.startedAt)||!LEVELS.some(([k])=>k===r.level)||!Array.isArray(r.actions))return null;
    let i=0;for(const a of r.actions){
-    if(!a||i>=ENTRIES.length||a.entry!==ENTRIES[i].id||!at(a.at))return null;
+    if(!a||i>=entries.length||a.entry!==entries[i].id||!at(a.at))return null;
     if(a.type==='show'){i++;continue;}
     if(a.type!=='try'||!['up','down','same'].includes(a.equity))return null;
-    const d=diagnose(ENTRIES[i],a,r.level);if(!d)return null;if(d.ok)i++;
+    const d=diagnose(entries[i],a,r.level);if(!d)return null;if(d.ok)i++;
    }
   }
   return JSON.parse(JSON.stringify(v));
  }catch{return null;}
 }
-const api={SCHEMA,SET,TEXT_LIMIT,SHOP,KINDS,SORT,ENTRIES,LEVELS,FAULTS,INCOME,MISTAKES,KIND_TITLE,KIND_NAME,KIND_RULE,incomeOff,incomeAnswer,equityMove,amountOf,parseAmount,diagnose,fresh,progress,summary,hydrate};
+const api={SCHEMA,TEXT_LIMIT,SETS,bank,nextSet,KINDS,LEVELS,FAULTS,INCOME,KIND_TITLE,KIND_NAME,KIND_RULE,incomeOff,incomeAnswer,equityMove,amountOf,parseAmount,diagnose,fresh,progress,summary,hydrate};
 if(typeof module==='object'&&module.exports)module.exports=api;else root.QuidenceAccountingBooks=api;
 })(typeof window==='undefined'?globalThis:window);

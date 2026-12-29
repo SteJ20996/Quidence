@@ -22,7 +22,7 @@ Before this change some pages had a "Previous" button, some opened only the next
 | Course lessons | One lesson: answers, reasons, predictions, opened steps | The other lessons. One line in the record says that the lesson was cleared and which answers had been opened before |
 | Foundation checks, diagnostics, field projects | A new check starts at question 1 | The earlier check, under "Saved checks" |
 | Quick rounds | A new round with five new questions | The answers already checked still count in the confidence comparison |
-| Accounting practice | A new round, or empty books on March 1 | What was answered stays in the saved record |
+| Accounting practice | A new round, or empty books on the first day of the month. Since later the same day the next round has other questions: `review/accounting-second-set-20261229.md` | What was answered stays in the saved record |
 | Contest practice | The answers and opened examples of one bank | Timed sets and the other bank. The page still knows which problems were met |
 | Timed contest set, while it is open | The answers, and the clock starts again | The report says that the set was started over |
 | Algebra diagnostic, Vectors, Matrix | The whole session | A copy, if the learner downloads it first. The dialog says so |
@@ -47,5 +47,5 @@ Before this change some pages had a "Previous" button, some opened only the next
 
 ## What is still open
 
-- **Does redoing the same questions show learning?** Quidence cannot tell. Except in quick rounds, the same questions come back, so a better second result may only mean that the answers were remembered. No study was looked up for this change, and none of the pages claims that a second result is a measurement.
+- **Does redoing the same questions show learning?** Quidence cannot tell. Except in quick rounds, the same questions come back, so a better second result may only mean that the answers were remembered. No study was looked up for this change, and none of the pages claims that a second result is a measurement. Later the same day the accounting course got a second set of questions, and two studies were looked up for it: `review/accounting-second-set-20261229.md`. In every other lesson the same questions still come back.
 - No learner has used the new buttons yet.

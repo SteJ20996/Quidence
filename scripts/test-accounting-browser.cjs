@@ -4,6 +4,7 @@
 const assert=require('node:assert/strict');
 const {chromium}=require('playwright'),{createServer}=require('../backend/server.cjs'),{pageProblems}=require('./accessibility-audit.cjs');
 const A=require('../assets/accounting-core.js'),B=require('../assets/accounting-books.js'),C=require('../courses/accounting/content.js');
+const [ONE,TWO]=B.SETS;
 (async()=>{
  const server=createServer();await new Promise(r=>server.listen(0,'127.0.0.1',r));const origin='http://127.0.0.1:'+server.address().port,url=origin+'/courses/accounting/';
  const browser=await chromium.launch(),errors=[];
@@ -34,7 +35,7 @@ const A=require('../assets/accounting-core.js'),B=require('../assets/accounting-
   const focused=()=>page.evaluate(()=>{const e=document.activeElement;return e.hasAttribute('data-bp-feedback')?'feedback':e.id||e.name||e.tagName;});
   await page.goto(url);await act('start-sort');assert.equal(await focused(),'bp-prompt');
   // The first Check keeps the answer, asks for a missing reason and offers the answer; the next one goes on either way.
-  for(const [i,s]of B.SORT.entries()){const miss=i===3;await H.locator(`[name="bp-choice"][value="${miss?'asset':s.answer}"]`).check();if(i%2)await H.locator('[name="bp-unsure"]').check();else if(i)await H.locator('#bp-reason').fill('Because of who owes whom.');await act('check');
+  for(const [i,s]of ONE.sort.entries()){const miss=i===3;await H.locator(`[name="bp-choice"][value="${miss?'asset':s.answer}"]`).check();if(i%2)await H.locator('[name="bp-unsure"]').check();else if(i)await H.locator('#bp-reason').fill('Because of who owes whom.');await act('check');
    assert.equal(await focused(),'BUTTON');assert.equal(await H.locator('.q-answer').count(),0);if(!i)assert.match(await H.locator('#q-check-note').innerText(),/Now say why/);
    if(i%3===0){await H.locator('[data-q-answer]').click();assert.match(await H.locator('.q-answer').innerText(),miss?/^Not yet\./:/^Right\./);if(miss)await tidy(page,where+' sort',"#books-practice");}await act('next');}
   assert.match(await H.locator('.quick-result').innerText(),/11 of 12 right/);
@@ -43,7 +44,7 @@ const A=require('../assets/accounting-core.js'),B=require('../assets/accounting-
   const post=async(x,change={})=>{const e=x.entry.lines;if(await H.locator('[name="bp-equity"]').count())await H.locator(`[name="bp-equity"][value="${B.equityMove(x)}"]`).check();
    for(const n of[0,1]){const l={account:e[n].account,direction:A.directionFor(e[n].account,e[n].side),side:e[n].side,...change[n]};await H.locator(`[name="bp-account-${n}"]`).selectOption(l.account);await H.locator(`[name="bp-direction-${n}"]`).selectOption(l.direction);if(level==='sides')await H.locator(`[name="bp-side-${n}"]`).selectOption(l.side);}
    if(x.ask)await H.locator('[name="bp-amount"]').fill(change.amount||A.money(B.amountOf(x)));await act('check');assert.equal(await focused(),'feedback');return(await H.locator('[data-bp-feedback]').innerText()).split('\n')[0];};
-  for(const [i,x]of B.ENTRIES.entries()){
+  for(const [i,x]of ONE.books.entries()){
    if(i===3){assert.match(await post(x,{0:{account:'rent'}}),/^Look at the date\./);assert.equal(await H.locator('.books-line.look-again').count(),1);assert.match(await H.locator('.books-predicted').innerText(),/stays the same/);assert.equal(await H.locator('[data-bp="show"]').count(),0);
     assert.match(await post(x,{1:{direction:'up'}}),/^Look at up or down\./);await tidy(page,where+' books','#books-practice');await act('show');assert.equal(await focused(),'feedback');assert.match(await H.locator('[data-bp-feedback]').innerText(),/^Here is the entry\./);await act('next');continue;}
    if(i===4&&level==='sides')assert.match(await post(x,{0:{side:'credit'},1:{side:'debit'}}),/^Look at debit and credit\./);
@@ -51,14 +52,38 @@ const A=require('../assets/accounting-core.js'),B=require('../assets/accounting-
    assert.match(await post(x),/^Posted\./,x.id);
    if(i===8){// Reloading in the middle of the month goes on with the same event.
     await page.reload();await H.locator('[data-bp-part="books"]').click();assert.match(await H.locator('[data-bp-form]').innerText(),/^Event 10 of 17/);}else await act('next');}
-  const end=await H.locator('.quick-result').innerText();assert.match(end,/The books for March are finished/);assert.match(end,/made \$365 in March/);assert(await H.locator('.books-so-far table').count()>=4);await tidy(page,where+' statements','#books-practice');
+  const end=await H.locator('.quick-result').innerText();assert.match(end,/The books for March are finished/);assert.match(end,/made \$365 in March, but its everyday work used up \$300 of cash/);assert(await H.locator('.books-so-far table').count()>=4);await tidy(page,where+' statements','#books-practice');
   // Part 3.
   await H.locator('[data-bp-part="mistakes"]').click();await act('start-mistakes');
-  for(const m of B.MISTAKES){await H.locator(`[name="bp-what"][value="${m.what}"]`).check();await H.locator(`[name="bp-income"][value="${B.incomeAnswer(m)}"]`).check();await H.locator('[name="bp-unsure"]').check();await act('check');await H.locator('[data-q-answer]').click();assert.match(await H.locator('.q-answer').innerText(),/^Right\./,m.id);if(m.id==='m10')await tidy(page,where+' mistakes','#books-practice');await act('next');}
+  for(const m of ONE.mistakes){await H.locator(`[name="bp-what"][value="${m.what}"]`).check();await H.locator(`[name="bp-income"][value="${B.incomeAnswer(m)}"]`).check();await H.locator('[name="bp-unsure"]').check();await act('check');await H.locator('[data-q-answer]').click();assert.match(await H.locator('.q-answer').innerText(),/^Right\./,m.id);if(m.id==='m10')await tidy(page,where+' mistakes','#books-practice');await act('next');}
   assert.match(await H.locator('.quick-result').innerText(),/10 of 10 right/);
   const saved=await record();assert(B.hydrate(saved));assert.equal(saved.sort[0].answers.length,12);assert.equal(saved.mistakes[0].answers.length,10);assert.equal(B.summary(saved.books[0]).posted,17);assert.equal(B.summary(saved.books[0]).shown,1);
   // Every choice can be tapped: at least 24 px high, radio buttons clear of the edge of their box.
   await act('start-mistakes');const small=await H.locator('.answer-option').evaluateAll(es=>es.filter(e=>{const r=e.getBoundingClientRect(),i=e.querySelector('input').getBoundingClientRect();return r.height<44||i.left-r.left<4;}).map(e=>e.textContent));assert.deepEqual(small,[],where+' small choices');
+  await context.close();
+ }
+ // Starting over changes to the second set, in a lesson and in every part of the practice, and says so first; the round
+ // after that comes back to the first set. The second set is answered from its own key.
+ async function secondSet(theme,width){
+  const {context,page}=await open(theme,width),where=`${theme} ${width} second set`,H=page.locator('#books-practice'),act=n=>H.locator(`[data-bp="${n}"]`).click(),over=page.locator('dialog.q-over');
+  await page.goto(url);await page.locator('[data-action="open"][data-index="0"]').first().click();
+  const lesson=page.locator('#answer-form'),l=C.LESSONS[0];assert((await lesson.innerText()).includes(l.predict.prompt));await lesson.locator('input[value="unsure"]').check();await lesson.locator('button[type="submit"]').click();
+  await page.locator('#app [data-q-over]').click();assert.match(await over.innerText(),/That question and the two at the end will be new ones/);await tidy(page,where+' dialog','dialog.q-over');await over.locator('[data-q-clear]').click();
+  assert((await lesson.innerText()).includes(l.again.predict.prompt),where);assert.equal(await lesson.locator('input:checked').count(),0);await page.reload();await page.locator('[data-action="open"][data-index="0"]').first().click();assert((await lesson.innerText()).includes(l.again.predict.prompt),'the second set is still there after a reload');
+  // One answer in the first set of each part, then over to the second.
+  const say=async(m,part)=>{if(part==='sort')await H.locator(`[name="bp-choice"][value="${m.answer}"]`).check();else{await H.locator(`[name="bp-what"][value="${m.what}"]`).check();await H.locator(`[name="bp-income"][value="${B.incomeAnswer(m)}"]`).check();}await act('check');};
+  for(const part of['sort','mistakes']){
+   await H.locator(`[data-bp-part="${part}"]`).click();await act('start-'+part);assert.equal(await H.locator('#bp-prompt').innerText(),ONE[part][0].text);await say(ONE[part][0],part);await act('next');
+   await H.locator('[data-q-over]').click();assert.match(await over.innerText(),/The questions are new ones, about another shop, Cedar Row Instrument Repair\./);await over.locator('[data-q-clear]').click();
+   for(const m of TWO[part]){assert.equal(await H.locator('#bp-prompt').innerText(),m.text);await say(m,part);await H.locator('[data-q-answer]').click();assert.match(await H.locator('.q-answer').innerText(),/^Right\./,m.id);if(m===TWO[part].at(-1))await tidy(page,where+' '+part,'#books-practice');await act('next');}
+   const end=await H.locator('.quick-result').innerText();assert.match(end,new RegExp(`${TWO[part].length} of ${TWO[part].length} right`));assert.match(end,/goes back to the questions about Pebble Lane Bike Repair/);await act('start-'+part);assert.equal(await H.locator('#bp-prompt').innerText(),ONE[part][0].text);}
+  // The second month, with debit and credit.
+  await H.locator('[data-bp-part="books"]').click();await act('start-books');
+  const enter=async(x,sides)=>{const e=x.entry.lines;await H.locator(`[name="bp-equity"][value="${B.equityMove(x)}"]`).check();for(const n of[0,1]){await H.locator(`[name="bp-account-${n}"]`).selectOption(e[n].account);await H.locator(`[name="bp-direction-${n}"]`).selectOption(A.directionFor(e[n].account,e[n].side));if(sides)await H.locator(`[name="bp-side-${n}"]`).selectOption(e[n].side);}if(x.ask)await H.locator('[name="bp-amount"]').fill(String(B.amountOf(x)));await act('check');assert.match(await H.locator('[data-bp-feedback]').innerText(),/^Posted\./,x.id);};
+  await enter(ONE.books[0],false);await H.locator('[data-q-over]').click();assert.match(await over.innerText(),/on June 1\. They are the books of another shop, Cedar Row Instrument Repair, with new events\./);await over.locator('[data-q-clear]').click();
+  for(const x of TWO.books){assert.equal(await H.locator('#bp-prompt').innerText(),x.text);await enter(x,false);await act('next');}
+  assert.match(await H.locator('.quick-result').innerText(),/made \$1,126 in June, and its everyday work brought in \$1,410 of cash/);await tidy(page,where+' statements','#books-practice');
+  const saved=await page.evaluate(k=>JSON.parse(localStorage.getItem(k)),B.SCHEMA);assert(B.hydrate(saved));assert.deepEqual(['sort','books','mistakes'].map(p=>saved[p].map(r=>r.set)),[[1,2,1],[1,2],[1,2,1]]);
   await context.close();
  }
  async function twoTabs(){
@@ -69,9 +94,9 @@ const A=require('../assets/accounting-core.js'),B=require('../assets/accounting-
   const broken=await browser.newContext(),p=await broken.newPage();await p.addInitScript(k=>localStorage.setItem(k,'{broken'),B.SCHEMA);await p.goto(url);await p.locator('#books-practice [data-bp="start-sort"]').click();assert.equal(await p.evaluate(k=>localStorage.getItem(k),B.SCHEMA),'{broken');await broken.close();
  }
  try{
-  const jobs=[()=>lessons('classic',1280),()=>lessons('atlas',320),()=>practice('studio',1280,'sides'),()=>practice('paper',320,'effects'),()=>practice('classic',375,'sides'),twoTabs];
+  const jobs=[()=>lessons('classic',1280),()=>lessons('atlas',320),()=>practice('studio',1280,'sides'),()=>practice('paper',320,'effects'),()=>practice('classic',375,'sides'),()=>secondSet('atlas',1280),()=>secondSet('studio',375),twoTabs];
   // Two at a time.
   await Promise.all([0,1].map(async()=>{while(jobs.length)await jobs.shift()();}));
-  assert.deepEqual(errors,[]);console.log(JSON.stringify({accounting:'passed',lessons:2,practice:3}));
+  assert.deepEqual(errors,[]);console.log(JSON.stringify({accounting:'passed',lessons:2,practice:3,secondSet:2}));
  }finally{await browser.close();server.close();}
 })().catch(e=>{console.error(e);process.exit(1);});
