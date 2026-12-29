@@ -101,8 +101,41 @@ test('the twelve questions of each lesson set have one right answer each, recomp
  assert(said(more[3]).includes('Net income is '+d(3000-2000))&&said(more[3]).includes('down by '+d(2000+1500-3000)));assert.match(said(more[4]),/liability.*financing/);assert.equal(said(more[5]),d(7000-400+1000));
  assert.match(said(more[6]),/right-hand side/);assert.equal(said(more[7]),'Debit Owner’s Withdrawals $300, credit Cash $300');assert(said(more[8]).includes('differ by '+d(500-50)));
  assert.match(said(more[9]),/^In August/);assert(said(more[10]).startsWith(d(900-900/3)+' of Unearned Revenue, a liability'));assert.equal(said(more[11]),`Net income and assets are both ${d(1200/6)} too high.`);
- // In the second set the right answer is not the only one, or the only one without, a reason beside it.
- for(const q of more){const why=q.options.map(o=>/because|, so /.test(o.label));assert.equal(new Set(why).size,1,q.id);}
+ // The right answer is never the only choice with, or the only one without, a reason beside it. In the second set and in
+ // the six questions with new choices no choice has one.
+ const why=o=>/because|, so /.test(o.label);
+ for(const q of[...all,...more]){const right=why(q.options.find(o=>q.correct.includes(o.id)));assert(q.options.filter(o=>why(o)===right).length>1,q.id);if(more.includes(q)||q.replaces)assert(!q.options.some(why),q.id);}
+});
+const FIRST=L.flatMap(l=>[l.predict,...l.checks]),REVISED=FIRST.filter(t=>t.replaces),OLD=Object.fromEntries(C.RETIRED.map(t=>[t.id,t]));
+test('six questions of the first set have new choices: the numbers and the place of the right answer stay, and the published wording is frozen',()=>{
+ assert.deepEqual(REVISED.map(t=>t.id),['l1-q1','l1-q2','l2-q1','l2-q3','l3-q3','l4-q2'].map(x=>'accounting-'+x+'-r2'));assert.equal(Object.keys(OLD).length,6);
+ for(const t of REVISED){const old=OLD[t.replaces[0]];assert.equal(t.id,old.id+'-r2');assert.equal(t.sameQuestion,true);assert.equal(t.prompt.replace(' that starts that day',''),old.prompt);assert.equal(t.prompt===old.prompt,t.id!=='accounting-l4-q2-r2');assert.deepEqual(t.options.map(o=>o.id),old.options.map(o=>o.id));assert.deepEqual(t.correct,old.correct);assert.notDeepEqual(t.options,old.options);
+  const reason=o=>/because|, so /.test(o.label);assert(old.options.every(o=>reason(o)!==old.correct.includes(o.id)),old.id+' could be answered from its form');
+  // No choice stands out by its length either.
+  const n=t.options.map(o=>o.label.length);assert(Math.max(...n)<=1.5*Math.min(...n),t.id+': '+n);}
+ const says=(i,x)=>REVISED[i].options.find(o=>o.id===x).label,d=n=>'$'+n.toLocaleString('en-US');
+ // Each wrong amount is what one mistake leads to: forgetting that the payment also lowers cash, or that it also lowers the debt;
+ assert.deepEqual([says(1,'1'),says(1,'2')],[d(12000-(5000-1000)),d(12000-1000-5000)]);
+ // counting only cash, or taking profit for cash; forgetting the withdrawal, or the month's net income;
+ assert.deepEqual([says(2,'1'),says(2,'2')],['Net income is −$1,000, and everyday work made cash go down by $1,000.','Net income is $2,000, and everyday work made cash go up by $2,000.']);assert.deepEqual([says(3,'1'),says(3,'2')],[d(9000+1200),d(9000-500)]);
+ // forgetting the adjusting entry, or counting two months from October 1 to December 31.
+ assert.deepEqual([says(5,'1'),says(5,'2')],[2400,2400-2*200].map(n=>d(n)+' of Prepaid Insurance'));
+ assert.equal(require('node:crypto').createHash('sha256').update(JSON.stringify(C.RETIRED)).digest('hex'),'73e2a9a56bde8e94fb27acafdbf807a228688f15314b2bc8fa356f1aa5efe487');
+});
+test('answers saved before the new choices keep the choices they were given to, also after going back, and clearing leads to the new ones',()=>{
+ const l=L[0],old=[l.predict,...l.checks].map(t=>OLD[t.replaces?.[0]]||t),at=new Date().toISOString(),has=(h,s)=>h.app.innerHTML.includes(s),wrong=old[0].options.find(o=>o.id==='1').label;
+ const h1=harness('accounting');h1.click('start');const done=h1.saved(),{E}=h1;done.contentVersion='accounting-1';
+ old.forEach((t,k)=>{const answer={choices:[k?'0':'1'],explanation:'Reason '+k,otherHelp:false};done.records[t.id]={draft:answer,status:'submitted',feedbackSeen:true,submissions:[{at,answer,result:k?'correct':'revisit',support:{phase:k?'check':'predict',lessonSeen:k>0,feedbackSeen:false,otherHelp:false}}]};});
+ delete done.records[l.predict.id];Object.assign(done,{view:'lesson',lessonIndex:0,stage:'review',questionIndex:1});done.lessons[0]={seenSteps:[0,1,2,3],reviewed:true};
+ const load=state=>harness('accounting',new Map([[E.SCHEMA,JSON.stringify(state)]])),press=(h,s)=>{const b=h.app.querySelector(s);assert(b,s);h.app.events.click({target:b});};
+ const up=E.hydrate(done);assert(up);assert.equal(up.contentVersion,'accounting-2');assert.deepEqual(up.records,done.records);assert.equal(E.lessonDone(up,0),true);assert.deepEqual(up.events.at(-1).type,'questions_revised');
+ const h=load(done);assert(has(h,wrong));assert.match(h.app.innerHTML,/You answered an earlier wording of this question/);
+ press(h,'[data-phase="predict"]');assert(has(h,wrong));assert.equal(h.app.querySelector('[name="explanation"]').value,'Reason 0');assert.match(h.app.innerHTML,/You began an earlier wording of this question/);
+ // Half done: the answered question stays as it was, and the next one is asked with its new choices.
+ const half=JSON.parse(JSON.stringify(done));delete half.records[old[1].id];delete half.records[old[2].id];Object.assign(half,{stage:'check',questionIndex:0});half.lessons[0].reviewed=false;const g=load(half);assert(has(g,'$8,000</span>'));assert(!has(g,'because cash went down'));
+ // Cleared once, the lesson asks its second set; cleared again, the first set with its new choices, whose answers have been seen.
+ const s=E.hydrate(done);E.clearLesson(s,0);assert.equal(E.questions(s,0).predict.id,l.again.predict.id);E.clearLesson(s,0);assert.equal(E.questions(s,0).predict.id,l.predict.id);
+ const c=load(s);assert(!has(c,wrong));c.choose('0',l.predict);c.submit();assert.equal(c.saved().records[l.predict.id].submissions[0].support.feedbackSeen,true);assert(E.hydrate(c.saved()));
 });
 test('the lessons run from the prediction to the report through the shared course page',()=>{
  const h=harness('accounting');

@@ -31580,19 +31580,19 @@
       }
     },
     {
-      "id": "lesson:accounting:accounting-l1-q1",
+      "id": "lesson:accounting:accounting-l1-q1-r2",
       "family": "lesson",
       "module": "accounting",
-      "taskId": "accounting-l1-q1",
+      "taskId": "accounting-l1-q1-r2",
       "title": "A shop borrows $2,000 from a bank. What happens?",
-      "bankVersion": "accounting-1",
+      "bankVersion": "accounting-2",
       "availability": "active",
-      "fingerprint": "19be761fafc548b488fecab6c833a8c71c1f2239dbab0d17b630176655a49603",
+      "fingerprint": "c9c9b924d35b35e913eb4a4e342bf7c38585f28c3d3cd4ccbda5a542ba156cec",
       "fingerprintScope": "task definition excluding provenance label",
       "sourceFiles": [
         {
           "path": "assets/accounting-content.js",
-          "sha256": "32ce48ed0e5d9af237d987a6152ec61c788ae0cf00b67b6b335658845583086c"
+          "sha256": "d082357eb9ebaefd0176541afcfab4bea69faa34d807579791b8340762f5fcf5"
         }
       ],
       "sourceReview": {
@@ -31606,22 +31606,22 @@
         "automatedReference": "tests/accounting.test.cjs"
       },
       "automatedReference": "tests/accounting.test.cjs",
-      "sourceConcern": "Written with an AI tool, with an invented shop and numbers chosen for Quidence. Not compared with accounting textbooks or problem collections, and not checked by an accounting teacher (review/accounting-pilot-20261228.md)."
+      "sourceConcern": "Written with an AI tool, with an invented shop and numbers chosen for Quidence. Not compared with accounting textbooks or problem collections, and not checked by an accounting teacher (review/accounting-pilot-20261228.md, review/accounting-first-set-choices-20261229.md)."
     },
     {
-      "id": "lesson:accounting:accounting-l1-q2",
+      "id": "lesson:accounting:accounting-l1-q2-r2",
       "family": "lesson",
       "module": "accounting",
-      "taskId": "accounting-l1-q2",
+      "taskId": "accounting-l1-q2-r2",
       "title": "A shop has $12,000 of assets and $5,000 of liabilities. It then pays a supplier $1,000 that it owed. What is owner’s equity now?",
-      "bankVersion": "accounting-1",
+      "bankVersion": "accounting-2",
       "availability": "active",
-      "fingerprint": "d7a4085a43c36c3d3bce5a61a9b2d7070fa77ee53fd209bcd86daee825cd648c",
+      "fingerprint": "3543ede8ad39923a7bd9305a9b33004d5fa5a7d26efe148fa665d0cba234e588",
       "fingerprintScope": "task definition excluding provenance label",
       "sourceFiles": [
         {
           "path": "assets/accounting-content.js",
-          "sha256": "32ce48ed0e5d9af237d987a6152ec61c788ae0cf00b67b6b335658845583086c"
+          "sha256": "d082357eb9ebaefd0176541afcfab4bea69faa34d807579791b8340762f5fcf5"
         }
       ],
       "sourceReview": {
@@ -31635,7 +31635,7 @@
         "automatedReference": "tests/accounting.test.cjs"
       },
       "automatedReference": "tests/accounting.test.cjs",
-      "sourceConcern": "Written with an AI tool, with an invented shop and numbers chosen for Quidence. Not compared with accounting textbooks or problem collections, and not checked by an accounting teacher (review/accounting-pilot-20261228.md)."
+      "sourceConcern": "Written with an AI tool, with an invented shop and numbers chosen for Quidence. Not compared with accounting textbooks or problem collections, and not checked by an accounting teacher (review/accounting-pilot-20261228.md, review/accounting-first-set-choices-20261229.md)."
     },
     {
       "id": "lesson:accounting:accounting-l1-q3",
@@ -31643,14 +31643,14 @@
       "module": "accounting",
       "taskId": "accounting-l1-q3",
       "title": "Which one is a liability of the shop?",
-      "bankVersion": "accounting-1",
+      "bankVersion": "accounting-2",
       "availability": "active",
       "fingerprint": "529eb51581a7990a2a177081df4a32b7d5c6937d9ca87cd5f188b07bbd81b0a6",
       "fingerprintScope": "task definition excluding provenance label",
       "sourceFiles": [
         {
           "path": "assets/accounting-content.js",
-          "sha256": "32ce48ed0e5d9af237d987a6152ec61c788ae0cf00b67b6b335658845583086c"
+          "sha256": "d082357eb9ebaefd0176541afcfab4bea69faa34d807579791b8340762f5fcf5"
         }
       ],
       "sourceReview": {
@@ -31679,7 +31679,7 @@
       "sourceFiles": [
         {
           "path": "assets/accounting-content.js",
-          "sha256": "32ce48ed0e5d9af237d987a6152ec61c788ae0cf00b67b6b335658845583086c"
+          "sha256": "d082357eb9ebaefd0176541afcfab4bea69faa34d807579791b8340762f5fcf5"
         }
       ],
       "sourceReview": {
@@ -31708,7 +31708,7 @@
       "sourceFiles": [
         {
           "path": "assets/accounting-content.js",
-          "sha256": "32ce48ed0e5d9af237d987a6152ec61c788ae0cf00b67b6b335658845583086c"
+          "sha256": "d082357eb9ebaefd0176541afcfab4bea69faa34d807579791b8340762f5fcf5"
         }
       ],
       "sourceReview": {
@@ -31737,7 +31737,7 @@
       "sourceFiles": [
         {
           "path": "assets/accounting-content.js",
-          "sha256": "32ce48ed0e5d9af237d987a6152ec61c788ae0cf00b67b6b335658845583086c"
+          "sha256": "d082357eb9ebaefd0176541afcfab4bea69faa34d807579791b8340762f5fcf5"
         }
       ],
       "sourceReview": {
@@ -31754,19 +31754,19 @@
       "sourceConcern": "Written with an AI tool, with an invented shop and numbers chosen for Quidence. Not compared with accounting textbooks or problem collections, and not checked by an accounting teacher (review/accounting-pilot-20261228.md, review/accounting-second-set-20261229.md)."
     },
     {
-      "id": "lesson:accounting:accounting-l2-q1",
+      "id": "lesson:accounting:accounting-l2-q1-r2",
       "family": "lesson",
       "module": "accounting",
-      "taskId": "accounting-l2-q1",
+      "taskId": "accounting-l2-q1-r2",
       "title": "In its first month a shop does $5,000 of repairs. Customers have paid $2,000 of that so far. Its expenses are $3,000, all paid in cash. Which is true?",
-      "bankVersion": "accounting-1",
+      "bankVersion": "accounting-2",
       "availability": "active",
-      "fingerprint": "a69553f30daffaef599ccb15ceea71bf57bfc0cb8d9bca02f2893d347ad2fcb2",
+      "fingerprint": "a944a1f6a122f9d2c9684995e69502cb8bfb686a5e157c081b9c019ef500f00a",
       "fingerprintScope": "task definition excluding provenance label",
       "sourceFiles": [
         {
           "path": "assets/accounting-content.js",
-          "sha256": "32ce48ed0e5d9af237d987a6152ec61c788ae0cf00b67b6b335658845583086c"
+          "sha256": "d082357eb9ebaefd0176541afcfab4bea69faa34d807579791b8340762f5fcf5"
         }
       ],
       "sourceReview": {
@@ -31780,7 +31780,7 @@
         "automatedReference": "tests/accounting.test.cjs"
       },
       "automatedReference": "tests/accounting.test.cjs",
-      "sourceConcern": "Written with an AI tool, with an invented shop and numbers chosen for Quidence. Not compared with accounting textbooks or problem collections, and not checked by an accounting teacher (review/accounting-pilot-20261228.md)."
+      "sourceConcern": "Written with an AI tool, with an invented shop and numbers chosen for Quidence. Not compared with accounting textbooks or problem collections, and not checked by an accounting teacher (review/accounting-pilot-20261228.md, review/accounting-first-set-choices-20261229.md)."
     },
     {
       "id": "lesson:accounting:accounting-l2-q2",
@@ -31788,14 +31788,14 @@
       "module": "accounting",
       "taskId": "accounting-l2-q2",
       "title": "You want to know how much a business owed on December 31. Which statement do you open?",
-      "bankVersion": "accounting-1",
+      "bankVersion": "accounting-2",
       "availability": "active",
       "fingerprint": "169dd944be038066c71fc6a74a7db69505df22b31678e9e8b74453fd354154a1",
       "fingerprintScope": "task definition excluding provenance label",
       "sourceFiles": [
         {
           "path": "assets/accounting-content.js",
-          "sha256": "32ce48ed0e5d9af237d987a6152ec61c788ae0cf00b67b6b335658845583086c"
+          "sha256": "d082357eb9ebaefd0176541afcfab4bea69faa34d807579791b8340762f5fcf5"
         }
       ],
       "sourceReview": {
@@ -31812,19 +31812,19 @@
       "sourceConcern": "Written with an AI tool, with an invented shop and numbers chosen for Quidence. Not compared with accounting textbooks or problem collections, and not checked by an accounting teacher (review/accounting-pilot-20261228.md)."
     },
     {
-      "id": "lesson:accounting:accounting-l2-q3",
+      "id": "lesson:accounting:accounting-l2-q3-r2",
       "family": "lesson",
       "module": "accounting",
-      "taskId": "accounting-l2-q3",
+      "taskId": "accounting-l2-q3-r2",
       "title": "On April 30, owner’s equity is $9,000. During May the owner puts in nothing and takes out $500 for personal use. Net income for May is $1,200. What is owner’s equity on May 31?",
-      "bankVersion": "accounting-1",
+      "bankVersion": "accounting-2",
       "availability": "active",
-      "fingerprint": "0d509ec3ab0ca2590621ce12f80226b14f65a3e4e035e8aafe9c8fb92dca791b",
+      "fingerprint": "8c3141327723cc892c007abac7af482ed0b79de1774b2f61149b3ef4528c1384",
       "fingerprintScope": "task definition excluding provenance label",
       "sourceFiles": [
         {
           "path": "assets/accounting-content.js",
-          "sha256": "32ce48ed0e5d9af237d987a6152ec61c788ae0cf00b67b6b335658845583086c"
+          "sha256": "d082357eb9ebaefd0176541afcfab4bea69faa34d807579791b8340762f5fcf5"
         }
       ],
       "sourceReview": {
@@ -31838,7 +31838,7 @@
         "automatedReference": "tests/accounting.test.cjs"
       },
       "automatedReference": "tests/accounting.test.cjs",
-      "sourceConcern": "Written with an AI tool, with an invented shop and numbers chosen for Quidence. Not compared with accounting textbooks or problem collections, and not checked by an accounting teacher (review/accounting-pilot-20261228.md)."
+      "sourceConcern": "Written with an AI tool, with an invented shop and numbers chosen for Quidence. Not compared with accounting textbooks or problem collections, and not checked by an accounting teacher (review/accounting-pilot-20261228.md, review/accounting-first-set-choices-20261229.md)."
     },
     {
       "id": "lesson:accounting:accounting-l2-set2-q1",
@@ -31853,7 +31853,7 @@
       "sourceFiles": [
         {
           "path": "assets/accounting-content.js",
-          "sha256": "32ce48ed0e5d9af237d987a6152ec61c788ae0cf00b67b6b335658845583086c"
+          "sha256": "d082357eb9ebaefd0176541afcfab4bea69faa34d807579791b8340762f5fcf5"
         }
       ],
       "sourceReview": {
@@ -31882,7 +31882,7 @@
       "sourceFiles": [
         {
           "path": "assets/accounting-content.js",
-          "sha256": "32ce48ed0e5d9af237d987a6152ec61c788ae0cf00b67b6b335658845583086c"
+          "sha256": "d082357eb9ebaefd0176541afcfab4bea69faa34d807579791b8340762f5fcf5"
         }
       ],
       "sourceReview": {
@@ -31911,7 +31911,7 @@
       "sourceFiles": [
         {
           "path": "assets/accounting-content.js",
-          "sha256": "32ce48ed0e5d9af237d987a6152ec61c788ae0cf00b67b6b335658845583086c"
+          "sha256": "d082357eb9ebaefd0176541afcfab4bea69faa34d807579791b8340762f5fcf5"
         }
       ],
       "sourceReview": {
@@ -31933,14 +31933,14 @@
       "module": "accounting",
       "taskId": "accounting-l3-q1",
       "title": "In bookkeeping, what does “debit” mean?",
-      "bankVersion": "accounting-1",
+      "bankVersion": "accounting-2",
       "availability": "active",
       "fingerprint": "436529511eb4623b797c9050162cd755c47847201fd59003d0e1bb6c39d914de",
       "fingerprintScope": "task definition excluding provenance label",
       "sourceFiles": [
         {
           "path": "assets/accounting-content.js",
-          "sha256": "32ce48ed0e5d9af237d987a6152ec61c788ae0cf00b67b6b335658845583086c"
+          "sha256": "d082357eb9ebaefd0176541afcfab4bea69faa34d807579791b8340762f5fcf5"
         }
       ],
       "sourceReview": {
@@ -31962,14 +31962,14 @@
       "module": "accounting",
       "taskId": "accounting-l3-q2",
       "title": "A shop does $700 of repairs and sends the customer a bill. Which entry records this?",
-      "bankVersion": "accounting-1",
+      "bankVersion": "accounting-2",
       "availability": "active",
       "fingerprint": "8a30c97bdc7f7ab80e43d7e413887783c4a89c1f52023e1dfc3f39171fce32d7",
       "fingerprintScope": "task definition excluding provenance label",
       "sourceFiles": [
         {
           "path": "assets/accounting-content.js",
-          "sha256": "32ce48ed0e5d9af237d987a6152ec61c788ae0cf00b67b6b335658845583086c"
+          "sha256": "d082357eb9ebaefd0176541afcfab4bea69faa34d807579791b8340762f5fcf5"
         }
       ],
       "sourceReview": {
@@ -31986,19 +31986,19 @@
       "sourceConcern": "Written with an AI tool, with an invented shop and numbers chosen for Quidence. Not compared with accounting textbooks or problem collections, and not checked by an accounting teacher (review/accounting-pilot-20261228.md)."
     },
     {
-      "id": "lesson:accounting:accounting-l3-q3",
+      "id": "lesson:accounting:accounting-l3-q3-r2",
       "family": "lesson",
       "module": "accounting",
-      "taskId": "accounting-l3-q3",
+      "taskId": "accounting-l3-q3-r2",
       "title": "A shop recorded a $250 supplies bill last month, when the supplies arrived. Now it pays the bill and writes: debit Supplies Expense $250, credit Cash $250. What is the result?",
-      "bankVersion": "accounting-1",
+      "bankVersion": "accounting-2",
       "availability": "active",
-      "fingerprint": "ad7a8b9222d44d3a2465dbeceab3f3f59e8fe2f8f56778d7b2a18090b06f772b",
+      "fingerprint": "55a2b2c56c6bc6d369f6bbd44754000a79e3241e0e7365792b5addee00c96667",
       "fingerprintScope": "task definition excluding provenance label",
       "sourceFiles": [
         {
           "path": "assets/accounting-content.js",
-          "sha256": "32ce48ed0e5d9af237d987a6152ec61c788ae0cf00b67b6b335658845583086c"
+          "sha256": "d082357eb9ebaefd0176541afcfab4bea69faa34d807579791b8340762f5fcf5"
         }
       ],
       "sourceReview": {
@@ -32012,7 +32012,7 @@
         "automatedReference": "tests/accounting.test.cjs"
       },
       "automatedReference": "tests/accounting.test.cjs",
-      "sourceConcern": "Written with an AI tool, with an invented shop and numbers chosen for Quidence. Not compared with accounting textbooks or problem collections, and not checked by an accounting teacher (review/accounting-pilot-20261228.md)."
+      "sourceConcern": "Written with an AI tool, with an invented shop and numbers chosen for Quidence. Not compared with accounting textbooks or problem collections, and not checked by an accounting teacher (review/accounting-pilot-20261228.md, review/accounting-first-set-choices-20261229.md)."
     },
     {
       "id": "lesson:accounting:accounting-l3-set2-q1",
@@ -32027,7 +32027,7 @@
       "sourceFiles": [
         {
           "path": "assets/accounting-content.js",
-          "sha256": "32ce48ed0e5d9af237d987a6152ec61c788ae0cf00b67b6b335658845583086c"
+          "sha256": "d082357eb9ebaefd0176541afcfab4bea69faa34d807579791b8340762f5fcf5"
         }
       ],
       "sourceReview": {
@@ -32056,7 +32056,7 @@
       "sourceFiles": [
         {
           "path": "assets/accounting-content.js",
-          "sha256": "32ce48ed0e5d9af237d987a6152ec61c788ae0cf00b67b6b335658845583086c"
+          "sha256": "d082357eb9ebaefd0176541afcfab4bea69faa34d807579791b8340762f5fcf5"
         }
       ],
       "sourceReview": {
@@ -32085,7 +32085,7 @@
       "sourceFiles": [
         {
           "path": "assets/accounting-content.js",
-          "sha256": "32ce48ed0e5d9af237d987a6152ec61c788ae0cf00b67b6b335658845583086c"
+          "sha256": "d082357eb9ebaefd0176541afcfab4bea69faa34d807579791b8340762f5fcf5"
         }
       ],
       "sourceReview": {
@@ -32107,14 +32107,14 @@
       "module": "accounting",
       "taskId": "accounting-l4-q1",
       "title": "In December a band is paid $1,000 to play at a wedding the next June. When is the $1,000 revenue?",
-      "bankVersion": "accounting-1",
+      "bankVersion": "accounting-2",
       "availability": "active",
       "fingerprint": "c3c56767e9a16e6fec5b01391408de4b6283b47ade65b7e73891c0cc9fca1f64",
       "fingerprintScope": "task definition excluding provenance label",
       "sourceFiles": [
         {
           "path": "assets/accounting-content.js",
-          "sha256": "32ce48ed0e5d9af237d987a6152ec61c788ae0cf00b67b6b335658845583086c"
+          "sha256": "d082357eb9ebaefd0176541afcfab4bea69faa34d807579791b8340762f5fcf5"
         }
       ],
       "sourceReview": {
@@ -32131,19 +32131,19 @@
       "sourceConcern": "Written with an AI tool, with an invented shop and numbers chosen for Quidence. Not compared with accounting textbooks or problem collections, and not checked by an accounting teacher (review/accounting-pilot-20261228.md)."
     },
     {
-      "id": "lesson:accounting:accounting-l4-q2",
+      "id": "lesson:accounting:accounting-l4-q2-r2",
       "family": "lesson",
       "module": "accounting",
-      "taskId": "accounting-l4-q2",
-      "title": "On October 1 a shop pays $2,400 for twelve months of insurance. What does its balance sheet show for this on December 31?",
-      "bankVersion": "accounting-1",
+      "taskId": "accounting-l4-q2-r2",
+      "title": "On October 1 a shop pays $2,400 for twelve months of insurance that starts that day. What does its balance sheet show for this on December 31?",
+      "bankVersion": "accounting-2",
       "availability": "active",
-      "fingerprint": "e4540b567a92195e963012f1f6d3fb5ed46500bf812417e9777a1ec95d85d7f2",
+      "fingerprint": "33f023d5e11d575d9ca16d2fde9e4531c36b877b8cefbce708a01c3e475b188a",
       "fingerprintScope": "task definition excluding provenance label",
       "sourceFiles": [
         {
           "path": "assets/accounting-content.js",
-          "sha256": "32ce48ed0e5d9af237d987a6152ec61c788ae0cf00b67b6b335658845583086c"
+          "sha256": "d082357eb9ebaefd0176541afcfab4bea69faa34d807579791b8340762f5fcf5"
         }
       ],
       "sourceReview": {
@@ -32157,7 +32157,7 @@
         "automatedReference": "tests/accounting.test.cjs"
       },
       "automatedReference": "tests/accounting.test.cjs",
-      "sourceConcern": "Written with an AI tool, with an invented shop and numbers chosen for Quidence. Not compared with accounting textbooks or problem collections, and not checked by an accounting teacher (review/accounting-pilot-20261228.md)."
+      "sourceConcern": "Written with an AI tool, with an invented shop and numbers chosen for Quidence. Not compared with accounting textbooks or problem collections, and not checked by an accounting teacher (review/accounting-pilot-20261228.md, review/accounting-first-set-choices-20261229.md)."
     },
     {
       "id": "lesson:accounting:accounting-l4-q3",
@@ -32165,14 +32165,14 @@
       "module": "accounting",
       "taskId": "accounting-l4-q3",
       "title": "At the end of a month a shop forgets to record $200 of wages that its helper has earned and not yet been paid. What is wrong with its statements?",
-      "bankVersion": "accounting-1",
+      "bankVersion": "accounting-2",
       "availability": "active",
       "fingerprint": "5fb92e57aeffb7e535ac877e3038c16866ba5497e0561ae3fbc525aaa11015d3",
       "fingerprintScope": "task definition excluding provenance label",
       "sourceFiles": [
         {
           "path": "assets/accounting-content.js",
-          "sha256": "32ce48ed0e5d9af237d987a6152ec61c788ae0cf00b67b6b335658845583086c"
+          "sha256": "d082357eb9ebaefd0176541afcfab4bea69faa34d807579791b8340762f5fcf5"
         }
       ],
       "sourceReview": {
@@ -32201,7 +32201,7 @@
       "sourceFiles": [
         {
           "path": "assets/accounting-content.js",
-          "sha256": "32ce48ed0e5d9af237d987a6152ec61c788ae0cf00b67b6b335658845583086c"
+          "sha256": "d082357eb9ebaefd0176541afcfab4bea69faa34d807579791b8340762f5fcf5"
         }
       ],
       "sourceReview": {
@@ -32230,7 +32230,7 @@
       "sourceFiles": [
         {
           "path": "assets/accounting-content.js",
-          "sha256": "32ce48ed0e5d9af237d987a6152ec61c788ae0cf00b67b6b335658845583086c"
+          "sha256": "d082357eb9ebaefd0176541afcfab4bea69faa34d807579791b8340762f5fcf5"
         }
       ],
       "sourceReview": {
@@ -32259,7 +32259,7 @@
       "sourceFiles": [
         {
           "path": "assets/accounting-content.js",
-          "sha256": "32ce48ed0e5d9af237d987a6152ec61c788ae0cf00b67b6b335658845583086c"
+          "sha256": "d082357eb9ebaefd0176541afcfab4bea69faa34d807579791b8340762f5fcf5"
         }
       ],
       "sourceReview": {

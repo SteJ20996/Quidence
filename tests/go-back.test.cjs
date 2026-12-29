@@ -66,3 +66,23 @@ test('contest practice: a cleared bank still knows which problems were met, and 
  K.finishSet(run,at('10:09'));assert.equal(K.restartSet(run),false,'A finished set is not changed');assert.match(K.restartText(K.setReport(BANK,run)),/^You started this set over once/);assert.match(K.markdown(rec,BANKS),/You started this set over once/);
  for(const change of[r=>{r.banks.thinking.met[id]=[];},r=>{r.banks.thinking.met[id][0].at='x';},r=>{r.banks.thinking.met.nothing=[{version:BANK.version,at:at('09:00')}];},r=>{r.banks.thinking.sets[0].restarts=0;}]){const r=copy(rec);change(r);assert.equal(K.hydrate(r,BANKS),null,String(change));}
 });
+
+test('a question answered in an earlier wording opens again as it was answered, and can be saved again',()=>{
+ // Integrated Science replaced most of its questions. Here a learner answered lesson 1 before that.
+ const map=new Map(),C=require('../courses/integrated-science/content.js');let h=lesson('integrated-science',map);h.click('start');
+ const press=s=>{const b=h.app.querySelector(s);assert(b,s);h.app.events.click({target:b});},asks=()=>/<legend>(.*?)<\/legend>/.exec(h.app.innerHTML)[1].replace(/&amp;/g,'&'),L=C.LESSONS[0],all=[L.predict,...L.checks],old=all.map(t=>h.E.TASKS[t.replaces?.[0]||t.id]),i=old.findIndex((t,k)=>k&&t.id!==all[k].id),at=new Date().toISOString();
+ assert.notEqual(old[0].id,L.predict.id);assert(i>0);
+ const put=(state,t,status,k,choices=['1'])=>{const answer={choices,explanation:'Old reason '+k,otherHelp:false};state.records[t.id]={draft:answer,status,feedbackSeen:false,submissions:status==='draft'&&k==='draft'?[]:[{at,answer:{...answer,choices:['1']},result:'revisit',support:{phase:k?'check':'predict',lessonSeen:k!==0,feedbackSeen:false,otherHelp:false}}]};};
+ const open=state=>{map.set(h.E.SCHEMA,JSON.stringify(state));h=lesson('integrated-science',map);h.click('open',0);return h;};
+ const done=h.saved();old.forEach((t,k)=>put(done,t,'submitted',k));done.lessons[0]={seenSteps:[0,1,2,3],reviewed:true};open(done);assert.equal(h.saved().stage,'review');
+ // Back to the first thought: the old wording, with the answer and the reason that were saved.
+ press('[data-phase="predict"]');assert.equal(asks(),old[0].prompt);assert.equal(h.app.querySelector('[name="explanation"]').value,'Old reason 0');assert.match(h.app.innerHTML,/earlier wording of this question/);
+ h.choose('0',old[0]);h.input('explanation','A better reason.');h.submit();const kept=h.saved().records;assert.equal(kept[old[0].id].submissions.length,2);assert.equal(kept[old[0].id].submissions[1].result,'correct');assert.equal(kept[L.predict.id]?.submissions.length||0,0);assert(h.E.hydrate(h.saved()));
+ press('[data-phase="review"]');assert.match(h.app.innerHTML,/You answered an earlier wording of this question/);
+ // An answer that was checked, or only begun, before the change waits in the wording it was given to.
+ for(const kind of['draft','checked']){const half=JSON.parse(JSON.stringify(done));for(const t of old)delete half.records[t.id];put(half,old[0],'draft',kind);half.lessons[0]={seenSteps:[],reviewed:false};half.view='orientation';half.stage='predict';open(half);
+  assert.equal(asks(),old[0].prompt,kind);assert.equal(h.app.querySelector('[name="explanation"]').value,'Old reason '+kind);h.submit();assert.equal(h.saved().records[old[0].id].status,'submitted');}
+ // Clearing the lesson leads to the current wording. The first look at an empty question does not hold on to the old one.
+ h.E.clearLesson(done,0);open(done);assert.equal(asks(),L.predict.prompt);
+ const looked=JSON.parse(JSON.stringify(done));looked.records[old[0].id]={draft:{choices:[],explanation:'',otherHelp:false},status:'draft',feedbackSeen:false,submissions:[]};open(looked);assert.equal(asks(),L.predict.prompt);
+});

@@ -62,6 +62,19 @@ const [ONE,TWO]=B.SETS;
   await act('start-mistakes');const small=await H.locator('.answer-option').evaluateAll(es=>es.filter(e=>{const r=e.getBoundingClientRect(),i=e.querySelector('input').getBoundingClientRect();return r.height<44||i.left-r.left<4;}).map(e=>e.textContent));assert.deepEqual(small,[],where+' small choices');
   await context.close();
  }
+ // A lesson answered before six of its questions got new choices: it opens with the choices the answers were given to, also
+ // after going back, and starting over twice leads to the new ones.
+ async function earlierChoices(theme,width){
+  const {context,page}=await open(theme,width),where=`${theme} ${width} earlier choices`,E=require('../assets/course-engine.js').create(C),l=C.LESSONS[0],state=E.fresh(),old=t=>C.RETIRED.find(r=>r.id===t.replaces?.[0])||t,first=old(l.predict),lesson=page.locator('#answer-form');
+  state.lessons[0].seenSteps=[0,1,2,3];for(const [k,t]of[l.predict,...l.checks].map(old).entries()){E.update(state,t.id,{choices:[k?t.correct[0]:'1'],explanation:'Reason '+k,otherHelp:false});assert(E.submit(state,t.id,k?'check':'predict'));}
+  Object.assign(state,{contentVersion:'accounting-1',lessonIndex:0,view:'lesson',stage:'review'});state.lessons[0].reviewed=true;
+  await page.goto(url);await page.evaluate(([k,v])=>localStorage.setItem(k,v),[E.SCHEMA,JSON.stringify(state)]);await page.reload();
+  assert.match(await page.locator('#app .review').innerText(),/You answered an earlier wording of this question/);assert((await page.locator('#app .review').innerText()).includes('because the shop has more money'));
+  await page.locator('[data-phase="predict"]').click();assert.deepEqual((await lesson.locator('.answer-option span').allInnerTexts()).sort(),[...first.options.map(o=>o.label),'I’m not sure yet'].sort());assert.equal(await lesson.locator('input:checked').count(),1);assert.equal(await lesson.locator('[name="explanation"]').inputValue(),'Reason 0');await tidy(page,where,'#app');
+  for(let i=0;i<2;i++){await page.locator('#app [data-q-over]').click();await page.locator('dialog.q-over [data-q-clear]').click();if(!i){await lesson.locator('input[value="unsure"]').check();await lesson.locator('button[type="submit"]').click();}}
+  assert.deepEqual((await lesson.locator('.answer-option span').allInnerTexts()).sort(),[...l.predict.options.map(o=>o.label),'I’m not sure yet'].sort());assert.equal(await lesson.locator('input:checked').count(),0);await tidy(page,where+' new','#app');
+  await context.close();
+ }
  // Starting over changes to the second set, in a lesson and in every part of the practice, and says so first; the round
  // after that comes back to the first set. The second set is answered from its own key.
  async function secondSet(theme,width){
@@ -94,9 +107,9 @@ const [ONE,TWO]=B.SETS;
   const broken=await browser.newContext(),p=await broken.newPage();await p.addInitScript(k=>localStorage.setItem(k,'{broken'),B.SCHEMA);await p.goto(url);await p.locator('#books-practice [data-bp="start-sort"]').click();assert.equal(await p.evaluate(k=>localStorage.getItem(k),B.SCHEMA),'{broken');await broken.close();
  }
  try{
-  const jobs=[()=>lessons('classic',1280),()=>lessons('atlas',320),()=>practice('studio',1280,'sides'),()=>practice('paper',320,'effects'),()=>practice('classic',375,'sides'),()=>secondSet('atlas',1280),()=>secondSet('studio',375),twoTabs];
+  const jobs=[()=>lessons('classic',1280),()=>lessons('atlas',320),()=>practice('studio',1280,'sides'),()=>practice('paper',320,'effects'),()=>practice('classic',375,'sides'),()=>secondSet('atlas',1280),()=>secondSet('studio',375),()=>earlierChoices('studio',320),twoTabs];
   // Two at a time.
   await Promise.all([0,1].map(async()=>{while(jobs.length)await jobs.shift()();}));
-  assert.deepEqual(errors,[]);console.log(JSON.stringify({accounting:'passed',lessons:2,practice:3,secondSet:2}));
+  assert.deepEqual(errors,[]);console.log(JSON.stringify({accounting:'passed',lessons:2,practice:3,secondSet:2,earlierChoices:1}));
  }finally{await browser.close();server.close();}
 })().catch(e=>{console.error(e);process.exit(1);});

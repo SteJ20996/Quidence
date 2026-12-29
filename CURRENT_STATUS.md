@@ -1,3 +1,15 @@
+## 2026-12-29 · Financial Accounting: new choices for six questions of the first set
+
+- **What:**
+  - In 6 of the 12 lesson questions of the first set the right choice was the only one without a reason beside it, which gave it away. These six have new choices, as new versions beside the old ones. The numbers are the same, and the insurance question now says when the insurance starts.
+  - Answers saved with the old choices keep them, in the feedback, the summary and the report.
+  - Going back to a question that has been reworded since it was answered now opens the saved answer in the wording it was given to. Until now the new wording came up blank, although the answer was still in the record. This also happened in Integrated Science.
+  - Reasons, choices and what two readings changed: `review/accounting-first-set-choices-20261229.md`.
+- **Checked:**
+  - Two AI readers answered without the key, and all their answers agree with it. The last edits to three of the questions came after the second reading.
+  - The new accounting tests fail when the old engine or an old choice is put back. `npm test` passes, and so do all 27 browser suites, with the Inter font and with the fallback font. CI runs all of them except the history stress test, which runs only locally.
+- **Open:** no accounting teacher has read either set. Where the choices are amounts, the right one is the middle one in four of six questions.
+
 ## 2026-12-29 · Financial Accounting: new questions after "Clear and start over"
 
 - **What:**
