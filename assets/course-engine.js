@@ -9,7 +9,15 @@ const tasks=C.LESSONS.flatMap(tasksOf);
 // always shown with the wording it answered. A current question names the ids it replaces.
 const TASKS=Object.fromEntries(tasks.concat(C.RETIRED||[]).map(t=>[t.id,t]));
 // The id of the version of a question that was answered: the current one, or an earlier wording it replaces.
-function answered(state,t){return[t.id,...(t.replaces||[])].find(id=>state.records[id]?.status==='submitted')||null;}
+const versions=t=>[t.id,...(t.replaces||[])];
+function answered(state,t){return versions(t).find(id=>state.records[id]?.status==='submitted')||null;}
+// A question that the learner has begun keeps its wording until the lesson is cleared: going back to it opens what was
+// saved, and changing the answer changes that one. Only looking at a question does not count as beginning it.
+const begun=r=>!!r&&(r.submissions?.length>0||r.draft?.choices?.length>0||!!r.draft?.explanation?.trim());
+function version(state,t){const id=versions(t).find(x=>begun(state.records[x]));return id&&id!==t.id?TASKS[id]:t;}
+// A new version may still be the same question (t.sameQuestion), only with other choices. Whoever has seen the answer to
+// the earlier version has then seen this one's too.
+const seenIds=id=>TASKS[id].sameQuestion?versions(TASKS[id]):[id];
 // Only presentation is shuffled. Stored choices retain their original content IDs.
 function choiceOptions(state,task){
  let seed=2166136261;
@@ -45,14 +53,14 @@ function fresh(){return{schema:SCHEMA,contentVersion:C.VERSION,createdAt:new Dat
 function record(state,id){
  if(!TASKS[id])throw new Error('Unknown task');
  if(!state.records[id])state.records[id]={draft:{choices:[],explanation:'',otherHelp:false},status:'draft',feedbackSeen:false,submissions:[]};
- if(state.events.some(e=>e.type==='lesson_cleared'&&e.feedbackSeen.includes(id)))state.records[id].feedbackSeen=true;
+ if(state.events.some(e=>e.type==='lesson_cleared'&&seenIds(id).some(x=>e.feedbackSeen.includes(x))))state.records[id].feedbackSeen=true;
  return state.records[id];
 }
 function log(state,type,data={}){state.events.push({at:new Date().toISOString(),type,...data});}
 function update(state,id,answer){const r=record(state,id);r.draft=clone(answer);r.status='draft';log(state,'answer_edited',{taskId:id});}
 function submit(state,id,phase){
  const t=TASKS[id],r=record(state,id);if(!valid(t,r.draft))return false;
- const li=C.LESSONS.findIndex(l=>tasksOf(l).some(x=>x.id===id));
+ const li=C.LESSONS.findIndex(l=>lessonIds(l).includes(id));
  const entry={at:new Date().toISOString(),answer:clone(r.draft),result:score(t,r.draft),support:{phase,lessonSeen:state.lessons[li].seenSteps.length>0,feedbackSeen:r.feedbackSeen,otherHelp:r.draft.otherHelp}};
  if(clearedEntry(state,C.LESSONS[li].id)?.lessonSeen)entry.support.lessonSeen=true;
  r.submissions.push(entry);r.status='submitted';log(state,'answer_submitted',{taskId:id,submission:r.submissions.length});return true;
@@ -70,7 +78,7 @@ const reasonAdded=(before,now)=>!!before&&!before.answer.explanation.trim()&&!!n
 function attempts(state,id){const list=state.records[id]?.submissions||[];return list.filter((s,i)=>!reasonAdded(list[i-1],s)).length;}
 // Leaving a checked question with only its reason newly written keeps that reason with the answer.
 function keepReason(state,id,phase){const r=state.records[id],s=r?.submissions.at(-1);return!!s&&r.status==='draft'&&reasonAdded(s,{answer:r.draft})&&submit(state,id,phase);}
-const lessonIds=l=>tasksOf(l).flatMap(t=>[t.id,...(t.replaces||[])]);
+const lessonIds=l=>tasksOf(l).flatMap(versions);
 // Starting one lesson over. Its answers, reasons, predictions and opened steps go, and so do the log entries about them.
 // One entry stays: it says that this happened, and what had been seen before, so that a later answer is never reported
 // as a first thought.
@@ -78,7 +86,7 @@ const clearedEntry=(state,lessonId)=>state.events.find(e=>e.type==='lesson_clear
 // Which set a lesson asks now, 0 or 1. The entry names it: a lesson cleared before it had a second set names none, and
 // goes on with the first one, so the answers given since then stay with their questions.
 const setNumber=(state,index)=>clearedEntry(state,C.LESSONS[index].id)?.set||0;
-const questions=(state,index)=>setsOf(C.LESSONS[index])[setNumber(state,index)];
+function questions(state,index){const s=setsOf(C.LESSONS[index])[setNumber(state,index)];return{predict:version(state,s.predict),checks:s.checks.map(t=>version(state,t))};}
 // What clearing the lesson leads to: the same questions, the other set for the first time, or the other set once more.
 function nextQuestions(state,index){const l=C.LESSONS[index],e=clearedEntry(state,l.id);return !l.again?'same':e?.set!==undefined?'seen':'new';}
 function started(state,index){const l=C.LESSONS[index];return state.lessons[index].seenSteps.length>0||lessonIds(l).some(id=>state.records[id]?.submissions.length);}

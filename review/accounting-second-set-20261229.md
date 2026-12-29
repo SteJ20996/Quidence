@@ -61,6 +61,6 @@ Sources: [Butler et al. 2017, abstract](https://scholars.duke.edu/publication/12
 
 - **No accounting teacher has read either set.** Three readings by AI are not a substitute: readers of the same kind can share a mistake.
 - Nobody has compared the new questions with textbooks or problem collections. All 51 are in the source ledger as not cleared.
-- **The first set still has the pattern that was removed here.** In 6 of its 12 lesson questions the right answer is the only choice without a reason. Those questions are published, so changing them means new versions beside the old ones. That is a separate step for the owner to decide.
+- **The first set still has the pattern that was removed here.** In 6 of its 12 lesson questions the right answer is the only choice without a reason. Those questions are published, so changing them means new versions beside the old ones. That is a separate step for the owner to decide. The owner decided for it the same day: `review/accounting-first-set-choices-20261229.md`.
 - After two rounds the questions repeat.
 - No learner has used the second set yet.
