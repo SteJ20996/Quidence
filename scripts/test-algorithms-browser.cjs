@@ -65,6 +65,11 @@ async function main(){
   assert.equal(await page.locator('#challenges .ch.done').count(),3);result.challenges+=3;
   assert.match(await page.locator('#recbox .big').textContent(),/#2 Linear search/);assert.equal(await page.locator('#map .mapnode.rec title').textContent(),'#2 Linear search');
   await page.locator('#idea').fill(RAW);
+  // Clearing one algorithm asks first, and keeps the others.
+  const work=()=>page.evaluate(k=>JSON.parse(localStorage.getItem(k)),KEY);await page.waitForTimeout(400);const earlier=await work();
+  await open('linear-search');const first=await page.locator('#cx-list').inputValue();await page.locator('#cx-list').fill('4, 7, 1, 7');await page.locator('#cx-target').fill('7');await page.locator('#cx-go').click();await page.locator('#b-cond').selectOption('0');await page.locator('#b-test').click();assert.ok((await work()).evidence['linear-search'].built);
+  await page.locator('[data-q-over]').click();await page.locator('[data-q-keep]').click();assert.ok((await work()).evidence['linear-search'].built);await page.locator('[data-q-over]').click();await page.locator('[data-q-clear]').click();
+  const cleared=await work();assert.equal(cleared.alg,'linear-search');assert.deepEqual(cleared.evidence['linear-search'],{});assert.equal(cleared.log.filter(x=>x.alg==='linear-search').length,0);assert.deepEqual(cleared.evidence['find-max'],earlier.evidence['find-max']);assert.equal(cleared.ideas['find-max'],RAW);assert.equal(cleared.builder.cond,1);assert.equal(await page.locator('[data-q-over]').count(),0);assert.notEqual(first,'4, 7, 1, 7');assert.equal(await page.locator('#cx-list').inputValue(),first,'the boxes are as they were at the start');await open('find-max');assert.equal(await page.locator('#challenges .ch.done').count(),3);
   // #2: a repeated target, then a halving search built from blocks.
   await page.locator('#recbox [data-go="linear-search"]').click();assert.equal(await page.locator('[data-alg="linear-search"]').getAttribute('aria-pressed'),'true');
   await page.locator('#cx-list').fill('4, 7, 1, 7');await page.locator('#cx-target').fill('7');await page.locator('#cx-go').click();await page.locator('[data-why="0"]').click();

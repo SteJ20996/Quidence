@@ -169,7 +169,7 @@ function renderSet(run){
   if(a&&a.choice)html+=`<label class="blank-box"><input type="checkbox" data-blank="${id}"${a.blank?' checked':''}> Leave it blank on the answer sheet (1.5 points)</label>`;
   if(choice)html+=`<div class="actions"><button data-clear="${id}">Clear my answer</button></div>`;
   html+='</section>';});
- html+=`<div class="pager"><span class="note">Unanswered problems count as blanks.</span><button class="primary" id="finish-bottom">Finish the set</button></div>`;
+ html+=`<div class="pager"><span class="note">Unanswered problems count as blanks.</span><button class="primary" id="finish-bottom">Finish the set</button></div>`+F.trail({over:Object.keys(run.answers).length+Object.keys(setDrafts).length>0&&F.OVER});
  return html;
 }
 function renderReport(run){
@@ -177,12 +177,13 @@ function renderReport(run){
  let html=`<div class="kicker"><span>REPORT</span><span>Finished ${esc(run.finishedAt.slice(0,16).replace('T',' '))} UTC</span></div><h2 class="work-title">${esc(def.title)}</h2>`;
  html+=`<div class="stats"><div><span>${fmt(r.points)}</span>of ${r.max} points</div><div><span>${r.right}</span>right · ${r.wrong} wrong · ${r.blank} blank</div><div><span>${fmt(r.rulePoints)}</span>points with the 1/4 rule</div></div>`;
  if(K.timeText(r))html+=`<p class="note" id="time-note">${esc(K.timeText(r))}</p>`;
+ if(K.restartText(r))html+=`<p class="note" id="restart-note">${esc(K.restartText(r))}</p>`;
  if(r.fresh.count<r.rows.length)html+=`<p class="met-note" id="met-note">${esc(K.metText(r))}</p>`;
  html+=`<p class="note">“With the 1/4 rule” keeps your choices and your own sureness, but answers exactly when the sureness is above 1/4 and leaves a blank when it is below. It tests your answer-or-blank decisions against your own judgement, not against hindsight.</p>`;
  html+=`<table class="report-table"><thead><tr><th>Problem</th><th>Your answer</th><th>How sure</th><th>Result</th><th>1/4 rule</th></tr></thead><tbody>${r.rows.map(x=>`<tr${x.seen?' class="met"':''}><td>${x.n}. ${esc(x.title)}${x.seen?`<span class="met-tag">${seenWord[x.seen]}</span>`:''}</td><td>${x.choice===null?'—':x.blank?`blank (${x.choice})`:`(${x.choice})`}</td><td>${x.sure?esc(K.sureOf(x.sure).label):'—'}</td><td class="v-${x.verdict}">${x.verdict}, ${fmt(x.points)}</td><td>${ruleWord[x.rule]}, ${fmt(x.rulePoints)}</td></tr>`).join('')}</tbody></table>`;
  if(c.count)html+=`<p class="next-prompt">How sure, and how often right</p><ul class="calib">${c.levels.map(l=>`<li>${esc(l.label)} (about ${chance(K.sureOf(l.value))}): ${l.right} of ${l.count} right</li>`).join('')}</ul><p class="note">Brier score ${c.brier} over ${c.count} answers. It is the average of (sureness − result)², where the result is 1 for right and 0 for wrong: 0 is perfect, and saying “a blind guess” every time scores about 0.16. A handful of answers says little; look for a pattern over several sets.</p>`;
  html+=r.rows.map(x=>{const p=K.problem(BANK,run.version,x.id);return`<details class="report-solution"><summary>Solution: ${x.n}. ${esc(x.title)}</summary><div>${statement(p)}${solution(p)}</div></details>`;}).join('');
- html+=`<div class="pager"><button data-go="problems">Back to the problems</button></div>`;
+ html+=`<div class="pager"><button data-go="problems">Back to the problems</button>${!openAny()&&BANK.sets.some(s=>s.id===run.set)?`<button data-start="${esc(run.set)}">Take this set again</button>`:''}</div>`;
  return html;
 }
 
@@ -194,7 +195,7 @@ function render(){
  if(view.kind==='set')w.innerHTML=renderSet(run);
  else if(view.kind==='report'){const r=runById(view.run);w.innerHTML=r?renderReport(r):'';}
  else{const p=BANK.problems[view.id],i=ORDER.indexOf(view.id);
-  w.innerHTML=(p.kind==='example'?renderExample(p):renderPractice(p))+`<div class="pager"><button data-problem="${ORDER[i-1]||''}"${i?'':' disabled'}>← Previous</button><button data-problem="${ORDER[i+1]||''}"${i<ORDER.length-1?'':' disabled'}>Next →</button></div>`;}
+  w.innerHTML=(p.kind==='example'?renderExample(p):renderPractice(p))+`<div class="pager"><button data-problem="${ORDER[i-1]||''}"${i?'':' disabled'}>← Previous</button><button data-problem="${ORDER[i+1]||''}"${i<ORDER.length-1?'':' disabled'}>Next →</button></div>`+F.trail({over:Object.keys(bankRec().practice).length+Object.keys(bankRec().examples).length>0&&F.OVER});}
  syncTimer();
 }
 // scroll brings the new view into sight; moveFocus puts keyboard and screen-reader focus on its heading, since the
@@ -262,6 +263,13 @@ function reset(){
  rec=K.fresh();lastStored=null;saveBlocked=false;blockedOriginal=null;unsaved=false;drafts={};setDrafts={};hintOpen={};retry={};$('modal').close();go({kind:'problem',id:ORDER[0]});status('Your work stays on this device.');toast('Contest Problem Solving has been reset.');
 }
 
+// Starting over asks first. In a timed set it clears the set; on a problem it clears the practice of this bank.
+function startOver(){
+ const run=view.kind==='set'&&openRun(),n=Object.keys(bankRec().practice).length;
+ if(run){F.startOver({title:'Clear this set and start over?',clears:'This clears your answers, and the clock starts again from the beginning.',keeps:'The report will say that you started over, because you have read these problems by now.'},()=>{K.restartSet(run);setDrafts={};lastLeft=null;changed();go({kind:'set'});announce('The set has started over.');});return;}
+ F.startOver({title:'Clear your practice and start over?',clears:`This clears ${n?`your answers to ${n} practice problem${n>1?'s':''}`:'the steps you opened'} in ${BANK.title}, and closes the worked examples again.`,keeps:`Your timed sets${BANK_IDS.length>1?' and the other bank':''} stay as they are.`},()=>{K.clearPractice(rec,BANK);for(const id of ORDER){delete drafts[id];delete hintOpen[id];delete retry[id];delete answerOpen[id];}changed();go({kind:'problem',id:ORDER[0]});toast('Your practice has been cleared.');});
+}
+
 // ---- Events ----
 document.addEventListener('change',e=>{
  const t=e.target;if(t.id==='problem-select'){t.value==='sets'?($('sets').hidden=false,$('sets').scrollIntoView({block:'start'})):go({kind:'problem',id:t.value},true,false);return;}
@@ -275,7 +283,7 @@ document.addEventListener('change',e=>{
  if(t.dataset.blank){const a=run.answers[t.dataset.blank];if(a){K.answerSet(run,t.dataset.blank,{...a,blank:t.checked});changed();render();document.querySelector(`[data-blank="${t.dataset.blank}"]`)?.focus();}}
 });
 document.addEventListener('click',e=>{
- const b=e.target.closest('button');if(!b||b.disabled)return;const id=view.kind==='problem'?view.id:null,p=id&&BANK.problems[id];
+ const b=e.target.closest('button');if(!b||b.disabled)return;if(b.dataset.qOver!==undefined){startOver();return;}const id=view.kind==='problem'?view.id:null,p=id&&BANK.problems[id];
  if(b.dataset.qAnswer!==undefined&&p){answerOpen[id]=true;render();F.settle(document,true);return;}
  if(b.dataset.bank){if(b.dataset.bank!==BANK.id&&B.BANKS[b.dataset.bank]){useBank(b.dataset.bank);go({kind:'problem',id:ORDER[0]},false);announce(BANK.title+': '+ORDER.length+' problems.');}return;}
  if(b.dataset.problem){go({kind:'problem',id:b.dataset.problem});return;}

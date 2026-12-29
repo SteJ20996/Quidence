@@ -69,6 +69,16 @@ function startSet(rec,bank,setId,now=stamp(),time=1){
  const run={id:setId+':'+now,set:setId,version:bank.version,problems:[...s.problems],limit:limitFor(s,time),startedAt:now,finishedAt:null,answers:{}};b.sets.push(run);return run;
 }
 function openSet(rec,bank){return rec.banks[bank.id]?.sets.find(x=>!x.finishedAt)||null;}
+// Starting an open set over: no answers, and the clock from the beginning. The set keeps count, because its problems have
+// been read by then, and its report says so.
+function restartSet(run,now=stamp()){if(!run||run.finishedAt)return false;Object.assign(run,{id:run.set+':'+now,startedAt:now,answers:{},restarts:(run.restarts||0)+1});return true;}
+// Clearing the practice of a bank: every attempt and every opened example goes. Which problems were met, and when, stays,
+// because the reports of timed sets tell a first meeting from a second one.
+function clearPractice(rec,bank){
+ const b=rec.banks[bank.id];if(!b)return false;
+ for(const[id,attempts]of Object.entries(b.practice))for(const a of attempts){const list=((b.met||(b.met={}))[id]||(b.met[id]=[])),old=list.find(m=>m.version===a.version);if(!old)list.push({version:a.version,at:a.at});else if(Date.parse(a.at)<Date.parse(old.at))old.at=a.at;}
+ b.practice={};b.examples={};return true;
+}
 function answerSet(run,id,input){if(!run||run.finishedAt||!run.problems.includes(id))return false;const r=response(input);if(!r)return false;run.answers[id]=r;return true;}
 function clearAnswer(run,id){if(!run||run.finishedAt||!run.problems.includes(id))return false;delete run.answers[id];return true;}
 function finishSet(run,now=stamp()){if(!run||run.finishedAt)return false;run.finishedAt=now;return true;}
@@ -85,7 +95,7 @@ function metBefore(rec,bank,ids,version,before){
  const b=rec.banks[bank.id],met={};if(!b)return met;
  const same=(v,id)=>{const p=problem(bank,v,id),q=problem(bank,version,id);return!!p&&!!q&&p.text===q.text&&JSON.stringify(p.choices)===JSON.stringify(q.choices);};
  for(const id of ids){
-  if((b.practice[id]||[]).some(a=>Date.parse(a.at)<before&&same(a.version,id)))met[id]='practice';
+  if([...(b.practice[id]||[]),...(b.met?.[id]||[])].some(a=>Date.parse(a.at)<before&&same(a.version,id)))met[id]='practice';
   else if(b.sets.some(r=>r.finishedAt&&Date.parse(r.finishedAt)<=before&&r.problems.includes(id)&&same(r.version,id)))met[id]='set';
  }
  return met;
@@ -103,7 +113,7 @@ function setReport(bank,run,seen={}){
   return{id,n:p.n,title:p.title,answer:p.answer,choice:r.choice,sure:r.sure,blank:r.blank,verdict:v,points:pointsFor(v),expected:r.choice===null?null:expected(r.sure),rule,rulePoints:pointsFor(ruleVerdict),guessRight:r.choice!==null&&r.choice===p.answer,seen:seen[id]||null};});
  const total=rows.reduce((s,r)=>s+r.points,0),ruleTotal=rows.reduce((s,r)=>s+r.rulePoints,0),unseen=rows.filter(r=>!r.seen);
  const took=run.finishedAt?Math.max(1,Math.round((Date.parse(run.finishedAt)-Date.parse(run.startedAt))/60000)):null;
- return{rows,time,minutes:run.limit===null?null:run.limit/60,standardMinutes:def?def.minutes:null,took,points:total,max:rows.length*POINTS.right,rulePoints:ruleTotal,fresh:{count:unseen.length,points:unseen.reduce((s,r)=>s+r.points,0),max:unseen.length*POINTS.right},right:rows.filter(r=>r.verdict==='right').length,wrong:rows.filter(r=>r.verdict==='wrong').length,blank:rows.filter(r=>r.verdict==='blank').length,calibration:calibration(rows.filter(r=>r.choice!==null).map(r=>({sure:r.sure,right:r.guessRight})))};
+ return{rows,time,restarts:run.restarts||0,minutes:run.limit===null?null:run.limit/60,standardMinutes:def?def.minutes:null,took,points:total,max:rows.length*POINTS.right,rulePoints:ruleTotal,fresh:{count:unseen.length,points:unseen.reduce((s,r)=>s+r.points,0),max:unseen.length*POINTS.right},right:rows.filter(r=>r.verdict==='right').length,wrong:rows.filter(r=>r.verdict==='wrong').length,blank:rows.filter(r=>r.verdict==='blank').length,calibration:calibration(rows.filter(r=>r.choice!==null).map(r=>({sure:r.sure,right:r.guessRight})))};
 }
 // For each level of sureness: how often the chosen answer was right. The Brier score is the mean of (p − outcome)²:
 // 0 is perfect, and always saying 20% on a five-choice problem you have no idea about scores 0.16 on average.
@@ -139,11 +149,14 @@ function hydrate(data,banks){
     if(!object(e)||!versions(bank).includes(e.version))return null;const p=problem(bank,e.version,id);
     if(!p||p.kind!=='example'||!Number.isInteger(e.shown)||e.shown<0||e.shown>p.steps.length||!(e.guess===null||LETTERS.includes(e.guess))||!validDate(e.at))return null;
    }
+   if(b.met!==undefined&&!object(b.met))return null;
+   for(const[id,list]of Object.entries(b.met||{}))if(!Array.isArray(list)||!list.length||list.some(m=>!object(m)||!versions(bank).includes(m.version)||problem(bank,m.version,id)?.kind!=='practice'||!validDate(m.at)))return null;
    let open=0;
    for(const run of b.sets){
     if(!object(run)||!versions(bank).includes(run.version)||typeof run.id!=='string'||!validDate(run.startedAt)||!(run.finishedAt===null||validDate(run.finishedAt)))return null;
     const def=setsOf(bank,run.version)?.find(x=>x.id===run.set);if(!def||JSON.stringify(run.problems)!==JSON.stringify(def.problems)||timeOf(run,def)===null||!object(run.answers))return null;
     for(const[id,r]of Object.entries(run.answers))if(!run.problems.includes(id)||!validResponse(r))return null;
+    if(run.restarts!==undefined&&!(Number.isInteger(run.restarts)&&run.restarts>0))return null;
     if(!run.finishedAt)open++;
    }
    if(open>1)return null;
@@ -160,6 +173,7 @@ function timeText(r){
  if(r.time===0)return`Taken with no time limit${r.took?`, in ${r.took} minute${r.took===1?'':'s'}`:''}. The standard time is ${minutesText(r.standardMinutes)} minutes.`;
  return`Taken with ${TIME_WORDS[r.time]}: ${minutesText(r.minutes)} minutes instead of ${minutesText(r.standardMinutes)}.`;
 }
+function restartText(r){return r.restarts?`You started this set over ${r.restarts===1?'once':r.restarts+' times'}, so you had read its problems before the clock started.`:'';}
 function metText(r){
  const met=r.rows.length-r.fresh.count,practice=r.rows.filter(x=>x.seen==='practice').length,earlier=met-practice;
  const where=[practice?`${practice} in practice`:'',earlier?`${earlier} in an earlier set`:''].filter(Boolean).join(' and ');
@@ -179,6 +193,7 @@ function markdown(rec,banks){
    const def=setsOf(bank,run.version).find(x=>x.id===run.set),r=setReport(bank,run,seenBefore(rec,bank,run));
    out+=`\n### Timed set: ${def.title}, finished ${run.finishedAt.slice(0,16).replace('T',' ')} UTC\n\n${r.points} of ${r.max} points: ${r.right} right, ${r.wrong} wrong, ${r.blank} blank. Following the 1/4 rule with your own sureness: ${r.rulePoints} points.\n`;
    if(timeText(r))out+=`\n${timeText(r)}\n`;
+   if(restartText(r))out+=`\n${restartText(r)}\n`;
    if(r.fresh.count<r.rows.length)out+=`\n${metText(r)}\n`;
    for(const row of r.rows)out+=`- Problem ${row.n}: `+(row.choice===null?'blank':row.blank?`blank, private guess (${row.choice})`+sureText(row.sure):`(${row.choice})`+sureText(row.sure))+`; ${row.verdict}, ${row.points} points. Answer: (${row.answer}).`+(row.seen?` Met before ${row.seen==='practice'?'in practice':'in an earlier set'}.`:'')+'\n';
   }
@@ -187,6 +202,6 @@ function markdown(rec,banks){
  return out;
 }
 
-const api={SCHEMA,LETTERS,POINTS,SURE,sureOf,expected,decision,verdict,pointsFor,versions,problem,problemsOf,setsOf,response,validResponse,fresh,bankRecord,practise,example,TIMES,TIME_WORDS,timeOf,minutesText,timeText,startSet,openSet,answerSet,clearAnswer,finishSet,elapsed,remaining,metBefore,seenBefore,setReport,metText,calibration,overall,hydrate,markdown};
+const api={SCHEMA,LETTERS,POINTS,SURE,sureOf,expected,decision,verdict,pointsFor,versions,problem,problemsOf,setsOf,response,validResponse,fresh,bankRecord,practise,example,TIMES,TIME_WORDS,timeOf,minutesText,timeText,startSet,openSet,answerSet,clearAnswer,restartSet,clearPractice,finishSet,elapsed,remaining,metBefore,seenBefore,setReport,restartText,metText,calibration,overall,hydrate,markdown};
 root.QuidenceContest=api;if(typeof module==='object'&&module.exports)module.exports=api;
 })(typeof window==='undefined'?globalThis:window);

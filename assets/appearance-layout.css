@@ -155,3 +155,30 @@ html[data-ui-theme] body[data-q-theme] button.q-answer-link.q-answer-link.q-answ
 .q-answer :is(h2,h3,h4){margin:0 0 8px;font-size:18px;line-height:1.35}
 .q-answer p{margin:8px 0 0;line-height:1.6}
 .q-answer .q-answer-line span{font-weight:400}
+/* Going back and starting over (assets/check-flow.js): the way back, the numbered questions of a practice, the button that
+   clears it, and the question it asks first. */
+.q-trail{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin:20px 0 0;padding:14px 0 0;border-top:1px solid color-mix(in srgb,currentColor 18%,transparent)}
+.q-trail ol{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.q-trail li{margin:0;padding:0}
+html[data-ui-theme] body[data-q-theme] button.q-trail-button.q-trail-button.q-trail-button{display:inline-flex;align-items:center;justify-content:center;gap:4px;width:auto;min-width:44px;min-height:44px;margin:0;padding:8px 14px;border:1.5px solid color-mix(in srgb,currentColor 55%,transparent);border-radius:var(--q-link-button-radius);background:color-mix(in srgb,currentColor 3%,transparent);box-shadow:none;transform:none;color:inherit;font-size:15px;font-weight:var(--q-strong,700);line-height:1.3;letter-spacing:normal;text-align:center;text-transform:none;text-decoration:none;white-space:normal;cursor:pointer}
+html[data-ui-theme] body[data-q-theme] button.q-trail-button.q-trail-button.q-trail-button[data-q-go]{padding:8px 10px}
+html[data-ui-theme] body[data-q-theme] button.q-trail-button.q-trail-button.q-trail-button:hover:not(:disabled){background:color-mix(in srgb,currentColor 9%,transparent)}
+html[data-ui-theme] body[data-q-theme] button.q-trail-button.q-trail-button.q-trail-button[aria-current]{border-width:3px;border-color:currentColor;background:color-mix(in srgb,currentColor 12%,transparent)}
+html[data-ui-theme] body[data-q-theme] button.q-trail-button.q-trail-button.q-trail-button:disabled{cursor:not-allowed}
+.q-trail>[data-q-over]{margin-left:auto!important}
+/* A part of a lesson that was reached is a button in the row of parts; the button carries its number. */
+.phase-path{align-items:center}
+.phase-path li.open.open{padding:0;border:0}
+.phase-path li.open.open::before{content:none}
+/* Think in Motion: a part that can be opened again is a button; on a phone the parts wrap instead of sharing five narrow columns. */
+html[data-ui-theme] body[data-q-theme] .progress>.step.open.open{min-height:0;padding:0;border:0;background:none;box-shadow:none}
+.progress>.step.open b{margin:0 4px 0 0;font-size:inherit}
+@media (max-width:760px){html[data-ui-theme] body[data-q-theme] .progress:has(>.step.open){display:flex;flex-wrap:wrap;align-items:center;gap:8px}.progress:has(>.step.open)>.step.step{flex:0 1 auto;min-height:0}.progress:has(>.step.open)>.step:not(.open){display:flex;align-items:center;gap:6px}}
+#start-over:not(:empty)+.proof-panel{margin-top:18px}
+dialog.q-over{box-sizing:border-box;width:min(520px,calc(100vw - 32px));max-height:calc(100vh - 32px);margin:auto;padding:22px 24px;overflow:auto;border:1px solid #94a3b8;border-radius:14px;background:#fff;color:#0f172a;text-align:left}
+dialog.q-over::backdrop{background:rgb(15 23 42/.5)}
+dialog.q-over h2{margin:0 0 10px;color:inherit;font-size:21px;line-height:1.3}
+dialog.q-over p{margin:0 0 10px;color:inherit;font-size:16px;line-height:1.55}
+.q-over-actions{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0 0}
+html[data-ui-theme] body[data-q-theme] dialog.q-over button.q-trail-button.q-trail-button.q-trail-button[data-q-clear]{border-color:#9f1239;background:#9f1239;color:#fff}
+html[data-ui-theme] body[data-q-theme] dialog.q-over button.q-trail-button.q-trail-button.q-trail-button[data-q-clear]:hover:not(:disabled){border-color:#881337;background:#881337;color:#fff}

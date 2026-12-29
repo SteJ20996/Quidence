@@ -19,7 +19,26 @@ function save(){
  document.getElementById('storage-note').textContent=!saving?'Browser saving is unavailable. Keep this tab open to finish.':hasStored?'Progress stays in this browser. No account needed.':'When you start, progress will be saved in this browser. No account needed.';
 }
 function nav(){return`<nav class="lesson-nav" aria-label="Subject lessons">${button('home','Start here','quiet')}${C.LESSONS.map((l,i)=>`${C.UNITS&&l.unit&&(i===0||C.LESSONS[i-1].unit!==l.unit)?`<span class="lesson-unit">${esc(C.UNITS.find(u=>u.id===l.unit)?.title||'')}</span>`:''}<button class="lesson-link ${state.view==='lesson'&&state.lessonIndex===i?'active':''}" data-action="open" data-index="${i}" ${state.view==='lesson'&&state.lessonIndex===i?'aria-current="page"':''}><span class="lesson-number">${E.lessonDone(state,i)?'✓':i+1}</span>${esc(l.short)}</button>`).join('')}${button('summary','My summary','quiet',E.allDone(state)?'':'disabled')}</nav>`;}
-function phases(){return`<ol class="phase-path" aria-label="Current lesson phases">${[['predict','First thought'],['learn','Explore & learn'],['check','Fresh questions'],['review','Feedback']].map(([id,name])=>`<li class="${state.stage===id?'current':''}" ${state.stage===id?'aria-current="step"':''}>${name}</li>`).join('')}</ol>`;}
+// Going back: every part of a lesson that was reached opens again, with what was saved in it.
+const PHASES=[['predict','First thought'],['learn','Explore & learn'],['check','Fresh questions'],['review','Feedback']];
+const answered=t=>!!E.answered(state,t);
+function reached(id){const l=lesson(),learned=state.lessons[state.lessonIndex].seenSteps.length===4;return id==='predict'||answered(l.predict)&&(id==='learn'||learned&&(id==='check'||l.checks.every(answered)));}
+function phases(){return`<ol class="phase-path" aria-label="Current lesson phases">${PHASES.map(([id,name],i)=>state.stage===id?`<li class="current" aria-current="step">${name}</li>`:reached(id)?`<li class="open">${button('phase',`${i+1} · ${name}`,'q-trail-button',`data-phase="${id}"`)}</li>`:`<li>${name}</li>`).join('')}</ol>`;}
+function trail(){
+ const l=lesson(),asking=state.stage==='check';
+ return F.trail({back:asking?(state.questionIndex?F.BACK:'← Back to the steps'):state.stage==='review'&&F.BACK,over:E.started(state,state.lessonIndex)&&F.OVER,name:'Questions in this lesson',at:asking?state.questionIndex:-1,items:asking?l.checks.map((t,i)=>({done:answered(t),open:i===0||answered(l.checks[i-1])})):[]});
+}
+// An answer changed after it was saved is saved again on the way out, so nothing on the page is lost.
+function leave(){const t=currentTask(),r=t&&state.records[t.id];checkedId=null;notice='';if(r?.submissions.length&&r.status==='draft')E.submit(state,t.id,state.stage);}
+function openPart(id,question){
+ leave();if(!reached(id))return;
+ if(id==='review')showReview();else{state.stage=id;step=0;if(id==='check')state.questionIndex=question??Math.max(0,lesson().checks.findIndex(t=>!answered(t)));}
+ render(true);
+}
+function goBack(){if(state.stage==='review')openPart('check',1);else if(state.stage==='check'&&state.questionIndex)openPart('check',0);else openPart(state.stage==='check'?'learn':'predict');}
+function clearLesson(){
+ F.startOver({title:`Clear lesson ${state.lessonIndex+1} and start over?`,clears:'This clears the answers, reasons and predictions you saved in this lesson. You begin again with your first thought.',keeps:'Your other lessons stay as they are.'},()=>{checkedId=null;notice='';step=0;E.clearLesson(state,state.lessonIndex);render(true);});
+}
 // A record from before a lesson was added says so once its new lessons are waiting.
 function added(){const ids=state.events.filter(e=>e.type==='lessons_added').flatMap(e=>e.lessons||[]);return ids.map(id=>C.LESSONS.findIndex(l=>l.id===id)).some(i=>i>=0&&!E.lessonDone(state,i))?'<p class="course-update" role="status">A new lesson was added after you started. Your earlier answers and reasons are unchanged, and so are reports you saved or exported.</p>':'';}
 // An optional notice, such as a safety note, shown on the course page and on the lessons that name it.
@@ -65,7 +84,7 @@ function learnHtml(){
  const l=lesson(),s=l.steps[step],gate=predictFirstStep(s),saved=gate?stepPrediction():null,waiting=gate&&!saved,seen=state.lessons[state.lessonIndex].seenSteps;
  if(!waiting&&!seen.includes(step)){seen.push(step);E.log(state,'lesson_step_viewed',{lesson:l.id,step});}
  const body=waiting?stepPredictHtml(s.activity):`${saved?savedPredictionHtml(saved):''}<p class="lesson-text">${esc(s.text)}</p>${photoHtml(s.photo)}<div class="try-note">${activityHtml(s,!!saved)}</div>`;
- return`<section class="learning-grid"><article class="card lesson-copy"><p class="eyebrow">STEP ${step+1} OF 4</p><div class="step-tabs" role="group" aria-label="Worked lesson steps">${l.steps.map((_,i)=>`<button data-action="step" data-index="${i}" class="step-dot ${step===i?'active':''}" aria-label="Read step ${i+1}" ${step===i?'aria-current="step"':''}>${i+1}</button>`).join('')}</div><h2>${esc(s.title)}</h2>${body}<div class="actions">${button('prev-step','← Previous','quiet',step===0?'disabled':'')}${button('next-step',step<3?'Next step →':'Try fresh questions →','primary',step===3&&seen.length<4?'disabled':'')}</div><p class="tiny">${seen.length} of 4 steps opened.${C.predictFirst?' A step opens after you predict or say you are not sure.':''} Take time to compare the model and its numerical readouts.</p></article>${waiting?waitingExplorer():explorer()}</section>`;
+ return`<section class="learning-grid"><article class="card lesson-copy"><p class="eyebrow">STEP ${step+1} OF 4</p><div class="step-tabs" role="group" aria-label="Worked lesson steps">${l.steps.map((_,i)=>`<button data-action="step" data-index="${i}" class="step-dot ${step===i?'active':''}" aria-label="Read step ${i+1}" ${step===i?'aria-current="step"':''}>${i+1}</button>`).join('')}</div><h2>${esc(s.title)}</h2>${body}<div class="actions">${button('prev-step',step===0?'← Your first thought':'← Previous','quiet')}${button('next-step',step<3?'Next step →':'Try fresh questions →','primary',step===3&&seen.length<4?'disabled':'')}</div><p class="tiny">${seen.length} of 4 steps opened.${C.predictFirst?' A step opens after you predict or say you are not sure.':''} Take time to compare the model and its numerical readouts.</p></article>${waiting?waitingExplorer():explorer()}</section>`;
 }
 function motionSpec(){const spec=lesson().motion;return spec?{...spec,start:state.labs[state.lessonIndex][spec.key]}:null;}
 function updateMotionButton(){
@@ -135,7 +154,7 @@ function render(focus=false){
  stopMotion('navigation',false);
  if(blocked){app.innerHTML=`<section class="card recovery"><h1>Your saved session needs attention.</h1><p>It could not be read and has been kept unchanged. Download a copy before replacing it.</p><div class="actions">${button('raw','Download saved record','primary')}${button('reset-blocked','Replace with a new session')}</div></section><dialog id="reset-dialog"><h2>Replace the unreadable ${esc(C.TITLE)} record?</h2><p>Download the record first if you want to keep it.</p><div class="actions">${button('cancel-reset','Keep it')}${button('confirm-reset','Replace record','primary')}</div></dialog>`;return;}
  const names=state.view==='lesson'&&lesson().quantities;if(names)app.dataset.fracLetters=names;else delete app.dataset.fracLetters;
- app.innerHTML=nav()+(state.view==='orientation'?orientation():state.view==='summary'?summaryHtml():`<section class="lesson-heading"><p class="eyebrow">LESSON ${state.lessonIndex+1} OF ${lessonCount}</p><h1>${esc(lesson().title)}</h1><p class="muted">${esc(lesson().goal)}</p>${lesson().segment?`<p class="tiny lesson-standards">California ${esc(lesson().segment.replace(/^Grade/,'grade'))} · builds toward ${esc(lesson().pe.join(', '))}</p>`:''}${phases()}</section>`+(lesson().notice&&C.notice?courseNotice({...C.notice,paragraphs:[lesson().notice]},'lesson-notice-title'):'')+(state.stage==='learn'?learnHtml():state.stage==='review'?reviewHtml():taskHtml(currentTask())));
+ app.innerHTML=nav()+(state.view==='orientation'?orientation():state.view==='summary'?summaryHtml():`<section class="lesson-heading"><p class="eyebrow">LESSON ${state.lessonIndex+1} OF ${lessonCount}</p><h1>${esc(lesson().title)}</h1><p class="muted">${esc(lesson().goal)}</p>${lesson().segment?`<p class="tiny lesson-standards">California ${esc(lesson().segment.replace(/^Grade/,'grade'))} · builds toward ${esc(lesson().pe.join(', '))}</p>`:''}${phases()}</section>`+(lesson().notice&&C.notice?courseNotice({...C.notice,paragraphs:[lesson().notice]},'lesson-notice-title'):'')+(state.stage==='learn'?learnHtml():state.stage==='review'?reviewHtml():taskHtml(currentTask()))+trail());
  if(state.view==='summary'&&window.QuidenceReportStore){const saved=window.QuidenceReportStore.save(C.MODULE,{...E.exportRecord(state),reportText:markdown()},state.createdAt);window.QuidenceReportStore.appendNotice(app,saved,{reportsHref:C.reportsHref});}
  const form=document.getElementById('answer-form');if(form)form.addEventListener('submit',e=>{e.preventDefault();check();});
  updateExplorer();save();
@@ -189,6 +208,8 @@ function markdown(){
 }
 app.addEventListener('click',event=>{
  if(event.target.closest('[data-q-answer]')&&!blocked){openAnswer();return;}
+ const go=!blocked&&event.target.closest('[data-q-back],[data-q-go],[data-q-over]');
+ if(go){if(go.disabled)return;if(go.hasAttribute('data-q-back'))goBack();else if(go.hasAttribute('data-q-go'))openPart('check',Number(go.dataset.qGo));else clearLesson();return;}
  const b=event.target.closest('[data-action]');if(!b||b.disabled)return;const action=b.dataset.action,i=Number(b.dataset.index);notice='';
  if(action==='raw'){download('Quidence_'+C.TITLE.replace(/\W+/g,'_')+'_Saved_Record.json',raw,'application/json');return;}
  if(action==='reset-blocked'){document.getElementById('reset-dialog').showModal();return;}
@@ -197,7 +218,7 @@ app.addEventListener('click',event=>{
  if(blocked)return;
  if(action==='play-motion'){playMotion();return;}
  stopMotion('navigation',false);
- const leaving=currentTask();if(leaving)E.keepReason(state,leaving.id,state.stage);checkedId=null;
+ leave();
  if(action==='home')state.view='orientation';
  else if(action==='start')state.view='lesson';
  else if(action==='open'){openLesson(i);return;}
@@ -210,9 +231,10 @@ app.addEventListener('click',event=>{
   ls.stepPredictions[step]={text,unsure:!text,at:new Date().toISOString()};E.log(state,'step_prediction_saved',{lesson:lesson().id,step,unsure:!text});
  }
  else if(action==='step')step=i;
- else if(action==='prev-step')step=Math.max(0,step-1);
+ else if(action==='prev-step'){if(step>0)step--;else state.stage='predict';}
  else if(action==='next-step'){if(step<3)step++;else if(state.lessons[state.lessonIndex].seenSteps.length===4){state.stage='check';state.questionIndex=0;}}
  else if(action==='reset-lab'){state.labs[state.lessonIndex]=E.defaultLabs()[state.lessonIndex];render();document.getElementById('lab-'+lesson().controls[0].name).focus();return;}
+ else if(action==='phase'){openPart(b.dataset.phase);return;}
  else if(action==='relearn'){state.stage='learn';step=0;}
  else if(action==='revise'){state.stage='check';state.questionIndex=i;}
  else if(action==='continue'){if(E.allDone(state))state.view='summary';else{const next=state.lessonIndex<lessonCount-1?state.lessonIndex+1:C.LESSONS.findIndex((_,j)=>!E.lessonDone(state,j));openLesson(next);return;}}

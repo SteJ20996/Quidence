@@ -1,3 +1,15 @@
+## 2026-12-29 · Going back to earlier questions, and "Clear and start over"
+
+- **What:**
+  - In every practice the learner can open earlier questions again and see the saved answer, the reason and our answer. Pages with a run of questions show them as a row of numbers; pages with a few steps have "← Previous step" or clickable step names.
+  - Every practice and test has "Clear and start over". It always asks first and says what is cleared and what is kept. Pages that keep several attempts keep the earlier one; pages with a single record delete it.
+  - A timed contest set can be started over while it is open. Its report says so, because the problems had been read by then. A cleared lesson keeps one line about which answers had been opened.
+  - What clearing does on each page is listed in `review/go-back-and-start-over-20261229.md`.
+- **Checked:**
+  - New unit tests in `tests/go-back.test.cjs`. The check-flow browser suite now also goes back, clears, and reloads on each kind of question page, at three widths.
+  - `npm test` passes, and so do all 27 browser suites, with the Inter font and with the fallback font. CI runs all of them except the history stress test, which runs only locally.
+- **Open:** outside quick rounds the same questions come back, so a better second result may only mean that the answers were remembered. No page claims otherwise.
+
 ## 2026-12-29 · Check, a link to the answer, and no required reasons
 
 - **What:**

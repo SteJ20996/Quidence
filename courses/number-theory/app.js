@@ -58,14 +58,14 @@ function fieldHtml(f,p,idx){
 function renderWork(){
   const p=current(),idx=stepIndex(),s=p.steps[idx];
   const criteria=s.fields.filter(f=>f.type==='reason').map(f=>`<div class="criteria-card"><h4>${esc(f.label)} · Self-check</h4><ul>${f.criteria.map(c=>`<li>${esc(c)}</li>`).join('')}</ul>${f.followup?`<p style="margin-top:12px">One more question: ${esc(f.followup)}</p>`:''}</div>`).join('');
-  $('work').innerHTML=`<div class="step-kicker"><span>STEP ${idx+1} OF ${p.steps.length}</span><span>${s.fields.some(f=>f.type==='reason')?'Explain your reasoning':'Start with a concrete case'}</span></div><h3 id="step-title" tabindex="-1">${esc(s.title)}</h3><p class="step-prompt">${esc(s.prompt)}</p>${idx===0?`<div class="math-banner">${esc(banners[p.id])}</div>`:''}<div class="fields">${s.fields.map(f=>fieldHtml(f,p,idx)).join('')}</div><p class="check-note" id="check-summary" role="status">Calculations and choices can be checked. Proofs stay open for review.</p><div id="check-flow"></div><div class="action-row"><button class="primary" id="check" data-q-check>Check</button><div class="action-right"><button class="quiet" id="prev" ${idx===0?'disabled':''}>← Back</button></div></div><details class="proof-panel" id="proof"><summary>See the full proof</summary><div class="proof-content"><p class="proof-label">REFERENCE PROOF · STEP ${idx+1}</p>${paragraphs(s.proof,true)}${criteria}${idx===p.steps.length-1?`<div class="next-challenge"><span>TAKE THE IDEA ONE STEP FURTHER</span>${esc(p.nextCheck)}</div>`:''}</div></details>`;drawFlow();
+  $('work').innerHTML=`<div class="step-kicker"><span>STEP ${idx+1} OF ${p.steps.length}</span><span>${s.fields.some(f=>f.type==='reason')?'Explain your reasoning':'Start with a concrete case'}</span></div><h3 id="step-title" tabindex="-1">${esc(s.title)}</h3><p class="step-prompt">${esc(s.prompt)}</p>${idx===0?`<div class="math-banner">${esc(banners[p.id])}</div>`:''}<div class="fields">${s.fields.map(f=>fieldHtml(f,p,idx)).join('')}</div><p class="check-note" id="check-summary" role="status">Calculations and choices can be checked. Proofs stay open for review.</p><div id="check-flow"></div><div class="action-row"><button class="primary" id="check" data-q-check>Check</button><div class="action-right"><button class="quiet" id="prev" ${idx===0?'disabled':''}>← Previous step</button></div></div><div id="start-over"></div><details class="proof-panel" id="proof"><summary>See the full proof</summary><div class="proof-content"><p class="proof-label">REFERENCE PROOF · STEP ${idx+1}</p>${paragraphs(s.proof,true)}${criteria}${idx===p.steps.length-1?`<div class="next-challenge"><span>TAKE THE IDEA ONE STEP FURTHER</span>${esc(p.nextCheck)}</div>`:''}</div></details>`;drawFlow();
 }
 function selectProject(id){if(!projects.some(p=>p.id===id))return;state.project=id;persist();renderProject();}
 function moveStep(i){const p=current();if(i<0||i>=p.steps.length)return;state.steps[p.id]=i;persist();renderProject();$('work').scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});}
 function recordInput(el){
   const p=current(),i=stepIndex(),s=p.steps[i],f=s.fields.find(f=>f.id===el.dataset.field);if(!f)return;
   let val=el.value;if(f.type==='multi')val=[...$('work').querySelectorAll(`input[data-field="${f.id}"]:checked`)].map(e=>e.value);
-  state.answers[key(p,i,f)]=val;delete state.checks[key(p,i,f)];const fb=$('feedback-'+f.id);fb.textContent='';fb.className='feedback';updateProgress();queueSave();
+  state.answers[key(p,i,f)]=val;delete state.checks[key(p,i,f)];const fb=$('feedback-'+f.id);fb.textContent='';fb.className='feedback';updateProgress();queueSave();drawOver();
   if(f.type==='reason'){if(C.filled(f,val))el.classList.remove('q-why-due');return;}
   $('check-summary').textContent='Response updated. Check this step when you are ready.';drawFlow();
 }
@@ -82,7 +82,17 @@ function drawFlow(){
   const p=current(),i=stepIndex(),v=stepView(p,i),options={shown:v.shown,asks:v.asks,reason:v.reason,blank:v.blank,next:v.last?'for your project notes':'for the next step',nextLabel:v.last?'Project notes ↗':'Next step →',answer:v.shown?answerBox(p,i):''};
   $('check-flow').innerHTML=v.seen?F.panel(options):'';$('check').textContent=v.goes?F.button(options):F.CHECK;
   if($('q-check-note'))$('check').setAttribute('aria-describedby','q-check-note');else $('check').removeAttribute('aria-describedby');
+  drawOver();
   for(const f of p.steps[i].fields)if(f.type==='reason')$('f-'+f.id).classList.toggle('q-why-due',v.seen&&!v.shown&&!v.stale&&!C.filled(f,valueOf(p,i,f)));
+}
+// Every step opens from the tabs above and with "← Previous step". The project can also be cleared to do it again.
+function drawOver(){const p=current(),begun=answered(p)>0||Object.keys(state.answers).some(k=>k.startsWith(p.id+':')&&state.answers[k].length>0)||state.attempts.some(a=>a.project===p.id);$('start-over').innerHTML=F.trail({back:false,over:begun&&!saveBlocked&&F.OVER});}
+function startOver(){
+  const p=current();
+  F.startOver({title:`Clear “${names[p.id]}” and start over?`,clears:`Your answers, reasons and checks in all ${p.steps.length} steps of this project.`,keeps:'Your other projects stay as they are. To keep a copy of this one, export your session notes first.'},()=>{
+    for(const saved of[state.answers,state.checks])for(const k of Object.keys(saved))if(k.startsWith(p.id+':'))delete saved[k];
+    state.attempts=state.attempts.filter(a=>a.project!==p.id);delete state.steps[p.id];persist();renderRoute();renderProject();$('step-title').focus({preventScroll:true});$('work').scrollIntoView({block:'start',behavior:'instant'});
+  });
 }
 function pressCheck(){
   const p=current(),i=stepIndex(),v=stepView(p,i);
@@ -263,7 +273,7 @@ document.addEventListener('click',e=>{
   if(b.dataset.project)selectProject(b.dataset.project);
   else if(b.dataset.step!==undefined)moveStep(Number(b.dataset.step));
   else if(b.dataset.lab)labAction(b.dataset.lab);
-  else if(b.id==='check')pressCheck();else if(b.dataset.qAnswer!==undefined)openAnswer();else if(b.id==='prev')moveStep(stepIndex()-1);
+  else if(b.id==='check')pressCheck();else if(b.dataset.qAnswer!==undefined)openAnswer();else if(b.dataset.qOver!==undefined)startOver();else if(b.id==='prev')moveStep(stepIndex()-1);
   else if(['toolkit','open-tools-side'].includes(b.id))showToolkit();
   else if(['session','review-session'].includes(b.id))showSession();
   else if(b.id==='close-modal')$('modal').close();else if(b.id==='export')exportSession();else if(b.id==='export-original')exportOriginal();

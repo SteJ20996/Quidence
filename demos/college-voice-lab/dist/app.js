@@ -186,7 +186,7 @@ document.querySelectorAll('[data-subject]').forEach(b=>b.onclick=()=>{location.h
 window.addEventListener('hashchange',()=>{if(vd.open)closeVoice();id=route();render();});
 $('export-top').onclick=exportNotes;$('export-footer').onclick=exportNotes;
 $('preview-sample').onclick=()=>{db[id].push(exampleAttempt(id));save();render();$('conversation-title').scrollIntoView({block:'start'});toast('Authored example loaded. Your own attempts stay in the notes.');};
-$('new-attempt').onclick=()=>{db[id].push(blank(id));save();render();toast('New attempt started. Earlier attempts stay in your export.');};
+$('new-attempt').onclick=()=>F.startOver({title:'Clear this conversation and start over?',clears:'The page goes back to step 1 with nothing filled in, for this subject.',keeps:'What you wrote stays in your field notes as an earlier attempt.'},()=>{db[id].push(blank(id));save();render();$('conversation-title').scrollIntoView({block:'start'});toast('New attempt started. Earlier attempts stay in your export.');});
 $('how-demo').onclick=()=>$('about-dialog').showModal();$('close-about').onclick=()=>$('about-dialog').close();
 render();
 
