@@ -1,7 +1,8 @@
 (function(root){
 'use strict';
 // The practice panel on the Financial Accounting page. view(record, ui) is a pure function of the saved record and the
-// panel's temporary state; mount() wires it to the page and to the browser's storage. Attempts are only ever added.
+// panel's temporary state (ui.at is the question on the screen once it has been answered); mount() wires it to the page
+// and to the browser's storage. Attempts are only ever added.
 const node=typeof module==='object'&&module.exports;
 const B=node?require('./accounting-books.js'):root.QuidenceAccountingBooks,A=node?require('./accounting-core.js'):root.QuidenceAccountingCore,T=node?require('./accounting-models.js'):root.QuidenceAccountingModels,F=node?require('./check-flow.js'):root.QuidenceCheckFlow;
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -13,6 +14,8 @@ const label=(list,id)=>list.find(([k])=>k===id)?.[1]||'';
 const sortRight=(a,i)=>a.choice===B.SORT[i].answer,mistakeRight=(a,i)=>a.what===B.MISTAKES[i].what&&a.income===B.incomeAnswer(B.MISTAKES[i]);
 const RIGHT={sort:sortRight,mistakes:mistakeRight};
 const rightCount=(part,run)=>run.answers.filter((a,i)=>RIGHT[part](a,i)).length;
+// The questions of a round as a row of numbers: every one that was answered opens again, with its answer.
+const trail=(count,done,at,over)=>F.trail({at,back:at!==0&&F.BACK,name:'Questions in this round',over:over&&F.OVER,items:Array.from({length:count},(_,k)=>({done:k<done,open:k<=done}))});
 const EQUITY=[['up','It goes up'],['down','It goes down'],['same','It stays the same']];
 
 const radios=(name,legend,options,chosen,off,cls='quick-choices')=>`<fieldset class="${cls}"><legend>${esc(legend)}</legend>${options.map(([v,l])=>`<label class="answer-option"><input type="radio" name="${name}" value="${esc(v)}" ${chosen===v?'checked':''} ${off?'disabled':''}> ${esc(l)}</label>`).join('')}</fieldset>`;
@@ -31,22 +34,22 @@ function history(record,part){
 // Parts 1 and 3: one question at a time. The first Check saves the answer and asks for a reason if none is written; the
 // second goes on. The answer opens as soon as the learner asks for it.
 function quiz(record,ui,part){
- const items=ITEMS[part],run=last(record)(part),open=run&&(run.answers.length<items.length||ui.answered);
+ const items=ITEMS[part],run=last(record)(part),answered=ui.at!==undefined,open=run&&(run.answers.length<items.length||answered);
  const intro=part==='sort'?'Twelve things in and around the shop. For each one, ask two questions. Is it the shop’s own, and still useful to it? Does the shop still have to pay or do something for someone? If both answers are no, it is neither one.':'Ten entries from the shop’s April books, already written by someone else. Some are right. Say what is wrong, if anything, and what it does to April’s net income.';
  if(!open){
   let result='';
   if(run){const n=rightCount(part,run),again=run.answers.map((a,i)=>({a,i})).filter(({a,i})=>!RIGHT[part](a,i));
    result=`<div class="quick-result" tabindex="-1" data-bp-feedback><p><strong>${n} of ${items.length} right.</strong> ${again.length?'Read these again, then try the round once more:':'You can go on to the next part.'}</p>${again.length?`<ul class="books-again">${again.map(({i})=>`<li><strong>${esc(items[i].text)}</strong> ${esc(answerText(part,i))} ${esc(items[i].why)}</li>`).join('')}</ul>`:''}</div>`;}
   const next=part==='sort'&&run?action('go-books','Go to part 2: keep the books',false):'';
-  return`<p class="muted">${esc(intro)}</p>${result}<div class="actions">${action('start-'+part,run?'Start again':'Start')}${next}</div>${history(record,part)}`;
+  return`<p class="muted">${esc(intro)}</p>${result}<div class="actions">${action('start-'+part,run?'Start again':'Start')}${next}</div>${run?trail(items.length,items.length,-1):''}${history(record,part)}`;
  }
- const answered=ui.answered,i=answered?run.answers.length-1:run.answers.length,item=items[i],d=answered?run.answers[i]:ui.draft||{},off=!!answered;
+ const i=answered?ui.at:run.answers.length,item=items[i],d=answered?run.answers[i]:ui.draft||{},off=answered,shown=answered&&(!!ui.shown||!!d.shownAt);
  const question=part==='sort'?radios('bp-choice','For the shop, this is…',B.KINDS,d.choice,off):`${T.journal('What was written, in dollars',item.is)}${radios('bp-what','What is wrong?',B.FAULTS,d.what,off)}${radios('bp-income','With this entry as it is written, April’s net income is…',B.INCOME,d.income,off)}`;
  let check='';
- if(answered){const ok=RIGHT[part](d,i);const flow={next:i+1<items.length?'for the next one':'to see how it went',nextLabel:i+1<items.length?'Next →':'See how it went →',reason:!!d.reason.trim(),shown:!!ui.shown};
-  flow.answer=ui.shown?F.answer({result:ok?'correct':'revisit',title:ok?'Right.':part==='mistakes'&&d.what===item.what?'You found what is wrong. Look again at net income.':'Not yet.',body:`<p>${esc(answerText(part,i))} ${esc(item.why)}</p>${part==='mistakes'?corrected(item):''}`}):'';
-  check=F.panel(flow)+`<div class="actions"><button type="button" class="btn primary" data-bp="next" data-q-check${ui.shown?'':' aria-describedby="q-check-note"'}>${F.button(flow)}</button></div>`;}
- return`<form data-bp-form novalidate><p class="tiny">${i+1} of ${items.length}${item.date?' · '+esc(item.date):''}</p><p class="quick-prompt" id="bp-prompt" tabindex="-1">${esc(item.text)}</p>${question}${reason(d,off,answered?!ui.shown&&!d.reason.trim():undefined)}${answered?check:`${errorText(ui)}<div class="actions">${action('check','Check')}</div>`}</form>`;
+ if(answered){const ok=RIGHT[part](d,i);const flow={next:i+1<items.length?'for the next one':'to see how it went',nextLabel:i+1<items.length?'Next →':'See how it went →',reason:!!d.reason.trim(),shown};
+  flow.answer=shown?F.answer({result:ok?'correct':'revisit',title:ok?'Right.':part==='mistakes'&&d.what===item.what?'You found what is wrong. Look again at net income.':'Not yet.',body:`<p>${esc(answerText(part,i))} ${esc(item.why)}</p>${part==='mistakes'?corrected(item):''}`}):'';
+  check=F.panel(flow)+`<div class="actions"><button type="button" class="btn primary" data-bp="next" data-q-check${shown?'':' aria-describedby="q-check-note"'}>${F.button(flow)}</button></div>`;}
+ return`<form data-bp-form novalidate><p class="tiny">${i+1} of ${items.length}${item.date?' · '+esc(item.date):''}</p><p class="quick-prompt" id="bp-prompt" tabindex="-1">${esc(item.text)}</p>${question}${reason(d,off,answered?!shown&&!d.reason.trim():undefined)}${answered?check:`${errorText(ui)}<div class="actions">${action('check','Check')}</div>`}</form>${trail(items.length,run.answers.length,i,run.answers.length>0)}`;
 }
 function answerText(part,i){
  if(part==='sort')return({asset:'It is an asset.',liability:'It is a liability.',neither:'It is neither one.'})[B.SORT[i].answer];
@@ -80,22 +83,22 @@ function booksResult(run){
  return`<div class="quick-result" tabindex="-1" data-bp-feedback><p><strong>The books for March are finished.</strong> ${s.first} of ${B.ENTRIES.length} entries were right the first time${s.shown?`, and ${s.shown} ${s.shown===1?'was':'were'} shown`:''}. ${s.asked?`You predicted the change in owner’s equity correctly for ${s.equity} of ${s.asked}.`:''}</p>${missed.length?`<p>Where the checks stopped you: ${missed.map(([k,n])=>`${KINDS_SAID[k]} (${n})`).join(', ')}.</p>`:''}<p>Look at the statements below. The shop made ${money(i.netIncome)} in March, but its everyday work used up ${money(-c.operating)} of cash. Can you find where the difference went?</p></div>`;
 }
 function keep(record,ui){
- const run=last(record)('books'),p=run&&B.progress(run),answered=ui.answered,open=run&&(!p.done||answered);
+ const run=last(record)('books'),p=run&&B.progress(run),answered=ui.at!==undefined,open=run&&(!p.done||answered);
  const intro=`<p class="muted">${esc(B.SHOP.name)} opens on March 1. Record its first month, one event at a time. Its owner is ${esc(B.SHOP.owner)}, and the shop’s books are separate from ${esc(B.SHOP.owner)}’s own money. After a mistake, the check tells you which part to look at again: the account, the time, up or down, debit or credit, or the amount.</p>`;
- if(!open)return`${intro}${run?booksResult(run)+soFar(p.posted,true):''}${radios('bp-level','What do you want to practice?',B.LEVELS.map(([k,l,n])=>[k,`${l}. ${n}`]),ui.level||'effects')}<div class="actions">${action('start-books',run?'Start a new month':'Open the books')}</div>${history(record,'books')}`;
- const i=answered?ui.answered.index:p.at,item=B.ENTRIES[i],tries=answered?[]:p.current,first=p.results.find(r=>r.index===i&&r.type==='try'),miss=tries.at(-1);
+ if(!open)return`${intro}${run?booksResult(run)+soFar(p.posted,true):''}${radios('bp-level','What do you want to practice?',B.LEVELS.map(([k,l,n])=>[k,`${l}. ${n}`]),ui.level||'effects')}<div class="actions">${action('start-books',run?'Start a new month':'Open the books')}</div>${run?trail(B.ENTRIES.length,p.at,-1):''}${history(record,'books')}`;
+ const i=answered?ui.at:p.at,item=B.ENTRIES[i],tries=answered?[]:p.current,first=p.results.find(r=>r.index===i&&r.type==='try'),miss=tries.at(-1);
  const d=ui.draft||miss||{lines:[{},{}]},equity=first?first.equity:d.equity;
  let body;
  if(answered){
-  const shown=ui.answered.type==='show',move=B.equityMove(item),said=first&&first.equity;
+  const tries=p.results.filter(r=>r.index===i),shown=tries.at(-1).type==='show',stops=[...new Set(tries.filter(r=>r.result&&!r.result.ok).map(r=>KINDS_SAID[r.result.kind]))],move=B.equityMove(item),said=first&&first.equity;
   const predicted=said?`<p>You predicted that owner’s equity ${({up:'goes up',down:'goes down',same:'stays the same'})[said]}. ${said===move?'That is right.':`It ${({up:'goes up',down:'goes down',same:'stays the same'})[move]}.`}</p>`:'';
-  body=feedback(!shown,shown?'Here is the entry':'Posted',`${posted(item,run.level)}<p>${esc(item.why)}</p>${predicted}`)+`<div class="actions">${action('next',p.done?'See the finished books →':'Next event →')}</div>`;
+  body=feedback(!shown,shown?'Here is the entry':'Posted',`${posted(item,run.level)}<p>${esc(item.why)}</p>${predicted}${stops.length?`<p>Before that, the check stopped you at ${esc(stops.join(', then '))}.</p>`:''}`)+`<div class="actions">${action('next',i+1===B.ENTRIES.length?'See the finished books →':'Next event →')}</div>`;
  }else{
   const wrong=miss&&!ui.draft?feedback(false,B.KIND_TITLE[miss.result.kind],esc(miss.result.message)):'';
   const ask=item.ask?`<label class="quick-answer">Amount ($)<input type="text" inputmode="decimal" autocomplete="off" name="bp-amount" value="${esc(d.amountText??d.amount??'')}"></label>`:`<p class="books-amount">Amount: <strong>${esc(money(B.amountOf(item)))}</strong></p>`;
   body=`${first?`<p class="books-predicted">Your prediction: owner’s equity ${({up:'goes up',down:'goes down',same:'stays the same'})[equity]}.</p>`:radios('bp-equity','Predict first: what does this do to owner’s equity, the owner’s part of the shop?',EQUITY,equity,false)}<div class="books-lines">${[0,1].map(n=>lineFields(n,d.lines[n]||{},run.level,miss&&!ui.draft&&miss.result.line===n)).join('')}</div>${ask}${wrong}${errorText(ui)}<div class="actions">${action('check','Check and post')}${tries.length>=SHOW_AFTER?action('show','Show me this entry',false):''}</div>`;
  }
- return`${intro}<form data-bp-form novalidate><p class="tiny">Event ${i+1} of ${B.ENTRIES.length} · ${esc(item.date)}</p><p class="quick-prompt" id="bp-prompt" tabindex="-1">${esc(item.text)}</p>${body}</form>${glossary()}<h3 class="books-heading">The books so far</h3>${soFar(p.posted,p.done)}<div class="actions">${action('restart-books','Start this month over',false)}</div><p class="tiny">Starting over opens a new month. What you have already tried stays in your saved record.</p>`;
+ return`${intro}<form data-bp-form novalidate><p class="tiny">Event ${i+1} of ${B.ENTRIES.length} · ${esc(item.date)}</p><p class="quick-prompt" id="bp-prompt" tabindex="-1">${esc(item.text)}</p>${body}</form>${trail(B.ENTRIES.length,p.at,i,run.actions.length>0)}${glossary()}<h3 class="books-heading">The books so far</h3>${soFar(p.posted,p.done)}`;
 }
 function view(record,ui={}){
  const part=ui.part||'sort',state=k=>{const r=last(record)(k);if(!r)return'';const n=k==='books'?B.progress(r).at:r.answers.length,all=k==='books'?B.ENTRIES.length:ITEMS[k].length;return n<all?` · ${n} of ${all}`:' · done';};
@@ -103,7 +106,7 @@ function view(record,ui={}){
  return`<p class="eyebrow">PRACTICE</p><h2 id="books-practice-title">Keep a shop’s books</h2><p class="muted">${esc(B.SHOP.name)} is an invented shop. Part 1 goes with lesson 1. Part 2 follows one month of the shop, and part 3 looks for mistakes in the next one.</p><div class="books-parts" role="group" aria-label="Parts of the practice">${PARTS.map(([k,l])=>`<button type="button" class="btn${k===part?' primary':''}" data-bp-part="${k}" aria-pressed="${k===part}">${esc(l)}${esc(state(k))}</button>`).join('')}</div>${warn?`<p class="quick-error" role="alert">${esc(warn)}</p>`:''}<div class="books-part">${part==='books'?keep(record,ui):quiz(record,ui,part)}</div>`;
 }
 function mount(host,storage=root.QuidenceStorage||root.localStorage,now=()=>Date.now()){
- let record=B.fresh(),raw=null,ui={part:'sort'};
+ let record=B.fresh(),raw=null,ui={part:'sort'},held={};
  try{raw=storage.getItem(B.SCHEMA);if(raw!==null){const v=B.hydrate(raw);if(v)record=v;else ui.saving='unreadable';}}catch{ui.saving='off';}
  // Never writes over a record that this tab did not read: another tab may have added work to it.
  const persist=()=>{if(ui.saving)return;try{if(storage.getItem(B.SCHEMA)!==raw){ui.saving='conflict';return;}const text=JSON.stringify(record);storage.setItem(B.SCHEMA,text);raw=text;}catch{ui.saving='off';}};
@@ -112,44 +115,58 @@ function mount(host,storage=root.QuidenceStorage||root.localStorage,now=()=>Date
  const render=focus=>{const open=[...host.querySelectorAll('[data-bp-open]')].filter(x=>x.open).map(x=>x.dataset.bpOpen);host.innerHTML=view(record,ui);for(const k of open){const x=host.querySelector(`[data-bp-open="${k}"]`);if(x)x.open=true;}const el=focus&&host.querySelector(focus);if(el)el.focus();};
  const val=name=>{const f=host.querySelector('[data-bp-form]')||host;const el=f.querySelector(`input[name="${name}"]:checked`);return el?el.value:'';};
  const field=name=>host.querySelector(`[name="${name}"]`);
+ // What is filled in on the open question, so that it waits there while an earlier one is read again.
+ const chosen=()=>ui.part==='books'?{equity:val('bp-equity'),lines:[0,1].map(n=>({account:field('bp-account-'+n).value,direction:field('bp-direction-'+n).value,...(run().level==='sides'?{side:field('bp-side-'+n).value}:{})})),amountText:field('bp-amount')?.value||''}:{reason:(field('bp-reason').value||'').slice(0,B.TEXT_LIMIT),unsure:!!field('bp-unsure').checked,...(ui.part==='sort'?{choice:val('bp-choice')}:{what:val('bp-what'),income:val('bp-income')})};
+ const count=()=>ui.part==='books'?B.progress(run()).at:run().answers.length,size=()=>ui.part==='books'?B.ENTRIES.length:ITEMS[ui.part].length;
+ const hold=()=>{if(host.querySelector('[data-bp-form]')&&ui.at===undefined)held[ui.part]=chosen();};
  const fail=(draft,error,focus)=>{ui.draft=draft;ui.error=error;render(focus);};
  function checkQuiz(){
-  const part=ui.part,d={reason:(field('bp-reason').value||'').slice(0,B.TEXT_LIMIT),unsure:!!field('bp-unsure').checked,...(part==='sort'?{choice:val('bp-choice')}:{what:val('bp-what'),income:val('bp-income')})};
+  const part=ui.part,d=chosen();
   if(part==='sort'&&!d.choice)return fail(d,'Choose one answer.','input[name="bp-choice"]');
   if(part==='mistakes'&&!d.what)return fail(d,'Say what is wrong, or that nothing is.','input[name="bp-what"]');
   if(part==='mistakes'&&!d.income)return fail(d,'Say what the entry does to net income.','input[name="bp-income"]');
-  const r=run();r.answers.push({item:ITEMS[part][r.answers.length].id,...d,at:stamp()});persist();reset({answered:true});render('[data-q-check]');
+  const r=run();r.answers.push({item:ITEMS[part][r.answers.length].id,...d,at:stamp()});persist();delete held[part];reset({at:r.answers.length-1});render('[data-q-check]');
  }
  // A reason written after the first Check joins the answer it explains; a reason already saved is never changed.
  function addReason(){
-  const a=ui.answered&&ui.part!=='books'&&run().answers.at(-1),text=a&&!a.reason.trim()?(field('bp-reason')?.value||'').slice(0,B.TEXT_LIMIT):'';
+  const a=ui.at!==undefined&&ui.part!=='books'&&run().answers[ui.at],text=a&&!a.reason.trim()?(field('bp-reason')?.value||'').slice(0,B.TEXT_LIMIT):'';
   if(text.trim()){a.reason=text;if(a.shownAt)a.reasonAfterAnswer=true;persist();}
  }
  function openAnswer(){
-  if(!ui.answered||ui.part==='books')return;addReason();const a=run().answers.at(-1);if(!a.shownAt){a.shownAt=stamp();persist();}
+  if(ui.at===undefined||ui.part==='books')return;addReason();const a=run().answers[ui.at];if(!a.shownAt){a.shownAt=stamp();persist();}
   ui.shown=true;render();F.settle(host,true);
  }
  function checkEntry(){
   const r=run(),p=B.progress(r),item=B.ENTRIES[p.at],first=p.current.find(x=>x.type==='try');
-  const lines=[0,1].map(n=>({account:field('bp-account-'+n).value,direction:field('bp-direction-'+n).value,...(r.level==='sides'?{side:field('bp-side-'+n).value}:{})}));
-  const text=item.ask?field('bp-amount').value:'',amount=item.ask?B.parseAmount(text):B.amountOf(item),equity=first?first.equity:val('bp-equity'),d={equity,lines,amountText:text};
+  const {lines,amountText:text,equity:said}=chosen(),amount=item.ask?B.parseAmount(text):B.amountOf(item),equity=first?first.equity:said,d={equity,lines,amountText:text};
   if(!equity)return fail(d,'Predict what happens to owner’s equity first.','input[name="bp-equity"]');
   for(const n of[0,1])for(const [k,what]of[['account','an account'],['direction','up or down'],['side','debit or credit']])if(k in lines[n]&&!lines[n][k])return fail(d,`Choose ${what} for the ${n?'second':'first'} account.`,`[name="bp-${k}-${n}"]`);
   if(amount===null)return fail(d,'Enter the amount as a number, such as 250.','[name="bp-amount"]');
-  const entry={type:'try',entry:item.id,equity,lines,amount,at:stamp()};r.actions.push(entry);persist();
-  reset(B.diagnose(item,entry,r.level).ok?{answered:{type:'try',index:p.at}}:{});render('[data-bp-feedback]');
+  const entry={type:'try',entry:item.id,equity,lines,amount,at:stamp()};r.actions.push(entry);persist();delete held.books;
+  reset(B.diagnose(item,entry,r.level).ok?{at:p.at}:{});render('[data-bp-feedback]');
  }
+ // Opens a question of the round: an answered one with its answer, or the open one as it was left.
+ function openQuestion(k){
+  const n=count();if(k<0||k>n||k>=size())return;
+  addReason();hold();reset(k<n?{at:k}:{draft:held[ui.part]});render('#bp-prompt');
+ }
+ const begin=()=>{const part=ui.part;delete held[part];record[part].push(part==='books'?{set:B.SET,level:ui.level,startedAt:stamp(),actions:[]}:{set:B.SET,startedAt:stamp(),answers:[]});persist();reset();render('#bp-prompt');};
  host.addEventListener('click',ev=>{
+  const move=ev.target.closest?.('[data-q-back],[data-q-go],[data-q-over]');
+  if(move){ev.preventDefault();if(move.disabled)return;
+   if(!move.hasAttribute('data-q-over')){openQuestion(move.hasAttribute('data-q-back')?(ui.at??count())-1:Number(move.dataset.qGo));return;}
+   const books=ui.part==='books';if(books)ui.level=run().level;
+   F.startOver({title:books?'Clear this month and start over?':'Clear this round and start over?',clears:books?'The books open empty again, on March 1.':'You begin again at the first question, with nothing filled in.',keeps:'What you have already answered stays in your saved record.'},begin);return;}
   if(ev.target.closest?.('[data-q-answer]')){ev.preventDefault();openAnswer();return;}
   const tab=ev.target.closest?.('[data-bp-part]');
-  if(tab){addReason();ui.part=tab.dataset.bpPart;reset();render(`[data-bp-part="${ui.part}"]`);return;}
+  if(tab){addReason();hold();ui.part=tab.dataset.bpPart;reset({draft:held[tab.dataset.bpPart]});render(`[data-bp-part="${ui.part}"]`);return;}
   const act=ev.target.closest?.('[data-bp]')?.dataset.bp;if(!act)return;ev.preventDefault();
-  if(act==='start-sort'||act==='start-mistakes'){record[ui.part].push({set:B.SET,startedAt:stamp(),answers:[]});persist();reset();render('#bp-prompt');}
-  if(act==='start-books'||act==='restart-books'){const level=act==='start-books'?val('bp-level')||'effects':run().level;ui.level=level;record.books.push({set:B.SET,level,startedAt:stamp(),actions:[]});persist();reset();render('#bp-prompt');}
+  if(act==='start-sort'||act==='start-mistakes')begin();
+  if(act==='start-books'){ui.level=val('bp-level')||'effects';begin();}
   if(act==='go-books'){ui.part='books';reset();render('[data-bp-part="books"]');}
   if(act==='check'){if(ui.part==='books')checkEntry();else checkQuiz();}
-  if(act==='show'){const r=run(),p=B.progress(r);r.actions.push({type:'show',entry:B.ENTRIES[p.at].id,at:stamp()});persist();reset({answered:{type:'show',index:p.at}});render('[data-bp-feedback]');}
-  if(act==='next'){addReason();reset();const r=run(),done=ui.part==='books'?B.progress(r).done:r.answers.length===ITEMS[ui.part].length;render(done?'[data-bp-feedback]':'#bp-prompt');}
+  if(act==='show'){const r=run(),p=B.progress(r);r.actions.push({type:'show',entry:B.ENTRIES[p.at].id,at:stamp()});persist();delete held.books;reset({at:p.at});render('[data-bp-feedback]');}
+  if(act==='next'){if(ui.at+1<size())openQuestion(ui.at+1);else{addReason();reset();render('[data-bp-feedback]');}}
  });
  host.addEventListener('submit',ev=>ev.preventDefault());
  host.addEventListener('change',ev=>{const n=ev.target.dataset?.bpAccount;if(n!==undefined){const p=host.querySelector('#bp-gloss-'+n);if(p)p.textContent=gloss(ev.target.value);}if(ev.target.name==='bp-level')ui.level=ev.target.value;});

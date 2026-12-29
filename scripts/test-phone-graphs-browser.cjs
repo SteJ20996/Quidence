@@ -268,9 +268,9 @@ async function vectors(page,origin,width,result){
   assert.deepEqual(p.cut,[],where+': a number cuts into the x axis');
   assert.equal(p.zero,p.zeroWanted,where+': the 0 at the origin on a '+p.plane+' px plane');
   result.vectorStates=(result.vectorStates||0)+1;return p;};
- const open=async i=>{await page.locator('[data-jump]').nth(i).evaluate(e=>e.click());await settle(page);};
+ const open=async i=>{await page.locator('[data-q-go]').nth(i).evaluate(e=>e.click());await settle(page);};
  await page.goto(origin+'/modules/ab01/dist/vectors.html');await page.waitForSelector('#plane');await settle(page);
- const tasks=await page.locator('[data-jump]').count();assert.ok(tasks>=8,'Vectors lists its tasks');
+ const tasks=await page.locator('[data-q-go]').count();assert.ok(tasks>=8,'Vectors lists its tasks');
  for(let i=0;i<tasks;i++){await open(i);await look('Vectors task '+(i+1));}
  // The second, fourth and fifth tasks have an endpoint to drag.
  for(const i of [1,3,4]){

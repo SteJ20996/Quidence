@@ -50,6 +50,9 @@ assert.equal(h.q('.q-id').textContent,'Question 10 of 11');assert(h.q('[data-cho
 h.q('[data-catalog-item="C3"]').click();assert.equal(h.api.collect().one,2.5);assert.equal(h.api.activityTime(h.api.state.records.C3),2000);
 h.q('#catalog-toggle').click();h.q('#snapshot').click();h.q('#restart').click();h.q('#confirm-restart').click();
 assert.equal(h.q('#question-list').hidden,false);assert.equal(h.qa('[data-catalog-item]').length,15);
+// The way back stands under every question except the first, and an edited draft is kept on the way.
+assert.equal(h.qa('[data-q-back]').length,0);assert.equal(h.qa('[data-q-over]').length,0,'Nothing to clear yet');
+h.api.goto(2);h.input('one',4);h.q('[data-q-back]').click();assert.equal(h.api.state.queue[h.api.state.index],'C2');h.api.goto(2);assert.equal(h.api.collect().one,4);assert.equal(h.qa('[data-q-over]').length,1);
 const html=fs.readFileSync(path.join(__dirname,'../dist/index.html'),'utf8');
 assert(!/Beta\s*0\.6/i.test(html));assert(html.includes('local-records.js'));assert(!html.includes('sync-client.js'));for(const name of ['style.css','rubric.js','reasoning.js','geometry.js','adaptive.js','app.js'])assert(html.includes(`${name}?v=0.6`));
 console.log(JSON.stringify({result:'passed',checks:['eleven distinct question entries open real response forms','three base activities independently reachable; optional fourth covered by integration suite','every mobile question/project step reachable','list toggle preserves drafts/timers','adaptive insertion retains Q numbering and destinations','restart restores complete visible inventory','release label and asset cache keys'],scope:'DOM callbacks and state; native browser layout unverified'}));

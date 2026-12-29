@@ -348,7 +348,11 @@ test('quick rounds: Brier scores and calibration, and saved records are rebuilt 
  assert.match(V.view(R.fresh()),/Start a round →/);assert.doesNotMatch(V.view(R.fresh()),/Your last rounds/);
  const mid=V.view(record);assert.match(mid,/Question 4 of 5/);assert.match(mid,new RegExp(items[3].prompt.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')));for(const c of R.scale(items[3]))assert.match(mid,new RegExp('name="qr-confidence" value="'+c+'"'));
  assert.equal((mid.match(/name="qr-confidence"/g)||[]).length,6);if(items[3].kind==='number')assert(mid.includes('Counts as right '+items[3].accept+' of the exact value'));
- const fb=V.view(record,{feedback:record.rounds[0].answers[2],response:'1',confidence:70});assert.match(fb,/Question 3 of 5/);assert.match(fb,/data-qr="next"/);
+ const fb=V.view(record,{at:2});assert.match(fb,/Question 3 of 5/);assert.match(fb,/data-qr="next"/);
+ // Every answered question of the round opens again with its own answer; the ones still to come stay closed.
+ const first=V.view(record,{at:0});assert.match(first,/Question 1 of 5/);assert.match(first,/name="qr-confidence" value="70" checked disabled/);assert.doesNotMatch(first,/data-q-back/);assert.match(fb,/← Previous question/);
+ for(const html of[mid,first,fb]){assert.equal((html.match(/data-q-go=/g)||[]).length,5);assert.match(html,/data-q-go="4"[^>]* disabled/);assert.doesNotMatch(html,/data-q-go="[0-3]"[^>]* disabled/);assert.match(html,/Clear and start over/);}
+ assert.doesNotMatch(V.view({...record,rounds:[{...round,answers:[]}]}),/Clear and start over/,'nothing to clear yet');
  assert.match(V.verdict({verdict:'overconfident',gap:20}),/20 points more confident than accurate/);
  assert.doesNotMatch(V.view(record,{response:'<img src=x onerror=alert(1)>'}),/<img src=x/);
 });

@@ -21,8 +21,8 @@ test('restoring AC01 preserves its original question definitions, scoring, and r
  const archived=path.join(root,'archive/retired-subjects/game-theory/dist');
  const read=(folder,file)=>fs.readFileSync(path.join(folder,file),'utf8').trimEnd(),live=path.join(root,'modules/ac01/dist');
  assert.equal(read(live,'content.js'),read(archived,'content.js'));
- // The engine has gained the learner's request to see an answer (review/check-and-answer-flow-20261229.md). Every line it
- // had is still there, in the same order, apart from the note in the export and the list of names it offers.
+ // The engine has gained the learner's request to see an answer (review/check-and-answer-flow-20261229.md) and to start a
+ // lesson over (review/go-back-and-start-over-20261229.md). Every line it had is still there, in the same order, apart from the note in the export and the list of names it offers.
  const now=read(live,'engine.js').split('\n');let at=0;
  for(const line of read(archived,'engine.js').split('\n')){if(/^const api=|^ return\{\.\.\.clone\(state\),taskDefinitions/.test(line))continue;const found=now.indexOf(line,at);assert(found>=0,'Changed engine line: '+line.slice(0,120));at=found+1;}
  const E=require('../modules/ac01/dist/engine.js'),Old=require(path.join(archived,'engine.js'));

@@ -16,7 +16,26 @@ function save(){
  document.getElementById('storage-note').textContent=saving?'Progress stays in this browser. No account needed.':'Browser saving is unavailable. Keep this tab open to finish.';
 }
 function nav(){return`<nav class="lesson-nav" aria-label="Calculus lessons">${button('home','Start here','quiet')}${C.LESSONS.map((l,i)=>`<button class="lesson-link ${state.view==='lesson'&&state.lessonIndex===i?'active':''}" data-action="open" data-index="${i}" ${state.view==='lesson'&&state.lessonIndex===i?'aria-current="page"':''}><span class="lesson-number">${E.lessonDone(state,i)?'✓':i+1}</span>${esc(l.short)}</button>`).join('')}${button('summary','My summary','quiet',E.allDone(state)?'':'disabled')}</nav>`;}
-function phases(){return`<ol class="phase-path" aria-label="Current lesson phases">${[['predict','First thought'],['learn','Explore & learn'],['check','Fresh questions'],['review','Feedback']].map(([id,name])=>`<li class="${state.stage===id?'current':''}" ${state.stage===id?'aria-current="step"':''}>${name}</li>`).join('')}</ol>`;}
+// Going back: every part of a lesson that was reached opens again, with what was saved in it.
+const PHASES=[['predict','First thought'],['learn','Explore & learn'],['check','Fresh questions'],['review','Feedback']];
+const answered=t=>state.records[t.id]?.status==='submitted';
+function reached(id){const l=lesson(),learned=state.lessons[state.lessonIndex].seenSteps.length===4;return id==='predict'||answered(l.predict)&&(id==='learn'||learned&&(id==='check'||l.checks.every(answered)));}
+function phases(){return`<ol class="phase-path" aria-label="Current lesson phases">${PHASES.map(([id,name],i)=>state.stage===id?`<li class="current" aria-current="step">${name}</li>`:reached(id)?`<li class="open">${button('phase',`${i+1} · ${name}`,'q-trail-button',`data-phase="${id}"`)}</li>`:`<li>${name}</li>`).join('')}</ol>`;}
+function trail(){
+ const l=lesson(),asking=state.stage==='check';
+ return F.trail({back:asking?(state.questionIndex?F.BACK:'← Back to the steps'):state.stage==='review'&&F.BACK,over:E.started(state,state.lessonIndex)&&F.OVER,name:'Questions in this lesson',at:asking?state.questionIndex:-1,items:asking?l.checks.map((t,i)=>({done:answered(t),open:i===0||answered(l.checks[i-1])})):[]});
+}
+// An answer changed after it was saved is saved again on the way out, so nothing on the page is lost.
+function leave(){const t=currentTask(),r=t&&state.records[t.id];checkedId=null;notice='';if(r?.submissions.length&&r.status==='draft')E.submit(state,t.id,state.stage);}
+function openPart(id,question){
+ leave();if(!reached(id))return;
+ if(id==='review')showReview();else{state.stage=id;step=0;if(id==='check')state.questionIndex=question??Math.max(0,lesson().checks.findIndex(t=>!answered(t)));}
+ render(true);
+}
+function goBack(){if(state.stage==='review')openPart('check',1);else if(state.stage==='check'&&state.questionIndex)openPart('check',0);else openPart(state.stage==='check'?'learn':'predict');}
+function clearLesson(){
+ F.startOver({title:`Clear lesson ${state.lessonIndex+1} and start over?`,clears:'This clears the answers, reasons and predictions you saved in this lesson. You begin again with your first thought.',keeps:'Your other lessons stay as they are.'},()=>{checkedId=null;notice='';step=0;E.clearLesson(state,state.lessonIndex);render(true);});
+}
 function orientation(){return`<section class="hero"><h1><span class="eyebrow">CALCULUS · FIVE CONNECTED IDEAS</span> See the change.<br>See what adds up.</h1><p class="lead">Move a point, shrink an interval, and build an area. Connect each picture to numbers and a formula, then try the idea in a new situation.</p><div class="actions">${button('start',Object.keys(state.records).length?'Resume learning →':'Start exploring →','primary')}<span class="tiny">Know coordinates and the slope of a line? You can start here.</span></div><p><a class="q-link-button" href="../../af01/dist/" target="_blank" rel="noopener">Need a function or trigonometry review? Explore Pre-calculus →</a></p><div class="calculus-hero-art" aria-hidden="true"><svg viewBox="0 0 340 215"><path d="M25 170h285M65 195V25" fill="none" stroke="#c9c2e0" stroke-width="2"/><path d="M90 170V162.9H115V170Z M115 170V153.9H140V170Z M140 170V141.7H165V170Z M165 170V126.2H190V170Z" fill="#b7e3d8" stroke="#ffffff" stroke-width="1"/><path d="M36 171Q150 170 265 32" fill="none" stroke="#6542c0" stroke-width="4"/><path d="M184 116L262 39.7" stroke="#087f76" stroke-width="3"/><circle cx="222" cy="78.8" r="6" fill="#6542c0"/><text x="332" y="202" text-anchor="end" fill="#6542c0" font-size="14">change + accumulation</text></svg></div></section><section class="orientation-grid"><article class="card"><p class="eyebrow">HOW IT WORKS</p><h2>Predict. Move. Explain.</h2><ol class="simple-list"><li>Save a first thought. “I’m not sure” is welcome.</li><li>Explore four short steps with graphs and sliders.</li><li>Answer two new questions. You can see each answer once you have checked yours.</li></ol><p class="muted">The graphs have text descriptions and numerical readouts. Every control works with a keyboard. Your explanations are kept for review.</p></article><article class="card"><p class="eyebrow">WHAT YOU’LL CONNECT</p><h2>From nearby values to accumulation.</h2><ul class="topic-list">${C.LESSONS.map((l,i)=>`<li><span>${i+1}</span><div>${esc(l.short)}<small>${esc(l.goal)}</small></div></li>`).join('')}</ul></article></section><p class="privacy-note">A first look at single-variable calculus. No sign-up needed. Your progress and answers stay in this browser; export them after all five lessons.</p>`;}
 function nextStep(){return state.stage==='predict'?{nextLabel:'Explore the idea →',next:'to explore the idea'}:state.questionIndex===0?{nextLabel:'Next question →',next:'for the next question'}:{nextLabel:'See the feedback →',next:'to see the feedback'};}
 function flow(t){
@@ -57,7 +76,7 @@ function explorer(){return`<article class="card explorer"><p class="eyebrow">MOV
 function learnHtml(){
  const l=lesson();
  if(!state.lessons[state.lessonIndex].seenSteps.includes(step)){state.lessons[state.lessonIndex].seenSteps.push(step);E.log(state,'lesson_step_viewed',{lesson:l.id,step});}
- return`<section class="learning-grid"><article class="card lesson-copy"><p class="eyebrow">STEP ${step+1} OF 4</p><div class="step-tabs" role="group" aria-label="Worked lesson steps">${l.steps.map((_,i)=>`<button data-action="step" data-index="${i}" class="step-dot ${step===i?'active':''}" aria-label="Read step ${i+1}" ${step===i?'aria-current="step"':''}>${i+1}</button>`).join('')}</div><h2>${math(l.steps[step].title)}</h2><p class="lesson-text">${math(l.steps[step].text)}</p><div class="try-note"><h3>Try this</h3><p>${math(l.steps[step].try)}</p></div><div class="actions">${button('prev-step','← Previous','quiet',step===0?'disabled':'')}${button('next-step',step<3?'Next step →':'Try fresh questions →','primary',step===3&&state.lessons[state.lessonIndex].seenSteps.length<4?'disabled':'')}</div><p class="tiny">${state.lessons[state.lessonIndex].seenSteps.length} of 4 steps opened. Take time to compare the graphs.</p></article>${explorer()}</section>`;
+ return`<section class="learning-grid"><article class="card lesson-copy"><p class="eyebrow">STEP ${step+1} OF 4</p><div class="step-tabs" role="group" aria-label="Worked lesson steps">${l.steps.map((_,i)=>`<button data-action="step" data-index="${i}" class="step-dot ${step===i?'active':''}" aria-label="Read step ${i+1}" ${step===i?'aria-current="step"':''}>${i+1}</button>`).join('')}</div><h2>${math(l.steps[step].title)}</h2><p class="lesson-text">${math(l.steps[step].text)}</p><div class="try-note"><h3>Try this</h3><p>${math(l.steps[step].try)}</p></div><div class="actions">${button('prev-step',step===0?'← Your first thought':'← Previous','quiet')}${button('next-step',step<3?'Next step →':'Try fresh questions →','primary',step===3&&state.lessons[state.lessonIndex].seenSteps.length<4?'disabled':'')}</div><p class="tiny">${state.lessons[state.lessonIndex].seenSteps.length} of 4 steps opened. Take time to compare the graphs.</p></article>${explorer()}</section>`;
 }
 function motionSpec(){
  const index=state.lessonIndex,l=state.labs[index];
@@ -144,7 +163,7 @@ function summaryHtml(){return`<section class="summary-heading"><p class="eyebrow
 function render(focus=false){
  stopMotion('navigation',false);
  if(blocked){app.innerHTML=`<section class="card recovery"><h1>Your saved session needs attention.</h1><p>It could not be read and has been kept unchanged. Download a copy before replacing it.</p><div class="actions">${button('raw','Download saved record','primary')}${button('reset-blocked','Replace with a new session')}</div></section><dialog id="reset-dialog"><h2>Replace the unreadable Calculus record?</h2><p>Download the record first if you want to keep it.</p><div class="actions">${button('cancel-reset','Keep it')}${button('confirm-reset','Replace record','primary')}</div></dialog>`;return;}
- app.innerHTML=nav()+(state.view==='orientation'?orientation():state.view==='summary'?summaryHtml():`<section class="lesson-heading"><p class="eyebrow">LESSON ${state.lessonIndex+1} OF ${C.LESSONS.length}</p><h1>${esc(lesson().title)}</h1><p class="muted">${esc(lesson().goal)}</p>${phases()}</section>`+(state.stage==='learn'?learnHtml():state.stage==='review'?reviewHtml():taskHtml(currentTask())));
+ app.innerHTML=nav()+(state.view==='orientation'?orientation():state.view==='summary'?summaryHtml():`<section class="lesson-heading"><p class="eyebrow">LESSON ${state.lessonIndex+1} OF ${C.LESSONS.length}</p><h1>${esc(lesson().title)}</h1><p class="muted">${esc(lesson().goal)}</p>${phases()}</section>`+(state.stage==='learn'?learnHtml():state.stage==='review'?reviewHtml():taskHtml(currentTask()))+trail());
  if(state.view==='summary'&&window.QuidenceReportStore){const saved=window.QuidenceReportStore.save('ad01',E.exportRecord(state),state.createdAt);window.QuidenceReportStore.appendNotice(app,saved);}
  const form=document.getElementById('answer-form');if(form)form.addEventListener('submit',e=>{e.preventDefault();check();});
  updateExplorer();save();
@@ -198,13 +217,15 @@ function markdown(){
 }
 app.addEventListener('click',event=>{
  if(event.target.closest('[data-q-answer]')&&!blocked){openAnswer();return;}
+ const go=!blocked&&event.target.closest('[data-q-back],[data-q-go],[data-q-over]');
+ if(go){if(go.disabled)return;if(go.hasAttribute('data-q-back'))goBack();else if(go.hasAttribute('data-q-go'))openPart('check',Number(go.dataset.qGo));else clearLesson();return;}
  const b=event.target.closest('[data-action]');if(!b||b.disabled)return;const action=b.dataset.action,i=Number(b.dataset.index);notice='';
  if(action==='raw'){download('Quidence_Calculus_Saved_Record.json',raw,'application/json');return;}
  if(action==='reset-blocked'){document.getElementById('reset-dialog').showModal();return;}
  if(action==='cancel-reset'){document.getElementById('reset-dialog').close();return;}
  if(action==='confirm-reset'){state=E.fresh();blocked=false;raw='';step=0;render(true);return;}
  if(blocked)return;
- const leaving=currentTask();if(leaving)E.keepReason(state,leaving.id,state.stage);checkedId=null;
+ leave();
  if(action==='play-motion'){playMotion();return;}
  stopMotion('navigation',false);
  if(action==='home')state.view='orientation';
@@ -212,10 +233,11 @@ app.addEventListener('click',event=>{
  else if(action==='open'){openLesson(i);return;}
  else if(action==='summary'){if(!E.allDone(state))return;state.view='summary';}
  else if(action==='step')step=i;
- else if(action==='prev-step')step=Math.max(0,step-1);
+ else if(action==='prev-step'){if(step>0)step--;else state.stage='predict';}
  else if(action==='next-step'){if(step<3)step++;else if(state.lessons[state.lessonIndex].seenSteps.length===4){state.stage='check';state.questionIndex=0;}}
  else if(action==='kinds-view'){stopMotion('control',false);state.labs[4].kind=b.dataset.kind==='family'?'family':'tail';E.log(state,'integral_kind_opened',{kind:state.labs[4].kind});render();document.getElementById('lab-kind')?.focus();save();return;}
  else if(action==='reset-lab'){state.labs[state.lessonIndex]=E.defaultLabs()[state.lessonIndex];render();document.getElementById('lab-'+(state.lessonIndex===3?'x':'kind')).focus();return;}
+ else if(action==='phase'){openPart(b.dataset.phase);return;}
  else if(action==='relearn'){state.stage='learn';step=0;}
  else if(action==='revise'){state.stage='check';state.questionIndex=i;}
  else if(action==='continue'){if(E.allDone(state))state.view='summary';else{const next=state.lessonIndex<C.LESSONS.length-1?state.lessonIndex+1:C.LESSONS.findIndex((_,j)=>!E.lessonDone(state,j));openLesson(next);return;}}

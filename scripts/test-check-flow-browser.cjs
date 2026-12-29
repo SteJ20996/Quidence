@@ -1,7 +1,8 @@
 'use strict';
 // Presses Check on every kind of question page in a real browser (review/check-and-answer-flow-20261229.md):
 // the first press saves, stays and asks for a reason; the link opens the answer at once; the second press goes on with
-// or without a reason; and no page calls a reason optional or required. Set QUIDENCE_SHOTS to a folder to keep pictures.
+// or without a reason; and no page calls a reason optional or required. Then the learner goes back to the question, finds
+// what was saved, goes on again, and clears the practice to do it again (review/go-back-and-start-over-20261229.md). Set QUIDENCE_SHOTS to a folder to keep pictures.
 const assert=require('node:assert/strict'),path=require('node:path'),fs=require('node:fs');
 const {chromium}=require('playwright'),{createServer}=require('../backend/server.cjs'),{pageProblems}=require('./accessibility-audit.cjs'),{linkLikeControls}=require('./link-button-audit.cjs');
 const WHY='Now say why, in a sentence or a calculation.',WRITE='Write what you think first, even one line.',ASK='Want to see the answer?',shots=process.env.QUIDENCE_SHOTS;
@@ -17,13 +18,13 @@ const fillForm=scope=>async p=>{
 const click=(p,selector)=>p.locator(selector).first().click();
 const fillAlgebra=async p=>{const names=await p.locator('main [data-choice]').evaluateAll(x=>[...new Set(x.map(e=>e.dataset.choice))]);for(const n of names)await click(p,`main [data-choice="${n}"]`);for(const i of await p.locator('main input[data-n]').all())if(await i.isVisible())await i.fill('1');};
 // at: what tells one question from the next. asks: false where the page has no place for a reason. says: what the note asks
-// for, where the writing is the whole answer.
+// for, where the writing is the whole answer. back: the way back, where it is not a button of its own.
 const PAGES=[
- {name:'course lesson',url:'/courses/algebra-1/',open:p=>click(p,'[data-action="start"]'),fill:fillForm('#answer-form'),at:'.task-card h2, .lesson-main h2, h2'},
- {name:'science lesson',url:'/courses/integrated-science/',open:p=>click(p,'[data-action="start"]'),fill:fillForm('#answer-form'),at:'h2'},
- {name:'accounting lesson',url:'/courses/accounting/',open:p=>click(p,'[data-action="start"]'),fill:fillForm('#answer-form'),at:'h2'},
- {name:'calculus lesson',url:'/modules/ad01/dist/',open:p=>click(p,'[data-action="start"]'),fill:fillForm('#answer-form'),at:'h2'},
- {name:'game theory lesson',url:'/modules/ac01/dist/',open:p=>click(p,'[data-action="start"]'),fill:fillForm('#answer-form'),at:'h2'},
+ {name:'course lesson',url:'/courses/algebra-1/',open:p=>click(p,'[data-action="start"]'),fill:fillForm('#answer-form'),at:'.task-card h2, .lesson-main h2, h2',back:p=>click(p,'[data-phase="predict"]')},
+ {name:'science lesson',url:'/courses/integrated-science/',open:p=>click(p,'[data-action="start"]'),fill:fillForm('#answer-form'),at:'h2',back:p=>click(p,'[data-phase="predict"]')},
+ {name:'accounting lesson',url:'/courses/accounting/',open:p=>click(p,'[data-action="start"]'),fill:fillForm('#answer-form'),at:'h2',back:p=>click(p,'[data-phase="predict"]')},
+ {name:'calculus lesson',url:'/modules/ad01/dist/',open:p=>click(p,'[data-action="start"]'),fill:fillForm('#answer-form'),at:'h2',back:p=>click(p,'[data-phase="predict"]')},
+ {name:'game theory lesson',url:'/modules/ac01/dist/',open:p=>click(p,'[data-action="start"]'),fill:fillForm('#answer-form'),at:'h2',back:p=>click(p,'[data-phase="predict"]')},
  {name:'foundation check',url:'/foundations/?module=ad01',open:p=>click(p,'[data-f-action="resume"]'),fill:fillForm('[data-f-answer]'),at:'#f-heading'},
  {name:'diagnostic check',url:'/diagnostics/?module=ad01',open:p=>click(p,'[data-f-action="resume"]'),fill:fillForm('[data-f-answer]'),at:'#f-heading'},
  {name:'field project',url:'/projects/?module=geometry',open:p=>click(p,'[data-f-action="resume"]'),fill:fillForm('[data-f-answer]'),at:'#f-heading'},
@@ -33,7 +34,7 @@ const PAGES=[
  {name:'matrix starting check',url:'/modules/ab01/dist/',open:p=>click(p,'#begin-learning'),fill:async p=>{for(const i of await p.locator('input[type="number"]').all())await i.fill('1');for(const r of await p.locator('input[type="radio"]').all()){await r.check();break;}},at:'#learning-app h2'},
  {name:'number theory proof, nothing written',url:'/courses/number-theory/',open:p=>click(p,'[data-step="1"]'),fill:async()=>{},at:'#step-title',says:WRITE},
  {name:'probability step, no reason asked',url:'/courses/probability/',open:async()=>{},fill:fillForm('#work'),at:'#step-title',asks:false},
- {name:'probability proof step',url:'/courses/probability/',open:p=>click(p,'[data-step="3"]'),fill:fillForm('#work'),at:'#step-title, [role="dialog"], dialog[open]'},
+ {name:'probability proof step',url:'/courses/probability/',open:p=>click(p,'[data-step="3"]'),fill:fillForm('#work'),at:'#step-title, [role="dialog"], dialog[open]',back:p=>click(p,'#close-modal')},
  {name:'discrete mathematics step',url:'/courses/discrete-math/',open:p=>click(p,'[data-step="1"]'),fill:fillForm('#work'),at:'#step-title'},
  {name:'cross-disciplinary step',url:'/cross-disciplinary/',open:p=>click(p,'[data-step="2"]'),fill:fillForm('#work'),at:'#step-title'},
  {name:'coordinate project',url:'/courses/coordinate-geometry/',open:p=>click(p,'[data-action="open"][data-project="plan"]'),fill:fillForm('.task-card'),at:'#step-title'},
@@ -41,12 +42,13 @@ const PAGES=[
  {name:'calculus in motion',url:'/modules/ad01/dist/think/',open:async p=>{await click(p,'[data-claim="yes"]');await click(p,'#begin');assert((await p.locator('#why-note').innerText()).includes(WHY));await click(p,'#begin');await click(p,'#capture');await click(p,'#probe');},fill:p=>click(p,'[data-view]'),at:'#conversationTitle'},
 ];
 // Pages that say right or wrong as soon as a number is checked, and the three questions of Explain, which has its own
-// buttons: the link opens the value and the reason.
+// buttons: the link opens the value and the reason. run: false for a single prediction beside a picture, with nothing to
+// go back to or to clear.
 const due=async p=>assert((await p.locator('#q-check-note').innerText()).includes(WHY),'the first press asks for a reason');
 const CHECKED=[
  {name:'quick round',url:'/courses/quantitative/',at:'#quick-rounds',async check(p){await click(p,'[data-qr="start"]');const input=p.locator('input[name="qr-answer"]').first();if(await input.getAttribute('type')==='radio')await input.check();else await input.fill('1');await p.locator('input[name="qr-confidence"]').first().check();await click(p,'[data-qr="submit"]');}},
  {name:'intuition check',url:'/intuition/#sphere',at:'#answer-feedback',async check(p){await p.locator('input[name="prediction"]').first().check();await p.locator('#reason').fill('A first idea.');await click(p,'#predict-form button[type="submit"]');await click(p,'#to-check');await p.locator('#numeric').fill('1');await p.locator('#numeric').press('Enter');}},
- {name:'matrix prediction',url:'/modules/ab01/dist/matrix.html',at:'#prediction-feedback',async check(p){await click(p,'#explore-mode');await click(p,'#predict-toggle');await p.locator('#guess-x').fill('1');await p.locator('#guess-y').fill('1');await click(p,'#check-guess');}},
+ {name:'matrix prediction',url:'/modules/ab01/dist/matrix.html',at:'#prediction-feedback',async check(p){await click(p,'#explore-mode');await click(p,'#predict-toggle');await p.locator('#guess-x').fill('1');await p.locator('#guess-y').fill('1');await click(p,'#check-guess');},run:false},
  {name:'explain your thinking',url:'/explain/#linear',at:'#dialogue',async check(p){await click(p,'[data-claim]');await p.locator('#draft').fill('A first idea.');await click(p,'#begin');await click(p,'#capture');await p.locator('#observation').fill('It grew.');await click(p,'#checkpoint');await p.locator('#number').fill('1');await p.locator('#focus').selectOption({index:1});await click(p,'#review');await due(p);}},
  {name:'explain the follow-up',url:'/explain/#linear',at:'#dialogue',async check(p){await CHECKED.find(x=>x.name==='explain your thinking').check(p);await click(p,'#review');await p.locator('#followNumber').fill('1');await click(p,'#follow-save');await due(p);}},
  {name:'explain a new case',url:'/explain/#linear',at:'#dialogue',async check(p){await CHECKED.find(x=>x.name==='explain the follow-up').check(p);await click(p,'#follow-save');await click(p,'#transfer-go');await p.locator('#transferNumber').fill('1');await click(p,'#transfer-save');await due(p);}},
@@ -71,11 +73,24 @@ async function tidyPage(p,page,theme,width,state){
 }
 const inView=e=>{const r=e.getBoundingClientRect();return r.top<innerHeight&&r.bottom>0&&r.height>20;};
 
+const BACK='[data-q-back], #prev, [data-action="previous"], [data-f-action="previous"]',nothing=async(p,where)=>assert.equal(await p.locator('[data-q-answer], .q-answer').count(),0,where);
+// Asks first; the first button keeps everything; the second clears, and a reload does not bring the old answers back.
+async function startOver(p,page,theme,width,where){
+ const box=p.locator('dialog.q-over'),over=p.locator('[data-q-over], #new-attempt').first(),was=await position(p,page.at);
+ assert.equal((await over.innerText()).trim(),'Clear and start over',where);await over.click();await box.waitFor();assert.equal(await box.locator('p').count(),2,where+': the question says what goes and what stays');
+ assert.equal(await p.evaluate(()=>document.activeElement?.hasAttribute('data-q-keep')),true,where+': the safe answer comes first');await tidyPage(p,page,theme,width,'clear');
+ await box.locator('[data-q-clear]').hover();await tidyPage(p,page,theme,width,'pointed');
+ await box.locator('[data-q-keep]').click();await box.waitFor({state:'detached'});assert.equal(await position(p,page.at),was,where+': nothing has changed');
+ await over.click();await box.locator('[data-q-clear]').click();await box.waitFor({state:'detached'});await nothing(p,where+': cleared');await tidyPage(p,page,theme,width,'cleared');
+ await p.reload();await p.locator('main').first().waitFor();await p.waitForTimeout(300);await nothing(p,where+': still cleared after a reload');
+}
+
 async function playChecked(browser,origin,page,theme,width,errors){
  const where=`${page.name}, ${theme} ${width}`,[context,p]=await visit(browser,theme,width,where,errors),host=p.locator(page.at);
  try{
   await p.goto(origin+page.url);await page.check(p);const link=host.locator('[data-q-answer]').first();await link.waitFor();assert.equal(await host.locator('.q-answer').count(),0,where+': the answer waits until it is asked for');await tidyPage(p,page,theme,width,'checked');
   await link.click();const box=host.locator('.q-answer').first();await box.waitFor();assert(await box.evaluate(inView),where+': the answer is in view');await tidyPage(p,page,theme,width,'answer');
+  if(page.run!==false)await startOver(p,page,theme,width,where);
  }catch(error){error.message=where+': '+error.message;throw error;}
  finally{await context.close();}
 }
@@ -112,6 +127,10 @@ async function play(browser,origin,page,theme,width,errors){
   const again=await start();await again.goto(origin+page.url);await page.open(again);await press(again).waitFor();await page.fill(again);const at=await position(again,page.at);
   await press(again).click();await again.locator('[data-q-answer]').first().waitFor();await press(again).click();
   await moved(again,page.at,at);
+  // Back on the question, what was saved is there and the answer can still be opened; the same button goes on again.
+  const next=await position(again,page.at);await (page.back||(p=>click(p,BACK)))(again);await moved(again,page.at,next);assert.equal(await position(again,page.at),at,where+': the way back leads to the question before');
+  await again.locator('[data-q-answer]').first().waitFor();await tidy(again,'back');await press(again).click();await moved(again,page.at,at);
+  if(page.back)await page.back(again);await startOver(again,page,theme,width,where);
  }catch(error){error.message=where+': '+error.message;throw error;}
  finally{for(const c of contexts)await c.close();}
 }

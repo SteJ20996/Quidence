@@ -116,7 +116,7 @@ async function main(){
   // Time and a half: the set says so, a warning is spoken five minutes and one minute before the end, and the report
   // and the list of finished sets name the time taken with.
   const backdate=(left,limit)=>page.evaluate(([k,ms])=>{const d=JSON.parse(localStorage.getItem(k)),run=d.banks.thinking.sets.at(-1);run.startedAt=new Date(Date.now()-ms).toISOString();localStorage.setItem(k,JSON.stringify(d));},[KEY,(limit-left)*1000]);
-  await page.locator('[data-start="two"]').click();await page.locator('input[name="set-time"][value="1.5"]').check();await page.locator('[data-confirm-start="two"]').click();
+  await page.locator('#sets [data-start="two"]').click();await page.locator('input[name="set-time"][value="1.5"]').check();await page.locator('[data-confirm-start="two"]').click();
   assert.match(await page.locator('#work .kicker').first().textContent(),/2 problems · 9 minutes \(time and a half\)$/);assert.match(await page.locator('.timer').textContent(),/^[89]:\d\d$/);
   for(const[left,text]of[[302,'5 minutes left.'],[62,'1 minute left.']]){
    await backdate(left,540);await page.reload();await page.locator('#app').waitFor({state:'visible'});assert.equal(await page.locator('.set-problem').count(),2);
@@ -126,16 +126,22 @@ async function main(){
   assert.equal(await page.locator('#time-note').textContent(),'Taken with time and a half: 9 minutes instead of 6.');
   assert.match(await page.locator('#sets').textContent(),/Two problems \(time and a half\), /);
   // No time limit: the clock counts up and the set stays open however long it takes.
-  await page.locator('[data-start="two"]').click();await page.locator('input[name="set-time"][value="0"]').check();await page.locator('[data-confirm-start="two"]').click();
+  await page.locator('#sets [data-start="two"]').click();await page.locator('input[name="set-time"][value="0"]').check();await page.locator('[data-confirm-start="two"]').click();
   assert.match(await page.locator('#work .kicker').first().textContent(),/2 problems · no time limit$/);assert.match(await page.locator('.timer').textContent(),/^0:0\d taken$/);
   await page.waitForFunction(()=>document.getElementById('announce').textContent==='The set has started, with no time limit.');
   await backdate(0,3*3600);await page.reload();await page.locator('#app').waitFor({state:'visible'});
   assert.equal(await page.locator('.set-problem').count(),2,'still open after three hours');assert.match(await page.locator('.timer').textContent(),/^180:0\d taken$/);
   await page.locator('#finish').click();await page.locator('#confirm-finish').click();
   assert.equal(await page.locator('#time-note').textContent(),'Taken with no time limit, in 180 minutes. The standard time is 6 minutes.');
+  // The same set again from its report, and an open set started over: the answers and the time go, and the report says so.
+  await page.getByRole('button',{name:'Take this set again'}).click();await page.locator('[data-confirm-start="two"]').click();assert.equal(await page.locator('[data-q-over]').count(),0,'nothing to clear yet');
+  await page.locator('input[name="set-f07"][value="B"]').check();await page.locator('input[name="setsure-f07"][value="95"]').check();await backdate(300,360);await page.reload();await page.locator('#app').waitFor({state:'visible'});assert.match(await page.locator('.timer').textContent(),/^[45]:\d\d$/);
+  await page.locator('[data-q-over]').click();await page.locator('[data-q-keep]').click();assert.equal(await page.locator('input[name="set-f07"][value="B"]').isChecked(),true);
+  await page.locator('[data-q-over]').click();await page.locator('[data-q-clear]').click();assert.equal(await page.locator('.set-problem input:checked').count(),0);assert.match(await page.locator('.timer').textContent(),/^(6:00|5:5\d)$/);
+  await page.locator('#finish').click();await page.locator('#confirm-finish').click();assert.match(await page.locator('#restart-note').textContent(),/^You started this set over once/);
   assert.ok(K.hydrate(JSON.parse(await stored(page)),BANKS));
   // The summary counts a set without a limit apart from the timed ones.
-  await page.locator('#session').click();assert.match(await page.locator('#modal-body .stats').textContent(),/3timed sets finished · 1 without a time limit · /);await page.locator('#close-modal').click();
+  await page.locator('#session').click();assert.match(await page.locator('#modal-body .stats').textContent(),/4timed sets finished · 1 without a time limit · /);await page.locator('#close-modal').click();
 
   // Another tab changes the saved record: this tab stops saving and never overwrites it.
   const other=JSON.parse(await stored(page));other.banks.thinking.practice.f06=[{choice:'D',sure:95,blank:false,hint:false,verdict:'right',points:6,version:BANK.version,at:new Date().toISOString()}];

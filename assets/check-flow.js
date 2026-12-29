@@ -51,5 +51,27 @@ function settle(host,opened){
  const press=host.querySelector('[data-q-check]');if(!press)return;
  press.focus?.({preventScroll:true});host.querySelector('.q-check-flow')?.scrollIntoView?.({block:'nearest'});
 }
-return{CHECK,ASK,WHY,WRITE,VERDICT,noteText,note,link,answer,number,value,panel,button,settle};
+// Going back, and starting over (review/go-back-and-start-over-20261229.md). Every practice shows its questions as a row
+// of numbers: the ones already done open again with the answer that was saved. Starting over always asks first, and says
+// what is cleared and what is kept. Pages decide what a question is and what clearing means; the controls are the same.
+const BACK='← Previous question',REPORT='Back to my report →',OVER='Clear and start over';
+const small=(attribute,text,extra='')=>'<button type="button" class="q-trail-button" '+attribute+extra+'>'+text+'</button>';
+// items: one for each question, {done, open, label}. at: the one on the screen. what: how one of them is called.
+// back: the words on the way back, or false where there is nothing before this question. report: true once a report has
+// been reached, so that a look at an earlier question leads back to it. over: false where it cannot be cleared.
+function trail({items=[],at=0,what='Question',name='Questions in this practice',back=at>0?BACK:false,report=false,over=OVER}={}){
+ const row=items.map((x,i)=>'<li>'+small('data-q-go="'+i+'"',(i+1)+(x.done?'<span aria-hidden="true"> ✓</span>':''),' aria-label="'+esc(x.label||what+' '+(i+1))+(x.done?', done':'')+'"'+(i===at?' aria-current="step"':'')+(x.open||i===at?'':' disabled'))+'</li>').join('');
+ return back||row||report||over?'<div class="q-trail">'+(back?small('data-q-back',esc(back)):'')+(row?'<nav aria-label="'+esc(name)+'"><ol>'+row+'</ol></nav>':'')+(report?small('data-q-report',REPORT):'')+(over?small('data-q-over',esc(over)):'')+'</div>':'';
+}
+// clears and keeps: one sentence each. go runs only after the learner says so.
+function startOver({title='Clear your answers and start over?',clears='',keeps='',yes=OVER,no='Keep my answers'}={},go){
+ const page=globalThis.document,box=page.createElement('dialog'),opener=page.activeElement;
+ box.className='q-over';box.setAttribute('aria-labelledby','q-over-title');
+ box.innerHTML='<h2 id="q-over-title">'+esc(title)+'</h2>'+[clears,keeps].filter(Boolean).map(p=>'<p>'+esc(p)+'</p>').join('')+'<div class="q-over-actions">'+small('data-q-keep',esc(no))+small('data-q-clear',esc(yes))+'</div>';
+ box.addEventListener('close',()=>box.remove());page.body.appendChild(box);
+ box.querySelector('[data-q-keep]').onclick=()=>{box.close();opener?.focus?.();};
+ box.querySelector('[data-q-clear]').onclick=()=>{box.close();go();};
+ box.showModal();
+}
+return{CHECK,ASK,WHY,WRITE,VERDICT,BACK,REPORT,OVER,noteText,note,link,answer,number,value,panel,button,settle,trail,startOver};
 });

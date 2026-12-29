@@ -1,6 +1,6 @@
 'use strict';
 (()=>{
-const A=window.QuidenceAlgorithms,KEY='quidence:algorithms:v1',L=A.L;
+const F=window.QuidenceCheckFlow,A=window.QuidenceAlgorithms,KEY='quidence:algorithms:v1',L=A.L;
 const backing=()=>window.QuidenceStorage||window.localStorage;
 const storage={getItem:k=>backing().getItem(k),setItem:(k,v)=>backing().setItem(k,v),removeItem:k=>backing().removeItem(k)};
 const $=id=>document.getElementById(id),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -694,7 +694,13 @@ function renderRec(){const r=currentRec();renderMap(r.num);
  <div class="pick"><span class="big">${esc(tx(r.title))}</span>${r.key&&r.key!==cur.key?`<button type="button" class="primary" data-go="${r.key}">${esc(u('openN',{n:r.num}))}</button>`:''}</div><p>${esc(tx(r.why))}</p>
  <div><span class="eyebrow">${esc(u('evidence'))}</span><div class="evid">${r.items.length?r.items.map(i=>`<span class="${i.good?'good':''}">${esc(tx(i.text))}</span>`).join(''):`<span>${esc(u('nothing'))}</span>`}</div></div>
  ${r.alt.length?`<div><span class="eyebrow">${esc(u('others'))}</span><ul>${r.alt.map(([n,t,why])=>`<li>${esc(tx(t))}: ${esc(tx(why))}${A.NUM[n]?` <button type="button" class="quiet" data-go="${A.NUM[n]}">${esc(u('open'))}</button>`:` (${esc(planned(n))})`}</li>`).join('')}</ul></div>`:''}
- <p class="muted small-print">${esc(u('anyNote'))}</p>`;}
+ <p class="muted small-print">${esc(u('anyNote'))}</p>${F.trail({back:false,over:begun()&&!saveBlocked&&F.OVER})}`;}
+// Work on the algorithm in view, and clearing it to do it again.
+const begun=()=>!!state.pred[cur.key]?.asked||Object.keys(state.evidence[cur.key]||{}).length>0||!!(state.ideas[cur.key]||'').trim()||state.log.some(x=>x.alg===cur.key);
+function startOver(){const key=cur.key,a=A.ALGS[key];
+ F.startOver({title:`Clear #${a.num} ${tx(a.name)} and start over?`,clears:'Your predictions, challenge results and your own idea for this algorithm, with its check history.',keeps:'Your work on the other algorithms stays as it is. To keep a copy of this one, export your session notes first.'},()=>{
+  const start=blank();for(const part of['skip','pred','evidence','ideas'])delete state[part][key];state.log=state.log.filter(x=>x.alg!==key);
+  if(CARDS[key].includes('builder'))state.builder=start.builder;if(CARDS[key].includes('bubble'))state.improveOpts=start.improveOpts;delete cur.cardMaze[key];$('challenges').dataset.drafts='';openAlg(key,true);});}
 
 /* ---------------- Session record ---------------- */
 function totals(){let asked=0,matched=0,evid=0,ideas=0;for(const k of A.ORDER){const p=state.pred[k];if(p){asked+=p.asked;matched+=p.matched;}const e=state.evidence[k];if(e)evid+=Object.keys(e).length;if((state.ideas[k]||'').trim())ideas++;}return{asked,matched,evid,ideas};}
@@ -734,6 +740,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||
  else if(b.id==='b-skipone'){cur.pending=false;cur.forcePredict=false;advance();focusNext();if(cur.playing)schedule();}
  else if(b.dataset.opt!==undefined)answer(+b.dataset.opt);
  else if(b.dataset.lang){state.lang=b.dataset.lang;persist();renderBench();}
+ else if(b.dataset.qOver!==undefined)startOver();
  else if(b.id==='b-teach'){cur.teach=cur.teach>=0?-1:0;renderBench();}else if(b.id==='t-prev'){cur.teach--;renderBench();}else if(b.id==='t-next'){cur.teach++;renderBench();}
  else if(b.id==='in-apply')applyInput();else if(b.id==='in-random')randomInput();
  else if(b.id==='in-edit'){cur.editWalls=!cur.editWalls;stop();renderBench();$('in-edit').focus();}else if(b.id==='in-clear')setMaze('');else if(b.id==='in-default')setMaze(alg().defaults.maze);else if(b.dataset.cell)toggleWall(+b.dataset.cell);
