@@ -15,11 +15,11 @@ const TYPES={
  expense:{name:'Expense',up:'debit',group:'equity',sign:-1}
 };
 const ACCOUNTS={
- cash:{name:'Cash',type:'asset',plain:'coins and notes, and money in the bank'},
+ cash:{name:'Cash',type:'asset',plain:'coins and paper money, and money in the bank'},
  receivable:{name:'Accounts Receivable',type:'asset',plain:'money that customers still owe the shop'},
- supplies:{name:'Supplies',type:'asset',plain:'tubes, cables and chain oil, kept to be used up'},
+ supplies:{name:'Supplies',type:'asset',plain:'small things kept to be used up, such as cables, strings or glue'},
  prepaidRent:{name:'Prepaid Rent',type:'asset',plain:'rent paid for time that has not passed yet'},
- equipment:{name:'Equipment',type:'asset',plain:'tools and stands that are used for years'},
+ equipment:{name:'Equipment',type:'asset',plain:'tools, stands and workbenches that are used for years'},
  accumulated:{name:'Accumulated Depreciation',type:'contraAsset',plain:'the part of the equipment’s cost already counted as an expense'},
  payable:{name:'Accounts Payable',type:'liability',plain:'suppliers’ bills that the shop still has to pay'},
  wagesPayable:{name:'Wages Payable',type:'liability',plain:'pay that the helper has earned and not received yet'},

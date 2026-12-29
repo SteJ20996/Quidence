@@ -1,3 +1,15 @@
+## 2026-12-29 · Financial Accounting: new questions after "Clear and start over"
+
+- **What:**
+  - The accounting course has a second set of 51 questions: 3 for each lesson, 12 things to sort, 17 events of another invented shop's month, and 10 entries to check in the month after. Starting over leads to the set that was not just used, and the dialog says so beforehand. The time after that the first set comes back.
+  - The questions already published, their ids and all saved records are unchanged. A lesson cleared before this change stays with its questions until it is cleared again.
+  - Part 3 now says that everything else in the books is right. The meanings of asset and liability beside the choices, and of three accounts, are worded more clearly.
+  - Reasons, decisions and what research does and does not support: `review/accounting-second-set-20261229.md`.
+- **Checked:**
+  - A second key written by hand, for every entry, balance and statement. Two AI readers answered the 51 questions without the key, one before and one after the wording was improved, and all answers agree with it.
+  - The accounting browser suite plays the whole second set. `npm test` passes, and so do all 27 browser suites, with the Inter font and with the fallback font. CI runs all of them except the history stress test, which runs only locally.
+- **Open:** no accounting teacher has read either set. In 6 of the 12 lesson questions of the first set the right answer is the only one without a reason beside it, which gives it away. The second set avoids this.
+
 ## 2026-12-29 · Going back to earlier questions, and "Clear and start over"
 
 - **What:**

@@ -2,7 +2,9 @@
 'use strict';
 function create(C){
 const SCHEMA=C.MODULE+'_beta01_session_v1',clone=x=>JSON.parse(JSON.stringify(x));
-const tasks=C.LESSONS.flatMap(l=>[l.predict,...l.checks]);
+// A lesson may hold a second set of questions, l.again = {predict, checks}. Clearing the lesson moves on to the other set.
+const setsOf=l=>[l,...(l.again?[l.again]:[])],tasksOf=l=>setsOf(l).flatMap(s=>[s.predict,...s.checks]);
+const tasks=C.LESSONS.flatMap(tasksOf);
 // Earlier wordings of revised questions stay defined, so every answer saved against them still validates and is
 // always shown with the wording it answered. A current question names the ids it replaces.
 const TASKS=Object.fromEntries(tasks.concat(C.RETIRED||[]).map(t=>[t.id,t]));
@@ -50,7 +52,7 @@ function log(state,type,data={}){state.events.push({at:new Date().toISOString(),
 function update(state,id,answer){const r=record(state,id);r.draft=clone(answer);r.status='draft';log(state,'answer_edited',{taskId:id});}
 function submit(state,id,phase){
  const t=TASKS[id],r=record(state,id);if(!valid(t,r.draft))return false;
- const li=C.LESSONS.findIndex(l=>l.predict.id===id||l.checks.some(x=>x.id===id));
+ const li=C.LESSONS.findIndex(l=>tasksOf(l).some(x=>x.id===id));
  const entry={at:new Date().toISOString(),answer:clone(r.draft),result:score(t,r.draft),support:{phase,lessonSeen:state.lessons[li].seenSteps.length>0,feedbackSeen:r.feedbackSeen,otherHelp:r.draft.otherHelp}};
  if(clearedEntry(state,C.LESSONS[li].id)?.lessonSeen)entry.support.lessonSeen=true;
  r.submissions.push(entry);r.status='submitted';log(state,'answer_submitted',{taskId:id,submission:r.submissions.length});return true;
@@ -68,20 +70,26 @@ const reasonAdded=(before,now)=>!!before&&!before.answer.explanation.trim()&&!!n
 function attempts(state,id){const list=state.records[id]?.submissions||[];return list.filter((s,i)=>!reasonAdded(list[i-1],s)).length;}
 // Leaving a checked question with only its reason newly written keeps that reason with the answer.
 function keepReason(state,id,phase){const r=state.records[id],s=r?.submissions.at(-1);return!!s&&r.status==='draft'&&reasonAdded(s,{answer:r.draft})&&submit(state,id,phase);}
-const lessonIds=l=>[l.predict,...l.checks].flatMap(t=>[t.id,...(t.replaces||[])]);
+const lessonIds=l=>tasksOf(l).flatMap(t=>[t.id,...(t.replaces||[])]);
 // Starting one lesson over. Its answers, reasons, predictions and opened steps go, and so do the log entries about them.
 // One entry stays: it says that this happened, and what had been seen before, so that a later answer is never reported
 // as a first thought.
 const clearedEntry=(state,lessonId)=>state.events.find(e=>e.type==='lesson_cleared'&&e.lesson===lessonId);
+// Which set a lesson asks now, 0 or 1. The entry names it: a lesson cleared before it had a second set names none, and
+// goes on with the first one, so the answers given since then stay with their questions.
+const setNumber=(state,index)=>clearedEntry(state,C.LESSONS[index].id)?.set||0;
+const questions=(state,index)=>setsOf(C.LESSONS[index])[setNumber(state,index)];
+// What clearing the lesson leads to: the same questions, the other set for the first time, or the other set once more.
+function nextQuestions(state,index){const l=C.LESSONS[index],e=clearedEntry(state,l.id);return !l.again?'same':e?.set!==undefined?'seen':'new';}
 function started(state,index){const l=C.LESSONS[index];return state.lessons[index].seenSteps.length>0||lessonIds(l).some(id=>state.records[id]?.submissions.length);}
 function clearLesson(state,index){
  const l=C.LESSONS[index],ids=lessonIds(l),before=clearedEntry(state,l.id),answers=ids.reduce((n,id)=>n+(state.records[id]?.submissions.length||0),0);
- const entry={lesson:l.id,times:(before?.times||0)+1,answers:(before?.answers||0)+answers,lessonSeen:!!before?.lessonSeen||state.lessons[index].seenSteps.length>0,feedbackSeen:ids.filter(id=>before?.feedbackSeen.includes(id)||state.records[id]?.feedbackSeen)};
+ const entry={lesson:l.id,times:(before?.times||0)+1,answers:(before?.answers||0)+answers,lessonSeen:!!before?.lessonSeen||state.lessons[index].seenSteps.length>0,feedbackSeen:ids.filter(id=>before?.feedbackSeen.includes(id)||state.records[id]?.feedbackSeen),...(l.again?{set:1-setNumber(state,index)}:{})};
  state.events=state.events.filter(e=>e.lesson!==l.id&&!ids.includes(e.taskId));for(const id of ids)delete state.records[id];
  state.lessons[index]={seenSteps:[],reviewed:false};state.labs[index]=defaultLabs()[index];
  Object.assign(state,{view:'lesson',lessonIndex:index,stage:'predict',questionIndex:0});log(state,'lesson_cleared',entry);
 }
-function lessonDone(state,index){return state.lessons[index].reviewed&&state.lessons[index].seenSteps.length===4&&[C.LESSONS[index].predict,...C.LESSONS[index].checks].every(t=>answered(state,t));}
+function lessonDone(state,index){const q=questions(state,index);return state.lessons[index].reviewed&&state.lessons[index].seenSteps.length===4&&[q.predict,...q.checks].every(t=>answered(state,t));}
 function allDone(state){return C.LESSONS.every((_,i)=>lessonDone(state,i));}
 function last(state,id){return state.records[id]?.submissions.at(-1)||null;}
 // A course may append lessons. A record saved under an earlier version whose
@@ -98,7 +106,7 @@ function upgrade(raw){
  // the questions that replace them count it as answered.
  if(prior&&prior.revised&&prior.lessons===C.LESSONS.length&&raw.schema===SCHEMA&&Array.isArray(raw.events)){const next=clone(raw);next.contentVersion=C.VERSION;next.events.push({at:new Date().toISOString(),type:'questions_revised',from:prior.version,to:C.VERSION});return next;}
  if(!prior||prior.lessons>=C.LESSONS.length||raw.schema!==SCHEMA||!Array.isArray(raw.lessons)||raw.lessons.length!==prior.lessons||!Array.isArray(raw.labs)||raw.labs.length!==prior.lessons||!Array.isArray(raw.events))return raw;
- const added=C.LESSONS.slice(prior.lessons),newIds=new Set(added.flatMap(l=>[l.predict.id,...l.checks.map(t=>t.id)]));
+ const added=C.LESSONS.slice(prior.lessons),newIds=new Set(added.flatMap(tasksOf).map(t=>t.id));
  // The earlier version could not hold answers to the new lessons, so such a record is not upgraded and fails validation.
  if(raw.records&&typeof raw.records==='object'&&Object.keys(raw.records).some(id=>newIds.has(id)))return raw;
  // Only a finished record may be on its summary, so an unfinished one stays as it is and fails validation.
@@ -118,7 +126,7 @@ function hydrate(input){
   if(!raw||raw.schema!==SCHEMA||raw.contentVersion!==C.VERSION||!validLabs(raw.labs)||!['orientation','lesson','summary'].includes(raw.view)||!['predict','learn','check','review'].includes(raw.stage))return null;
   if(!Number.isInteger(raw.lessonIndex)||raw.lessonIndex<0||raw.lessonIndex>=C.LESSONS.length||!Number.isInteger(raw.questionIndex)||raw.questionIndex<0||raw.questionIndex>1)return null;
   if(!Array.isArray(raw.lessons)||raw.lessons.length!==C.LESSONS.length||!Number.isFinite(Date.parse(raw.createdAt))||!Array.isArray(raw.events)||raw.events.some(e=>!e||typeof e.type!=='string'||!Number.isFinite(Date.parse(e.at)))||!raw.records||typeof raw.records!=='object'||Array.isArray(raw.records))return null;
-  if(raw.events.some(e=>e?.type==='lesson_cleared'&&!(Array.isArray(e.feedbackSeen)&&typeof e.lesson==='string')))return null;
+  if(raw.events.some(e=>e?.type==='lesson_cleared'&&!(Array.isArray(e.feedbackSeen)&&typeof e.lesson==='string'&&(e.set===undefined||[0,1].includes(e.set)&&C.LESSONS.some(l=>l.id===e.lesson&&l.again)))))return null;
   if(raw.lessons.some(l=>!l||typeof l.reviewed!=='boolean'||!Array.isArray(l.seenSteps)||new Set(l.seenSteps).size!==l.seenSteps.length||l.seenSteps.some(s=>!Number.isInteger(s)||s<0||s>3)))return null;
   // Step predictions are optional: four entries, each empty or a saved prediction of up to 500 characters.
   if(raw.lessons.some(l=>l.stepPredictions!==undefined&&!(Array.isArray(l.stepPredictions)&&l.stepPredictions.length===4&&l.stepPredictions.every(p=>p===null||p&&typeof p==='object'&&typeof p.text==='string'&&p.text.length<=500&&typeof p.unsure==='boolean'&&p.unsure===!p.text&&Number.isFinite(Date.parse(p.at))))))return null;
@@ -127,7 +135,7 @@ function hydrate(input){
    for(const s of r.submissions)if(!s||!valid(TASKS[id],s.answer)||s.result!==score(TASKS[id],s.answer)||!Number.isFinite(Date.parse(s.at))||!s.support||!['predict','check'].includes(s.support.phase)||typeof s.support.feedbackSeen!=='boolean'||typeof s.support.lessonSeen!=='boolean'||s.support.otherHelp!==s.answer.otherHelp)return null;
    if(r.status==='submitted'&&(!r.submissions.length||!valid(TASKS[id],r.draft)||JSON.stringify(r.draft)!==JSON.stringify(r.submissions.at(-1).answer)))return null;
   }
-  const lesson=C.LESSONS[raw.lessonIndex];
+  const lesson=questions(raw,raw.lessonIndex);
   if(raw.stage!=='predict'&&!answered(raw,lesson.predict))return null;
   if(['check','review'].includes(raw.stage)&&raw.lessons[raw.lessonIndex].seenSteps.length!==4)return null;
   if(raw.stage==='review'&&!lesson.checks.every(t=>answered(raw,t)))return null;
@@ -139,7 +147,7 @@ function exportRecord(state){
  if(!allDone(state))throw new Error('Finish all '+C.LESSONS.length+' lessons before exporting the complete report.');
  return{...clone(state),taskDefinitions:clone(C.LESSONS),retiredTaskDefinitions:clone(C.RETIRED||[]),note:'Initial predictions and checks after instruction are separate observations. Revisions and help remain in history. Written explanations need human review, and a learner may leave them out; an answer_shown event marks where the learner opened the answer. Fixed choices alone do not establish understanding. No validated mastery, behavior, effort, or AI-use inference.'};
 }
-const api={SCHEMA,TASKS,answered,choiceOptions,defaultLabs,validLabs,valid,score,fresh,record,update,submit,showAnswer,answerShown,attempts,reasonAdded,keepReason,log,started,clearLesson,lessonDone,allDone,last,upgrade,hydrate,exportRecord};
+const api={SCHEMA,TASKS,answered,choiceOptions,defaultLabs,validLabs,valid,score,fresh,record,update,submit,showAnswer,answerShown,attempts,reasonAdded,keepReason,log,questions,setNumber,nextQuestions,started,clearLesson,lessonDone,allDone,last,upgrade,hydrate,exportRecord};
 return api;
 }
 if(typeof module==='object'&&module.exports)module.exports={create};else root.QuidenceCourseEngine=create(root.QuidenceCourseContent);

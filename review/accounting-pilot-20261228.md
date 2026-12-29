@@ -55,4 +55,5 @@ Every lesson, number, name and question was written for Quidence with an AI tool
 
 - **No accounting teacher has read it.** The tests show that the numbers add up. They cannot show that an event is classified or timed the way a teacher would do it. Two readers of the same kind, both AI, can share a mistake.
 - Nobody has compared the questions with textbooks or problem collections.
+- A second set of 51 questions followed on 2026-12-29: `review/accounting-second-set-20261229.md`. It also names a weakness of this first set: in 6 of the 12 lesson questions the right answer is the only choice without a reason beside it.
 - No learner has used it yet. The first reader will be the site owner, who asked for the course partly to sort out assets and liabilities. Sentences that the owner cannot follow are the first ones to change.
