@@ -22,7 +22,7 @@
 - **Checked:**
   - `tests/accounting.test.cjs` compares every entry, balance and statement with a second key written by hand.
   - A second AI reader answered the 51 questions without the key, and all its answers agree. Its 19 comments led to clearer wording, above all where an advance payment was called a liability.
-  - The new browser suite `npm run test:accounting:browser` plays the lessons and the whole practice. `npm test` passes, and so do all 26 browser suites, with the Inter font and with the fallback font. CI runs 24 of them; the coordinate suite and the history stress test run only locally.
+  - The new browser suite `npm run test:accounting:browser` plays the lessons and the whole practice. `npm test` passes, and so do all 26 browser suites, with the Inter font and with the fallback font. CI runs all of them except the history stress test, which runs only locally.
 - **Open:** no accounting teacher has read the course. The tests show that the numbers add up, not that every event is classified the way a teacher would do it.
 
 ## 2026-12-25 · Six topic pages, and the subject name in the course headings
