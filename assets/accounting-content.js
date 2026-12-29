@@ -74,34 +74,41 @@ const SPECS=[
    q('On July 1 a shop pays $1,200 for insurance from July 1 to December 31 and records it as an asset, Prepaid Insurance. At the end of July it forgets the adjusting entry. What is wrong with its statements for July?','Net income and assets are both $200 too high.','Net income and assets are both $200 too low.','Nothing is wrong with them.','One month costs 1,200 ÷ 6 = 200, and July is used up. Paying for it was one thing, and using it up is another. The missing entry is: debit Insurance Expense $200, credit Prepaid Insurance $200. Without it, expenses are $200 too low, so net income is $200 too high, and the balance sheet still shows $200 of insurance that is gone.')],
   next:'Look at something your family pays for in advance, such as a yearly subscription or a bus pass. Work out how much of it has been used up by the end of this month, and how much is still an asset.'}
 ];
+// New versions of published questions. A version names what changes: its choices, its explanation or its prompt.
 // In six questions of the first set only the wrong choices came with a reason (“because …”, “so …”), so the right one could
 // be picked out without knowing any accounting. They ask the same thing with the same numbers, and their choices are
-// new; the last one now says when the insurance starts. The first wordings above stay as they were published, and every answer saved with them is shown with the choices it was given to.
+// new; the last one now says when the insurance starts.
+// The first wordings above stay as they were published. Every answer saved with one is shown with the wording it was given to.
 const REVISED={
- 'l1-q1':[['Assets and liabilities both go up by $2,000.','Assets and owner’s equity both go up by $2,000.','Liabilities go up and owner’s equity goes down by $2,000.'],
-  'The shop has $2,000 more cash, an asset, and it owes the bank $2,000 more, a liability. Owner’s equity does not change, because the extra cash is matched by an equal debt.'],
- 'l1-q2':[['$7,000','$8,000','$6,000'],
-  'Before the payment, 12,000 − 5,000 = 7,000. The payment takes $1,000 from assets and $1,000 from liabilities, and 11,000 − 4,000 is still 7,000. Paying a debt does not change the owner’s part: the shop has less cash, but it also owes less.'],
- 'l2-q1':[['Net income is $2,000, and everyday work made cash go down by $1,000.','Net income is −$1,000, and everyday work made cash go down by $1,000.','Net income is $2,000, and everyday work made cash go up by $2,000.'],
-  'Net income is 5,000 − 3,000 = 2,000. It counts all the repairs done, paid for or not. Cash counts only the money that moved: 2,000 came in and 3,000 went out, so it went down by $1,000. The two results are $3,000 apart, and that is what customers still owe.'],
- 'l2-q3':[['$9,700','$10,200','$8,500'],
-  '9,000 + 1,200 − 500 = 9,700. Net income adds to owner’s equity, and the $500 taken out lowers it. Money for the owner’s personal use is not an expense of the business, so it is not in net income and has to be subtracted here.'],
- 'l3-q3':[['Total debits and total credits agree, and the books still show the $250 bill as unpaid.','Total debits and total credits differ, and the books show the $250 bill as paid.','Total debits and total credits agree, and the books show the $250 bill as paid.'],
-  'Both sides are $250, so the totals agree. The payment settles the bill, so the debit should have gone to Accounts Payable. As it stands, liabilities are $250 too high, and so are expenses, which makes owner’s equity $250 too low.'],
- 'l4-q2':[['$1,800 of Prepaid Insurance','$2,400 of Prepaid Insurance','$2,000 of Prepaid Insurance'],
-  'The insurance costs 2,400 ÷ 12 = 200 a month. October, November and December, $600, have been used up and are expenses. The other nine months, $1,800, are still ahead, so they are an asset, Prepaid Insurance.',
-  'On October 1 a shop pays $2,400 for twelve months of insurance that starts that day. What does its balance sheet show for this on December 31?']
+ 'l1-q1':{labels:['Assets and liabilities both go up by $2,000.','Assets and owner’s equity both go up by $2,000.','Liabilities go up and owner’s equity goes down by $2,000.'],
+  explanation:'The shop has $2,000 more cash, an asset, and it owes the bank $2,000 more, a liability. Owner’s equity does not change, because the extra cash is matched by an equal debt.'},
+ 'l1-q2':{labels:['$7,000','$8,000','$6,000'],
+  explanation:'Before the payment, 12,000 − 5,000 = 7,000. The payment takes $1,000 from assets and $1,000 from liabilities, and 11,000 − 4,000 is still 7,000. Paying a debt does not change the owner’s part: the shop has less cash, but it also owes less.'},
+ 'l2-q1':{labels:['Net income is $2,000, and everyday work made cash go down by $1,000.','Net income is −$1,000, and everyday work made cash go down by $1,000.','Net income is $2,000, and everyday work made cash go up by $2,000.'],
+  explanation:'Net income is 5,000 − 3,000 = 2,000. It counts all the repairs done, paid for or not. Cash counts only the money that moved: 2,000 came in and 3,000 went out, so it went down by $1,000. The two results are $3,000 apart, and that is what customers still owe.'},
+ 'l2-q3':{labels:['$9,700','$10,200','$8,500'],
+  explanation:'9,000 + 1,200 − 500 = 9,700. Net income adds to owner’s equity, and the $500 taken out lowers it. Money for the owner’s personal use is not an expense of the business, so it is not in net income and has to be subtracted here.'},
+ 'l3-q3':{labels:['Total debits and total credits agree, and the books still show the $250 bill as unpaid.','Total debits and total credits differ, and the books show the $250 bill as paid.','Total debits and total credits agree, and the books show the $250 bill as paid.'],
+  explanation:'Both sides are $250, so the totals agree. The payment settles the bill, so the debit should have gone to Accounts Payable. As it stands, liabilities are $250 too high, and so are expenses, which makes owner’s equity $250 too low.'},
+ 'l4-q2':{labels:['$1,800 of Prepaid Insurance','$2,400 of Prepaid Insurance','$2,000 of Prepaid Insurance'],
+  explanation:'The insurance costs 2,400 ÷ 12 = 200 a month. October, November and December, $600, have been used up and are expenses. The other nine months, $1,800, are still ahead, so they are an asset, Prepaid Insurance.',
+  prompt:'On October 1 a shop pays $2,400 for twelve months of insurance that starts that day. What does its balance sheet show for this on December 31?'},
+ // Three sentences that a reader without accounting found hard to follow, in four questions.
+ 'l1-q3':{labels:['A $150 repair that a customer has already paid for, but the shop has not done yet','A $900 repair stand that needs a new part','The $400 that a customer still has to pay for a finished repair']},
+ 'l4-q1':{prompt:'In December a band is paid $1,000 to play at a wedding the next June. When does the $1,000 count as revenue?'},
+ 'l4-q3':{prompt:'At the end of a month a shop forgets to record $200 of wages that its helper has earned but has not been paid yet. What is wrong with its statements?',labels:['Net income is $200 too high, and liabilities are $200 too low.','Nothing is wrong with them.','Net income is $200 too low, and cash is $200 too high.']},
+ 'l4-set2-q1':{prompt:'A gardener mows a lawn on August 28 and is paid $120 for it on September 10. In accrual accounting, when does the $120 count as revenue?'}
 };
 function create(){
  const id='accounting',build=(item,tid,turn)=>({id:tid,prompt:item.prompt,options:[0,1,2].map(k=>{const value=String((k+turn)%3);return{id:value,label:item.labels[Number(value)]};}),correct:['0'],explanation:item.explanation}),retired=[];
- // A question with new choices has an id of its own, names the one it replaces, and keeps the place of its right answer.
+ // A new version has an id of its own, names the one it replaces, and keeps the place of its right answer.
  // It is still the same question: whoever has seen the answer to the earlier wording has seen this one's.
  function task(item,i,j,set){
-  const place=`l${i+1}${set}-q${j+1}`,first=build(item,id+'-'+place,i+j+(set?1:0)),rev=REVISED[place];if(!rev)return first;
-  retired.push(first);return{...build({prompt:rev[2]||item.prompt,labels:rev[0],explanation:rev[1]},first.id+'-r2',i+j),replaces:[first.id],sameQuestion:true};
+  const place=`l${i+1}${set}-q${j+1}`,turn=i+j+(set?1:0),first=build(item,id+'-'+place,turn),rev=REVISED[place];if(!rev)return first;
+  retired.push(first);return{...build({...item,...rev},first.id+'-r2',turn),replaces:[first.id],sameQuestion:true};
  }
  const LESSONS=SPECS.map((spec,i)=>{const {questions,again,...lesson}=clone(spec),make=(list,set)=>{const [predict,...checks]=list.map((item,j)=>task(item,i,j,set));return{predict,checks};};return{id:id+'-lesson-'+(i+1),...lesson,...make(questions,''),again:make(again,'-set2')};});
- return{MODULE:id,TITLE:'Financial Accounting',reviewFocus:'accounting',predictFirst:true,VERSION:'accounting-2',PREVIOUS:[{version:'accounting-1',lessons:4,revised:true}],summaryHeadline:'Connect the entry\nto the statements.',
+ return{MODULE:id,TITLE:'Financial Accounting',reviewFocus:'accounting',predictFirst:true,VERSION:'accounting-3',PREVIOUS:['accounting-1','accounting-2'].map(version=>({version,lessons:4,revised:true})),summaryHeadline:'Connect the entry\nto the statements.',
   eyebrow:'FINANCIAL ACCOUNTING',headline:'Keep the books.\nRead what they say.',
   lead:'Start with what a business has and what it owes. Then follow a small repair shop through its first month: predict what each event changes, record it, and read the result in its financial statements.',
   prerequisite:'You need addition, subtraction and percentages. No earlier business or accounting course is needed.',
