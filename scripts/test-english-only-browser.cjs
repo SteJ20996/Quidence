@@ -102,9 +102,9 @@ async function run(){
    assert.equal(await page.locator('[data-f-explanation]').inputValue(),raw);
    const hit=spanishIn(await page.evaluate(readable),['No puedo calcular −3/4; x < 0 y y > 0.']);if(hit)found.push(mode+' '+module+' question '+(i+1)+': …'+hit+'…');
    await page.locator('[data-f-unsure]').check();await page.locator('[data-f-answer] button[type="submit"]').click();
-   tasks++;if(i<count-1)await page.locator('[data-f-action="next"]').click();
+   tasks++;if(i<count-1)await page.locator('[data-q-check]').click();
   }
-  await page.locator('[data-f-action="next"]').click();reports++;
+  await page.locator('[data-q-check]').click();reports++;
   const quotes=await page.locator('.f-quote').allTextContents();assert(quotes.length&&quotes.every(q=>q===raw),'student report quote changed');
   const markdown=await page.locator('textarea[data-i18n-markdown]').inputValue();assert(markdown.includes('> Save my answer\n> Your explanation\n> No puedo'),'Markdown changed the original multiline explanation');
   const print=await page.evaluate(()=>QuidenceReportTools.documentHtml('Saved reports','<h1>Saved reports</h1><div class="student-work">Save my answer</div>'));
@@ -113,7 +113,7 @@ async function run(){
  }
  // 5. Stacked fractions are drawn over English readouts and stay in step with the text underneath.
  {const p=await browser.newPage();p.on('pageerror',e=>errors.push('fractions: '+e.message));await p.goto(origin+'/modules/ae01/dist/?lang=es');
-  await p.locator('[data-action="open"][data-index="3"]').first().click();await p.locator('#answer-form input[value="unsure"]').check();await p.locator('#answer-form textarea[name="explanation"]').fill('Not sure.');await p.locator('#answer-form button[type="submit"]').click();await p.locator('[data-action="next"]').click();await p.locator('#lab-condition').selectOption('club');
+  await p.locator('[data-action="open"][data-index="3"]').first().click();await p.locator('#answer-form input[value="unsure"]').check();await p.locator('#answer-form textarea[name="explanation"]').fill('Not sure.');await p.locator('#answer-form button[type="submit"]').click();await p.locator('[data-q-check]').click();await p.locator('#lab-condition').selectOption('club');
   assert.match(await p.locator('#live-readout').textContent(),/Relevant fraction = 12\/20 = 0\.6/);
   assert.deepEqual(await p.locator('#live-readout .q-frac').evaluateAll(es=>es.map(e=>[e.dataset.n,e.dataset.d,e.textContent])),[['12','20','12/20']]);
   // The lab passes the shared accessibility checks; the two-way table's empty corner cell is a td, not an empty header.

@@ -6,6 +6,1137 @@
   "scope": "Active structured task banks, course checks, matrix learning tasks, adaptive algebra and visual-algebra main prompts. Retired foundation/followup definitions retained and marked historical-only. Not a complete inventory of tutorial prose, all interactive matrix guides, external links, logos or archived files.",
   "items": [
     {
+      "id": "accounting-practice:accounting:b1",
+      "family": "accounting-practice",
+      "module": "accounting",
+      "taskId": "b1",
+      "title": "Noor opens the shop and puts $6,000 of personal savings into its new bank account.",
+      "bankVersion": "accounting-books-1",
+      "availability": "active",
+      "fingerprint": "839a4fa0c330788535fca145c43bd3d6826e66f163a0eb8113af12456cf82b5b",
+      "fingerprintScope": "task definition excluding provenance label",
+      "sourceFiles": [
+        {
+          "path": "assets/accounting-books.js",
+          "sha256": "4b0b4b4939c4483c13f005dd90d9a9f5eea3ff94ad22ae0efc2b124ff3c958f3"
+        }
+      ],
+      "sourceReview": {
+        "status": "not-cleared",
+        "reviewer": null,
+        "evidence": [],
+        "next": "Compare wording, scene, data, solution and every diagram against known inspirations; document human edits and permissions where needed."
+      },
+      "mathematicsReview": {
+        "status": "not-human-certified",
+        "automatedReference": "tests/accounting.test.cjs"
+      },
+      "automatedReference": "tests/accounting.test.cjs",
+      "sourceConcern": "Written with an AI tool, with an invented shop and numbers chosen for Quidence. Not compared with accounting textbooks or problem collections, and not checked by an accounting teacher (review/accounting-pilot-20261228.md)."
+    },
+    {
+      "id": "accounting-practice:accounting:b10",
+      "family": "accounting-practice",
+      "module": "accounting",
+      "taskId": "b10",
+      "title": "The school pays $700 in cash toward its $1,200 bill.",
+      "bankVersion": "accounting-books-1",
+      "availability": "active",
+      "fingerprint": "99e8d13236d35731306738d09f79890cca5cf5019771587f053f2b0943a54825",
+      "fingerprintScope": "task definition excluding provenance label",
+      "sourceFiles": [
+        {
+          "path": "assets/accounting-books.js",
+          "sha256": "4b0b4b4939c4483c13f005dd90d9a9f5eea3ff94ad22ae0efc2b124ff3c958f3"
+        }
+      ],
+      "sourceReview": {
+        "status": "not-cleared",
+        "reviewer": null,
+        "evidence": [],
+        "next": "Compare wording, scene, data, solution and every diagram against known inspirations; document human edits and permissions where needed."
+      },
+      "mathematicsReview": {
+        "status": "not-human-certified",
+        "automatedReference": "tests/accounting.test.cjs"
+      },
+      "automatedReference": "tests/accounting.test.cjs",
+      "sourceConcern": "Written with an AI tool, with an invented shop and numbers chosen for Quidence. Not compared with accounting textbooks or problem collections, and not checked by an accounting teacher (review/accounting-pilot-20261228.md)."
+    },
+    {
+      "id": "accounting-practice:accounting:b11",
+      "family": "accounting-practice",
+      "module": "accounting",
+      "taskId": "b11",
+      "title": "The shop pays its helper $600 in cash for work done from March 2 to March 25.",
+      "bankVersion": "accounting-books-1",
+      "availability": "active",
+      "fingerprint": "cf7870a7efd201e8a8aa04ace6ea9232f26f5d8f44c3cad4ed614c8db1850b09",
+      "fingerprintScope": "task definition excluding provenance label",
+      "sourceFiles": [
+        {
+          "path": "assets/accounting-books.js",
+          "sha256": "4b0b4b4939c4483c13f005dd90d9a9f5eea3ff94ad22ae0efc2b124ff3c958f3"
+        }
+      ],
+      "sourceReview": {
+        "status": "not-cleared",
+        "reviewer": null,
+        "evidence": [],
+        "next": "Compare wording, scene, data, solution and every diagram against known inspirations; document human edits and permissions where needed."
+      },
+      "mathematicsReview": {
+        "status": "not-human-certified",
+        "automatedReference": "tests/accounting.test.cjs"
+      },
+      "automatedReference": "tests/accounting.test.cjs",
+      "sourceConcern": "Written with an AI tool, with an invented shop and numbers chosen for Quidence. Not compared with accounting textbooks or problem collections, and not checked by an accounting teacher (review/accounting-pilot-20261228.md)."
+    },
+    {
+      "id": "accounting-practice:accounting:b12",
+      "family": "accounting-practice",
+      "module": "accounting",
+      "taskId": "b12",
+      "title": "Noor takes $400 in cash out of the shop for personal use.",
+      "bankVersion": "accounting-books-1",
+      "availability": "active",
+      "fingerprint": "7b201c6bcb1c0fd85d9bb8ea2d1587278a684d9f5deec283f4d2ce013913d48d",
+      "fingerprintScope": "task definition excluding provenance label",
+      "sourceFiles": [
+        {
+          "path": "assets/accounting-books.js",
+          "sha256": "4b0b4b4939c4483c13f005dd90d9a9f5eea3ff94ad22ae0efc2b124ff3c958f3"
+        }
+      ],
+      "sourceReview": {
+        "status": "not-cleared",
+        "reviewer": null,
+        "evidence": [],
+        "next": "Compare wording, scene, data, solution and every diagram against known inspirations; document human edits and permissions where needed."
+      },
+      "mathematicsReview": {
+        "status": "not-human-certified",
+        "automatedReference": "tests/accounting.test.cjs"
+      },
+      "automatedReference": "tests/accounting.test.cjs",
+      "sourceConcern": "Written with an AI tool, with an invented shop and numbers chosen for Quidence. Not compared with accounting textbooks or problem collections, and not checked by an accounting teacher (review/accounting-pilot-20261228.md)."
+    },
+    {
+      "id": "accounting-practice:accounting:b13",
+      "family": "accounting-practice",
+      "module": "accounting",
+      "taskId": "b13",
+      "title": "March is over, so one of the three months of rent paid on March 1 is used up.",
+      "bankVersion": "accounting-books-1",
+      "availability": "active",
+      "fingerprint": "6b874f85c55237cced7d288945c6a6a95ccc5d8fb0a0d0651ac08e662ec18280",
+      "fingerprintScope": "task definition excluding provenance label",
+      "sourceFiles": [
+        {
+          "path": "assets/accounting-books.js",
+          "sha256": "4b0b4b4939c4483c13f005dd90d9a9f5eea3ff94ad22ae0efc2b124ff3c958f3"
+        }
+      ],
+      "sourceReview": {
+        "status": "not-cleared",
+        "reviewer": null,
+        "evidence": [],
+        "next": "Compare wording, scene, data, solution and every diagram against known inspirations; document human edits and permissions where needed."
+      },
+      "mathematicsReview": {
+        "status": "not-human-certified",
+        "automatedReference": "tests/accounting.test.cjs"
+      },
+      "automatedReference": "tests/accounting.test.cjs",
+      "sourceConcern": "Written with an AI tool, with an invented shop and numbers chosen for Quidence. Not compared with accounting textbooks or problem collections, and not checked by an accounting teacher (review/accounting-pilot-20261228.md)."
+    },
+    {
+      "id": "accounting-practice:accounting:b14",
+      "family": "accounting-practice",
+      "module": "accounting",
+      "taskId": "b14",
+      "title": "The shop bought $500 of supplies this month. A count shows that $180 of them are left.",
+      "bankVersion": "accounting-books-1",
+      "availability": "active",
+      "fingerprint": "d13e408881b17e49c7a9c504f547fcacf81f45c5e34061f4ee44ca9499fb44b5",
+      "fingerprintScope": "task definition excluding provenance label",
+      "sourceFiles": [
+        {
+          "path": "assets/accounting-books.js",
+          "sha256": "4b0b4b4939c4483c13f005dd90d9a9f5eea3ff94ad22ae0efc2b124ff3c958f3"
+        }
+      ],
+      "sourceReview": {
+        "status": "not-cleared",
+        "reviewer": null,
+        "evidence": [],
+        "next": "Compare wording, scene, data, solution and every diagram against known inspirations; document human edits and permissions where needed."
+      },
+      "mathematicsReview": {
+        "status": "not-human-certified",
+        "automatedReference": "tests/accounting.test.cjs"
+      },
+      "automatedReference": "tests/accounting.test.cjs",
+      "sourceConcern": "Written with an AI tool, with an invented shop and numbers chosen for Quidence. Not compared with accounting textbooks or problem collections, and not checked by an accounting teacher (review/accounting-pilot-20261228.md)."
+    },
+    {
+      "id": "accounting-practice:accounting:b15",
+      "family": "accounting-practice",
+      "module": "accounting",
+      "taskId": "b15",
+      "title": "The helper worked three more days this month and earned $50 a day. Payday is April 5.",
+      "bankVersion": "accounting-books-1",
+      "availability": "active",
+      "fingerprint": "2884238b54cc18b6000c574e281f56095a0c1fc45732e2b4897b0f92b8d7b2f6",
+      "fingerprintScope": "task definition excluding provenance label",
+      "sourceFiles": [
+        {
+          "path": "assets/accounting-books.js",
+          "sha256": "4b0b4b4939c4483c13f005dd90d9a9f5eea3ff94ad22ae0efc2b124ff3c958f3"
+        }
+      ],
+      "sourceReview": {
+        "status": "not-cleared",
+        "reviewer": null,
+        "evidence": [],
+        "next": "Compare wording, scene, data, solution and every diagram against known inspirations; document human edits and permissions where needed."
+      },
+      "mathematicsReview": {
+        "status": "not-human-certified",
+        "automatedReference": "tests/accounting.test.cjs"
+      },
+      "automatedReference": "tests/accounting.test.cjs",
+      "sourceConcern": "Written with an AI tool, with an invented shop and numbers chosen for Quidence. Not compared with accounting textbooks or problem collections, and not checked by an accounting teacher (review/accounting-pilot-20261228.md)."
+    },
+    {
+      "id": "accounting-practice:accounting:b16",
+      "family": "accounting-practice",
+      "module": "accounting",
+      "taskId": "b16",
+      "title": "The equipment cost $2,400 and should last 48 months, with nothing left at the end and the same amount for each month. Record March’s part.",
+      "bankVersion": "accounting-books-1",
+      "availability": "active",
+      "fingerprint": "5d3ea379b89f3b545cfb9174667b39d23c665f20977eff27a9e2fdae6e333bde",
+      "fingerprintScope": "task definition excluding provenance label",
+      "sourceFiles": [
+        {
+          "path": "assets/accounting-books.js",
+          "sha256": "4b0b4b4939c4483c13f005dd90d9a9f5eea3ff94ad22ae0efc2b124ff3c958f3"
+        }
+      ],
+      "sourceReview": {
+        "status": "not-cleared",
+        "reviewer": null,
+        "evidence": [],
+        "next": "Compare wording, scene, data, solution and every diagram against known inspirations; document human edits and permissions where needed."
+      },
+      "mathematicsReview": {
+        "status": "not-human-certified",
+        "automatedReference": "tests/accounting.test.cjs"
+      },
+      "automatedReference": "tests/accounting.test.cjs",
+      "sourceConcern": "Written with an AI tool, with an invented shop and numbers chosen for Quidence. Not compared with accounting textbooks or problem collections, and not checked by an accounting teacher (review/accounting-pilot-20261228.md)."
+    },
+    {
+      "id": "accounting-practice:accounting:b17",
+      "family": "accounting-practice",
+      "module": "accounting",
+      "taskId": "b17",
+      "title": "The bank charges 0.5% interest a month on the $3,000 loan. March’s interest will be paid in April.",
+      "bankVersion": "accounting-books-1",
+      "availability": "active",
+      "fingerprint": "eef8cab3f1cae43ddd4d67fdfcab5653d4094721967dd7b0ebbe9cb3045aa513",
+      "fingerprintScope": "task definition excluding provenance label",
+      "sourceFiles": [
+        {
+          "path": "assets/accounting-books.js",
+          "sha256": "4b0b4b4939c4483c13f005dd90d9a9f5eea3ff94ad22ae0efc2b124ff3c958f3"
+        }
+      ],
+      "sourceReview": {
+        "status": "not-cleared",
+        "reviewer": null,
+        "evidence": [],
+        "next": "Compare wording, scene, data, solution and every diagram against known inspirations; document human edits and permissions where needed."
+      },
+      "mathematicsReview": {
+        "status": "not-human-certified",
+        "automatedReference": "tests/accounting.test.cjs"
+      },
+      "automatedReference": "tests/accounting.test.cjs",
+      "sourceConcern": "Written with an AI tool, with an invented shop and numbers chosen for Quidence. Not compared with accounting textbooks or problem collections, and not checked by an accounting teacher (review/accounting-pilot-20261228.md)."
+    },
+    {
+      "id": "accounting-practice:accounting:b2",
+      "family": "accounting-practice",
+      "module": "accounting",
+      "taskId": "b2",
+      "title": "A bank lends the shop $3,000, to be paid back in two years.",
+      "bankVersion": "accounting-books-1",
+      "availability": "active",
+      "fingerprint": "c70267fdfe6afd206239bcac6921ba414d0023ef842c6d38d6736ab2800262e1",
+      "fingerprintScope": "task definition excluding provenance label",
+      "sourceFiles": [
+        {
+          "path": "assets/accounting-books.js",
+          "sha256": "4b0b4b4939c4483c13f005dd90d9a9f5eea3ff94ad22ae0efc2b124ff3c958f3"
+        }
+      ],
+      "sourceReview": {
+        "status": "not-cleared",
+        "reviewer": null,
+        "evidence": [],
+        "next": "Compare wording, scene, data, solution and every diagram against known inspirations; document human edits and permissions where needed."
+      },
+      "mathematicsReview": {
+        "status": "not-human-certified",
+        "automatedReference": "tests/accounting.test.cjs"
+      },
+      "automatedReference": "tests/accounting.test.cjs",
+      "sourceConcern": "Written with an AI tool, with an invented shop and numbers chosen for Quidence. Not compared with accounting textbooks or problem collections, and not checked by an accounting teacher (review/accounting-pilot-20261228.md)."
+    },
+    {
+      "id": "accounting-practice:accounting:b3",
+      "family": "accounting-practice",
+      "module": "accounting",
+      "taskId": "b3",
+      "title": "The shop buys a repair stand and tools for $2,400 in cash. They should last four years.",
+      "bankVersion": "accounting-books-1",
+      "availability": "active",
+      "fingerprint": "66ef57d7e4e9fbc99e5bec3d70791e189d3290ac38cb8bf34733a5d0d98e40c3",
+      "fingerprintScope": "task definition excluding provenance label",
+      "sourceFiles": [
+        {
+          "path": "assets/accounting-books.js",
+          "sha256": "4b0b4b4939c4483c13f005dd90d9a9f5eea3ff94ad22ae0efc2b124ff3c958f3"
+        }
+      ],
+      "sourceReview": {
+        "status": "not-cleared",
+        "reviewer": null,
+        "evidence": [],
+        "next": "Compare wording, scene, data, solution and every diagram against known inspirations; document human edits and permissions where needed."
+      },
+      "mathematicsReview": {
+        "status": "not-human-certified",
+        "automatedReference": "tests/accounting.test.cjs"
+      },
+      "automatedReference": "tests/accounting.test.cjs",
+      "sourceConcern": "Written with an AI tool, with an invented shop and numbers chosen for Quidence. Not compared with accounting textbooks or problem collections, and not checked by an accounting teacher (review/accounting-pilot-20261228.md)."
+    },
+    {
+      "id": "accounting-practice:accounting:b4",
+      "family": "accounting-practice",
+      "module": "accounting",
+      "taskId": "b4",
+      "title": "The shop pays $1,800 in cash for three months of rent: March, April and May.",
+      "bankVersion": "accounting-books-1",
+      "availability": "active",
+      "fingerprint": "e24c8a4e4fd57e100a130f0cbcff9755ec4748fcfb861a9d4f0675c0e30f2bf1",
+      "fingerprintScope": "task definition excluding provenance label",
+      "sourceFiles": [
+        {
+          "path": "assets/accounting-books.js",
+          "sha256": "4b0b4b4939c4483c13f005dd90d9a9f5eea3ff94ad22ae0efc2b124ff3c958f3"
+        }
+      ],
+      "sourceReview": {
+        "status": "not-cleared",
+        "reviewer": null,
+        "evidence": [],
+        "next": "Compare wording, scene, data, solution and every diagram against known inspirations; document human edits and permissions where needed."
+      },
+      "mathematicsReview": {
+        "status": "not-human-certified",
+        "automatedReference": "tests/accounting.test.cjs"
+      },
+      "automatedReference": "tests/accounting.test.cjs",
+      "sourceConcern": "Written with an AI tool, with an invented shop and numbers chosen for Quidence. Not compared with accounting textbooks or problem collections, and not checked by an accounting teacher (review/accounting-pilot-20261228.md)."
+    },
+    {
+      "id": "accounting-practice:accounting:b5",
+      "family": "accounting-practice",
+      "module": "accounting",
+      "taskId": "b5",
+      "title": "Inner tubes, cables and chain oil worth $500 arrive. The supplier’s bill is due in April.",
+      "bankVersion": "accounting-books-1",
+      "availability": "active",
+      "fingerprint": "9038142e92c876546876577193edb069a0fd83449ff5d9c921a931ae10270812",
+      "fingerprintScope": "task definition excluding provenance label",
+      "sourceFiles": [
+        {
+          "path": "assets/accounting-books.js",
+          "sha256": "4b0b4b4939c4483c13f005dd90d9a9f5eea3ff94ad22ae0efc2b124ff3c958f3"
+        }
+      ],
+      "sourceReview": {
+        "status": "not-cleared",
+        "reviewer": null,
+        "evidence": [],
+        "next": "Compare wording, scene, data, solution and every diagram against known inspirations; document human edits and permissions where needed."
+      },
+      "mathematicsReview": {
+        "status": "not-human-certified",
+        "automatedReference": "tests/accounting.test.cjs"
+      },
+      "automatedReference": "tests/accounting.test.cjs",
+      "sourceConcern": "Written with an AI tool, with an invented shop and numbers chosen for Quidence. Not compared with accounting textbooks or problem collections, and not checked by an accounting teacher (review/accounting-pilot-20261228.md)."
+    },
+    {
+      "id": "accounting-practice:accounting:b6",
+      "family": "accounting-practice",
+      "module": "accounting",
+      "taskId": "b6",
+      "title": "The shop finishes repairs for several customers. They pay $900 in cash on the spot.",
+      "bankVersion": "accounting-books-1",
+      "availability": "active",
+      "fingerprint": "095a547963680d3d0f6c513671628d13cee52046b11e04e3a3905143934bc8c1",
+      "fingerprintScope": "task definition excluding provenance label",
+      "sourceFiles": [
+        {
+          "path": "assets/accounting-books.js",
+          "sha256": "4b0b4b4939c4483c13f005dd90d9a9f5eea3ff94ad22ae0efc2b124ff3c958f3"
+        }
+      ],
+      "sourceReview": {
+        "status": "not-cleared",
+        "reviewer": null,
+        "evidence": [],
+        "next": "Compare wording, scene, data, solution and every diagram against known inspirations; document human edits and permissions where needed."
+      },
+      "mathematicsReview": {
+        "status": "not-human-certified",
+        "automatedReference": "tests/accounting.test.cjs"
+      },
+      "automatedReference": "tests/accounting.test.cjs",
+      "sourceConcern": "Written with an AI tool, with an invented shop and numbers chosen for Quidence. Not compared with accounting textbooks or problem collections, and not checked by an accounting teacher (review/accounting-pilot-20261228.md)."
+    },
+    {
+      "id": "accounting-practice:accounting:b7",
+      "family": "accounting-practice",
+      "module": "accounting",
+      "taskId": "b7",
+      "title": "The shop finishes repairs on a school’s bicycles and sends the school a bill for $1,200.",
+      "bankVersion": "accounting-books-1",
+      "availability": "active",
+      "fingerprint": "6177716c265265e39e0da93f500efcddf92819ad5c84659a64522356cf55be67",
+      "fingerprintScope": "task definition excluding provenance label",
+      "sourceFiles": [
+        {
+          "path": "assets/accounting-books.js",
+          "sha256": "4b0b4b4939c4483c13f005dd90d9a9f5eea3ff94ad22ae0efc2b124ff3c958f3"
+        }
+      ],
+      "sourceReview": {
+        "status": "not-cleared",
+        "reviewer": null,
+        "evidence": [],
+        "next": "Compare wording, scene, data, solution and every diagram against known inspirations; document human edits and permissions where needed."
+      },
+      "mathematicsReview": {
+        "status": "not-human-certified",
+        "automatedReference": "tests/accounting.test.cjs"
+      },
+      "automatedReference": "tests/accounting.test.cjs",
+      "sourceConcern": "Written with an AI tool, with an invented shop and numbers chosen for Quidence. Not compared with accounting textbooks or problem collections, and not checked by an accounting teacher (review/accounting-pilot-20261228.md)."
+    },
+    {
+      "id": "accounting-practice:accounting:b8",
+      "family": "accounting-practice",
+      "module": "accounting",
+      "taskId": "b8",
+      "title": "A cycling club pays $800 in cash for repairs that the shop will do in April.",
+      "bankVersion": "accounting-books-1",
+      "availability": "active",
+      "fingerprint": "b1f6005c4ec5fa9e50d55a5d507f3edc989fde1eb03b4e905fa3d3ecc270d22f",
+      "fingerprintScope": "task definition excluding provenance label",
+      "sourceFiles": [
+        {
+          "path": "assets/accounting-books.js",
+          "sha256": "4b0b4b4939c4483c13f005dd90d9a9f5eea3ff94ad22ae0efc2b124ff3c958f3"
+        }
+      ],
+      "sourceReview": {
+        "status": "not-cleared",
+        "reviewer": null,
+        "evidence": [],
+        "next": "Compare wording, scene, data, solution and every diagram against known inspirations; document human edits and permissions where needed."
+      },
+      "mathematicsReview": {
+        "status": "not-human-certified",
+        "automatedReference": "tests/accounting.test.cjs"
+      },
+      "automatedReference": "tests/accounting.test.cjs",
+      "sourceConcern": "Written with an AI tool, with an invented shop and numbers chosen for Quidence. Not compared with accounting textbooks or problem collections, and not checked by an accounting teacher (review/accounting-pilot-20261228.md)."
+    },
+    {
+      "id": "accounting-practice:accounting:b9",
+      "family": "accounting-practice",
+      "module": "accounting",
+      "taskId": "b9",
+      "title": "The shop pays $300 in cash toward the supplier’s bill from March 3.",
+      "bankVersion": "accounting-books-1",
+      "availability": "active",
+      "fingerprint": "86a6e1ee975f5ee5b8c1eb4acbad3e2a1c147157b17247c91cb2c764cc3ddea1",
+      "fingerprintScope": "task definition excluding provenance label",
+      "sourceFiles": [
+        {
+          "path": "assets/accounting-books.js",
+          "sha256": "4b0b4b4939c4483c13f005dd90d9a9f5eea3ff94ad22ae0efc2b124ff3c958f3"
+        }
+      ],
+      "sourceReview": {
+        "status": "not-cleared",
+        "reviewer": null,
+        "evidence": [],
+        "next": "Compare wording, scene, data, solution and every diagram against known inspirations; document human edits and permissions where needed."
+      },
+      "mathematicsReview": {
+        "status": "not-human-certified",
+        "automatedReference": "tests/accounting.test.cjs"
+      },
+      "automatedReference": "tests/accounting.test.cjs",
+      "sourceConcern": "Written with an AI tool, with an invented shop and numbers chosen for Quidence. Not compared with accounting textbooks or problem collections, and not checked by an accounting teacher (review/accounting-pilot-20261228.md)."
+    },
+    {
+      "id": "accounting-practice:accounting:m1",
+      "family": "accounting-practice",
+      "module": "accounting",
+      "taskId": "m1",
+      "title": "The shop pays its helper the $150 that was still owed for work in March.",
+      "bankVersion": "accounting-books-1",
+      "availability": "active",
+      "fingerprint": "fca1246e37293a5b6de2d5aec0ba106aca219d158cac8e807549e74a947c621f",
+      "fingerprintScope": "task definition excluding provenance label",
+      "sourceFiles": [
+        {
+          "path": "assets/accounting-books.js",
+          "sha256": "4b0b4b4939c4483c13f005dd90d9a9f5eea3ff94ad22ae0efc2b124ff3c958f3"
+        }
+      ],
+      "sourceReview": {
+        "status": "not-cleared",
+        "reviewer": null,
+        "evidence": [],
+        "next": "Compare wording, scene, data, solution and every diagram against known inspirations; document human edits and permissions where needed."
+      },
+      "mathematicsReview": {
+        "status": "not-human-certified",
+        "automatedReference": "tests/accounting.test.cjs"
+      },
+      "automatedReference": "tests/accounting.test.cjs",
+      "sourceConcern": "Written with an AI tool, with an invented shop and numbers chosen for Quidence. Not compared with accounting textbooks or problem collections, and not checked by an accounting teacher (review/accounting-pilot-20261228.md)."
+    },
+    {
+      "id": "accounting-practice:accounting:m10",
+      "family": "accounting-practice",
+      "module": "accounting",
+      "taskId": "m10",
+      "title": "The helper has earned $200 that will be paid in May.",
+      "bankVersion": "accounting-books-1",
+      "availability": "active",
+      "fingerprint": "2db4e7b9af220c0d0abd5b45b7ec654b4bb451217b07e28a88a772b3d290c661",
+      "fingerprintScope": "task definition excluding provenance label",
+      "sourceFiles": [
+        {
+          "path": "assets/accounting-books.js",
+          "sha256": "4b0b4b4939c4483c13f005dd90d9a9f5eea3ff94ad22ae0efc2b124ff3c958f3"
+        }
+      ],
+      "sourceReview": {
+        "status": "not-cleared",
+        "reviewer": null,
+        "evidence": [],
+        "next": "Compare wording, scene, data, solution and every diagram against known inspirations; document human edits and permissions where needed."
+      },
+      "mathematicsReview": {
+        "status": "not-human-certified",
+        "automatedReference": "tests/accounting.test.cjs"
+      },
+      "automatedReference": "tests/accounting.test.cjs",
+      "sourceConcern": "Written with an AI tool, with an invented shop and numbers chosen for Quidence. Not compared with accounting textbooks or problem collections, and not checked by an accounting teacher (review/accounting-pilot-20261228.md)."
+    },
+    {
+      "id": "accounting-practice:accounting:m2",
+      "family": "accounting-practice",
+      "module": "accounting",
+      "taskId": "m2",
+      "title": "The shop does the repairs that the cycling club paid $800 for in March.",
+      "bankVersion": "accounting-books-1",
+      "availability": "active",
+      "fingerprint": "05123e64438aef2f6d81acf4a2b4f2a2a0a986b38e6711cf247cc572422e3300",
+      "fingerprintScope": "task definition excluding provenance label",
+      "sourceFiles": [
+        {
+          "path": "assets/accounting-books.js",
+          "sha256": "4b0b4b4939c4483c13f005dd90d9a9f5eea3ff94ad22ae0efc2b124ff3c958f3"
+        }
+      ],
+      "sourceReview": {
+        "status": "not-cleared",
+        "reviewer": null,
+        "evidence": [],
+        "next": "Compare wording, scene, data, solution and every diagram against known inspirations; document human edits and permissions where needed."
+      },
+      "mathematicsReview": {
+        "status": "not-human-certified",
+        "automatedReference": "tests/accounting.test.cjs"
+      },
+      "automatedReference": "tests/accounting.test.cjs",
+      "sourceConcern": "Written with an AI tool, with an invented shop and numbers chosen for Quidence. Not compared with accounting textbooks or problem collections, and not checked by an accounting teacher (review/accounting-pilot-20261228.md)."
+    },
+    {
+      "id": "accounting-practice:accounting:m3",
+      "family": "accounting-practice",
+      "module": "accounting",
+      "taskId": "m3",
+      "title": "Supplies worth $350 arrive. The supplier’s bill is due in May.",
+      "bankVersion": "accounting-books-1",
+      "availability": "active",
+      "fingerprint": "35226fe0c3aa935736d49aa5bb0e1c9c3f6e4463d3ebc7e71d8959f9180600e7",
+      "fingerprintScope": "task definition excluding provenance label",
+      "sourceFiles": [
+        {
+          "path": "assets/accounting-books.js",
+          "sha256": "4b0b4b4939c4483c13f005dd90d9a9f5eea3ff94ad22ae0efc2b124ff3c958f3"
+        }
+      ],
+      "sourceReview": {
+        "status": "not-cleared",
+        "reviewer": null,
+        "evidence": [],
+        "next": "Compare wording, scene, data, solution and every diagram against known inspirations; document human edits and permissions where needed."
+      },
+      "mathematicsReview": {
+        "status": "not-human-certified",
+        "automatedReference": "tests/accounting.test.cjs"
+      },
+      "automatedReference": "tests/accounting.test.cjs",
+      "sourceConcern": "Written with an AI tool, with an invented shop and numbers chosen for Quidence. Not compared with accounting textbooks or problem collections, and not checked by an accounting teacher (review/accounting-pilot-20261228.md)."
+    },
+    {
+      "id": "accounting-practice:accounting:m4",
+      "family": "accounting-practice",
+      "module": "accounting",
+      "taskId": "m4",
+      "title": "The shop finishes repairs for $640, and the customers pay in cash.",
+      "bankVersion": "accounting-books-1",
+      "availability": "active",
+      "fingerprint": "ea2a805c0626b2c076f7c5d60c202ba1d240dedfbfccda01a6bbbdbc5655621f",
+      "fingerprintScope": "task definition excluding provenance label",
+      "sourceFiles": [
+        {
+          "path": "assets/accounting-books.js",
+          "sha256": "4b0b4b4939c4483c13f005dd90d9a9f5eea3ff94ad22ae0efc2b124ff3c958f3"
+        }
+      ],
+      "sourceReview": {
+        "status": "not-cleared",
+        "reviewer": null,
+        "evidence": [],
+        "next": "Compare wording, scene, data, solution and every diagram against known inspirations; document human edits and permissions where needed."
+      },
+      "mathematicsReview": {
+        "status": "not-human-certified",
+        "automatedReference": "tests/accounting.test.cjs"
+      },
+      "automatedReference": "tests/accounting.test.cjs",
+      "sourceConcern": "Written with an AI tool, with an invented shop and numbers chosen for Quidence. Not compared with accounting textbooks or problem collections, and not checked by an accounting teacher (review/accounting-pilot-20261228.md)."
+    },
+    {
+      "id": "accounting-practice:accounting:m5",
+      "family": "accounting-practice",
+      "module": "accounting",
+      "taskId": "m5",
+      "title": "The school pays the last $500 of the bill that the shop sent it in March.",
+      "bankVersion": "accounting-books-1",
+      "availability": "active",
+      "fingerprint": "e9e077ac6ed52ca85f0bd33154e628dacf834a17917383b175e065ace488cace",
+      "fingerprintScope": "task definition excluding provenance label",
+      "sourceFiles": [
+        {
+          "path": "assets/accounting-books.js",
+          "sha256": "4b0b4b4939c4483c13f005dd90d9a9f5eea3ff94ad22ae0efc2b124ff3c958f3"
+        }
+      ],
+      "sourceReview": {
+        "status": "not-cleared",
+        "reviewer": null,
+        "evidence": [],
+        "next": "Compare wording, scene, data, solution and every diagram against known inspirations; document human edits and permissions where needed."
+      },
+      "mathematicsReview": {
+        "status": "not-human-certified",
+        "automatedReference": "tests/accounting.test.cjs"
+      },
+      "automatedReference": "tests/accounting.test.cjs",
+      "sourceConcern": "Written with an AI tool, with an invented shop and numbers chosen for Quidence. Not compared with accounting textbooks or problem collections, and not checked by an accounting teacher (review/accounting-pilot-20261228.md)."
+    },
+    {
+      "id": "accounting-practice:accounting:m6",
+      "family": "accounting-practice",
+      "module": "accounting",
+      "taskId": "m6",
+      "title": "The shop buys a $900 machine for truing wheels and pays in cash. It should last for years.",
+      "bankVersion": "accounting-books-1",
+      "availability": "active",
+      "fingerprint": "5cd7a1782a9fc409da517663769b9fb91ccc975654152222a138a6c9b02e4b24",
+      "fingerprintScope": "task definition excluding provenance label",
+      "sourceFiles": [
+        {
+          "path": "assets/accounting-books.js",
+          "sha256": "4b0b4b4939c4483c13f005dd90d9a9f5eea3ff94ad22ae0efc2b124ff3c958f3"
+        }
+      ],
+      "sourceReview": {
+        "status": "not-cleared",
+        "reviewer": null,
+        "evidence": [],
+        "next": "Compare wording, scene, data, solution and every diagram against known inspirations; document human edits and permissions where needed."
+      },
+      "mathematicsReview": {
+        "status": "not-human-certified",
+        "automatedReference": "tests/accounting.test.cjs"
+      },
+      "automatedReference": "tests/accounting.test.cjs",
+      "sourceConcern": "Written with an AI tool, with an invented shop and numbers chosen for Quidence. Not compared with accounting textbooks or problem collections, and not checked by an accounting teacher (review/accounting-pilot-20261228.md)."
+    },
+    {
+      "id": "accounting-practice:accounting:m7",
+      "family": "accounting-practice",
+      "module": "accounting",
+      "taskId": "m7",
+      "title": "Noor takes $300 in cash out of the shop for personal use.",
+      "bankVersion": "accounting-books-1",
+      "availability": "active",
+      "fingerprint": "e4f4ca425a68cfc3f8026bdf58237a3c43d12568e3212e3e0e1e89a02876e7c2",
+      "fingerprintScope": "task definition excluding provenance label",
+      "sourceFiles": [
+        {
+          "path": "assets/accounting-books.js",
+          "sha256": "4b0b4b4939c4483c13f005dd90d9a9f5eea3ff94ad22ae0efc2b124ff3c958f3"
+        }
+      ],
+      "sourceReview": {
+        "status": "not-cleared",
+        "reviewer": null,
+        "evidence": [],
+        "next": "Compare wording, scene, data, solution and every diagram against known inspirations; document human edits and permissions where needed."
+      },
+      "mathematicsReview": {
+        "status": "not-human-certified",
+        "automatedReference": "tests/accounting.test.cjs"
+      },
+      "automatedReference": "tests/accounting.test.cjs",
+      "sourceConcern": "Written with an AI tool, with an invented shop and numbers chosen for Quidence. Not compared with accounting textbooks or problem collections, and not checked by an accounting teacher (review/accounting-pilot-20261228.md)."
+    },
+    {
+      "id": "accounting-practice:accounting:m8",
+      "family": "accounting-practice",
+      "module": "accounting",
+      "taskId": "m8",
+      "title": "A hiking club pays $250 in cash for repairs that the shop will do in June.",
+      "bankVersion": "accounting-books-1",
+      "availability": "active",
+      "fingerprint": "821f74346a690a7fc5b90d30e61afc8f9e83038d8c806b6e745ea36cc95333fa",
+      "fingerprintScope": "task definition excluding provenance label",
+      "sourceFiles": [
+        {
+          "path": "assets/accounting-books.js",
+          "sha256": "4b0b4b4939c4483c13f005dd90d9a9f5eea3ff94ad22ae0efc2b124ff3c958f3"
+        }
+      ],
+      "sourceReview": {
+        "status": "not-cleared",
+        "reviewer": null,
+        "evidence": [],
+        "next": "Compare wording, scene, data, solution and every diagram against known inspirations; document human edits and permissions where needed."
+      },
+      "mathematicsReview": {
+        "status": "not-human-certified",
+        "automatedReference": "tests/accounting.test.cjs"
+      },
+      "automatedReference": "tests/accounting.test.cjs",
+      "sourceConcern": "Written with an AI tool, with an invented shop and numbers chosen for Quidence. Not compared with accounting textbooks or problem collections, and not checked by an accounting teacher (review/accounting-pilot-20261228.md)."
+    },
+    {
+      "id": "accounting-practice:accounting:m9",
+      "family": "accounting-practice",
+      "module": "accounting",
+      "taskId": "m9",
+      "title": "In March the shop paid $1,800 for three months of rent. April is over, so the second month is used up.",
+      "bankVersion": "accounting-books-1",
+      "availability": "active",
+      "fingerprint": "05affba853cb726fcb071269a30ae37a7be1f1017d27652c76f29ee6d4df150a",
+      "fingerprintScope": "task definition excluding provenance label",
+      "sourceFiles": [
+        {
+          "path": "assets/accounting-books.js",
+          "sha256": "4b0b4b4939c4483c13f005dd90d9a9f5eea3ff94ad22ae0efc2b124ff3c958f3"
+        }
+      ],
+      "sourceReview": {
+        "status": "not-cleared",
+        "reviewer": null,
+        "evidence": [],
+        "next": "Compare wording, scene, data, solution and every diagram against known inspirations; document human edits and permissions where needed."
+      },
+      "mathematicsReview": {
+        "status": "not-human-certified",
+        "automatedReference": "tests/accounting.test.cjs"
+      },
+      "automatedReference": "tests/accounting.test.cjs",
+      "sourceConcern": "Written with an AI tool, with an invented shop and numbers chosen for Quidence. Not compared with accounting textbooks or problem collections, and not checked by an accounting teacher (review/accounting-pilot-20261228.md)."
+    },
+    {
+      "id": "accounting-practice:accounting:s1",
+      "family": "accounting-practice",
+      "module": "accounting",
+      "taskId": "s1",
+      "title": "Cash in the shop’s drawer",
+      "bankVersion": "accounting-books-1",
+      "availability": "active",
+      "fingerprint": "b499c58570e38298201495232abf515ffb7d2ccafe698fa9901662ebe26e878b",
+      "fingerprintScope": "task definition excluding provenance label",
+      "sourceFiles": [
+        {
+          "path": "assets/accounting-books.js",
+          "sha256": "4b0b4b4939c4483c13f005dd90d9a9f5eea3ff94ad22ae0efc2b124ff3c958f3"
+        }
+      ],
+      "sourceReview": {
+        "status": "not-cleared",
+        "reviewer": null,
+        "evidence": [],
+        "next": "Compare wording, scene, data, solution and every diagram against known inspirations; document human edits and permissions where needed."
+      },
+      "mathematicsReview": {
+        "status": "not-human-certified",
+        "automatedReference": "tests/accounting.test.cjs"
+      },
+      "automatedReference": "tests/accounting.test.cjs",
+      "sourceConcern": "Written with an AI tool, with an invented shop and numbers chosen for Quidence. Not compared with accounting textbooks or problem collections, and not checked by an accounting teacher (review/accounting-pilot-20261228.md)."
+    },
+    {
+      "id": "accounting-practice:accounting:s10",
+      "family": "accounting-practice",
+      "module": "accounting",
+      "taskId": "s10",
+      "title": "Last month’s rent, already paid",
+      "bankVersion": "accounting-books-1",
+      "availability": "active",
+      "fingerprint": "75993dd635af6493d2bdb45fed41d538e527daf433326cfdddf955a1e51e1811",
+      "fingerprintScope": "task definition excluding provenance label",
+      "sourceFiles": [
+        {
+          "path": "assets/accounting-books.js",
+          "sha256": "4b0b4b4939c4483c13f005dd90d9a9f5eea3ff94ad22ae0efc2b124ff3c958f3"
+        }
+      ],
+      "sourceReview": {
+        "status": "not-cleared",
+        "reviewer": null,
+        "evidence": [],
+        "next": "Compare wording, scene, data, solution and every diagram against known inspirations; document human edits and permissions where needed."
+      },
+      "mathematicsReview": {
+        "status": "not-human-certified",
+        "automatedReference": "tests/accounting.test.cjs"
+      },
+      "automatedReference": "tests/accounting.test.cjs",
+      "sourceConcern": "Written with an AI tool, with an invented shop and numbers chosen for Quidence. Not compared with accounting textbooks or problem collections, and not checked by an accounting teacher (review/accounting-pilot-20261228.md)."
+    },
+    {
+      "id": "accounting-practice:accounting:s11",
+      "family": "accounting-practice",
+      "module": "accounting",
+      "taskId": "s11",
+      "title": "The bicycle that Noor, the owner, rides at weekends and paid for personally",
+      "bankVersion": "accounting-books-1",
+      "availability": "active",
+      "fingerprint": "97a04f9508b8584dbb177cd1e12f0e57a2917c9132b38030391e2da864aaf464",
+      "fingerprintScope": "task definition excluding provenance label",
+      "sourceFiles": [
+        {
+          "path": "assets/accounting-books.js",
+          "sha256": "4b0b4b4939c4483c13f005dd90d9a9f5eea3ff94ad22ae0efc2b124ff3c958f3"
+        }
+      ],
+      "sourceReview": {
+        "status": "not-cleared",
+        "reviewer": null,
+        "evidence": [],
+        "next": "Compare wording, scene, data, solution and every diagram against known inspirations; document human edits and permissions where needed."
+      },
+      "mathematicsReview": {
+        "status": "not-human-certified",
+        "automatedReference": "tests/accounting.test.cjs"
+      },
+      "automatedReference": "tests/accounting.test.cjs",
+      "sourceConcern": "Written with an AI tool, with an invented shop and numbers chosen for Quidence. Not compared with accounting textbooks or problem collections, and not checked by an accounting teacher (review/accounting-pilot-20261228.md)."
+    },
+    {
+      "id": "accounting-practice:accounting:s12",
+      "family": "accounting-practice",
+      "module": "accounting",
+      "taskId": "s12",
+      "title": "A customer’s bicycle that is in the shop for a repair",
+      "bankVersion": "accounting-books-1",
+      "availability": "active",
+      "fingerprint": "b9420b93bd31a0778eac27e772b1dc17a7bcfd6df1ada2c10fd45ea051a5b271",
+      "fingerprintScope": "task definition excluding provenance label",
+      "sourceFiles": [
+        {
+          "path": "assets/accounting-books.js",
+          "sha256": "4b0b4b4939c4483c13f005dd90d9a9f5eea3ff94ad22ae0efc2b124ff3c958f3"
+        }
+      ],
+      "sourceReview": {
+        "status": "not-cleared",
+        "reviewer": null,
+        "evidence": [],
+        "next": "Compare wording, scene, data, solution and every diagram against known inspirations; document human edits and permissions where needed."
+      },
+      "mathematicsReview": {
+        "status": "not-human-certified",
+        "automatedReference": "tests/accounting.test.cjs"
+      },
+      "automatedReference": "tests/accounting.test.cjs",
+      "sourceConcern": "Written with an AI tool, with an invented shop and numbers chosen for Quidence. Not compared with accounting textbooks or problem collections, and not checked by an accounting teacher (review/accounting-pilot-20261228.md)."
+    },
+    {
+      "id": "accounting-practice:accounting:s2",
+      "family": "accounting-practice",
+      "module": "accounting",
+      "taskId": "s2",
+      "title": "A bank loan that the shop took out to buy tools",
+      "bankVersion": "accounting-books-1",
+      "availability": "active",
+      "fingerprint": "84b14a83f220b9560d17ee7b2d6710af3461c9766c9577c450d3e62665815062",
+      "fingerprintScope": "task definition excluding provenance label",
+      "sourceFiles": [
+        {
+          "path": "assets/accounting-books.js",
+          "sha256": "4b0b4b4939c4483c13f005dd90d9a9f5eea3ff94ad22ae0efc2b124ff3c958f3"
+        }
+      ],
+      "sourceReview": {
+        "status": "not-cleared",
+        "reviewer": null,
+        "evidence": [],
+        "next": "Compare wording, scene, data, solution and every diagram against known inspirations; document human edits and permissions where needed."
+      },
+      "mathematicsReview": {
+        "status": "not-human-certified",
+        "automatedReference": "tests/accounting.test.cjs"
+      },
+      "automatedReference": "tests/accounting.test.cjs",
+      "sourceConcern": "Written with an AI tool, with an invented shop and numbers chosen for Quidence. Not compared with accounting textbooks or problem collections, and not checked by an accounting teacher (review/accounting-pilot-20261228.md)."
+    },
+    {
+      "id": "accounting-practice:accounting:s3",
+      "family": "accounting-practice",
+      "module": "accounting",
+      "taskId": "s3",
+      "title": "The tools that were bought with that loan",
+      "bankVersion": "accounting-books-1",
+      "availability": "active",
+      "fingerprint": "f16a02e94a07f8cf4c8756a80e9d0c6b3d118b2ad9ea4b37e391dec0d27b1192",
+      "fingerprintScope": "task definition excluding provenance label",
+      "sourceFiles": [
+        {
+          "path": "assets/accounting-books.js",
+          "sha256": "4b0b4b4939c4483c13f005dd90d9a9f5eea3ff94ad22ae0efc2b124ff3c958f3"
+        }
+      ],
+      "sourceReview": {
+        "status": "not-cleared",
+        "reviewer": null,
+        "evidence": [],
+        "next": "Compare wording, scene, data, solution and every diagram against known inspirations; document human edits and permissions where needed."
+      },
+      "mathematicsReview": {
+        "status": "not-human-certified",
+        "automatedReference": "tests/accounting.test.cjs"
+      },
+      "automatedReference": "tests/accounting.test.cjs",
+      "sourceConcern": "Written with an AI tool, with an invented shop and numbers chosen for Quidence. Not compared with accounting textbooks or problem collections, and not checked by an accounting teacher (review/accounting-pilot-20261228.md)."
+    },
+    {
+      "id": "accounting-practice:accounting:s4",
+      "family": "accounting-practice",
+      "module": "accounting",
+      "taskId": "s4",
+      "title": "A supplier’s bill, due next month, for inner tubes that have arrived",
+      "bankVersion": "accounting-books-1",
+      "availability": "active",
+      "fingerprint": "8ff6aecdee6b601edb75ee93a8ff5ca5fb03ba13bbdea5ea4cbe919afc75d5bf",
+      "fingerprintScope": "task definition excluding provenance label",
+      "sourceFiles": [
+        {
+          "path": "assets/accounting-books.js",
+          "sha256": "4b0b4b4939c4483c13f005dd90d9a9f5eea3ff94ad22ae0efc2b124ff3c958f3"
+        }
+      ],
+      "sourceReview": {
+        "status": "not-cleared",
+        "reviewer": null,
+        "evidence": [],
+        "next": "Compare wording, scene, data, solution and every diagram against known inspirations; document human edits and permissions where needed."
+      },
+      "mathematicsReview": {
+        "status": "not-human-certified",
+        "automatedReference": "tests/accounting.test.cjs"
+      },
+      "automatedReference": "tests/accounting.test.cjs",
+      "sourceConcern": "Written with an AI tool, with an invented shop and numbers chosen for Quidence. Not compared with accounting textbooks or problem collections, and not checked by an accounting teacher (review/accounting-pilot-20261228.md)."
+    },
+    {
+      "id": "accounting-practice:accounting:s5",
+      "family": "accounting-practice",
+      "module": "accounting",
+      "taskId": "s5",
+      "title": "A bill that the shop sent to a customer for a finished repair, not paid yet",
+      "bankVersion": "accounting-books-1",
+      "availability": "active",
+      "fingerprint": "61e72a1da055bbd4020695ff760b72cbff238eeb5e358a31e449e10dfeabc69f",
+      "fingerprintScope": "task definition excluding provenance label",
+      "sourceFiles": [
+        {
+          "path": "assets/accounting-books.js",
+          "sha256": "4b0b4b4939c4483c13f005dd90d9a9f5eea3ff94ad22ae0efc2b124ff3c958f3"
+        }
+      ],
+      "sourceReview": {
+        "status": "not-cleared",
+        "reviewer": null,
+        "evidence": [],
+        "next": "Compare wording, scene, data, solution and every diagram against known inspirations; document human edits and permissions where needed."
+      },
+      "mathematicsReview": {
+        "status": "not-human-certified",
+        "automatedReference": "tests/accounting.test.cjs"
+      },
+      "automatedReference": "tests/accounting.test.cjs",
+      "sourceConcern": "Written with an AI tool, with an invented shop and numbers chosen for Quidence. Not compared with accounting textbooks or problem collections, and not checked by an accounting teacher (review/accounting-pilot-20261228.md)."
+    },
+    {
+      "id": "accounting-practice:accounting:s6",
+      "family": "accounting-practice",
+      "module": "accounting",
+      "taskId": "s6",
+      "title": "A repair that a customer has already paid for and the shop has not done yet",
+      "bankVersion": "accounting-books-1",
+      "availability": "active",
+      "fingerprint": "8c453b483f6b71995b0054fb904c362f6d0be50f66e2be162f1ff22c6df9c3fc",
+      "fingerprintScope": "task definition excluding provenance label",
+      "sourceFiles": [
+        {
+          "path": "assets/accounting-books.js",
+          "sha256": "4b0b4b4939c4483c13f005dd90d9a9f5eea3ff94ad22ae0efc2b124ff3c958f3"
+        }
+      ],
+      "sourceReview": {
+        "status": "not-cleared",
+        "reviewer": null,
+        "evidence": [],
+        "next": "Compare wording, scene, data, solution and every diagram against known inspirations; document human edits and permissions where needed."
+      },
+      "mathematicsReview": {
+        "status": "not-human-certified",
+        "automatedReference": "tests/accounting.test.cjs"
+      },
+      "automatedReference": "tests/accounting.test.cjs",
+      "sourceConcern": "Written with an AI tool, with an invented shop and numbers chosen for Quidence. Not compared with accounting textbooks or problem collections, and not checked by an accounting teacher (review/accounting-pilot-20261228.md)."
+    },
+    {
+      "id": "accounting-practice:accounting:s7",
+      "family": "accounting-practice",
+      "module": "accounting",
+      "taskId": "s7",
+      "title": "Next month’s rent, already paid",
+      "bankVersion": "accounting-books-1",
+      "availability": "active",
+      "fingerprint": "8084accf435a4686eaadbc5dd4ea2454cef51a29213143f2e7e6a861f32371af",
+      "fingerprintScope": "task definition excluding provenance label",
+      "sourceFiles": [
+        {
+          "path": "assets/accounting-books.js",
+          "sha256": "4b0b4b4939c4483c13f005dd90d9a9f5eea3ff94ad22ae0efc2b124ff3c958f3"
+        }
+      ],
+      "sourceReview": {
+        "status": "not-cleared",
+        "reviewer": null,
+        "evidence": [],
+        "next": "Compare wording, scene, data, solution and every diagram against known inspirations; document human edits and permissions where needed."
+      },
+      "mathematicsReview": {
+        "status": "not-human-certified",
+        "automatedReference": "tests/accounting.test.cjs"
+      },
+      "automatedReference": "tests/accounting.test.cjs",
+      "sourceConcern": "Written with an AI tool, with an invented shop and numbers chosen for Quidence. Not compared with accounting textbooks or problem collections, and not checked by an accounting teacher (review/accounting-pilot-20261228.md)."
+    },
+    {
+      "id": "accounting-practice:accounting:s8",
+      "family": "accounting-practice",
+      "module": "accounting",
+      "taskId": "s8",
+      "title": "Pay that the helper earned last week and has not received yet",
+      "bankVersion": "accounting-books-1",
+      "availability": "active",
+      "fingerprint": "ab235c1746495b1df2ba227a17b9fe0539e6a93dcb0798e6114e823fddba7cb4",
+      "fingerprintScope": "task definition excluding provenance label",
+      "sourceFiles": [
+        {
+          "path": "assets/accounting-books.js",
+          "sha256": "4b0b4b4939c4483c13f005dd90d9a9f5eea3ff94ad22ae0efc2b124ff3c958f3"
+        }
+      ],
+      "sourceReview": {
+        "status": "not-cleared",
+        "reviewer": null,
+        "evidence": [],
+        "next": "Compare wording, scene, data, solution and every diagram against known inspirations; document human edits and permissions where needed."
+      },
+      "mathematicsReview": {
+        "status": "not-human-certified",
+        "automatedReference": "tests/accounting.test.cjs"
+      },
+      "automatedReference": "tests/accounting.test.cjs",
+      "sourceConcern": "Written with an AI tool, with an invented shop and numbers chosen for Quidence. Not compared with accounting textbooks or problem collections, and not checked by an accounting teacher (review/accounting-pilot-20261228.md)."
+    },
+    {
+      "id": "accounting-practice:accounting:s9",
+      "family": "accounting-practice",
+      "module": "accounting",
+      "taskId": "s9",
+      "title": "The shop’s delivery van, which costs $1,000 a year to run",
+      "bankVersion": "accounting-books-1",
+      "availability": "active",
+      "fingerprint": "2c360ba99715b3b71851e2c6027262b69fa04f116b64bc9a95b3798641e3ebf2",
+      "fingerprintScope": "task definition excluding provenance label",
+      "sourceFiles": [
+        {
+          "path": "assets/accounting-books.js",
+          "sha256": "4b0b4b4939c4483c13f005dd90d9a9f5eea3ff94ad22ae0efc2b124ff3c958f3"
+        }
+      ],
+      "sourceReview": {
+        "status": "not-cleared",
+        "reviewer": null,
+        "evidence": [],
+        "next": "Compare wording, scene, data, solution and every diagram against known inspirations; document human edits and permissions where needed."
+      },
+      "mathematicsReview": {
+        "status": "not-human-certified",
+        "automatedReference": "tests/accounting.test.cjs"
+      },
+      "automatedReference": "tests/accounting.test.cjs",
+      "sourceConcern": "Written with an AI tool, with an invented shop and numbers chosen for Quidence. Not compared with accounting textbooks or problem collections, and not checked by an accounting teacher (review/accounting-pilot-20261228.md)."
+    },
+    {
       "id": "algebra-adaptive:aa01:E-bridge",
       "family": "algebra-adaptive",
       "module": "aa01",
@@ -22,7 +1153,7 @@
         },
         {
           "path": "modules/aa01/dist/app.js",
-          "sha256": "2bee4ffc57b9d29ce4c608247d868a340ff0583563d87b9e3c76cc09b31cf298"
+          "sha256": "7f51776ceb66753633c2027e41cccf84434000b76be28c6ef76733f6d3676138"
         }
       ],
       "sourceReview": {
@@ -53,7 +1184,7 @@
         },
         {
           "path": "modules/aa01/dist/app.js",
-          "sha256": "2bee4ffc57b9d29ce4c608247d868a340ff0583563d87b9e3c76cc09b31cf298"
+          "sha256": "7f51776ceb66753633c2027e41cccf84434000b76be28c6ef76733f6d3676138"
         }
       ],
       "sourceReview": {
@@ -84,7 +1215,7 @@
         },
         {
           "path": "modules/aa01/dist/app.js",
-          "sha256": "2bee4ffc57b9d29ce4c608247d868a340ff0583563d87b9e3c76cc09b31cf298"
+          "sha256": "7f51776ceb66753633c2027e41cccf84434000b76be28c6ef76733f6d3676138"
         }
       ],
       "sourceReview": {
@@ -115,7 +1246,7 @@
         },
         {
           "path": "modules/aa01/dist/app.js",
-          "sha256": "2bee4ffc57b9d29ce4c608247d868a340ff0583563d87b9e3c76cc09b31cf298"
+          "sha256": "7f51776ceb66753633c2027e41cccf84434000b76be28c6ef76733f6d3676138"
         }
       ],
       "sourceReview": {
@@ -146,7 +1277,7 @@
         },
         {
           "path": "modules/aa01/dist/app.js",
-          "sha256": "2bee4ffc57b9d29ce4c608247d868a340ff0583563d87b9e3c76cc09b31cf298"
+          "sha256": "7f51776ceb66753633c2027e41cccf84434000b76be28c6ef76733f6d3676138"
         }
       ],
       "sourceReview": {
@@ -177,7 +1308,7 @@
         },
         {
           "path": "modules/aa01/dist/app.js",
-          "sha256": "2bee4ffc57b9d29ce4c608247d868a340ff0583563d87b9e3c76cc09b31cf298"
+          "sha256": "7f51776ceb66753633c2027e41cccf84434000b76be28c6ef76733f6d3676138"
         }
       ],
       "sourceReview": {
@@ -208,7 +1339,7 @@
         },
         {
           "path": "modules/aa01/dist/app.js",
-          "sha256": "2bee4ffc57b9d29ce4c608247d868a340ff0583563d87b9e3c76cc09b31cf298"
+          "sha256": "7f51776ceb66753633c2027e41cccf84434000b76be28c6ef76733f6d3676138"
         }
       ],
       "sourceReview": {
@@ -239,7 +1370,7 @@
         },
         {
           "path": "modules/aa01/dist/app.js",
-          "sha256": "2bee4ffc57b9d29ce4c608247d868a340ff0583563d87b9e3c76cc09b31cf298"
+          "sha256": "7f51776ceb66753633c2027e41cccf84434000b76be28c6ef76733f6d3676138"
         }
       ],
       "sourceReview": {
@@ -270,7 +1401,7 @@
         },
         {
           "path": "modules/aa01/dist/app.js",
-          "sha256": "2bee4ffc57b9d29ce4c608247d868a340ff0583563d87b9e3c76cc09b31cf298"
+          "sha256": "7f51776ceb66753633c2027e41cccf84434000b76be28c6ef76733f6d3676138"
         }
       ],
       "sourceReview": {
@@ -301,7 +1432,7 @@
         },
         {
           "path": "modules/aa01/dist/app.js",
-          "sha256": "2bee4ffc57b9d29ce4c608247d868a340ff0583563d87b9e3c76cc09b31cf298"
+          "sha256": "7f51776ceb66753633c2027e41cccf84434000b76be28c6ef76733f6d3676138"
         }
       ],
       "sourceReview": {
@@ -332,7 +1463,7 @@
         },
         {
           "path": "modules/aa01/dist/app.js",
-          "sha256": "2bee4ffc57b9d29ce4c608247d868a340ff0583563d87b9e3c76cc09b31cf298"
+          "sha256": "7f51776ceb66753633c2027e41cccf84434000b76be28c6ef76733f6d3676138"
         }
       ],
       "sourceReview": {
@@ -363,7 +1494,7 @@
         },
         {
           "path": "modules/aa01/dist/app.js",
-          "sha256": "2bee4ffc57b9d29ce4c608247d868a340ff0583563d87b9e3c76cc09b31cf298"
+          "sha256": "7f51776ceb66753633c2027e41cccf84434000b76be28c6ef76733f6d3676138"
         }
       ],
       "sourceReview": {
@@ -394,7 +1525,7 @@
         },
         {
           "path": "modules/aa01/dist/app.js",
-          "sha256": "2bee4ffc57b9d29ce4c608247d868a340ff0583563d87b9e3c76cc09b31cf298"
+          "sha256": "7f51776ceb66753633c2027e41cccf84434000b76be28c6ef76733f6d3676138"
         }
       ],
       "sourceReview": {
@@ -425,7 +1556,7 @@
         },
         {
           "path": "modules/aa01/dist/app.js",
-          "sha256": "2bee4ffc57b9d29ce4c608247d868a340ff0583563d87b9e3c76cc09b31cf298"
+          "sha256": "7f51776ceb66753633c2027e41cccf84434000b76be28c6ef76733f6d3676138"
         }
       ],
       "sourceReview": {
@@ -456,7 +1587,7 @@
         },
         {
           "path": "modules/aa01/dist/app.js",
-          "sha256": "2bee4ffc57b9d29ce4c608247d868a340ff0583563d87b9e3c76cc09b31cf298"
+          "sha256": "7f51776ceb66753633c2027e41cccf84434000b76be28c6ef76733f6d3676138"
         }
       ],
       "sourceReview": {
@@ -487,7 +1618,7 @@
         },
         {
           "path": "modules/aa01/dist/app.js",
-          "sha256": "2bee4ffc57b9d29ce4c608247d868a340ff0583563d87b9e3c76cc09b31cf298"
+          "sha256": "7f51776ceb66753633c2027e41cccf84434000b76be28c6ef76733f6d3676138"
         }
       ],
       "sourceReview": {
@@ -518,7 +1649,7 @@
         },
         {
           "path": "modules/aa01/dist/app.js",
-          "sha256": "2bee4ffc57b9d29ce4c608247d868a340ff0583563d87b9e3c76cc09b31cf298"
+          "sha256": "7f51776ceb66753633c2027e41cccf84434000b76be28c6ef76733f6d3676138"
         }
       ],
       "sourceReview": {
@@ -549,7 +1680,7 @@
         },
         {
           "path": "modules/aa01/dist/app.js",
-          "sha256": "2bee4ffc57b9d29ce4c608247d868a340ff0583563d87b9e3c76cc09b31cf298"
+          "sha256": "7f51776ceb66753633c2027e41cccf84434000b76be28c6ef76733f6d3676138"
         }
       ],
       "sourceReview": {
@@ -28962,7 +30093,7 @@
         },
         {
           "path": "modules/ac01/dist/engine.js",
-          "sha256": "97f4fb892e1d22a580158946169350b43209f5b677d6921d39509a028d1f4734"
+          "sha256": "caaaa01220675f690d798cdcc18689a25ec21ac61f52c7c9e3695f034f250367"
         }
       ],
       "sourceReview": {
@@ -28993,7 +30124,7 @@
         },
         {
           "path": "modules/ac01/dist/engine.js",
-          "sha256": "97f4fb892e1d22a580158946169350b43209f5b677d6921d39509a028d1f4734"
+          "sha256": "caaaa01220675f690d798cdcc18689a25ec21ac61f52c7c9e3695f034f250367"
         }
       ],
       "sourceReview": {
@@ -29024,7 +30155,7 @@
         },
         {
           "path": "modules/ac01/dist/engine.js",
-          "sha256": "97f4fb892e1d22a580158946169350b43209f5b677d6921d39509a028d1f4734"
+          "sha256": "caaaa01220675f690d798cdcc18689a25ec21ac61f52c7c9e3695f034f250367"
         }
       ],
       "sourceReview": {
@@ -29055,7 +30186,7 @@
         },
         {
           "path": "modules/ac01/dist/engine.js",
-          "sha256": "97f4fb892e1d22a580158946169350b43209f5b677d6921d39509a028d1f4734"
+          "sha256": "caaaa01220675f690d798cdcc18689a25ec21ac61f52c7c9e3695f034f250367"
         }
       ],
       "sourceReview": {
@@ -29086,7 +30217,7 @@
         },
         {
           "path": "modules/ac01/dist/engine.js",
-          "sha256": "97f4fb892e1d22a580158946169350b43209f5b677d6921d39509a028d1f4734"
+          "sha256": "caaaa01220675f690d798cdcc18689a25ec21ac61f52c7c9e3695f034f250367"
         }
       ],
       "sourceReview": {
@@ -29117,7 +30248,7 @@
         },
         {
           "path": "modules/ac01/dist/engine.js",
-          "sha256": "97f4fb892e1d22a580158946169350b43209f5b677d6921d39509a028d1f4734"
+          "sha256": "caaaa01220675f690d798cdcc18689a25ec21ac61f52c7c9e3695f034f250367"
         }
       ],
       "sourceReview": {
@@ -29148,7 +30279,7 @@
         },
         {
           "path": "modules/ac01/dist/engine.js",
-          "sha256": "97f4fb892e1d22a580158946169350b43209f5b677d6921d39509a028d1f4734"
+          "sha256": "caaaa01220675f690d798cdcc18689a25ec21ac61f52c7c9e3695f034f250367"
         }
       ],
       "sourceReview": {
@@ -29179,7 +30310,7 @@
         },
         {
           "path": "modules/ac01/dist/engine.js",
-          "sha256": "97f4fb892e1d22a580158946169350b43209f5b677d6921d39509a028d1f4734"
+          "sha256": "caaaa01220675f690d798cdcc18689a25ec21ac61f52c7c9e3695f034f250367"
         }
       ],
       "sourceReview": {
@@ -29210,7 +30341,7 @@
         },
         {
           "path": "modules/ac01/dist/engine.js",
-          "sha256": "97f4fb892e1d22a580158946169350b43209f5b677d6921d39509a028d1f4734"
+          "sha256": "caaaa01220675f690d798cdcc18689a25ec21ac61f52c7c9e3695f034f250367"
         }
       ],
       "sourceReview": {
@@ -29241,7 +30372,7 @@
         },
         {
           "path": "modules/ac01/dist/engine.js",
-          "sha256": "97f4fb892e1d22a580158946169350b43209f5b677d6921d39509a028d1f4734"
+          "sha256": "caaaa01220675f690d798cdcc18689a25ec21ac61f52c7c9e3695f034f250367"
         }
       ],
       "sourceReview": {
@@ -29272,7 +30403,7 @@
         },
         {
           "path": "modules/ac01/dist/engine.js",
-          "sha256": "97f4fb892e1d22a580158946169350b43209f5b677d6921d39509a028d1f4734"
+          "sha256": "caaaa01220675f690d798cdcc18689a25ec21ac61f52c7c9e3695f034f250367"
         }
       ],
       "sourceReview": {
@@ -29303,7 +30434,7 @@
         },
         {
           "path": "modules/ac01/dist/engine.js",
-          "sha256": "97f4fb892e1d22a580158946169350b43209f5b677d6921d39509a028d1f4734"
+          "sha256": "caaaa01220675f690d798cdcc18689a25ec21ac61f52c7c9e3695f034f250367"
         }
       ],
       "sourceReview": {
@@ -29316,6 +30447,354 @@
         "status": "not-human-certified",
         "automatedReference": null
       }
+    },
+    {
+      "id": "lesson:accounting:accounting-l1-q1",
+      "family": "lesson",
+      "module": "accounting",
+      "taskId": "accounting-l1-q1",
+      "title": "A shop borrows $2,000 from a bank. What happens?",
+      "bankVersion": "accounting-1",
+      "availability": "active",
+      "fingerprint": "19be761fafc548b488fecab6c833a8c71c1f2239dbab0d17b630176655a49603",
+      "fingerprintScope": "task definition excluding provenance label",
+      "sourceFiles": [
+        {
+          "path": "assets/accounting-content.js",
+          "sha256": "0d710bc0451a927fe90fcd32e61305da34fce29bafe4dbae5f756f1085454e8d"
+        }
+      ],
+      "sourceReview": {
+        "status": "not-cleared",
+        "reviewer": null,
+        "evidence": [],
+        "next": "Compare wording, scene, data, solution and every diagram against known inspirations; document human edits and permissions where needed."
+      },
+      "mathematicsReview": {
+        "status": "not-human-certified",
+        "automatedReference": "tests/accounting.test.cjs"
+      },
+      "automatedReference": "tests/accounting.test.cjs",
+      "sourceConcern": "Written with an AI tool, with an invented shop and numbers chosen for Quidence. Not compared with accounting textbooks or problem collections, and not checked by an accounting teacher (review/accounting-pilot-20261228.md)."
+    },
+    {
+      "id": "lesson:accounting:accounting-l1-q2",
+      "family": "lesson",
+      "module": "accounting",
+      "taskId": "accounting-l1-q2",
+      "title": "A shop has $12,000 of assets and $5,000 of liabilities. It then pays a supplier $1,000 that it owed. What is owner’s equity now?",
+      "bankVersion": "accounting-1",
+      "availability": "active",
+      "fingerprint": "d7a4085a43c36c3d3bce5a61a9b2d7070fa77ee53fd209bcd86daee825cd648c",
+      "fingerprintScope": "task definition excluding provenance label",
+      "sourceFiles": [
+        {
+          "path": "assets/accounting-content.js",
+          "sha256": "0d710bc0451a927fe90fcd32e61305da34fce29bafe4dbae5f756f1085454e8d"
+        }
+      ],
+      "sourceReview": {
+        "status": "not-cleared",
+        "reviewer": null,
+        "evidence": [],
+        "next": "Compare wording, scene, data, solution and every diagram against known inspirations; document human edits and permissions where needed."
+      },
+      "mathematicsReview": {
+        "status": "not-human-certified",
+        "automatedReference": "tests/accounting.test.cjs"
+      },
+      "automatedReference": "tests/accounting.test.cjs",
+      "sourceConcern": "Written with an AI tool, with an invented shop and numbers chosen for Quidence. Not compared with accounting textbooks or problem collections, and not checked by an accounting teacher (review/accounting-pilot-20261228.md)."
+    },
+    {
+      "id": "lesson:accounting:accounting-l1-q3",
+      "family": "lesson",
+      "module": "accounting",
+      "taskId": "accounting-l1-q3",
+      "title": "Which one is a liability of the shop?",
+      "bankVersion": "accounting-1",
+      "availability": "active",
+      "fingerprint": "529eb51581a7990a2a177081df4a32b7d5c6937d9ca87cd5f188b07bbd81b0a6",
+      "fingerprintScope": "task definition excluding provenance label",
+      "sourceFiles": [
+        {
+          "path": "assets/accounting-content.js",
+          "sha256": "0d710bc0451a927fe90fcd32e61305da34fce29bafe4dbae5f756f1085454e8d"
+        }
+      ],
+      "sourceReview": {
+        "status": "not-cleared",
+        "reviewer": null,
+        "evidence": [],
+        "next": "Compare wording, scene, data, solution and every diagram against known inspirations; document human edits and permissions where needed."
+      },
+      "mathematicsReview": {
+        "status": "not-human-certified",
+        "automatedReference": "tests/accounting.test.cjs"
+      },
+      "automatedReference": "tests/accounting.test.cjs",
+      "sourceConcern": "Written with an AI tool, with an invented shop and numbers chosen for Quidence. Not compared with accounting textbooks or problem collections, and not checked by an accounting teacher (review/accounting-pilot-20261228.md)."
+    },
+    {
+      "id": "lesson:accounting:accounting-l2-q1",
+      "family": "lesson",
+      "module": "accounting",
+      "taskId": "accounting-l2-q1",
+      "title": "In its first month a shop does $5,000 of repairs. Customers have paid $2,000 of that so far. Its expenses are $3,000, all paid in cash. Which is true?",
+      "bankVersion": "accounting-1",
+      "availability": "active",
+      "fingerprint": "a69553f30daffaef599ccb15ceea71bf57bfc0cb8d9bca02f2893d347ad2fcb2",
+      "fingerprintScope": "task definition excluding provenance label",
+      "sourceFiles": [
+        {
+          "path": "assets/accounting-content.js",
+          "sha256": "0d710bc0451a927fe90fcd32e61305da34fce29bafe4dbae5f756f1085454e8d"
+        }
+      ],
+      "sourceReview": {
+        "status": "not-cleared",
+        "reviewer": null,
+        "evidence": [],
+        "next": "Compare wording, scene, data, solution and every diagram against known inspirations; document human edits and permissions where needed."
+      },
+      "mathematicsReview": {
+        "status": "not-human-certified",
+        "automatedReference": "tests/accounting.test.cjs"
+      },
+      "automatedReference": "tests/accounting.test.cjs",
+      "sourceConcern": "Written with an AI tool, with an invented shop and numbers chosen for Quidence. Not compared with accounting textbooks or problem collections, and not checked by an accounting teacher (review/accounting-pilot-20261228.md)."
+    },
+    {
+      "id": "lesson:accounting:accounting-l2-q2",
+      "family": "lesson",
+      "module": "accounting",
+      "taskId": "accounting-l2-q2",
+      "title": "You want to know how much a business owed on December 31. Which statement do you open?",
+      "bankVersion": "accounting-1",
+      "availability": "active",
+      "fingerprint": "169dd944be038066c71fc6a74a7db69505df22b31678e9e8b74453fd354154a1",
+      "fingerprintScope": "task definition excluding provenance label",
+      "sourceFiles": [
+        {
+          "path": "assets/accounting-content.js",
+          "sha256": "0d710bc0451a927fe90fcd32e61305da34fce29bafe4dbae5f756f1085454e8d"
+        }
+      ],
+      "sourceReview": {
+        "status": "not-cleared",
+        "reviewer": null,
+        "evidence": [],
+        "next": "Compare wording, scene, data, solution and every diagram against known inspirations; document human edits and permissions where needed."
+      },
+      "mathematicsReview": {
+        "status": "not-human-certified",
+        "automatedReference": "tests/accounting.test.cjs"
+      },
+      "automatedReference": "tests/accounting.test.cjs",
+      "sourceConcern": "Written with an AI tool, with an invented shop and numbers chosen for Quidence. Not compared with accounting textbooks or problem collections, and not checked by an accounting teacher (review/accounting-pilot-20261228.md)."
+    },
+    {
+      "id": "lesson:accounting:accounting-l2-q3",
+      "family": "lesson",
+      "module": "accounting",
+      "taskId": "accounting-l2-q3",
+      "title": "On April 30, owner’s equity is $9,000. During May the owner puts in nothing and takes out $500 for personal use. Net income for May is $1,200. What is owner’s equity on May 31?",
+      "bankVersion": "accounting-1",
+      "availability": "active",
+      "fingerprint": "0d509ec3ab0ca2590621ce12f80226b14f65a3e4e035e8aafe9c8fb92dca791b",
+      "fingerprintScope": "task definition excluding provenance label",
+      "sourceFiles": [
+        {
+          "path": "assets/accounting-content.js",
+          "sha256": "0d710bc0451a927fe90fcd32e61305da34fce29bafe4dbae5f756f1085454e8d"
+        }
+      ],
+      "sourceReview": {
+        "status": "not-cleared",
+        "reviewer": null,
+        "evidence": [],
+        "next": "Compare wording, scene, data, solution and every diagram against known inspirations; document human edits and permissions where needed."
+      },
+      "mathematicsReview": {
+        "status": "not-human-certified",
+        "automatedReference": "tests/accounting.test.cjs"
+      },
+      "automatedReference": "tests/accounting.test.cjs",
+      "sourceConcern": "Written with an AI tool, with an invented shop and numbers chosen for Quidence. Not compared with accounting textbooks or problem collections, and not checked by an accounting teacher (review/accounting-pilot-20261228.md)."
+    },
+    {
+      "id": "lesson:accounting:accounting-l3-q1",
+      "family": "lesson",
+      "module": "accounting",
+      "taskId": "accounting-l3-q1",
+      "title": "In bookkeeping, what does “debit” mean?",
+      "bankVersion": "accounting-1",
+      "availability": "active",
+      "fingerprint": "436529511eb4623b797c9050162cd755c47847201fd59003d0e1bb6c39d914de",
+      "fingerprintScope": "task definition excluding provenance label",
+      "sourceFiles": [
+        {
+          "path": "assets/accounting-content.js",
+          "sha256": "0d710bc0451a927fe90fcd32e61305da34fce29bafe4dbae5f756f1085454e8d"
+        }
+      ],
+      "sourceReview": {
+        "status": "not-cleared",
+        "reviewer": null,
+        "evidence": [],
+        "next": "Compare wording, scene, data, solution and every diagram against known inspirations; document human edits and permissions where needed."
+      },
+      "mathematicsReview": {
+        "status": "not-human-certified",
+        "automatedReference": "tests/accounting.test.cjs"
+      },
+      "automatedReference": "tests/accounting.test.cjs",
+      "sourceConcern": "Written with an AI tool, with an invented shop and numbers chosen for Quidence. Not compared with accounting textbooks or problem collections, and not checked by an accounting teacher (review/accounting-pilot-20261228.md)."
+    },
+    {
+      "id": "lesson:accounting:accounting-l3-q2",
+      "family": "lesson",
+      "module": "accounting",
+      "taskId": "accounting-l3-q2",
+      "title": "A shop does $700 of repairs and sends the customer a bill. Which entry records this?",
+      "bankVersion": "accounting-1",
+      "availability": "active",
+      "fingerprint": "8a30c97bdc7f7ab80e43d7e413887783c4a89c1f52023e1dfc3f39171fce32d7",
+      "fingerprintScope": "task definition excluding provenance label",
+      "sourceFiles": [
+        {
+          "path": "assets/accounting-content.js",
+          "sha256": "0d710bc0451a927fe90fcd32e61305da34fce29bafe4dbae5f756f1085454e8d"
+        }
+      ],
+      "sourceReview": {
+        "status": "not-cleared",
+        "reviewer": null,
+        "evidence": [],
+        "next": "Compare wording, scene, data, solution and every diagram against known inspirations; document human edits and permissions where needed."
+      },
+      "mathematicsReview": {
+        "status": "not-human-certified",
+        "automatedReference": "tests/accounting.test.cjs"
+      },
+      "automatedReference": "tests/accounting.test.cjs",
+      "sourceConcern": "Written with an AI tool, with an invented shop and numbers chosen for Quidence. Not compared with accounting textbooks or problem collections, and not checked by an accounting teacher (review/accounting-pilot-20261228.md)."
+    },
+    {
+      "id": "lesson:accounting:accounting-l3-q3",
+      "family": "lesson",
+      "module": "accounting",
+      "taskId": "accounting-l3-q3",
+      "title": "A shop recorded a $250 supplies bill last month, when the supplies arrived. Now it pays the bill and writes: debit Supplies Expense $250, credit Cash $250. What is the result?",
+      "bankVersion": "accounting-1",
+      "availability": "active",
+      "fingerprint": "ad7a8b9222d44d3a2465dbeceab3f3f59e8fe2f8f56778d7b2a18090b06f772b",
+      "fingerprintScope": "task definition excluding provenance label",
+      "sourceFiles": [
+        {
+          "path": "assets/accounting-content.js",
+          "sha256": "0d710bc0451a927fe90fcd32e61305da34fce29bafe4dbae5f756f1085454e8d"
+        }
+      ],
+      "sourceReview": {
+        "status": "not-cleared",
+        "reviewer": null,
+        "evidence": [],
+        "next": "Compare wording, scene, data, solution and every diagram against known inspirations; document human edits and permissions where needed."
+      },
+      "mathematicsReview": {
+        "status": "not-human-certified",
+        "automatedReference": "tests/accounting.test.cjs"
+      },
+      "automatedReference": "tests/accounting.test.cjs",
+      "sourceConcern": "Written with an AI tool, with an invented shop and numbers chosen for Quidence. Not compared with accounting textbooks or problem collections, and not checked by an accounting teacher (review/accounting-pilot-20261228.md)."
+    },
+    {
+      "id": "lesson:accounting:accounting-l4-q1",
+      "family": "lesson",
+      "module": "accounting",
+      "taskId": "accounting-l4-q1",
+      "title": "In December a band is paid $1,000 to play at a wedding the next June. When is the $1,000 revenue?",
+      "bankVersion": "accounting-1",
+      "availability": "active",
+      "fingerprint": "c3c56767e9a16e6fec5b01391408de4b6283b47ade65b7e73891c0cc9fca1f64",
+      "fingerprintScope": "task definition excluding provenance label",
+      "sourceFiles": [
+        {
+          "path": "assets/accounting-content.js",
+          "sha256": "0d710bc0451a927fe90fcd32e61305da34fce29bafe4dbae5f756f1085454e8d"
+        }
+      ],
+      "sourceReview": {
+        "status": "not-cleared",
+        "reviewer": null,
+        "evidence": [],
+        "next": "Compare wording, scene, data, solution and every diagram against known inspirations; document human edits and permissions where needed."
+      },
+      "mathematicsReview": {
+        "status": "not-human-certified",
+        "automatedReference": "tests/accounting.test.cjs"
+      },
+      "automatedReference": "tests/accounting.test.cjs",
+      "sourceConcern": "Written with an AI tool, with an invented shop and numbers chosen for Quidence. Not compared with accounting textbooks or problem collections, and not checked by an accounting teacher (review/accounting-pilot-20261228.md)."
+    },
+    {
+      "id": "lesson:accounting:accounting-l4-q2",
+      "family": "lesson",
+      "module": "accounting",
+      "taskId": "accounting-l4-q2",
+      "title": "On October 1 a shop pays $2,400 for twelve months of insurance. What does its balance sheet show for this on December 31?",
+      "bankVersion": "accounting-1",
+      "availability": "active",
+      "fingerprint": "e4540b567a92195e963012f1f6d3fb5ed46500bf812417e9777a1ec95d85d7f2",
+      "fingerprintScope": "task definition excluding provenance label",
+      "sourceFiles": [
+        {
+          "path": "assets/accounting-content.js",
+          "sha256": "0d710bc0451a927fe90fcd32e61305da34fce29bafe4dbae5f756f1085454e8d"
+        }
+      ],
+      "sourceReview": {
+        "status": "not-cleared",
+        "reviewer": null,
+        "evidence": [],
+        "next": "Compare wording, scene, data, solution and every diagram against known inspirations; document human edits and permissions where needed."
+      },
+      "mathematicsReview": {
+        "status": "not-human-certified",
+        "automatedReference": "tests/accounting.test.cjs"
+      },
+      "automatedReference": "tests/accounting.test.cjs",
+      "sourceConcern": "Written with an AI tool, with an invented shop and numbers chosen for Quidence. Not compared with accounting textbooks or problem collections, and not checked by an accounting teacher (review/accounting-pilot-20261228.md)."
+    },
+    {
+      "id": "lesson:accounting:accounting-l4-q3",
+      "family": "lesson",
+      "module": "accounting",
+      "taskId": "accounting-l4-q3",
+      "title": "At the end of a month a shop forgets to record $200 of wages that its helper has earned and not yet been paid. What is wrong with its statements?",
+      "bankVersion": "accounting-1",
+      "availability": "active",
+      "fingerprint": "5fb92e57aeffb7e535ac877e3038c16866ba5497e0561ae3fbc525aaa11015d3",
+      "fingerprintScope": "task definition excluding provenance label",
+      "sourceFiles": [
+        {
+          "path": "assets/accounting-content.js",
+          "sha256": "0d710bc0451a927fe90fcd32e61305da34fce29bafe4dbae5f756f1085454e8d"
+        }
+      ],
+      "sourceReview": {
+        "status": "not-cleared",
+        "reviewer": null,
+        "evidence": [],
+        "next": "Compare wording, scene, data, solution and every diagram against known inspirations; document human edits and permissions where needed."
+      },
+      "mathematicsReview": {
+        "status": "not-human-certified",
+        "automatedReference": "tests/accounting.test.cjs"
+      },
+      "automatedReference": "tests/accounting.test.cjs",
+      "sourceConcern": "Written with an AI tool, with an invented shop and numbers chosen for Quidence. Not compared with accounting textbooks or problem collections, and not checked by an accounting teacher (review/accounting-pilot-20261228.md)."
     },
     {
       "id": "lesson:ad01:c1",
@@ -29338,7 +30817,7 @@
         },
         {
           "path": "assets/course-graphs.js",
-          "sha256": "eec358fa74efcfd0bffe3b93944f4a365bf0cf5548299dbec0282f1449e31ced"
+          "sha256": "917a8f7bf9dc89a821e04db655ed1eb3ed077d66a4aafbd4d713572db842d1bf"
         }
       ],
       "sourceReview": {
@@ -29373,7 +30852,7 @@
         },
         {
           "path": "assets/course-graphs.js",
-          "sha256": "eec358fa74efcfd0bffe3b93944f4a365bf0cf5548299dbec0282f1449e31ced"
+          "sha256": "917a8f7bf9dc89a821e04db655ed1eb3ed077d66a4aafbd4d713572db842d1bf"
         }
       ],
       "sourceReview": {
@@ -29408,7 +30887,7 @@
         },
         {
           "path": "assets/course-graphs.js",
-          "sha256": "eec358fa74efcfd0bffe3b93944f4a365bf0cf5548299dbec0282f1449e31ced"
+          "sha256": "917a8f7bf9dc89a821e04db655ed1eb3ed077d66a4aafbd4d713572db842d1bf"
         }
       ],
       "sourceReview": {
@@ -29443,7 +30922,7 @@
         },
         {
           "path": "assets/course-graphs.js",
-          "sha256": "eec358fa74efcfd0bffe3b93944f4a365bf0cf5548299dbec0282f1449e31ced"
+          "sha256": "917a8f7bf9dc89a821e04db655ed1eb3ed077d66a4aafbd4d713572db842d1bf"
         }
       ],
       "sourceReview": {
@@ -29478,7 +30957,7 @@
         },
         {
           "path": "assets/course-graphs.js",
-          "sha256": "eec358fa74efcfd0bffe3b93944f4a365bf0cf5548299dbec0282f1449e31ced"
+          "sha256": "917a8f7bf9dc89a821e04db655ed1eb3ed077d66a4aafbd4d713572db842d1bf"
         }
       ],
       "sourceReview": {
@@ -29513,7 +30992,7 @@
         },
         {
           "path": "assets/course-graphs.js",
-          "sha256": "eec358fa74efcfd0bffe3b93944f4a365bf0cf5548299dbec0282f1449e31ced"
+          "sha256": "917a8f7bf9dc89a821e04db655ed1eb3ed077d66a4aafbd4d713572db842d1bf"
         }
       ],
       "sourceReview": {
@@ -29548,7 +31027,7 @@
         },
         {
           "path": "assets/course-graphs.js",
-          "sha256": "eec358fa74efcfd0bffe3b93944f4a365bf0cf5548299dbec0282f1449e31ced"
+          "sha256": "917a8f7bf9dc89a821e04db655ed1eb3ed077d66a4aafbd4d713572db842d1bf"
         }
       ],
       "sourceReview": {
@@ -29583,7 +31062,7 @@
         },
         {
           "path": "assets/course-graphs.js",
-          "sha256": "eec358fa74efcfd0bffe3b93944f4a365bf0cf5548299dbec0282f1449e31ced"
+          "sha256": "917a8f7bf9dc89a821e04db655ed1eb3ed077d66a4aafbd4d713572db842d1bf"
         }
       ],
       "sourceReview": {
@@ -29618,7 +31097,7 @@
         },
         {
           "path": "assets/course-graphs.js",
-          "sha256": "eec358fa74efcfd0bffe3b93944f4a365bf0cf5548299dbec0282f1449e31ced"
+          "sha256": "917a8f7bf9dc89a821e04db655ed1eb3ed077d66a4aafbd4d713572db842d1bf"
         }
       ],
       "sourceReview": {
@@ -29653,7 +31132,7 @@
         },
         {
           "path": "assets/course-graphs.js",
-          "sha256": "eec358fa74efcfd0bffe3b93944f4a365bf0cf5548299dbec0282f1449e31ced"
+          "sha256": "917a8f7bf9dc89a821e04db655ed1eb3ed077d66a4aafbd4d713572db842d1bf"
         }
       ],
       "sourceReview": {
@@ -29688,7 +31167,7 @@
         },
         {
           "path": "assets/course-graphs.js",
-          "sha256": "eec358fa74efcfd0bffe3b93944f4a365bf0cf5548299dbec0282f1449e31ced"
+          "sha256": "917a8f7bf9dc89a821e04db655ed1eb3ed077d66a4aafbd4d713572db842d1bf"
         }
       ],
       "sourceReview": {
@@ -29723,7 +31202,7 @@
         },
         {
           "path": "assets/course-graphs.js",
-          "sha256": "eec358fa74efcfd0bffe3b93944f4a365bf0cf5548299dbec0282f1449e31ced"
+          "sha256": "917a8f7bf9dc89a821e04db655ed1eb3ed077d66a4aafbd4d713572db842d1bf"
         }
       ],
       "sourceReview": {
@@ -29758,7 +31237,7 @@
         },
         {
           "path": "assets/course-graphs.js",
-          "sha256": "eec358fa74efcfd0bffe3b93944f4a365bf0cf5548299dbec0282f1449e31ced"
+          "sha256": "917a8f7bf9dc89a821e04db655ed1eb3ed077d66a4aafbd4d713572db842d1bf"
         }
       ],
       "sourceReview": {
@@ -29793,7 +31272,7 @@
         },
         {
           "path": "assets/course-graphs.js",
-          "sha256": "eec358fa74efcfd0bffe3b93944f4a365bf0cf5548299dbec0282f1449e31ced"
+          "sha256": "917a8f7bf9dc89a821e04db655ed1eb3ed077d66a4aafbd4d713572db842d1bf"
         }
       ],
       "sourceReview": {
@@ -29828,7 +31307,7 @@
         },
         {
           "path": "assets/course-graphs.js",
-          "sha256": "eec358fa74efcfd0bffe3b93944f4a365bf0cf5548299dbec0282f1449e31ced"
+          "sha256": "917a8f7bf9dc89a821e04db655ed1eb3ed077d66a4aafbd4d713572db842d1bf"
         }
       ],
       "sourceReview": {
@@ -29863,7 +31342,7 @@
         },
         {
           "path": "assets/course-graphs.js",
-          "sha256": "eec358fa74efcfd0bffe3b93944f4a365bf0cf5548299dbec0282f1449e31ced"
+          "sha256": "917a8f7bf9dc89a821e04db655ed1eb3ed077d66a4aafbd4d713572db842d1bf"
         }
       ],
       "sourceReview": {
@@ -29898,7 +31377,7 @@
         },
         {
           "path": "assets/course-graphs.js",
-          "sha256": "eec358fa74efcfd0bffe3b93944f4a365bf0cf5548299dbec0282f1449e31ced"
+          "sha256": "917a8f7bf9dc89a821e04db655ed1eb3ed077d66a4aafbd4d713572db842d1bf"
         }
       ],
       "sourceReview": {
@@ -29933,7 +31412,7 @@
         },
         {
           "path": "assets/course-graphs.js",
-          "sha256": "eec358fa74efcfd0bffe3b93944f4a365bf0cf5548299dbec0282f1449e31ced"
+          "sha256": "917a8f7bf9dc89a821e04db655ed1eb3ed077d66a4aafbd4d713572db842d1bf"
         }
       ],
       "sourceReview": {
@@ -29968,7 +31447,7 @@
         },
         {
           "path": "assets/course-graphs.js",
-          "sha256": "eec358fa74efcfd0bffe3b93944f4a365bf0cf5548299dbec0282f1449e31ced"
+          "sha256": "917a8f7bf9dc89a821e04db655ed1eb3ed077d66a4aafbd4d713572db842d1bf"
         }
       ],
       "sourceReview": {
@@ -30003,7 +31482,7 @@
         },
         {
           "path": "assets/course-graphs.js",
-          "sha256": "eec358fa74efcfd0bffe3b93944f4a365bf0cf5548299dbec0282f1449e31ced"
+          "sha256": "917a8f7bf9dc89a821e04db655ed1eb3ed077d66a4aafbd4d713572db842d1bf"
         }
       ],
       "sourceReview": {
@@ -30038,7 +31517,7 @@
         },
         {
           "path": "assets/course-graphs.js",
-          "sha256": "eec358fa74efcfd0bffe3b93944f4a365bf0cf5548299dbec0282f1449e31ced"
+          "sha256": "917a8f7bf9dc89a821e04db655ed1eb3ed077d66a4aafbd4d713572db842d1bf"
         }
       ],
       "sourceReview": {
@@ -30073,7 +31552,7 @@
         },
         {
           "path": "assets/course-graphs.js",
-          "sha256": "eec358fa74efcfd0bffe3b93944f4a365bf0cf5548299dbec0282f1449e31ced"
+          "sha256": "917a8f7bf9dc89a821e04db655ed1eb3ed077d66a4aafbd4d713572db842d1bf"
         }
       ],
       "sourceReview": {
@@ -30108,7 +31587,7 @@
         },
         {
           "path": "assets/course-graphs.js",
-          "sha256": "eec358fa74efcfd0bffe3b93944f4a365bf0cf5548299dbec0282f1449e31ced"
+          "sha256": "917a8f7bf9dc89a821e04db655ed1eb3ed077d66a4aafbd4d713572db842d1bf"
         }
       ],
       "sourceReview": {
@@ -30143,7 +31622,7 @@
         },
         {
           "path": "assets/course-graphs.js",
-          "sha256": "eec358fa74efcfd0bffe3b93944f4a365bf0cf5548299dbec0282f1449e31ced"
+          "sha256": "917a8f7bf9dc89a821e04db655ed1eb3ed077d66a4aafbd4d713572db842d1bf"
         }
       ],
       "sourceReview": {
@@ -30178,7 +31657,7 @@
         },
         {
           "path": "assets/course-graphs.js",
-          "sha256": "eec358fa74efcfd0bffe3b93944f4a365bf0cf5548299dbec0282f1449e31ced"
+          "sha256": "917a8f7bf9dc89a821e04db655ed1eb3ed077d66a4aafbd4d713572db842d1bf"
         }
       ],
       "sourceReview": {
@@ -30213,7 +31692,7 @@
         },
         {
           "path": "assets/course-graphs.js",
-          "sha256": "eec358fa74efcfd0bffe3b93944f4a365bf0cf5548299dbec0282f1449e31ced"
+          "sha256": "917a8f7bf9dc89a821e04db655ed1eb3ed077d66a4aafbd4d713572db842d1bf"
         }
       ],
       "sourceReview": {
@@ -30248,7 +31727,7 @@
         },
         {
           "path": "assets/course-graphs.js",
-          "sha256": "eec358fa74efcfd0bffe3b93944f4a365bf0cf5548299dbec0282f1449e31ced"
+          "sha256": "917a8f7bf9dc89a821e04db655ed1eb3ed077d66a4aafbd4d713572db842d1bf"
         }
       ],
       "sourceReview": {
@@ -30283,7 +31762,7 @@
         },
         {
           "path": "assets/course-graphs.js",
-          "sha256": "eec358fa74efcfd0bffe3b93944f4a365bf0cf5548299dbec0282f1449e31ced"
+          "sha256": "917a8f7bf9dc89a821e04db655ed1eb3ed077d66a4aafbd4d713572db842d1bf"
         }
       ],
       "sourceReview": {
@@ -30318,7 +31797,7 @@
         },
         {
           "path": "assets/course-graphs.js",
-          "sha256": "eec358fa74efcfd0bffe3b93944f4a365bf0cf5548299dbec0282f1449e31ced"
+          "sha256": "917a8f7bf9dc89a821e04db655ed1eb3ed077d66a4aafbd4d713572db842d1bf"
         }
       ],
       "sourceReview": {
@@ -30353,7 +31832,7 @@
         },
         {
           "path": "assets/course-graphs.js",
-          "sha256": "eec358fa74efcfd0bffe3b93944f4a365bf0cf5548299dbec0282f1449e31ced"
+          "sha256": "917a8f7bf9dc89a821e04db655ed1eb3ed077d66a4aafbd4d713572db842d1bf"
         }
       ],
       "sourceReview": {
@@ -30388,7 +31867,7 @@
         },
         {
           "path": "assets/course-graphs.js",
-          "sha256": "eec358fa74efcfd0bffe3b93944f4a365bf0cf5548299dbec0282f1449e31ced"
+          "sha256": "917a8f7bf9dc89a821e04db655ed1eb3ed077d66a4aafbd4d713572db842d1bf"
         }
       ],
       "sourceReview": {
@@ -30423,7 +31902,7 @@
         },
         {
           "path": "assets/course-graphs.js",
-          "sha256": "eec358fa74efcfd0bffe3b93944f4a365bf0cf5548299dbec0282f1449e31ced"
+          "sha256": "917a8f7bf9dc89a821e04db655ed1eb3ed077d66a4aafbd4d713572db842d1bf"
         }
       ],
       "sourceReview": {
@@ -30458,7 +31937,7 @@
         },
         {
           "path": "assets/course-graphs.js",
-          "sha256": "eec358fa74efcfd0bffe3b93944f4a365bf0cf5548299dbec0282f1449e31ced"
+          "sha256": "917a8f7bf9dc89a821e04db655ed1eb3ed077d66a4aafbd4d713572db842d1bf"
         }
       ],
       "sourceReview": {
@@ -30493,7 +31972,7 @@
         },
         {
           "path": "assets/course-graphs.js",
-          "sha256": "eec358fa74efcfd0bffe3b93944f4a365bf0cf5548299dbec0282f1449e31ced"
+          "sha256": "917a8f7bf9dc89a821e04db655ed1eb3ed077d66a4aafbd4d713572db842d1bf"
         }
       ],
       "sourceReview": {
@@ -30528,7 +32007,7 @@
         },
         {
           "path": "assets/course-graphs.js",
-          "sha256": "eec358fa74efcfd0bffe3b93944f4a365bf0cf5548299dbec0282f1449e31ced"
+          "sha256": "917a8f7bf9dc89a821e04db655ed1eb3ed077d66a4aafbd4d713572db842d1bf"
         }
       ],
       "sourceReview": {
@@ -30563,7 +32042,7 @@
         },
         {
           "path": "assets/course-graphs.js",
-          "sha256": "eec358fa74efcfd0bffe3b93944f4a365bf0cf5548299dbec0282f1449e31ced"
+          "sha256": "917a8f7bf9dc89a821e04db655ed1eb3ed077d66a4aafbd4d713572db842d1bf"
         }
       ],
       "sourceReview": {
@@ -30598,7 +32077,7 @@
         },
         {
           "path": "assets/course-graphs.js",
-          "sha256": "eec358fa74efcfd0bffe3b93944f4a365bf0cf5548299dbec0282f1449e31ced"
+          "sha256": "917a8f7bf9dc89a821e04db655ed1eb3ed077d66a4aafbd4d713572db842d1bf"
         }
       ],
       "sourceReview": {
@@ -30633,7 +32112,7 @@
         },
         {
           "path": "assets/course-graphs.js",
-          "sha256": "eec358fa74efcfd0bffe3b93944f4a365bf0cf5548299dbec0282f1449e31ced"
+          "sha256": "917a8f7bf9dc89a821e04db655ed1eb3ed077d66a4aafbd4d713572db842d1bf"
         }
       ],
       "sourceReview": {
@@ -30668,7 +32147,7 @@
         },
         {
           "path": "assets/course-graphs.js",
-          "sha256": "eec358fa74efcfd0bffe3b93944f4a365bf0cf5548299dbec0282f1449e31ced"
+          "sha256": "917a8f7bf9dc89a821e04db655ed1eb3ed077d66a4aafbd4d713572db842d1bf"
         }
       ],
       "sourceReview": {
@@ -30703,7 +32182,7 @@
         },
         {
           "path": "assets/course-graphs.js",
-          "sha256": "eec358fa74efcfd0bffe3b93944f4a365bf0cf5548299dbec0282f1449e31ced"
+          "sha256": "917a8f7bf9dc89a821e04db655ed1eb3ed077d66a4aafbd4d713572db842d1bf"
         }
       ],
       "sourceReview": {
@@ -30738,7 +32217,7 @@
         },
         {
           "path": "assets/course-graphs.js",
-          "sha256": "eec358fa74efcfd0bffe3b93944f4a365bf0cf5548299dbec0282f1449e31ced"
+          "sha256": "917a8f7bf9dc89a821e04db655ed1eb3ed077d66a4aafbd4d713572db842d1bf"
         }
       ],
       "sourceReview": {
@@ -30773,7 +32252,7 @@
         },
         {
           "path": "assets/course-graphs.js",
-          "sha256": "eec358fa74efcfd0bffe3b93944f4a365bf0cf5548299dbec0282f1449e31ced"
+          "sha256": "917a8f7bf9dc89a821e04db655ed1eb3ed077d66a4aafbd4d713572db842d1bf"
         }
       ],
       "sourceReview": {
@@ -30808,7 +32287,7 @@
         },
         {
           "path": "assets/course-graphs.js",
-          "sha256": "eec358fa74efcfd0bffe3b93944f4a365bf0cf5548299dbec0282f1449e31ced"
+          "sha256": "917a8f7bf9dc89a821e04db655ed1eb3ed077d66a4aafbd4d713572db842d1bf"
         }
       ],
       "sourceReview": {
@@ -30843,7 +32322,7 @@
         },
         {
           "path": "assets/course-graphs.js",
-          "sha256": "eec358fa74efcfd0bffe3b93944f4a365bf0cf5548299dbec0282f1449e31ced"
+          "sha256": "917a8f7bf9dc89a821e04db655ed1eb3ed077d66a4aafbd4d713572db842d1bf"
         }
       ],
       "sourceReview": {
@@ -30878,7 +32357,7 @@
         },
         {
           "path": "assets/course-graphs.js",
-          "sha256": "eec358fa74efcfd0bffe3b93944f4a365bf0cf5548299dbec0282f1449e31ced"
+          "sha256": "917a8f7bf9dc89a821e04db655ed1eb3ed077d66a4aafbd4d713572db842d1bf"
         }
       ],
       "sourceReview": {
@@ -30913,7 +32392,7 @@
         },
         {
           "path": "assets/course-graphs.js",
-          "sha256": "eec358fa74efcfd0bffe3b93944f4a365bf0cf5548299dbec0282f1449e31ced"
+          "sha256": "917a8f7bf9dc89a821e04db655ed1eb3ed077d66a4aafbd4d713572db842d1bf"
         }
       ],
       "sourceReview": {
@@ -30948,7 +32427,7 @@
         },
         {
           "path": "assets/course-graphs.js",
-          "sha256": "eec358fa74efcfd0bffe3b93944f4a365bf0cf5548299dbec0282f1449e31ced"
+          "sha256": "917a8f7bf9dc89a821e04db655ed1eb3ed077d66a4aafbd4d713572db842d1bf"
         }
       ],
       "sourceReview": {
@@ -30983,7 +32462,7 @@
         },
         {
           "path": "assets/course-graphs.js",
-          "sha256": "eec358fa74efcfd0bffe3b93944f4a365bf0cf5548299dbec0282f1449e31ced"
+          "sha256": "917a8f7bf9dc89a821e04db655ed1eb3ed077d66a4aafbd4d713572db842d1bf"
         }
       ],
       "sourceReview": {
@@ -31018,7 +32497,7 @@
         },
         {
           "path": "assets/course-graphs.js",
-          "sha256": "eec358fa74efcfd0bffe3b93944f4a365bf0cf5548299dbec0282f1449e31ced"
+          "sha256": "917a8f7bf9dc89a821e04db655ed1eb3ed077d66a4aafbd4d713572db842d1bf"
         }
       ],
       "sourceReview": {
@@ -31053,7 +32532,7 @@
         },
         {
           "path": "assets/course-graphs.js",
-          "sha256": "eec358fa74efcfd0bffe3b93944f4a365bf0cf5548299dbec0282f1449e31ced"
+          "sha256": "917a8f7bf9dc89a821e04db655ed1eb3ed077d66a4aafbd4d713572db842d1bf"
         }
       ],
       "sourceReview": {
@@ -31088,7 +32567,7 @@
         },
         {
           "path": "assets/course-graphs.js",
-          "sha256": "eec358fa74efcfd0bffe3b93944f4a365bf0cf5548299dbec0282f1449e31ced"
+          "sha256": "917a8f7bf9dc89a821e04db655ed1eb3ed077d66a4aafbd4d713572db842d1bf"
         }
       ],
       "sourceReview": {
@@ -31123,7 +32602,7 @@
         },
         {
           "path": "assets/course-graphs.js",
-          "sha256": "eec358fa74efcfd0bffe3b93944f4a365bf0cf5548299dbec0282f1449e31ced"
+          "sha256": "917a8f7bf9dc89a821e04db655ed1eb3ed077d66a4aafbd4d713572db842d1bf"
         }
       ],
       "sourceReview": {
@@ -31158,7 +32637,7 @@
         },
         {
           "path": "assets/course-graphs.js",
-          "sha256": "eec358fa74efcfd0bffe3b93944f4a365bf0cf5548299dbec0282f1449e31ced"
+          "sha256": "917a8f7bf9dc89a821e04db655ed1eb3ed077d66a4aafbd4d713572db842d1bf"
         }
       ],
       "sourceReview": {
@@ -31193,7 +32672,7 @@
         },
         {
           "path": "assets/course-graphs.js",
-          "sha256": "eec358fa74efcfd0bffe3b93944f4a365bf0cf5548299dbec0282f1449e31ced"
+          "sha256": "917a8f7bf9dc89a821e04db655ed1eb3ed077d66a4aafbd4d713572db842d1bf"
         }
       ],
       "sourceReview": {
@@ -31228,7 +32707,7 @@
         },
         {
           "path": "assets/course-graphs.js",
-          "sha256": "eec358fa74efcfd0bffe3b93944f4a365bf0cf5548299dbec0282f1449e31ced"
+          "sha256": "917a8f7bf9dc89a821e04db655ed1eb3ed077d66a4aafbd4d713572db842d1bf"
         }
       ],
       "sourceReview": {
@@ -31263,7 +32742,7 @@
         },
         {
           "path": "assets/course-graphs.js",
-          "sha256": "eec358fa74efcfd0bffe3b93944f4a365bf0cf5548299dbec0282f1449e31ced"
+          "sha256": "917a8f7bf9dc89a821e04db655ed1eb3ed077d66a4aafbd4d713572db842d1bf"
         }
       ],
       "sourceReview": {
@@ -31298,7 +32777,7 @@
         },
         {
           "path": "assets/course-graphs.js",
-          "sha256": "eec358fa74efcfd0bffe3b93944f4a365bf0cf5548299dbec0282f1449e31ced"
+          "sha256": "917a8f7bf9dc89a821e04db655ed1eb3ed077d66a4aafbd4d713572db842d1bf"
         }
       ],
       "sourceReview": {
@@ -31333,7 +32812,7 @@
         },
         {
           "path": "assets/course-graphs.js",
-          "sha256": "eec358fa74efcfd0bffe3b93944f4a365bf0cf5548299dbec0282f1449e31ced"
+          "sha256": "917a8f7bf9dc89a821e04db655ed1eb3ed077d66a4aafbd4d713572db842d1bf"
         }
       ],
       "sourceReview": {
@@ -31368,7 +32847,7 @@
         },
         {
           "path": "assets/course-graphs.js",
-          "sha256": "eec358fa74efcfd0bffe3b93944f4a365bf0cf5548299dbec0282f1449e31ced"
+          "sha256": "917a8f7bf9dc89a821e04db655ed1eb3ed077d66a4aafbd4d713572db842d1bf"
         }
       ],
       "sourceReview": {
@@ -31403,7 +32882,7 @@
         },
         {
           "path": "assets/course-graphs.js",
-          "sha256": "eec358fa74efcfd0bffe3b93944f4a365bf0cf5548299dbec0282f1449e31ced"
+          "sha256": "917a8f7bf9dc89a821e04db655ed1eb3ed077d66a4aafbd4d713572db842d1bf"
         }
       ],
       "sourceReview": {
@@ -31438,7 +32917,7 @@
         },
         {
           "path": "assets/course-graphs.js",
-          "sha256": "eec358fa74efcfd0bffe3b93944f4a365bf0cf5548299dbec0282f1449e31ced"
+          "sha256": "917a8f7bf9dc89a821e04db655ed1eb3ed077d66a4aafbd4d713572db842d1bf"
         }
       ],
       "sourceReview": {
@@ -31473,7 +32952,7 @@
         },
         {
           "path": "assets/course-graphs.js",
-          "sha256": "eec358fa74efcfd0bffe3b93944f4a365bf0cf5548299dbec0282f1449e31ced"
+          "sha256": "917a8f7bf9dc89a821e04db655ed1eb3ed077d66a4aafbd4d713572db842d1bf"
         }
       ],
       "sourceReview": {
@@ -31508,7 +32987,7 @@
         },
         {
           "path": "assets/course-graphs.js",
-          "sha256": "eec358fa74efcfd0bffe3b93944f4a365bf0cf5548299dbec0282f1449e31ced"
+          "sha256": "917a8f7bf9dc89a821e04db655ed1eb3ed077d66a4aafbd4d713572db842d1bf"
         }
       ],
       "sourceReview": {
@@ -31543,7 +33022,7 @@
         },
         {
           "path": "assets/course-graphs.js",
-          "sha256": "eec358fa74efcfd0bffe3b93944f4a365bf0cf5548299dbec0282f1449e31ced"
+          "sha256": "917a8f7bf9dc89a821e04db655ed1eb3ed077d66a4aafbd4d713572db842d1bf"
         }
       ],
       "sourceReview": {
@@ -31578,7 +33057,7 @@
         },
         {
           "path": "assets/course-graphs.js",
-          "sha256": "eec358fa74efcfd0bffe3b93944f4a365bf0cf5548299dbec0282f1449e31ced"
+          "sha256": "917a8f7bf9dc89a821e04db655ed1eb3ed077d66a4aafbd4d713572db842d1bf"
         }
       ],
       "sourceReview": {
@@ -31613,7 +33092,7 @@
         },
         {
           "path": "assets/course-graphs.js",
-          "sha256": "eec358fa74efcfd0bffe3b93944f4a365bf0cf5548299dbec0282f1449e31ced"
+          "sha256": "917a8f7bf9dc89a821e04db655ed1eb3ed077d66a4aafbd4d713572db842d1bf"
         }
       ],
       "sourceReview": {
@@ -31648,7 +33127,7 @@
         },
         {
           "path": "assets/course-graphs.js",
-          "sha256": "eec358fa74efcfd0bffe3b93944f4a365bf0cf5548299dbec0282f1449e31ced"
+          "sha256": "917a8f7bf9dc89a821e04db655ed1eb3ed077d66a4aafbd4d713572db842d1bf"
         }
       ],
       "sourceReview": {
@@ -31683,7 +33162,7 @@
         },
         {
           "path": "assets/course-graphs.js",
-          "sha256": "eec358fa74efcfd0bffe3b93944f4a365bf0cf5548299dbec0282f1449e31ced"
+          "sha256": "917a8f7bf9dc89a821e04db655ed1eb3ed077d66a4aafbd4d713572db842d1bf"
         }
       ],
       "sourceReview": {
@@ -31718,7 +33197,7 @@
         },
         {
           "path": "assets/course-graphs.js",
-          "sha256": "eec358fa74efcfd0bffe3b93944f4a365bf0cf5548299dbec0282f1449e31ced"
+          "sha256": "917a8f7bf9dc89a821e04db655ed1eb3ed077d66a4aafbd4d713572db842d1bf"
         }
       ],
       "sourceReview": {
@@ -31753,7 +33232,7 @@
         },
         {
           "path": "assets/course-graphs.js",
-          "sha256": "eec358fa74efcfd0bffe3b93944f4a365bf0cf5548299dbec0282f1449e31ced"
+          "sha256": "917a8f7bf9dc89a821e04db655ed1eb3ed077d66a4aafbd4d713572db842d1bf"
         }
       ],
       "sourceReview": {
@@ -31788,7 +33267,7 @@
         },
         {
           "path": "assets/course-graphs.js",
-          "sha256": "eec358fa74efcfd0bffe3b93944f4a365bf0cf5548299dbec0282f1449e31ced"
+          "sha256": "917a8f7bf9dc89a821e04db655ed1eb3ed077d66a4aafbd4d713572db842d1bf"
         }
       ],
       "sourceReview": {
@@ -31823,7 +33302,7 @@
         },
         {
           "path": "assets/course-graphs.js",
-          "sha256": "eec358fa74efcfd0bffe3b93944f4a365bf0cf5548299dbec0282f1449e31ced"
+          "sha256": "917a8f7bf9dc89a821e04db655ed1eb3ed077d66a4aafbd4d713572db842d1bf"
         }
       ],
       "sourceReview": {
@@ -31858,7 +33337,7 @@
         },
         {
           "path": "assets/course-graphs.js",
-          "sha256": "eec358fa74efcfd0bffe3b93944f4a365bf0cf5548299dbec0282f1449e31ced"
+          "sha256": "917a8f7bf9dc89a821e04db655ed1eb3ed077d66a4aafbd4d713572db842d1bf"
         }
       ],
       "sourceReview": {
@@ -31893,7 +33372,7 @@
         },
         {
           "path": "assets/course-graphs.js",
-          "sha256": "eec358fa74efcfd0bffe3b93944f4a365bf0cf5548299dbec0282f1449e31ced"
+          "sha256": "917a8f7bf9dc89a821e04db655ed1eb3ed077d66a4aafbd4d713572db842d1bf"
         }
       ],
       "sourceReview": {
@@ -31928,7 +33407,7 @@
         },
         {
           "path": "assets/course-graphs.js",
-          "sha256": "eec358fa74efcfd0bffe3b93944f4a365bf0cf5548299dbec0282f1449e31ced"
+          "sha256": "917a8f7bf9dc89a821e04db655ed1eb3ed077d66a4aafbd4d713572db842d1bf"
         }
       ],
       "sourceReview": {
@@ -31963,7 +33442,7 @@
         },
         {
           "path": "assets/course-graphs.js",
-          "sha256": "eec358fa74efcfd0bffe3b93944f4a365bf0cf5548299dbec0282f1449e31ced"
+          "sha256": "917a8f7bf9dc89a821e04db655ed1eb3ed077d66a4aafbd4d713572db842d1bf"
         }
       ],
       "sourceReview": {
@@ -31998,7 +33477,7 @@
         },
         {
           "path": "assets/course-graphs.js",
-          "sha256": "eec358fa74efcfd0bffe3b93944f4a365bf0cf5548299dbec0282f1449e31ced"
+          "sha256": "917a8f7bf9dc89a821e04db655ed1eb3ed077d66a4aafbd4d713572db842d1bf"
         }
       ],
       "sourceReview": {
@@ -32033,7 +33512,7 @@
         },
         {
           "path": "assets/course-graphs.js",
-          "sha256": "eec358fa74efcfd0bffe3b93944f4a365bf0cf5548299dbec0282f1449e31ced"
+          "sha256": "917a8f7bf9dc89a821e04db655ed1eb3ed077d66a4aafbd4d713572db842d1bf"
         }
       ],
       "sourceReview": {
@@ -32068,7 +33547,7 @@
         },
         {
           "path": "assets/course-graphs.js",
-          "sha256": "eec358fa74efcfd0bffe3b93944f4a365bf0cf5548299dbec0282f1449e31ced"
+          "sha256": "917a8f7bf9dc89a821e04db655ed1eb3ed077d66a4aafbd4d713572db842d1bf"
         }
       ],
       "sourceReview": {
@@ -32103,7 +33582,7 @@
         },
         {
           "path": "assets/course-graphs.js",
-          "sha256": "eec358fa74efcfd0bffe3b93944f4a365bf0cf5548299dbec0282f1449e31ced"
+          "sha256": "917a8f7bf9dc89a821e04db655ed1eb3ed077d66a4aafbd4d713572db842d1bf"
         }
       ],
       "sourceReview": {
@@ -32138,7 +33617,7 @@
         },
         {
           "path": "assets/course-graphs.js",
-          "sha256": "eec358fa74efcfd0bffe3b93944f4a365bf0cf5548299dbec0282f1449e31ced"
+          "sha256": "917a8f7bf9dc89a821e04db655ed1eb3ed077d66a4aafbd4d713572db842d1bf"
         }
       ],
       "sourceReview": {
@@ -32173,7 +33652,7 @@
         },
         {
           "path": "assets/course-graphs.js",
-          "sha256": "eec358fa74efcfd0bffe3b93944f4a365bf0cf5548299dbec0282f1449e31ced"
+          "sha256": "917a8f7bf9dc89a821e04db655ed1eb3ed077d66a4aafbd4d713572db842d1bf"
         }
       ],
       "sourceReview": {
@@ -32208,7 +33687,7 @@
         },
         {
           "path": "assets/course-graphs.js",
-          "sha256": "eec358fa74efcfd0bffe3b93944f4a365bf0cf5548299dbec0282f1449e31ced"
+          "sha256": "917a8f7bf9dc89a821e04db655ed1eb3ed077d66a4aafbd4d713572db842d1bf"
         }
       ],
       "sourceReview": {
@@ -32243,7 +33722,7 @@
         },
         {
           "path": "assets/course-graphs.js",
-          "sha256": "eec358fa74efcfd0bffe3b93944f4a365bf0cf5548299dbec0282f1449e31ced"
+          "sha256": "917a8f7bf9dc89a821e04db655ed1eb3ed077d66a4aafbd4d713572db842d1bf"
         }
       ],
       "sourceReview": {
@@ -32278,7 +33757,7 @@
         },
         {
           "path": "assets/course-graphs.js",
-          "sha256": "eec358fa74efcfd0bffe3b93944f4a365bf0cf5548299dbec0282f1449e31ced"
+          "sha256": "917a8f7bf9dc89a821e04db655ed1eb3ed077d66a4aafbd4d713572db842d1bf"
         }
       ],
       "sourceReview": {
@@ -32313,7 +33792,7 @@
         },
         {
           "path": "assets/course-graphs.js",
-          "sha256": "eec358fa74efcfd0bffe3b93944f4a365bf0cf5548299dbec0282f1449e31ced"
+          "sha256": "917a8f7bf9dc89a821e04db655ed1eb3ed077d66a4aafbd4d713572db842d1bf"
         }
       ],
       "sourceReview": {
@@ -32348,7 +33827,7 @@
         },
         {
           "path": "assets/course-graphs.js",
-          "sha256": "eec358fa74efcfd0bffe3b93944f4a365bf0cf5548299dbec0282f1449e31ced"
+          "sha256": "917a8f7bf9dc89a821e04db655ed1eb3ed077d66a4aafbd4d713572db842d1bf"
         }
       ],
       "sourceReview": {
@@ -32383,7 +33862,7 @@
         },
         {
           "path": "assets/course-graphs.js",
-          "sha256": "eec358fa74efcfd0bffe3b93944f4a365bf0cf5548299dbec0282f1449e31ced"
+          "sha256": "917a8f7bf9dc89a821e04db655ed1eb3ed077d66a4aafbd4d713572db842d1bf"
         }
       ],
       "sourceReview": {
@@ -32418,7 +33897,7 @@
         },
         {
           "path": "assets/course-graphs.js",
-          "sha256": "eec358fa74efcfd0bffe3b93944f4a365bf0cf5548299dbec0282f1449e31ced"
+          "sha256": "917a8f7bf9dc89a821e04db655ed1eb3ed077d66a4aafbd4d713572db842d1bf"
         }
       ],
       "sourceReview": {
@@ -32453,7 +33932,7 @@
         },
         {
           "path": "assets/course-graphs.js",
-          "sha256": "eec358fa74efcfd0bffe3b93944f4a365bf0cf5548299dbec0282f1449e31ced"
+          "sha256": "917a8f7bf9dc89a821e04db655ed1eb3ed077d66a4aafbd4d713572db842d1bf"
         }
       ],
       "sourceReview": {
@@ -34381,7 +35860,7 @@
         },
         {
           "path": "assets/course-graphs.js",
-          "sha256": "eec358fa74efcfd0bffe3b93944f4a365bf0cf5548299dbec0282f1449e31ced"
+          "sha256": "917a8f7bf9dc89a821e04db655ed1eb3ed077d66a4aafbd4d713572db842d1bf"
         }
       ],
       "sourceReview": {
@@ -34416,7 +35895,7 @@
         },
         {
           "path": "assets/course-graphs.js",
-          "sha256": "eec358fa74efcfd0bffe3b93944f4a365bf0cf5548299dbec0282f1449e31ced"
+          "sha256": "917a8f7bf9dc89a821e04db655ed1eb3ed077d66a4aafbd4d713572db842d1bf"
         }
       ],
       "sourceReview": {
@@ -34451,7 +35930,7 @@
         },
         {
           "path": "assets/course-graphs.js",
-          "sha256": "eec358fa74efcfd0bffe3b93944f4a365bf0cf5548299dbec0282f1449e31ced"
+          "sha256": "917a8f7bf9dc89a821e04db655ed1eb3ed077d66a4aafbd4d713572db842d1bf"
         }
       ],
       "sourceReview": {
@@ -34486,7 +35965,7 @@
         },
         {
           "path": "assets/course-graphs.js",
-          "sha256": "eec358fa74efcfd0bffe3b93944f4a365bf0cf5548299dbec0282f1449e31ced"
+          "sha256": "917a8f7bf9dc89a821e04db655ed1eb3ed077d66a4aafbd4d713572db842d1bf"
         }
       ],
       "sourceReview": {
@@ -34521,7 +36000,7 @@
         },
         {
           "path": "assets/course-graphs.js",
-          "sha256": "eec358fa74efcfd0bffe3b93944f4a365bf0cf5548299dbec0282f1449e31ced"
+          "sha256": "917a8f7bf9dc89a821e04db655ed1eb3ed077d66a4aafbd4d713572db842d1bf"
         }
       ],
       "sourceReview": {
@@ -34556,7 +36035,7 @@
         },
         {
           "path": "assets/course-graphs.js",
-          "sha256": "eec358fa74efcfd0bffe3b93944f4a365bf0cf5548299dbec0282f1449e31ced"
+          "sha256": "917a8f7bf9dc89a821e04db655ed1eb3ed077d66a4aafbd4d713572db842d1bf"
         }
       ],
       "sourceReview": {
@@ -34591,7 +36070,7 @@
         },
         {
           "path": "assets/course-graphs.js",
-          "sha256": "eec358fa74efcfd0bffe3b93944f4a365bf0cf5548299dbec0282f1449e31ced"
+          "sha256": "917a8f7bf9dc89a821e04db655ed1eb3ed077d66a4aafbd4d713572db842d1bf"
         }
       ],
       "sourceReview": {
@@ -34626,7 +36105,7 @@
         },
         {
           "path": "assets/course-graphs.js",
-          "sha256": "eec358fa74efcfd0bffe3b93944f4a365bf0cf5548299dbec0282f1449e31ced"
+          "sha256": "917a8f7bf9dc89a821e04db655ed1eb3ed077d66a4aafbd4d713572db842d1bf"
         }
       ],
       "sourceReview": {
@@ -34661,7 +36140,7 @@
         },
         {
           "path": "assets/course-graphs.js",
-          "sha256": "eec358fa74efcfd0bffe3b93944f4a365bf0cf5548299dbec0282f1449e31ced"
+          "sha256": "917a8f7bf9dc89a821e04db655ed1eb3ed077d66a4aafbd4d713572db842d1bf"
         }
       ],
       "sourceReview": {
@@ -34696,7 +36175,7 @@
         },
         {
           "path": "assets/course-graphs.js",
-          "sha256": "eec358fa74efcfd0bffe3b93944f4a365bf0cf5548299dbec0282f1449e31ced"
+          "sha256": "917a8f7bf9dc89a821e04db655ed1eb3ed077d66a4aafbd4d713572db842d1bf"
         }
       ],
       "sourceReview": {
@@ -34731,7 +36210,7 @@
         },
         {
           "path": "assets/course-graphs.js",
-          "sha256": "eec358fa74efcfd0bffe3b93944f4a365bf0cf5548299dbec0282f1449e31ced"
+          "sha256": "917a8f7bf9dc89a821e04db655ed1eb3ed077d66a4aafbd4d713572db842d1bf"
         }
       ],
       "sourceReview": {
@@ -34766,7 +36245,7 @@
         },
         {
           "path": "assets/course-graphs.js",
-          "sha256": "eec358fa74efcfd0bffe3b93944f4a365bf0cf5548299dbec0282f1449e31ced"
+          "sha256": "917a8f7bf9dc89a821e04db655ed1eb3ed077d66a4aafbd4d713572db842d1bf"
         }
       ],
       "sourceReview": {
@@ -34793,7 +36272,7 @@
       "sourceFiles": [
         {
           "path": "modules/ab01/dist/learning-engine.js",
-          "sha256": "2f52c3faa383c5cead8f3901c28332a5b2b80b5f3185ae5eeeea1331cdcaa6bd"
+          "sha256": "07296f8781ae5e0bd392d5b71d857c92e9e6efc148497a1f18a1de4a87bb875a"
         }
       ],
       "sourceReview": {
@@ -34820,7 +36299,7 @@
       "sourceFiles": [
         {
           "path": "modules/ab01/dist/learning-engine.js",
-          "sha256": "2f52c3faa383c5cead8f3901c28332a5b2b80b5f3185ae5eeeea1331cdcaa6bd"
+          "sha256": "07296f8781ae5e0bd392d5b71d857c92e9e6efc148497a1f18a1de4a87bb875a"
         }
       ],
       "sourceReview": {
@@ -34847,7 +36326,7 @@
       "sourceFiles": [
         {
           "path": "modules/ab01/dist/learning-engine.js",
-          "sha256": "2f52c3faa383c5cead8f3901c28332a5b2b80b5f3185ae5eeeea1331cdcaa6bd"
+          "sha256": "07296f8781ae5e0bd392d5b71d857c92e9e6efc148497a1f18a1de4a87bb875a"
         }
       ],
       "sourceReview": {
@@ -34874,7 +36353,7 @@
       "sourceFiles": [
         {
           "path": "modules/ab01/dist/learning-engine.js",
-          "sha256": "2f52c3faa383c5cead8f3901c28332a5b2b80b5f3185ae5eeeea1331cdcaa6bd"
+          "sha256": "07296f8781ae5e0bd392d5b71d857c92e9e6efc148497a1f18a1de4a87bb875a"
         }
       ],
       "sourceReview": {
@@ -34901,7 +36380,7 @@
       "sourceFiles": [
         {
           "path": "modules/ab01/dist/learning-engine.js",
-          "sha256": "2f52c3faa383c5cead8f3901c28332a5b2b80b5f3185ae5eeeea1331cdcaa6bd"
+          "sha256": "07296f8781ae5e0bd392d5b71d857c92e9e6efc148497a1f18a1de4a87bb875a"
         }
       ],
       "sourceReview": {
@@ -34928,7 +36407,7 @@
       "sourceFiles": [
         {
           "path": "modules/ab01/dist/learning-engine.js",
-          "sha256": "2f52c3faa383c5cead8f3901c28332a5b2b80b5f3185ae5eeeea1331cdcaa6bd"
+          "sha256": "07296f8781ae5e0bd392d5b71d857c92e9e6efc148497a1f18a1de4a87bb875a"
         }
       ],
       "sourceReview": {
@@ -34955,7 +36434,7 @@
       "sourceFiles": [
         {
           "path": "modules/ab01/dist/learning-engine.js",
-          "sha256": "2f52c3faa383c5cead8f3901c28332a5b2b80b5f3185ae5eeeea1331cdcaa6bd"
+          "sha256": "07296f8781ae5e0bd392d5b71d857c92e9e6efc148497a1f18a1de4a87bb875a"
         }
       ],
       "sourceReview": {
@@ -34982,7 +36461,7 @@
       "sourceFiles": [
         {
           "path": "modules/ab01/dist/learning-engine.js",
-          "sha256": "2f52c3faa383c5cead8f3901c28332a5b2b80b5f3185ae5eeeea1331cdcaa6bd"
+          "sha256": "07296f8781ae5e0bd392d5b71d857c92e9e6efc148497a1f18a1de4a87bb875a"
         }
       ],
       "sourceReview": {
@@ -35009,7 +36488,7 @@
       "sourceFiles": [
         {
           "path": "modules/ab01/dist/learning-engine.js",
-          "sha256": "2f52c3faa383c5cead8f3901c28332a5b2b80b5f3185ae5eeeea1331cdcaa6bd"
+          "sha256": "07296f8781ae5e0bd392d5b71d857c92e9e6efc148497a1f18a1de4a87bb875a"
         }
       ],
       "sourceReview": {
@@ -35036,7 +36515,7 @@
       "sourceFiles": [
         {
           "path": "modules/ab01/dist/learning-engine.js",
-          "sha256": "2f52c3faa383c5cead8f3901c28332a5b2b80b5f3185ae5eeeea1331cdcaa6bd"
+          "sha256": "07296f8781ae5e0bd392d5b71d857c92e9e6efc148497a1f18a1de4a87bb875a"
         }
       ],
       "sourceReview": {
@@ -38295,7 +39774,7 @@
       "sourceFiles": [
         {
           "path": "modules/aa01/dist/app.js",
-          "sha256": "2bee4ffc57b9d29ce4c608247d868a340ff0583563d87b9e3c76cc09b31cf298"
+          "sha256": "7f51776ceb66753633c2027e41cccf84434000b76be28c6ef76733f6d3676138"
         },
         {
           "path": "modules/aa01/dist/integrated.js",
@@ -38331,7 +39810,7 @@
       "sourceFiles": [
         {
           "path": "modules/aa01/dist/app.js",
-          "sha256": "2bee4ffc57b9d29ce4c608247d868a340ff0583563d87b9e3c76cc09b31cf298"
+          "sha256": "7f51776ceb66753633c2027e41cccf84434000b76be28c6ef76733f6d3676138"
         },
         {
           "path": "modules/aa01/dist/integrated.js",
@@ -38367,7 +39846,7 @@
       "sourceFiles": [
         {
           "path": "modules/aa01/dist/app.js",
-          "sha256": "2bee4ffc57b9d29ce4c608247d868a340ff0583563d87b9e3c76cc09b31cf298"
+          "sha256": "7f51776ceb66753633c2027e41cccf84434000b76be28c6ef76733f6d3676138"
         },
         {
           "path": "modules/aa01/dist/integrated.js",
@@ -38403,7 +39882,7 @@
       "sourceFiles": [
         {
           "path": "modules/aa01/dist/app.js",
-          "sha256": "2bee4ffc57b9d29ce4c608247d868a340ff0583563d87b9e3c76cc09b31cf298"
+          "sha256": "7f51776ceb66753633c2027e41cccf84434000b76be28c6ef76733f6d3676138"
         },
         {
           "path": "modules/aa01/dist/integrated.js",
@@ -38439,7 +39918,7 @@
       "sourceFiles": [
         {
           "path": "modules/aa01/dist/app.js",
-          "sha256": "2bee4ffc57b9d29ce4c608247d868a340ff0583563d87b9e3c76cc09b31cf298"
+          "sha256": "7f51776ceb66753633c2027e41cccf84434000b76be28c6ef76733f6d3676138"
         },
         {
           "path": "modules/aa01/dist/integrated.js",
@@ -38475,7 +39954,7 @@
       "sourceFiles": [
         {
           "path": "modules/aa01/dist/app.js",
-          "sha256": "2bee4ffc57b9d29ce4c608247d868a340ff0583563d87b9e3c76cc09b31cf298"
+          "sha256": "7f51776ceb66753633c2027e41cccf84434000b76be28c6ef76733f6d3676138"
         },
         {
           "path": "modules/aa01/dist/integrated.js",
@@ -38511,7 +39990,7 @@
       "sourceFiles": [
         {
           "path": "modules/aa01/dist/app.js",
-          "sha256": "2bee4ffc57b9d29ce4c608247d868a340ff0583563d87b9e3c76cc09b31cf298"
+          "sha256": "7f51776ceb66753633c2027e41cccf84434000b76be28c6ef76733f6d3676138"
         },
         {
           "path": "modules/aa01/dist/integrated.js",
@@ -38547,7 +40026,7 @@
       "sourceFiles": [
         {
           "path": "modules/aa01/dist/app.js",
-          "sha256": "2bee4ffc57b9d29ce4c608247d868a340ff0583563d87b9e3c76cc09b31cf298"
+          "sha256": "7f51776ceb66753633c2027e41cccf84434000b76be28c6ef76733f6d3676138"
         },
         {
           "path": "modules/aa01/dist/integrated.js",
@@ -38583,7 +40062,7 @@
       "sourceFiles": [
         {
           "path": "modules/aa01/dist/app.js",
-          "sha256": "2bee4ffc57b9d29ce4c608247d868a340ff0583563d87b9e3c76cc09b31cf298"
+          "sha256": "7f51776ceb66753633c2027e41cccf84434000b76be28c6ef76733f6d3676138"
         },
         {
           "path": "modules/aa01/dist/integrated.js",
@@ -38619,7 +40098,7 @@
       "sourceFiles": [
         {
           "path": "modules/aa01/dist/app.js",
-          "sha256": "2bee4ffc57b9d29ce4c608247d868a340ff0583563d87b9e3c76cc09b31cf298"
+          "sha256": "7f51776ceb66753633c2027e41cccf84434000b76be28c6ef76733f6d3676138"
         },
         {
           "path": "modules/aa01/dist/integrated.js",
@@ -38655,7 +40134,7 @@
       "sourceFiles": [
         {
           "path": "modules/aa01/dist/app.js",
-          "sha256": "2bee4ffc57b9d29ce4c608247d868a340ff0583563d87b9e3c76cc09b31cf298"
+          "sha256": "7f51776ceb66753633c2027e41cccf84434000b76be28c6ef76733f6d3676138"
         },
         {
           "path": "modules/aa01/dist/integrated.js",
@@ -38691,7 +40170,7 @@
       "sourceFiles": [
         {
           "path": "modules/aa01/dist/app.js",
-          "sha256": "2bee4ffc57b9d29ce4c608247d868a340ff0583563d87b9e3c76cc09b31cf298"
+          "sha256": "7f51776ceb66753633c2027e41cccf84434000b76be28c6ef76733f6d3676138"
         },
         {
           "path": "modules/aa01/dist/integrated.js",
@@ -38727,7 +40206,7 @@
       "sourceFiles": [
         {
           "path": "modules/aa01/dist/app.js",
-          "sha256": "2bee4ffc57b9d29ce4c608247d868a340ff0583563d87b9e3c76cc09b31cf298"
+          "sha256": "7f51776ceb66753633c2027e41cccf84434000b76be28c6ef76733f6d3676138"
         },
         {
           "path": "modules/aa01/dist/integrated.js",
@@ -38763,7 +40242,7 @@
       "sourceFiles": [
         {
           "path": "modules/aa01/dist/app.js",
-          "sha256": "2bee4ffc57b9d29ce4c608247d868a340ff0583563d87b9e3c76cc09b31cf298"
+          "sha256": "7f51776ceb66753633c2027e41cccf84434000b76be28c6ef76733f6d3676138"
         },
         {
           "path": "modules/aa01/dist/integrated.js",
@@ -38799,7 +40278,7 @@
       "sourceFiles": [
         {
           "path": "modules/aa01/dist/app.js",
-          "sha256": "2bee4ffc57b9d29ce4c608247d868a340ff0583563d87b9e3c76cc09b31cf298"
+          "sha256": "7f51776ceb66753633c2027e41cccf84434000b76be28c6ef76733f6d3676138"
         },
         {
           "path": "modules/aa01/dist/integrated.js",
@@ -38835,7 +40314,7 @@
       "sourceFiles": [
         {
           "path": "modules/aa01/dist/app.js",
-          "sha256": "2bee4ffc57b9d29ce4c608247d868a340ff0583563d87b9e3c76cc09b31cf298"
+          "sha256": "7f51776ceb66753633c2027e41cccf84434000b76be28c6ef76733f6d3676138"
         },
         {
           "path": "modules/aa01/dist/integrated.js",
@@ -38871,7 +40350,7 @@
       "sourceFiles": [
         {
           "path": "modules/aa01/dist/app.js",
-          "sha256": "2bee4ffc57b9d29ce4c608247d868a340ff0583563d87b9e3c76cc09b31cf298"
+          "sha256": "7f51776ceb66753633c2027e41cccf84434000b76be28c6ef76733f6d3676138"
         },
         {
           "path": "modules/aa01/dist/integrated.js",
@@ -38907,7 +40386,7 @@
       "sourceFiles": [
         {
           "path": "modules/aa01/dist/app.js",
-          "sha256": "2bee4ffc57b9d29ce4c608247d868a340ff0583563d87b9e3c76cc09b31cf298"
+          "sha256": "7f51776ceb66753633c2027e41cccf84434000b76be28c6ef76733f6d3676138"
         },
         {
           "path": "modules/aa01/dist/integrated.js",
@@ -38943,7 +40422,7 @@
       "sourceFiles": [
         {
           "path": "modules/aa01/dist/app.js",
-          "sha256": "2bee4ffc57b9d29ce4c608247d868a340ff0583563d87b9e3c76cc09b31cf298"
+          "sha256": "7f51776ceb66753633c2027e41cccf84434000b76be28c6ef76733f6d3676138"
         },
         {
           "path": "modules/aa01/dist/integrated.js",
@@ -38979,7 +40458,7 @@
       "sourceFiles": [
         {
           "path": "modules/aa01/dist/app.js",
-          "sha256": "2bee4ffc57b9d29ce4c608247d868a340ff0583563d87b9e3c76cc09b31cf298"
+          "sha256": "7f51776ceb66753633c2027e41cccf84434000b76be28c6ef76733f6d3676138"
         },
         {
           "path": "modules/aa01/dist/integrated.js",

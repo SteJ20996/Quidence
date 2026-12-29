@@ -22,6 +22,7 @@
     V1:"Geometric products",D1:"Geometric products",
     S1:"Modeling",S2:"Substitution",S3:"Graph connections",S4:"Integer constraints",S5:"Decision making",S6:"Counterexamples",FM:"Supported substitution",FB:"Integer constraints"
   };
+  const F = window.QuidenceCheckFlow;
   const answers = {
     C1:"−1.5 is midway between −2 and −1. −0.5 is closer to zero.",
     C2:"Start at −3 and move five spaces left to −8.",
@@ -98,7 +99,9 @@
   function supportSnapshot(r){
     const sources=[r,...(['QP','QN'].includes(r.id)?['QP','QN'].filter(id=>id!==r.id).map(id=>state.records[id]).filter(s=>s?.hints.some(h=>h.type==='sign_contrast')):[]),...(r.id.startsWith('S')?sports.filter(id=>id!==r.id).map(id=>state.records[id]).filter(Boolean):[])];
     const used=sources.filter(s=>s.hints.length);
-    return {hint_ids:used.flatMap(s=>s.hints.map((h,i)=>h.id??`${s.id}-hint-${i+1}`)),source_ids:used.map(s=>s.id),visual_panels:Object.fromEntries(used.filter(s=>s.visualPanels).map(s=>[s.id,structuredClone(s.visualPanels)]))};
+    // Reference answers the learner had opened: this one's, and those of the other parts of the same project.
+    const opened=sources.filter(s=>Number.isFinite(s.referenceShownAt)).map(s=>s.id);
+    return {...(opened.length?{answers_opened:opened}:{}),hint_ids:used.flatMap(s=>s.hints.map((h,i)=>h.id??`${s.id}-hint-${i+1}`)),source_ids:used.map(s=>s.id),visual_panels:Object.fromEntries(used.filter(s=>s.visualPanels).map(s=>[s.id,structuredClone(s.visualPanels)]))};
   }
   function openOptionalVisual(key){
     const r=ensure(current()),panel=document.querySelector('#visual-'+key);if(!panel)return;
@@ -365,7 +368,7 @@
   const clock=()=>Date.now();
   function current() {return state.queue[state.index]}
   function ensure(id) {return state.records[id]??(state.records[id]={id,topic:topics[id],feedback:id==="C1"||id==="C2"||integrated.handles(id)?"immediate":"delayed",started:clock(),firstAction:null,attempts:[],hints:[],complete:null,skip:false,score:null,answer:null,reason:null,review:"Not applicable",...(state.adaptiveItems[id]?{taskSnapshot:structuredClone(state.adaptiveItems[id])}:{})})}
-  function noteAction() {const r=ensure(current());if(r.complete!==null){beginRevision(r);const button=document.querySelector('#submit');if(button){button.textContent=r.feedback==='immediate'?'Check answer':'Save answer';button.onclick=()=>submit();}const skip=document.querySelector('#skip');if(skip)skip.style.display='';}if(integrated.handles(r.id)){delete r.quadraticRoute;r.score=null;r.reason=null;const fb=document.querySelector('#feedback');if(fb)fb.innerHTML='';const button=document.querySelector('#submit');if(button){button.textContent='Check answer';button.onclick=()=>submit();}const skip=document.querySelector('#skip');if(skip)skip.style.display='';}if(!r.firstAction)r.firstAction=clock()}
+  function noteAction() {const r=ensure(current());if(r.complete!==null)beginRevision(r);if(integrated.handles(r.id)){delete r.quadraticRoute;r.score=null;r.reason=null;}const verdictBox=document.querySelector('#verdict');if(verdictBox)verdictBox.innerHTML='';const button=document.querySelector('#submit');if(button&&r.attempts.length)button.textContent=answerOpened(r)?nextStep(r).nextLabel:F.CHECK;if(!r.firstAction)r.firstAction=clock()}
   function elapsed(ms) {if(ms==null)return "—";const s=Math.max(0,Math.round(ms/1000));return `${Math.floor(s/60)}:${String(s%60).padStart(2,"0")}`}
   const sections=[{name:'Number sense',ids:['C1','C2'],label:'01',note:'Place · move'},{name:'Patterns & rates',ids:['C3','C4'],label:'02',note:'Tables · compare'},{name:'Algebra workshop',ids:['C5','C6','C7','C11'],label:'03',note:'Match · repair · sketch'},{name:'Functions & graphs',ids:['C8','C9','C10'],label:'04',note:'Read · connect'},{name:'Sports Day',ids:sports,label:'05',note:'One project · four views'},{name:'Geometry lab',ids:geometryLab,label:'06',note:'Volume · subtract'},{name:'Quadratic graphs',ids:['QP','QN'],label:'07',note:'Optional · two sign stages'}];
   const missionViews=[{title:'Build',id:'S1'},{title:'Compare',id:'S2'},{title:'Explore',id:'S3'},{title:'Decide',id:'S4'}];
@@ -376,7 +379,7 @@
     if(target==='QN'&&!state.quadraticUnlocked)return;
     if(state.phase==='report')preserveReviewDrafts();
     if(state.phase==='assessment'&&!state.quadraticGate){
-      const r=ensure(current());if(r.complete===null){r.draft=collect();rememberRaw(r);pauseActivity(r);}
+      const r=ensure(current());keepReason(r);checkedId=null;if(r.complete===null){r.draft=collect();rememberRaw(r);pauseActivity(r);}
     }
     state.quadraticGate=false;state.index=index;state.phase='assessment';renderQuestion();
   }
@@ -393,7 +396,7 @@
   function openQuadratic(){
     if(state.quadraticReady){goto(state.queue.indexOf('QP'));return;}
     if(state.phase==='report')preserveReviewDrafts();
-    else {const r=ensure(current());r.draft=collect();rememberRaw(r);pauseActivity(r);}
+    else {const r=ensure(current());keepReason(r);checkedId=null;r.draft=collect();rememberRaw(r);pauseActivity(r);}
     state.phase='assessment';state.quadraticGate=true;renderQuadraticGate();
   }
   function renderQuadraticGate(){
@@ -407,11 +410,9 @@
     };
     document.querySelector('#quadratic-not-yet').onclick=()=>{state.quadraticDecisions.push({type:'readiness_choice',ready:false,at_ms:clock(),interpretation:'self_report_only'});const r=ensure('QP');r.questionSnapshot={title:'One sign, two curves · readiness',prompt:'This activity uses expanding a square, plotting quadratic functions and reading a turning point. Have you already studied quadratic graphs?',version:'0.6',fields:[]};r.notStudied=true;r.skip=true;r.complete=clock();r.answer={why:'Quadratic graphs have not yet been studied.'};r.score=null;r.reason=null;captureEvent(r,null);state.quadraticGate=false;if(current()==='QP'){state.phase='report';renderReport();}else renderQuestion();saveProgress();};
   }
-  function showIntegratedFeedback(r){
-    const el=document.querySelector('#feedback');if(!el||!r.score||r.skip)return;
-    const route=r.quadraticRoute;
-    el.innerHTML=`<div class="feedback${r.score.correct?'':' try'}"><p>${r.score.correct?'The answer components match.':'Some components need another look. The clock continues.'}</p><ul>${Object.entries(r.score.parts).map(([k,ok])=>`<li>${esc(componentLabel(r.id,k))}: ${ok?'matched':'recheck'}</li>`).join('')}</ul><p class="help">Explanation: ${esc(r.reason?.status??'Not entered')}. Suggested credit remains open to review.</p>${route?`<p>${esc(route.message)}</p><button class="secondary" type="button" id="quadratic-next-step">${route.target==='negative'?'Try the sign change':route.target==='comparison'?'Compare the two signs':route.target==='review'?'Review my session':'Recheck this part'}</button>`:''}</div>`;
-    if(route)document.querySelector('#quadratic-next-step').onclick=followQuadratic;
+  function integratedVerdict(r){
+    const route=r.quadraticRoute,here=['expansion','points','vertex'].includes(route?.target);
+    return `<div class="feedback${r.score.correct?'':' try'}"><p>${r.score.correct?'The answer components match.':'Some components need another look. The clock continues.'}</p><ul>${Object.entries(r.score.parts).map(([k,ok])=>`<li>${esc(componentLabel(r.id,k))}: ${ok?'matched':'recheck'}</li>`).join('')}</ul><p class="help">Explanation: ${esc(r.reason?.status??'Not entered')}. Suggested credit remains open to review.</p>${route?`<p>${esc(route.message)}</p>${here?'<button class="secondary" type="button" id="quadratic-next-step">Recheck this part</button>':''}`:''}</div>`;
   }
   function followQuadratic(){
     const r=ensure(current()),route=r.quadraticRoute;if(!route||!r.score||!['QP','QN'].includes(r.id))return;
@@ -436,8 +437,6 @@
       document.querySelector('#restore-drawing').innerHTML=integrated.equationDrawing(stage);document.querySelector('#restore-caption').textContent=integrated.stageCaption(stage);
       document.querySelectorAll('[data-restore-stage]').forEach(btn=>btn.setAttribute('aria-pressed',String(Number(btn.dataset.restoreStage)===stage)));
     });
-    if(r.complete!==null){document.querySelector('#submit').textContent='Next';document.querySelector('#submit').onclick=advance;document.querySelector('#skip').style.display='none';}
-    showIntegratedFeedback(r);
   }
   function quadraticPathReview(){
     return `<article class="card report-card"><h2>Quadratic extension</h2><p>${state.quadraticReady?'P4 was selected after a readiness self-report. This does not establish mastery.':(state.records.QP?.notStudied?'You recorded that quadratic graphs have not yet been studied. This is missing topic evidence, not an incorrect answer.':'P4 has not yet been answered; this supplies no evidence about quadratic skills.')}</p>${state.quadraticDecisions.filter(d=>d.type==='route_followed').map(d=>`<p>${esc(d.source_item_id)} → ${esc(d.route.purpose)}: ${esc(d.route.message)}</p>`).join('')}<p>Positive and negative stages belong to one family. Their results, support and source submissions are retained separately.</p></article>`;
@@ -455,7 +454,7 @@
     if(state.quadraticGate){renderQuadraticGate();return;}
     const id=current(),r=ensure(id);if(r.paused){r.started=clock();r.paused=false;}
     const warm=r.feedback==='immediate',group=sectionFor(id),done=state.queue.filter(x=>state.records[x]?.complete!==null&&state.records[x]?.complete!==undefined).length,isSports=id.startsWith('S');
-    app.innerHTML=`<section class="studio"><div class="studio-head"><div><span class="eyebrow">${isSports?'PROJECT / SCHOOL SPORTS DAY':esc(group.name)}</span><h1>${isSports?'Plan a Sports Day':esc(titles[id])}</h1></div><div class="session-tools"><span>${done} ${done===1?'part':'parts'} saved or skipped</span><button class="secondary" id="snapshot">Finish & review</button></div></div><p class="help sequence-note">11 core questions + 4 larger activities (P4 records quadratic work or “not yet studied”). Open any entry in the question list. Your work may select up to three optional extra checks in total. You can skip an extra check or review your work at any time.</p><div class="mobile-area-nav"><label for="area-select">Jump to a question or project step</label><select id="area-select">${state.queue.map((x,i)=>`<option value="${i}"${x===id?' selected':''}>${esc(core.includes(x)?`Q${core.indexOf(x)+1} · ${titles[x]}`:x.startsWith('S')?`P1 · ${titles[x]}`:['QP','QN'].includes(x)?`P4 · ${titles[x]}`:x==='D1'?`P3 · ${titles[x]}`:x==='V1'?`P2 · ${titles[x]}`:`Extra check · ${titles[x]}`)}</option>`).join('')}</select></div><div class="studio-grid">${sidebar(id)}<div class="work-area">${isSports?`${sportsContext()}<nav class="mission-tabs" aria-label="Sports Day views">${missionViews.map((v,i)=>`<button data-goto="${state.queue.indexOf(v.id)}" ${v.id===id||v.id==='S3'&&id==='S6'?'aria-current="step"':''}><span>${i+1}</span>${v.title}</button>`).join('')}</nav>${id==='S3'||id==='S6'?`<nav class="explore-tabs" aria-label="Explore steps"><button data-goto="${state.queue.indexOf('S3')}" ${id==='S3'?'aria-current="step"':''}>Connect the graph</button><button data-goto="${state.queue.indexOf('S6')}" ${id==='S6'?'aria-current="step"':''}>Challenge the claim</button></nav>`:''}`:`<nav class="activity-tabs" aria-label="Activities in this area">${group.ids.map(x=>`<button data-goto="${state.queue.indexOf(x)}" ${id===x?'aria-current="step"':''}${x==='QN'&&!state.quadraticUnlocked?' disabled':''}>${esc(titles[x])}</button>`).join('')}</nav>`}<article class="card question"><div class="q-header"><span class="q-id">${core.includes(id)?`Question ${core.indexOf(id)+1} of 11`:isSports?`P1 · ${missionViews.find(v=>v.id===id||v.id==='S3'&&id==='S6')?.title}`:['QP','QN'].includes(id)?'P4 · Quadratic graphs':id==='D1'?'P3 · Subtraction area':id==='V1'?'P2 · 3D volume':'Extra check'}</span><span class="q-mode">${warm?'Check and try again':'Save now · review at the end'}</span><span class="time-label">Time <span id="timer">0:00</span></span></div>${costHelper(id)}${state.adaptiveItems[id]?'<p class="adaptive-note">A new check based on your earlier work. Try your own approach; this is a fresh example.</p>':''}${form(id)}<div id="feedback" aria-live="polite"></div><div id="validation" class="validation" role="alert"></div><div class="actions"><button class="ghost" id="skip">Skip this part</button>${warm&&!integrated.handles(id)?'<button class="secondary" id="hint">Give me a clue</button>':''}<button class="primary push" id="submit">${warm?'Check answer':'Save answer'}</button></div><p class="timing-help help">${warm?'The clock stops when the answer is correct. An incorrect try keeps it running.':'The clock pauses when you save. Correctness appears in your session snapshot.'}</p></article></div></div></section>`;
+    app.innerHTML=`<section class="studio"><div class="studio-head"><div><span class="eyebrow">${isSports?'PROJECT / SCHOOL SPORTS DAY':esc(group.name)}</span><h1>${isSports?'Plan a Sports Day':esc(titles[id])}</h1></div><div class="session-tools"><span>${done} ${done===1?'part':'parts'} saved or skipped</span><button class="secondary" id="snapshot">Finish & review</button></div></div><p class="help sequence-note">11 core questions + 4 larger activities (P4 records quadratic work or “not yet studied”). Open any entry in the question list. Your work may select up to three optional extra checks in total. You can skip an extra check or review your work at any time.</p><div class="mobile-area-nav"><label for="area-select">Jump to a question or project step</label><select id="area-select">${state.queue.map((x,i)=>`<option value="${i}"${x===id?' selected':''}>${esc(core.includes(x)?`Q${core.indexOf(x)+1} · ${titles[x]}`:x.startsWith('S')?`P1 · ${titles[x]}`:['QP','QN'].includes(x)?`P4 · ${titles[x]}`:x==='D1'?`P3 · ${titles[x]}`:x==='V1'?`P2 · ${titles[x]}`:`Extra check · ${titles[x]}`)}</option>`).join('')}</select></div><div class="studio-grid">${sidebar(id)}<div class="work-area">${isSports?`${sportsContext()}<nav class="mission-tabs" aria-label="Sports Day views">${missionViews.map((v,i)=>`<button data-goto="${state.queue.indexOf(v.id)}" ${v.id===id||v.id==='S3'&&id==='S6'?'aria-current="step"':''}><span>${i+1}</span>${v.title}</button>`).join('')}</nav>${id==='S3'||id==='S6'?`<nav class="explore-tabs" aria-label="Explore steps"><button data-goto="${state.queue.indexOf('S3')}" ${id==='S3'?'aria-current="step"':''}>Connect the graph</button><button data-goto="${state.queue.indexOf('S6')}" ${id==='S6'?'aria-current="step"':''}>Challenge the claim</button></nav>`:''}`:`<nav class="activity-tabs" aria-label="Activities in this area">${group.ids.map(x=>`<button data-goto="${state.queue.indexOf(x)}" ${id===x?'aria-current="step"':''}${x==='QN'&&!state.quadraticUnlocked?' disabled':''}>${esc(titles[x])}</button>`).join('')}</nav>`}<article class="card question"><div class="q-header"><span class="q-id">${core.includes(id)?`Question ${core.indexOf(id)+1} of 11`:isSports?`P1 · ${missionViews.find(v=>v.id===id||v.id==='S3'&&id==='S6')?.title}`:['QP','QN'].includes(id)?'P4 · Quadratic graphs':id==='D1'?'P3 · Subtraction area':id==='V1'?'P2 · 3D volume':'Extra check'}</span><span class="q-mode">${warm?'Check and try again':'Check, then see the answer'}</span><span class="time-label">Time <span id="timer">0:00</span></span></div>${costHelper(id)}${state.adaptiveItems[id]?'<p class="adaptive-note">A new check based on your earlier work. Try your own approach; this is a fresh example.</p>':''}${form(id)}<div id="clue" aria-live="polite"></div><div id="feedback"></div><div id="validation" class="validation" role="alert"></div><div class="actions"><button class="ghost" id="skip">Skip this part</button>${warm&&!integrated.handles(id)?'<button class="secondary" id="hint">Give me a clue</button>':''}<button class="primary push" id="submit" data-q-check>${F.CHECK}</button></div><p class="timing-help help">${warm?'The clock stops when the answer is correct. An incorrect try keeps it running.':'The clock pauses when you check your answer.'}</p></article></div></div></section>`;
     document.querySelectorAll('[data-goto]').forEach(el=>el.onclick=()=>goto(Number(el.dataset.goto)));
     document.querySelector('[data-open-quadratic]').onclick=openQuadratic;
     const stretch=document.querySelector('#include-stretch');if(stretch)stretch.onchange=()=>{state.includeStretch=stretch.checked;saveProgress();};
@@ -468,7 +467,7 @@
       toggle.textContent=state.catalogOpen?'Hide list':'Show list';
     };
     document.querySelectorAll('[data-choice],[data-line]').forEach(el=>el.addEventListener('click',()=>{
-      noteAction();document.querySelectorAll(`[data-${el.dataset.choice?'choice':'line'}="${el.dataset.choice||el.dataset.line}"]`).forEach(x=>x.setAttribute('aria-pressed',String(x===el)));refreshVisuals(id);
+      const late=isReason(el.dataset.choice)&&r.attempts.length>0;if(!late)noteAction();document.querySelectorAll(`[data-${el.dataset.choice?'choice':'line'}="${el.dataset.choice||el.dataset.line}"]`).forEach(x=>x.setAttribute('aria-pressed',String(x===el)));if(late)rememberReason(r);refreshVisuals(id);
     }));
     document.querySelectorAll('[data-sign]').forEach(el=>el.addEventListener('click',()=>{noteAction();el.textContent=el.textContent==='+'?'−':'+';refreshVisuals(id);}));
     document.querySelectorAll('input,textarea').forEach(el=>el.addEventListener('input',()=>{
@@ -476,6 +475,7 @@
       if(el.dataset.solidX!==undefined){const x=Number(el.value);if(!Number.isInteger(x)||x<1||x>5)return;r.solidView={...window.QuidenceGeometry.normalize(r.solidView),x};refreshSolid();return;}
       if(el.dataset.minusX!==undefined){const x=Number(el.value);if(!Number.isInteger(x)||x<4||x>9)return;r.minusX=x;refreshVisuals(id);return;}
       if(el.dataset.areaX!==undefined){const x=Number(el.value);if(!Number.isInteger(x)||x<1||x>6)return;r.areaX=x;refreshConceptModel(id);return;}
+      if(isReason(el.dataset.text)&&r.attempts.length){rememberReason(r);return;}
       noteAction();
       if(el.dataset.n){const raw=el.value.trim().replace(/−/g,'-');if(/^[+-](?:\d|\.)/.test(raw)){document.querySelector(`[data-sign="${el.dataset.n}"]`).textContent=raw[0]==='-'?'−':'+';el.value=raw.slice(1);}}
       refreshVisuals(id);
@@ -490,19 +490,18 @@
       document.querySelectorAll('[data-view]').forEach(x=>x.setAttribute('aria-pressed',String(x===el)));
       document.querySelectorAll('[data-view-panel]').forEach(x=>x.hidden=x.dataset.viewPanel!==el.dataset.view);
     });
-    document.querySelector('#snapshot').onclick=()=>{r.draft=collect();rememberRaw(r);pauseActivity(r);state.phase='report';renderReport();};
-    document.querySelector('#submit').onclick=()=>submit();
+    document.querySelector('#snapshot').onclick=()=>{keepReason(r);checkedId=null;r.draft=collect();rememberRaw(r);pauseActivity(r);state.phase='report';renderReport();};
+    document.querySelector('#submit').onclick=press;
     document.querySelector('#skip').onclick=()=>{if(r.complete!==null)beginRevision(r);r.skip=true;r.complete=clock();r.answer=collect();r.score=null;r.reason=null;delete r.verifiedReason;delete r.reasonSource;captureEvent(r,null);r.review='Not applicable';advance();};
     if(id==='V1')bindSolidControls();
-    if(warm&&!integrated.handles(id))document.querySelector('#hint').onclick=()=>{const h=id==='C1'?'The middle mark is halfway between −2 and −1. To compare distance, look at how far each number is from zero.':'Start at −3, then count five moves toward smaller numbers: −4, −5, …';r.hints.push({at:clock(),text:h});document.querySelector('#feedback').innerHTML=`<div class="feedback try"><p>${esc(h)}</p></div>`;};
+    if(warm&&!integrated.handles(id))document.querySelector('#hint').onclick=()=>{const h=id==='C1'?'The middle mark is halfway between −2 and −1. To compare distance, look at how far each number is from zero.':'Start at −3, then count five moves toward smaller numbers: −4, −5, …';r.hints.push({at:clock(),text:h});document.querySelector('#clue').innerHTML=`<div class="feedback try"><p>${esc(h)}</p></div>`;};
     let a=r.draft??r.answer;
     if(!a&&id==='S3'){
       const m=state.records.S1?.answer,t=state.records.S2?.answer;
       a={};if(Number.isFinite(m?.setupA))a.a0=m.setupA;if(Number.isFinite(m?.setupB))a.b0=m.setupB;if(Number.isFinite(t?.a12))a.a12=t.a12;if(Number.isFinite(t?.b12))a.b12=t.b12;
       r.carriedFields=Object.keys(a);
     }
-    restoreFields(a);restoreRaw(r);refreshVisuals(id);if(integrated.handles(id))bindIntegrated(r);updateTimer();
-    if(r.complete!==null){document.querySelector('#submit').textContent='Next';document.querySelector('#submit').onclick=advance;document.querySelector('#skip').style.display='none';}
+    restoreFields(a);restoreRaw(r);if(r.lateReason)restoreReason(r.lateReason);refreshVisuals(id);if(integrated.handles(id))bindIntegrated(r);drawFlow(r);updateTimer();
     saveProgress();
     window.scrollTo({top:0,behavior:'auto'});
   }
@@ -524,6 +523,9 @@
     r.elapsedBeforeRevision=(r.elapsedBeforeRevision??0)+r.complete-r.started;
     r.started=clock();r.firstAction=null;r.complete=null;r.skip=false;r.score=null;r.reason=null;r.paused=false;r.revisiting=true;delete r.reasonSource;delete r.verifiedReason;delete state.reviewDrafts[r.id];delete state.reviewMessages[r.id];delete r.quadraticRoute;
   }
+  // A reason typed after the answer was saved, not yet kept with it (see keepReason).
+  function rememberReason(r){const a=collect();r.lateReason={why:a.why??'',reason:a.reason??''};document.querySelector('[data-text="why"]')?.classList.remove('q-why-due');}
+  function restoreReason(late){const text=document.querySelector('[data-text="why"]');if(text)text.value=late.why;if(late.reason)document.querySelectorAll('[data-choice="reason"]').forEach(el=>el.setAttribute('aria-pressed',String(el.dataset.value===late.reason)));}
   function restoreFields(a){
     if(!a)return;
     document.querySelectorAll('[data-n]').forEach(el=>{const v=a[el.dataset.n];if(typeof v==='number'&&Number.isFinite(v)){el.value=String(Math.abs(v));document.querySelector(`[data-sign="${el.dataset.n}"]`).textContent=v<0?'−':'+';}});
@@ -537,43 +539,93 @@
     return (keys[id]??Object.keys(score.parts)).every(key=>score.parts[key]===true);
   }
   function explanationAnchors(id){if(id==='C6')return window.QuidenceReasoning.counterexampleAnchors;if(integrated.handles(id))return integrated.anchors(id);return state.adaptiveItems[id]?[state.adaptiveItems[id].anchor]:window.QuidenceReasoning.anchors(id);}
+  function judgeReason(r) {
+    const id=r.id,a=r.answer,score=r.score;
+    r.reason=Object.prototype.hasOwnProperty.call(a,"why")?(id==='C6'?window.QuidenceReasoning.counterexample(a.why,score.correct):integrated.handles(id)?integrated.reasoning(id,a,score):state.adaptiveItems[id]?window.QuidenceAdaptive.reasoning(state.adaptiveItems[id],a.why,score.correct):window.QuidenceReasoning.evaluate(id,a.why,reasonObjectiveCorrect(id,score),{answer:a})):null;
+    if(id==='S4'&&!(a.why??'').trim()&&score.correct){r.reason={points:2,max:2,connection:1,connectionMax:1,status:'Provisional credit',matched:window.QuidenceReasoning.anchors(id),anchors:window.QuidenceReasoning.anchors(id),contradicted:false,objectiveConflict:false,reviewReasons:[],method:'structured_boundary_checks_bs02',evidenceSpans:[]};r.reasonSource='Submitted costs show both chosen groups fit and both next players exceed $90.';}
+    if(r.reason&&r.reason.method!=='structured_boundary_checks_bs02')r.reason=window.QuidenceReasoning.needsSemanticReview(r.reason);
+    r.review=r.reason?.status??"Not applicable";
+  }
   function submit(override) {
     const id=current(),r=ensure(id),a=override?{...override}:collect();
     if(explanationAnchors(id).length&&!Object.prototype.hasOwnProperty.call(a,"why"))a.why="";
     const result=check(id,a),notice=document.querySelector("#validation");
-    if(result.missing.length){notice.textContent=`Still needed: ${result.missing.map(k=>componentLabel(id,k)).join(", ")}. Choose a value or enter a valid number. You can also skip this part.`;return}
+    if(result.missing.length){notice.textContent=`Still needed: ${result.missing.map(k=>componentLabel(id,k)).join(", ")}. Choose a value or enter a valid number. You can also skip this part.`;return false}
     notice.textContent="";
     if(override){restoreFields(override);refreshVisuals(id);noteAction();}
     if(r.complete!==null)beginRevision(r);
     const at=clock();r.attempts.push({at,answer:structuredClone(a),score:result.score,hintsShown:r.hints.length,support: supportSnapshot(r),...(Number.isFinite(r.referenceShownAt)?{afterReference:true}:{})});
-    r.answer=a;r.draft=null;r.score=result.score;
-    rememberRaw(r);
-    r.reason=Object.prototype.hasOwnProperty.call(a,"why")?(id==='C6'?window.QuidenceReasoning.counterexample(a.why,result.score.correct):integrated.handles(id)?integrated.reasoning(id,a,result.score):state.adaptiveItems[id]?window.QuidenceAdaptive.reasoning(state.adaptiveItems[id],a.why,result.score.correct):window.QuidenceReasoning.evaluate(id,a.why,reasonObjectiveCorrect(id,result.score),{answer:a})):null;
-    if(id==='S4'&&!(a.why??'').trim()&&result.score.correct){r.reason={points:2,max:2,connection:1,connectionMax:1,status:'Provisional credit',matched:window.QuidenceReasoning.anchors(id),anchors:window.QuidenceReasoning.anchors(id),contradicted:false,objectiveConflict:false,reviewReasons:[],method:'structured_boundary_checks_bs02',evidenceSpans:[]};r.reasonSource='Submitted costs show both chosen groups fit and both next players exceed $90.';}
-    if(r.reason&&r.reason.method!=='structured_boundary_checks_bs02')r.reason=window.QuidenceReasoning.needsSemanticReview(r.reason);
-    r.review=r.reason?.status??"Not applicable";
+    r.answer=a;r.draft=null;r.score=result.score;r.skip=false;delete r.lateReason;
+    rememberRaw(r);judgeReason(r);
     if(['QP','QN'].includes(id))r.quadraticRoute=integrated.route(id,result.score);
-    if(r.feedback==="immediate"&&!result.score.correct){
-      captureEvent(r,result.score);
-      saveProgress();
-      if(integrated.handles(id)){showIntegratedFeedback(r);updateTimer();return;}
-      document.querySelector("#feedback").innerHTML=`<div class="feedback try"><p>Something needs another look. Try checking ${id==="C1"?"the position and distance to zero":"the direction of the move and the ending number"}.</p></div>`;
-      return;
-    }
-    r.complete=at;captureEvent(r,result.score);
-    if(r.feedback==="immediate")r.referenceShownAt??=clock();
+    // With immediate feedback, an answer that does not match yet stays open for another try and the clock keeps running.
+    if(r.feedback!=="immediate"||result.score.correct)r.complete=at;
+    captureEvent(r,result.score);
     saveProgress();
-    if(r.feedback==="immediate"){
-      document.querySelector("#feedback").innerHTML=`<div class="feedback"><p>That fits. ${esc(answers[id])}</p>${r.attempts.length>1||r.hints.length?"<p>The report will distinguish this final answer from an answer after another try or a hint.</p>":""}</div>`;
-    } else {
-      document.querySelector("#feedback").innerHTML='<div class="feedback"><p>Answer saved. We will look at the answer and evidence together at the end.</p></div>';
-    }
-    document.querySelectorAll(".question input[data-n],.question input[data-slider],.question textarea,.question button[data-choice],.question button[data-line],.question button[data-sign]").forEach(el=>el.disabled=true);
-    document.querySelector("#submit").textContent="Next";document.querySelector("#submit").onclick=advance;
-    document.querySelector("#skip").style.display="none";const hint=document.querySelector("#hint");if(hint)hint.style.display="none";
     const visualButton=document.querySelector('[data-visual-help]');if(visualButton&&!visualClue(id))visualButton.textContent='Open clue and revise';
-    if(integrated.handles(id))showIntegratedFeedback(r);
+    drawFlow(r);
     updateTimer();
+    return true;
+  }
+  // ---- Check, reason and answer (assets/check-flow.js) ----
+  // The first press of Check saves the answer and stays, so the learner can write why or open the answer; the next press
+  // goes on, with or without a reason. Where the page says at once whether an answer matches, a changed answer is
+  // checked again first. checkedId names the question checked on this visit.
+  let checkedId=null;
+  const answerOpened=r=>r.attempts.length>0&&Number.isFinite(r.referenceShownAt);
+  const isReason=key=>key==='why'||key==='reason';
+  const fields=a=>JSON.stringify(Object.entries(a??{}).filter(([k,v])=>!isReason(k)&&v!==null&&v!==undefined&&v!=='').sort(([a],[b])=>a<b?-1:1));
+  function nextStep(r) {
+    if(['QP','QN'].includes(r.id)){const target=r.quadraticRoute?.target;return r.id==='QP'&&target==='negative'?{nextLabel:'Try the sign change →',next:'to try the sign change'}:r.id==='QP'&&target==='comparison'?{nextLabel:'Compare the two signs →',next:'to compare the two signs'}:{nextLabel:'Review my session →',next:'to review your session'};}
+    return state.index>=state.queue.length-1?{nextLabel:'Review my session →',next:'to review your session'}:{nextLabel:'Next question →',next:'for the next question'};
+  }
+  function flowFor(r) {
+    const text=document.querySelector('[data-text="why"]'),chosen=document.querySelector('[data-choice="reason"][aria-pressed=true]'),result=r.attempts.at(-1)?.score;
+    return {...nextStep(r),asks:!!text,reason:!!text?.value.trim()||!!chosen,shown:answerOpened(r),answer:result?F.answer({result:result.correct?'correct':'revisit',body:`<p>${esc(answers[r.id])}</p>`}):''};
+  }
+  function verdict(r) {
+    if(r.feedback!=='immediate'||!r.score||r.skip)return '';
+    if(integrated.handles(r.id))return integratedVerdict(r);
+    return r.score.correct?`<div class="feedback"><p>That fits.</p>${r.attempts.length>1||r.hints.length?"<p>The report will distinguish this final answer from an answer after another try or a hint.</p>":""}</div>`:`<div class="feedback try"><p>Something needs another look. Try checking ${r.id==="C1"?"the position and distance to zero":"the direction of the move and the ending number"}.</p></div>`;
+  }
+  function drawFlow(r) {
+    const box=document.querySelector('#feedback'),button=document.querySelector('#submit'),saved=r.attempts.length>0&&!r.skip,flow=flowFor(r);
+    box.innerHTML=saved?`<div id="verdict">${verdict(r)}</div>${F.panel(flow)}`:'';
+    button.textContent=saved?F.button(flow):F.CHECK;
+    if(saved&&flow.asks&&!flow.shown)button.setAttribute('aria-describedby','q-check-note');
+    document.querySelector('#skip').style.display=saved?'none':'';
+    const hint=document.querySelector('#hint');if(hint)hint.style.display=r.complete!==null||answerOpened(r)?'none':'';
+    const text=document.querySelector('[data-text="why"]');if(text)text.classList.toggle('q-why-due',saved&&!flow.shown&&!flow.reason);
+    const link=document.querySelector('[data-q-answer]');if(link)link.onclick=openAnswer;
+    const step=document.querySelector('#quadratic-next-step');if(step)step.onclick=followQuadratic;
+  }
+  // A reason written after the answer was saved joins it as an addition. The first record and its score stay as they were.
+  function keepReason(r) {
+    if(!r.attempts.length||r.complete===null||r.skip)return;
+    const now=collect(),late=Object.fromEntries(['why','reason'].filter(k=>typeof now[k]==='string'&&now[k]!==(r.answer?.[k]??'')).map(k=>[k,now[k]]));
+    delete r.lateReason;if(!Object.keys(late).length)return;
+    (r.reasonHistory??=[]).push({at:clock(),before:{why:r.answer.why??'',reason:r.answer.reason??null},afterReference:answerOpened(r)});
+    r.answer={...r.answer,...late};delete r.reasonSource;delete r.verifiedReason;delete state.reviewDrafts[r.id];delete state.reviewMessages[r.id];judgeReason(r);
+    const support=r.supportAtSubmission;captureEvent(r,r.score,{reason_added:true,reason_added_after_reference:answerOpened(r)});if(support)r.supportAtSubmission=support;
+  }
+  // Going on from an answer that stayed open: its last submitted try is the result.
+  function settleOpen(r) {
+    const last=r.attempts.at(-1);r.answer=structuredClone(last.answer);r.score=last.score;judgeReason(r);r.complete=clock();
+    if(['QP','QN'].includes(r.id))r.quadraticRoute=integrated.route(r.id,last.score);
+  }
+  function goOn(r) {if(r.complete===null)settleOpen(r);keepReason(r);checkedId=null;saveProgress();advance();}
+  function press() {
+    const r=ensure(current()),last=r.attempts.at(-1);
+    if(r.complete!==null||r.feedback==='immediate'&&last&&fields(last.answer)===fields(collect())){goOn(r);return;}
+    const again=last&&(answerOpened(r)||r.feedback==='delayed'&&checkedId===r.id);
+    if(!submit())return;
+    if(again){goOn(r);return;}
+    checkedId=r.id;F.settle(app,false);
+  }
+  function openAnswer() {
+    const r=ensure(current());if(!r.attempts.length||r.skip)return;
+    keepReason(r);if(!answerOpened(r))r.referenceShownAt=clock();
+    saveProgress();drawFlow(r);F.settle(app,true);
   }
   function route() {
     if(state.planned)return;state.planned=true;state.queue.push(...sports);
@@ -591,7 +643,7 @@
   }
   function advance() {
     if(ensure(current()).complete===null)return;
-    if(['QP','QN'].includes(current())){const r=ensure(current());if(r.skip){state.phase='report';renderReport();return;}followQuadratic();return;}
+    if(['QP','QN'].includes(current())){const r=ensure(current()),target=r.quadraticRoute?.target;if(r.skip||!target||!(target==='review'||r.id==='QP'&&['negative','comparison'].includes(target))){state.phase='report';renderReport();return;}followQuadratic();return;}
     routeAdaptive(current());
     if(!state.planned&&state.index===9)route();
     if(current()==="S4")routeFollowups();
@@ -623,9 +675,9 @@
   setInterval(updateTimer,1000);
   function signal(ids) {
     const rs=ids.map(id=>state.records[id]).filter(Boolean);
-    const afterReference=r=>!!r.attempts.at(-1)?.afterReference;
-    const first=rs.filter(r=>r.score?.correct&&!r.skip&&!afterReference(r)&&r.attempts[0]?.score?.correct&&!(r.supportAtSubmission?.hint_ids.length??r.hints.length));
-    const supported=rs.filter(r=>r.score?.correct&&((r.supportAtSubmission?.hint_ids.length??r.hints.length)||r.attempts.length>1||afterReference(r)));
+    const afterReference=r=>!!r.attempts.at(-1)?.afterReference,otherOpened=r=>!!r.supportAtSubmission?.answers_opened?.some(id=>id!==r.id);
+    const first=rs.filter(r=>r.score?.correct&&!r.skip&&!afterReference(r)&&r.attempts[0]?.score?.correct&&!otherOpened(r)&&!(r.supportAtSubmission?.hint_ids.length??r.hints.length));
+    const supported=rs.filter(r=>r.score?.correct&&((r.supportAtSubmission?.hint_ids.length??r.hints.length)||r.attempts.length>1||afterReference(r)||otherOpened(r)));
     const difficult=rs.filter(r=>r.score&&!r.score.correct);
     const skipped=rs.filter(r=>r.skip);
     const pending=rs.filter(r=>r.reason||r.review==="Needs review");
@@ -644,7 +696,7 @@
   function model() {return state.records.S1?.answer??null;}
   function studentModelNotice() {
     const m=model();if(!m||state.records.S1.skip)return '<p class="model-note">No saved rules yet. Build your rules first, or work from the plan fees above.</p>';
-    return `<p class="model-note">Your rules · A: C = ${esc(m.setupA)} + ${esc(m.rateA)}n; B: C = ${esc(m.setupB)} + ${esc(m.rateB)}n. No correctness feedback has been shown.</p>`;
+    return `<p class="model-note">Your rules · A: C = ${esc(m.setupA)} + ${esc(m.rateA)}n; B: C = ${esc(m.setupB)} + ${esc(m.rateB)}n.${Number.isFinite(state.records.S1?.referenceShownAt)?'':' No correctness feedback has been shown.'}</p>`;
   }
   function sportsGraph(a) {
     const L=58,R=500,T=25,B=280,x=n=>L+n/24*(R-L),y=c=>B-c/126*(B-T);
@@ -665,11 +717,11 @@
     if(id==='S4'&&m.rateA>0&&m.rateB>0&&m.setupA<=90&&m.setupB<=90)ref={maxA:Math.floor((90-m.setupA)/m.rateA),maxB:Math.floor((90-m.setupB)/m.rateB),costA:cost('A',a.maxA),nextA:cost('A',a.maxA+1),costB:cost('B',a.maxB),nextB:cost('B',a.maxB+1)};
     return ref?Object.fromEntries(Object.entries(ref).map(([key,value])=>[key,{expected_under_student_model:value,correct:Number.isFinite(a[key])&&Math.abs(a[key]-value)<1e-8}])):null;
   }
-  function captureEvent(r,score) {
+  function captureEvent(r,score,extra) {
     r.questionSnapshot??=questionContext(r.id);
     const a=structuredClone(r.answer??{}),now=clock(),support=supportSnapshot(r);
     const e={event_id:crypto.randomUUID(),session_id:state.sessionId,item_id:r.id,item_version:'0.6',item_variant:r.taskSnapshot?.variant_id??'base',adaptive_source:r.taskSnapshot?{anchor:r.taskSnapshot.source_anchor,event_id:r.taskSnapshot.source_event_id,mode:r.taskSnapshot.selection_mode}:null,rubric_version:integrated.handles(r.id)?'sketch-central-reasons-0.5':r.taskSnapshot?'adaptive-anchors-0.4.1':'0.4-conservative-2',quadratic_route:r.quadraticRoute?structuredClone(r.quadraticRoute):null,quadratic_source:r.quadraticSource??null,dependency_group:['QP','QN'].includes(r.id)?'QUADRATIC_SIGNS':r.id.startsWith('S')?'SPORTS_DAY':r.id,attempt_index:Math.max(1,r.attempts.length),phase:r.revisiting||r.attempts.length>1?'revision':r.id.startsWith('F')?'followup':'first_attempt',feedback_mode:r.feedback,status:r.notStudied?'not_yet_studied':r.skip?'skipped':'submitted',response:{fields:Object.fromEntries(Object.entries(a).filter(([k])=>k!=='why')),raw_explanation:a.why??null},objective_components:score?Object.entries(score.parts).map(([key,correct])=>({subpart:key,construct:componentLabel(r.id,key),observed:integrated.handles(r.id)?integrated.componentEvidence(r.id,key,a).observed:a[key]??null,expected:integrated.handles(r.id)?integrated.componentEvidence(r.id,key,a).expected:expected[r.id]?.[key]??(r.id==='S6'?'Valid counterexample under the reference plans':null),correct,support_level:r.attempts.at(-1)?.afterReference?'after_reference_answer':support.hint_ids.length?'hinted':r.taskSnapshot?.suppliedModel?'supplied_model':r.id==='FM'||r.id==='FB'?'supplied_model':r.id==='S3'?'supported_plot':r.id.startsWith('S')&&r.id!=='S1'&&state.records.S1?.skip?'supplied_descriptions':'independent'})):[],reason_assessment:{interpretation_policy_version:'meaning-review-required-1',provisional:r.skip?null:r.reason?structuredClone(r.reason):null,verified:null,review_required:!!r.reason&&r.reason.status==='Needs review',review_reasons:r.reason?.reviewReasons??[],evidence_spans:r.reason?.evidenceSpans??[]},support:{...support,reference_answer_shown_at_ms:Number.isFinite(r.referenceShownAt)?r.referenceShownAt:null,cost_preview:costSpec(r.id)?{count:r.costCount??0,reference_fees:costSpec(r.id).plans}:null,visual_help:structuredClone(r.visualHelp??{}),given_representation:!Object.keys(r.visualPanels??{}).length?null:r.taskSnapshot?.modelType??(r.id==='C11'?'restore_and_equal_groups':['QP','QN'].includes(r.id)?'quadratic_function_graph':r.id==='V1'?'interactive_four_part_volume_model':r.id==='D1'?'subtraction_area_model':r.id==='C3'?'equal_lap_schematic':r.id==='C5'||r.id==='C6'?'three_stage_rectangle_area_model':r.id==='FE'?'token_groups_with_optional_area_sequence':null),visual_state:r.id==='C11'?{stage:r.restoreStage??0}:['QP','QN'].includes(r.id)?{comparison:state.quadraticComparison}:r.id==='V1'?structuredClone(r.solidView):r.id==='D1'?{positive_x_preview:r.minusX??7}:r.id==='C3'?{lap_count:r.lapView??3}:r.id==='C5'?{positive_x_preview:visualClue(r.id)?r.areaX??3:null}:null,supplied_model:r.taskSnapshot?.suppliedModel?r.taskSnapshot.prompt:r.id==='FM'?'P=10+4n; Q=22+2n':r.id==='FB'?'C=6+5n':r.id.startsWith('S')&&r.id!=='S1'&&state.records.S1?.skip?'Plan descriptions supplied after skipped model':null,strategy_prompt:null,student_model:r.id.startsWith('S')?model():null,carried_fields:r.carriedFields??[],views:r.views??[],plot_support:r.id==='S3'?'Automatic plot from entered values at supplied x positions':null},timing:{started_at_ms:r.started,first_action_at_ms:r.firstAction,submitted_at_ms:now,completed_at_ms:r.complete,elapsed_wall_ms:(r.complete??now)-r.started,total_active_ms:activityTime(r)},conditional_arithmetic:conditionalResults(r.id,a)};
-    e.question=structuredClone(r.questionSnapshot);
+    e.question=structuredClone(r.questionSnapshot);if(extra)Object.assign(e,extra);
     state.events.push(e);r.lastEventId=e.event_id;r.supportAtSubmission=structuredClone(e.support);r.conditionalAtSubmission=e.conditional_arithmetic;r.studentModelAtSubmission=structuredClone(e.support.student_model);
   }
   const componentNames={quad:'x² coefficient',linear:'x coefficient',constant:'constant term',volume2:'volume at x = 2',rewrite:'subtraction rewrite',areaAt7:'remaining area at x = 7',point:'number-line location',near:'distance from zero',token:'leftward token position',end:'ending position',one:'one-lap time',two:'two-lap time',five:'five-lap time',rate:'unit rate',table:'proportional table',cardA:'equivalent expression',cardB:'non-equivalent expression',step:'selected conclusion',left:'x² at x = 3',right:'2x at x = 3',boundary:'inequality boundary',dot:'boundary inclusion',ray:'solution direction',m:'slope',b:'starting value',pair:'zero-input point',model:'cost model',cost:'substitution',temp:'new temperature',origin:'origin relationship',faster:'rate comparison',setupA:'A setup amount',rateA:'A per-player rate',setupB:'B setup amount',rateB:'B per-player rate',a6:'A at 6 players',b6:'B at 6 players',a12:'A at 12 players',b12:'B at 12 players',a0:'A at 0 players',b0:'B at 0 players',meetN:'meeting-point players',meetC:'meeting-point cost',maxA:'A maximum whole players',maxB:'B maximum whole players',costA:'A cost at chosen limit',nextA:'A cost at next player',costB:'B cost at chosen limit',nextB:'B cost at next player',a20:'A at 20 players',b20:'B at 20 players',fits:'budget decision',counterN:'counterexample player count',p8:'P cost at 8 players',q8:'Q cost at 8 players',lower:'lower supplied-model total',max:'maximum whole players',chosenCost:'cost at chosen limit',nextCost:'cost at next player',counterA:'counterexample A cost',counterB:'counterexample B cost',less:'A costs less than B'};
@@ -859,9 +911,9 @@
     const add=tool=>{try{Promise.resolve(ctx.registerTool(tool,{signal:lifecycle.signal})).catch(()=>{})}catch{}};
     add({name:"read_quidence_session",title:"Read Quidence session",description:"Read the current activity and session phase without changing answers.",inputSchema:{type:"object",properties:{},additionalProperties:false},annotations:{readOnlyHint:true},execute:()=>({phase:state.phase,activityId:state.phase==="assessment"&&!state.quadraticGate?current():null,title:state.phase==="assessment"?titles[current()]:null,completed:Object.keys(state.records).filter(id=>state.records[id].complete!==null).length,total:state.queue.length})});
     add({name:"start_quidence_session",title:"Start Quidence session",description:"Open the first activity when no submitted answer exists. The page already opens on the first activity.",inputSchema:{type:"object",properties:{},additionalProperties:false},annotations:{readOnlyHint:false},execute:()=>{if(Object.values(state.records).some(r=>r.attempts.length||r.skip))throw Error("Session has already started.");goto(0);return {phase:state.phase,activityId:current()}}});
-    add({name:"submit_quidence_answer",title:"Submit Quidence answer",description:"Submit all fields for the current activity, using the same scoring and feedback as the visible Save or Check button. Numeric values may be signed.",inputSchema:{type:"object",properties:{activityId:{type:"string"},answer:{type:"object"}},required:["activityId","answer"],additionalProperties:false},annotations:{readOnlyHint:false},execute:({activityId,answer})=>{if(state.quadraticGate||state.phase!=="assessment"||activityId!==current()||state.records[activityId]?.complete!==null&&state.records[activityId]?.complete!==undefined)throw Error("Activity is not open.");if(!answer||typeof answer!=="object"||Array.isArray(answer)||check(activityId,answer).missing.length)throw Error("Answer is missing a required field.");submit(answer);const r=state.records[activityId];return {activityId,accepted:true,complete:r.complete!==null,objectiveCorrect:r.feedback==="immediate"?(r.score?.correct??false):null,feedbackMode:r.feedback}}});
+    add({name:"submit_quidence_answer",title:"Submit Quidence answer",description:"Submit all fields for the current activity, using the same scoring and feedback as the visible Check button. Numeric values may be signed.",inputSchema:{type:"object",properties:{activityId:{type:"string"},answer:{type:"object"}},required:["activityId","answer"],additionalProperties:false},annotations:{readOnlyHint:false},execute:({activityId,answer})=>{if(state.quadraticGate||state.phase!=="assessment"||activityId!==current()||state.records[activityId]?.complete!==null&&state.records[activityId]?.complete!==undefined)throw Error("Activity is not open.");if(!answer||typeof answer!=="object"||Array.isArray(answer)||check(activityId,answer).missing.length)throw Error("Answer is missing a required field.");submit(answer);const r=state.records[activityId];return {activityId,accepted:true,complete:r.complete!==null,objectiveCorrect:r.feedback==="immediate"?(r.score?.correct??false):null,feedbackMode:r.feedback}}});
     add({name:"skip_quidence_activity",title:"Skip Quidence activity",description:"Mark the current activity as missing evidence and move to the next.",inputSchema:{type:"object",properties:{activityId:{type:"string"}},required:["activityId"],additionalProperties:false},annotations:{readOnlyHint:false},execute:({activityId})=>{if(state.quadraticGate||state.phase!=="assessment"||activityId!==current()||state.records[activityId]?.complete!==null&&state.records[activityId]?.complete!==undefined)throw Error("Activity is not open.");document.querySelector("#skip").click();return {phase:state.phase,nextActivityId:state.phase==="assessment"?current():null}}});
-    add({name:"continue_quidence_session",title:"Continue Quidence session",description:"After a correct warm-up or saved answer, show the next activity or final report.",inputSchema:{type:"object",properties:{},additionalProperties:false},annotations:{readOnlyHint:false},execute:()=>{if(state.quadraticGate||state.phase!=="assessment"||state.records[current()]?.complete===null)throw Error("Complete or skip the current activity first.");advance();return {phase:state.phase,activityId:state.phase==="assessment"&&!state.quadraticGate?current():null}}});
+    add({name:"continue_quidence_session",title:"Continue Quidence session",description:"After a checked answer, show the next activity or final report.",inputSchema:{type:"object",properties:{},additionalProperties:false},annotations:{readOnlyHint:false},execute:()=>{if(state.quadraticGate||state.phase!=="assessment"||state.records[current()]?.complete===null&&!state.records[current()].attempts.length)throw Error("Check or skip the current activity first.");goOn(ensure(current()));return {phase:state.phase,activityId:state.phase==="assessment"&&!state.quadraticGate?current():null}}});
   }
   restoreProgress();
   app.addEventListener('input',scheduleSave);

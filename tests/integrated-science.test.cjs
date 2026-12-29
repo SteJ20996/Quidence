@@ -142,7 +142,7 @@ test('the complete course flow saves answers and reasoning, reloads, groups less
  for(let i=0;i<C.LESSONS.length;i++){
   const lesson=C.LESSONS[i];
   if(i){h.click('continue');h.choose('unsure');h.input('explanation','I compare the model with the rule.');}
-  h.submit();h.click('next');
+  h.submit();h.submit();
   // Each step opens after a prediction; "not sure" counts.
   h.click('skip-step-prediction');
   const before=JSON.stringify(h.saved().records);
@@ -150,7 +150,7 @@ test('the complete course flow saves answers and reasoning, reloads, groups less
   assert.doesNotMatch(h.app.innerHTML,/NaN/);
   assert.equal(JSON.stringify(h.saved().records),before,'Moving a slider is not an answer');
   for(let j=0;j<4;j++){if(j)h.click('skip-step-prediction');h.click('next-step');}
-  for(const task of lesson.checks){h.choose(task.correct[0]);h.input('explanation','The model shows it: '+task.explanation.slice(0,40));h.submit();h.click('next');}
+  for(const task of lesson.checks){h.choose(task.correct[0]);h.input('explanation','The model shows it: '+task.explanation.slice(0,40));h.submit();h.submit();}
  }
  h.click('continue');
  assert.equal(h.saved().view,'summary');assert(h.E.hydrate(h.saved()));
@@ -168,9 +168,9 @@ test('a record saved with only the grade 6 lessons opens with the later lessons 
  const map=new Map();let h=harness('integrated-science',map);h.click('start');
  for(let i=0;i<4;i++){
   if(i)h.click('continue');
-  h.choose('unsure');h.input('explanation','First idea for lesson '+(i+1));h.submit();h.click('next');
+  h.choose('unsure');h.input('explanation','First idea for lesson '+(i+1));h.submit();h.submit();
   for(let j=0;j<4;j++){h.click('skip-step-prediction');h.click('next-step');}
-  for(const t of C.LESSONS[i].checks){h.choose(t.correct[0]);h.input('explanation','Because of '+t.id);h.submit();h.click('next');}
+  for(const t of C.LESSONS[i].checks){h.choose(t.correct[0]);h.input('explanation','Because of '+t.id);h.submit();h.submit();}
  }
  const now=h.saved();
  // The record as the four-lesson version saved it, finished and on its summary.
@@ -305,9 +305,9 @@ test('the fox model with chance: a Poisson draw around the model, bad years that
 
 test('a record saved before lesson 8 had chance controls opens with the plan in year 10, chance off, and every answer kept',()=>{
  const map=new Map();const h=harness('integrated-science',map);h.click('start');
- h.choose('unsure');h.input('explanation','My first idea');h.submit();h.click('next');
+ h.choose('unsure');h.input('explanation','My first idea');h.submit();h.submit();
  for(let j=0;j<4;j++){h.click('skip-step-prediction');h.click('next-step');}
- for(const t of C.LESSONS[0].checks){h.choose(t.correct[0]);h.input('explanation','Because of '+t.id);h.submit();h.click('next');}
+ for(const t of C.LESSONS[0].checks){h.choose(t.correct[0]);h.input('explanation','Because of '+t.id);h.submit();h.submit();}
  const now=h.saved(),j=C.LESSONS.findIndex(l=>l.short==='Recovering a population');
  const old=JSON.parse(JSON.stringify(now));delete old.labs[j].start;delete old.labs[j].chance;old.labs[j].eagles=40;old.labs[j].plan='both';
  const up=h.E.hydrate(JSON.parse(JSON.stringify(old)));
@@ -550,7 +550,7 @@ test('lesson photographs are stored with the site, sized as declared, and always
  }
  // The step shows the photograph with its credit, licence and a link to its source.
  const h=harness('integrated-science',new Map());h.click('start');h.click('open',7);
- h.choose('unsure');h.input('explanation','A first idea.');h.submit();h.click('next');h.click('step',1);h.click('skip-step-prediction');
+ h.choose('unsure');h.input('explanation','A first idea.');h.submit();h.submit();h.click('step',1);h.click('skip-step-prediction');
  assert.match(h.app.innerHTML,/class="lesson-photo"><img src="\.\.\/\.\.\/assets\/photos\/island-fox\.webp" alt="A grey and rust-colored island fox/);
  assert.match(h.app.innerHTML,/Photo: NPS \/ Jessica Weinberg McClosky · Public domain, U\.S\. National Park Service · <a href="https:\/\/www\.nps\.gov\/im\/medn\/island-fox\.htm" target="_blank" rel="noopener" aria-label="Source page for this image \(opens in a new tab\)">source ↗<\/a>/);
  h.click('step',0);assert.doesNotMatch(h.app.innerHTML,/lesson-photo/);
@@ -577,9 +577,9 @@ test('lessons with a hands-on investigation show a drawing of it in their feedba
  }
  // The drawing appears with "A useful next step" once the lesson's questions are done.
  const h=harness('integrated-science',new Map());h.click('start');
- h.choose('unsure');h.input('explanation','A first idea.');h.submit();h.click('next');
+ h.choose('unsure');h.input('explanation','A first idea.');h.submit();h.submit();
  for(let j=0;j<4;j++){h.click('skip-step-prediction');h.click('next-step');}
- for(const t of C.LESSONS[0].checks){h.choose(t.correct[0]);h.input('explanation','Because of the model.');h.submit();h.click('next');}
+ for(const t of C.LESSONS[0].checks){h.choose(t.correct[0]);h.input('explanation','Because of the model.');h.submit();h.submit();}
  assert.match(h.app.innerHTML,/A useful next step/);assert.match(h.app.innerHTML,/investigation-figure/);assert.match(h.app.innerHTML,/Measuring onion skin cells/);
  // The computed parts of two drawings: the heating curve and the Moon's place in the sky.
  close(I.heatingCurve(0),-10);close(I.heatingCurve(100),0);close(I.heatingCurve(348),40,0.05);
@@ -622,9 +622,9 @@ test('lesson 20 reads energy per degree, and lesson 16 can draw new samples whil
 
 test('a record saved before lesson 16 had a sample control opens with sample 1 and every answer kept',()=>{
  const map=new Map();const h=harness('integrated-science',map);h.click('start');
- h.choose('unsure');h.input('explanation','My first idea');h.submit();h.click('next');
+ h.choose('unsure');h.input('explanation','My first idea');h.submit();h.submit();
  for(let j=0;j<4;j++){h.click('skip-step-prediction');h.click('next-step');}
- for(const t of C.LESSONS[0].checks){h.choose(t.correct[0]);h.input('explanation','Because of '+t.id);h.submit();h.click('next');}
+ for(const t of C.LESSONS[0].checks){h.choose(t.correct[0]);h.input('explanation','Because of '+t.id);h.submit();h.submit();}
  const now=h.saved(),j=C.LESSONS.findIndex(l=>l.short==='Inheritance');
  const old=JSON.parse(JSON.stringify(now));delete old.labs[j].sample;old.labs[j].offspring='100';
  const up=h.E.hydrate(JSON.parse(JSON.stringify(old)));
@@ -641,7 +641,7 @@ test('science reviews judge the science, and the hands-on activities carry their
 
 test('each science step asks for a prediction before it shows its text and model, and keeps the prediction',()=>{
  const map=new Map();const h=harness('integrated-science',map);h.click('start');
- h.choose('unsure');h.input('explanation','First idea');h.submit();h.click('next');
+ h.choose('unsure');h.input('explanation','First idea');h.submit();h.submit();
  const L=C.LESSONS[0],html=()=>h.app.innerHTML;
  // Step 1 waits for a prediction: its question shows; its text and the model do not; it is not yet opened.
  assert.match(html(),/Predict first/);assert(html().includes(L.steps[0].activity.predict.replace(/’/g,'’')));
@@ -661,20 +661,20 @@ test('each science step asks for a prediction before it shows its text and model
 
 test('a saved step prediction is shown as written in its step and in the feedback',()=>{
  const h=harness('integrated-science',new Map());h.click('start');
- h.choose('unsure');h.input('explanation','First idea');h.submit();h.click('next');
+ h.choose('unsure');h.input('explanation','First idea');h.submit();h.submit();
  const guess='About 1/2 as much, so m/V halves';
  h.input('stepPrediction',guess);h.click('save-step-prediction');shownAsWritten(h.app.innerHTML,guess,'a saved step prediction');
  for(let j=0;j<4;j++){if(j)h.click('skip-step-prediction');h.click('next-step');}
- for(const t of C.LESSONS[0].checks){h.choose(t.correct[0]);h.input('explanation','Because of '+t.id);h.submit();h.click('next');}
+ for(const t of C.LESSONS[0].checks){h.choose(t.correct[0]);h.input('explanation','Because of '+t.id);h.submit();h.submit();}
  assert.match(h.app.innerHTML,/Your predictions in the lesson steps/);shownAsWritten(h.app.innerHTML,guess,'a step prediction in the feedback');
 });
 
 test('saved step predictions are validated, appear in the feedback and report, and older records without them still open',()=>{
  const map=new Map();const h=harness('integrated-science',map);h.click('start');
- h.choose('unsure');h.input('explanation','First idea');h.submit();h.click('next');
+ h.choose('unsure');h.input('explanation','First idea');h.submit();h.submit();
  h.input('stepPrediction','My guess');h.click('save-step-prediction');
  for(let j=0;j<4;j++){if(j)h.click('skip-step-prediction');h.click('next-step');}
- for(const t of C.LESSONS[0].checks){h.choose(t.correct[0]);h.input('explanation','Because of '+t.id);h.submit();h.click('next');}
+ for(const t of C.LESSONS[0].checks){h.choose(t.correct[0]);h.input('explanation','Because of '+t.id);h.submit();h.submit();}
  assert.match(h.app.innerHTML,/Your predictions in the lesson steps/);assert.match(h.app.innerHTML,/My guess/);
  const saved=h.saved();
  assert(h.E.hydrate(JSON.parse(JSON.stringify(saved))),'a record with step predictions opens');

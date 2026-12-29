@@ -1,3 +1,30 @@
+## 2026-12-29 · Check, a link to the answer, and no required reasons
+
+- **What:**
+  - On every page with questions, a written reason is no longer required. The first Check saves the answer and asks for the reason in bold; the second Check goes on with or without one.
+  - After the first Check a link, "Want to see the answer?", opens the answer and a short explanation at once. Before, most checks showed answers only in the final report.
+  - A reason added after the first Check belongs to the same answer. Reports still show whether an answer was opened first. Earlier saved records load unchanged.
+  - Timed contest sets still show no answers until the end, and a wrong bookkeeping entry still names the part to look at again. The full list of differences, and what research does and does not support, is in `review/check-and-answer-flow-20261229.md`.
+- **Checked:**
+  - The new browser suite `npm run test:check-flow:browser` plays the steps on 26 kinds of question page at three widths, in the standard appearance and one of the other three. It runs in CI.
+  - `npm test` passes, and so do all 27 browser suites, with the Inter font and with the fallback font. CI runs all of them except the history stress test, which runs only locally.
+- **Open:** learners may now skip reasons. No study found here tests a reason that is asked for once and can then be left out, and Quidence has no site-wide count that would show it.
+
+## 2026-12-28 · Financial Accounting: a pilot of four lessons and a shop's books
+
+- **What:**
+  - A new course, `courses/accounting/`, in a new homepage group, Business. The lessons cover what a business has and owes, how the three statements connect, debits and credits, and which month revenue and expenses belong to.
+  - The practice has three parts: sort 12 items into asset, liability or neither; keep one month of an invented bike shop's books, 17 events; and find what is wrong in 10 entries of the next month. After a wrong entry the page says which part to look at again: the account, the time, up or down, the side, or the amount.
+  - The course is on both maps, in the sitemap (35 addresses) and in all four appearances. The practice keeps its own record in the browser.
+  - All 51 questions are in the source ledger as not cleared. The record is `review/accounting-pilot-20261228.md`.
+  - The homepage category bar now has eight tabs. In Learning Atlas and Paper Explorer they did not fit at some tablet and laptop widths, so the bar has two rows of four there, or smaller text. The suites of the three illustrated appearances now check the bar itself, and the home map suite compares the roads it draws with the map data.
+  - `SEO_SETUP.md` now says that `http` pages are redirected to `https`, and describes how Google adds its own record through Cloudflare.
+- **Checked:**
+  - `tests/accounting.test.cjs` compares every entry, balance and statement with a second key written by hand.
+  - A second AI reader answered the 51 questions without the key, and all its answers agree. Its 19 comments led to clearer wording, above all where an advance payment was called a liability.
+  - The new browser suite `npm run test:accounting:browser` plays the lessons and the whole practice. `npm test` passes, and so do all 26 browser suites, with the Inter font and with the fallback font. CI runs all of them except the history stress test, which runs only locally.
+- **Open:** no accounting teacher has read the course. The tests show that the numbers add up, not that every event is classified the way a teacher would do it.
+
 ## 2026-12-25 · Six topic pages, and the subject name in the course headings
 
 - **What:**

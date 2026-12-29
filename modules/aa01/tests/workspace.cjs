@@ -8,7 +8,7 @@ function load(config={}){
   constructor(tag='div',attrs={}){this.tagName=tag;this.attributes={...attrs};this.dataset={};for(const [k,v]of Object.entries(attrs))if(k.startsWith('data-'))this.dataset[k.slice(5).replace(/-([a-z])/g,(_,c)=>c.toUpperCase())]=v;this.value=attrs.value??'';this.style={};this.disabled='disabled'in attrs;this.hidden='hidden'in attrs;this.listeners={};this.textContent='';this._html='';}
   appendChild(el){nodes.push(el);return el;}
   setAttribute(k,v){this.attributes[k]=String(v);}getAttribute(k){return this.attributes[k];}
-  get classList(){return {add:(name)=>{const classes=new Set((this.attributes.class??'').split(' ').filter(Boolean));classes.add(name);this.attributes.class=[...classes].join(' ');}};}
+  get classList(){const list=()=>new Set((this.attributes.class??'').split(' ').filter(Boolean)),put=s=>{this.attributes.class=[...s].join(' ');};return{contains:c=>list().has(c),add:c=>put(list().add(c)),remove:c=>{const s=list();s.delete(c);put(s);},toggle:(c,on=!list().has(c))=>{const s=list();on?s.add(c):s.delete(c);put(s);}};}
   addEventListener(k,f){(this.listeners[k]??=[]).push(f);}
   fire(k){for(const f of this.listeners[k]??[])f({target:this});if(this['on'+k])this['on'+k]({target:this});}
   click(){if(!this.disabled)this.fire('click');}
@@ -28,10 +28,10 @@ function load(config={}){
   for(const m of last.matchAll(/\[([\w-]+)(?:=["']?([^\]"']+)["']?)?\]/g))if(!(m[1]in el.attributes)||m[2]!==undefined&&el.attributes[m[1]]!==m[2])return false;
   return true;
  }
- const app=new Element('main',{id:'app'});
+ const app=new Element('main',{id:'app'});app.querySelector=s=>nodes.find(n=>matches(n,s))??null;
  const archiveMap=config.storage??new Map(),document={createElement:t=>new Element(t),querySelector(s){return s==='#app'?app:nodes.find(n=>matches(n,s))??null;},querySelectorAll(s){return nodes.filter(n=>s.split(',').some(part=>matches(n,part)));},modelContext:{registerTool(t){tools.set(t.name,t);}}};
  class MockDate extends Date{static now(){return time;}}
- const context={window:{scrollTo(){},addEventListener(){}},document,crypto,structuredClone,Date:MockDate,Blob,URL,AbortController,setInterval(){},setTimeout(){},clearTimeout(){},console};context.window.document=document;context.window.localStorage={getItem:k=>archiveMap.get(k)||null,setItem:(k,v)=>archiveMap.set(k,v)};vm.createContext(context);
+ const context={window:{scrollTo(){},addEventListener(){}},document,crypto,structuredClone,Date:MockDate,Blob,URL,AbortController,setInterval(){},setTimeout(){},clearTimeout(){},console};context.window.document=document;context.window.localStorage={getItem:k=>archiveMap.get(k)||null,setItem:(k,v)=>archiveMap.set(k,v)};vm.createContext(context);vm.runInContext(require('node:fs').readFileSync(require('node:path').join(__dirname,'../../../assets/check-flow.js'),'utf8'),context);
  vm.runInContext(fs.readFileSync(path.join(root,'../../assets/report-tools.js'),'utf8'),context);
  vm.runInContext(fs.readFileSync(path.join(root,'../../assets/report-store.js'),'utf8'),context);
  for(const f of config.files??['rubric.js','reason-evidence.js','reasoning.js','geometry.js','adaptive.js','sketch-lab/math.js','integrated.js',...(config.persistence?['session-store.js']:[])])vm.runInContext(fs.readFileSync(path.join(root,'dist',f),'utf8'),context);

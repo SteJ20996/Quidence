@@ -2,7 +2,7 @@
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
 const {performance,monitorEventLoopDelay}=require('node:perf_hooks'),{chromium}=require('playwright');
 const {chooseTheme}=require('./theme-choice.cjs');
-const {createServer}=require('../backend/server.cjs'),Store=require('../assets/report-store.js');
+const {createServer}=require('../backend/server.cjs'),Store=require('../assets/report-store.js'),MAP=require('../assets/knowledge-map-data.js');
 const RAW='My original question: compare an equation with a diagram.\n  Keep my spaces. Español / 我的原文 / <script>no execution</script>';
 // Quidence is published in English only. A language preference saved by an earlier version stays in storage untouched.
 const LOCALE='quidence_ui_locale_v1',LANGUAGE_CONTROLS='#quidence-language,#language,.language-toolbar,[data-language-host]';
@@ -28,7 +28,7 @@ async function main(){
   const origin='http://127.0.0.1:'+server.address().port;
   const listen=page=>{current=page;page.on('pageerror',e=>output.errors.push(e.message));page.on('response',r=>{if(r.status()>=400)output.failedRequests.push([r.status(),r.url()]);});};
   const ready=page=>page.waitForFunction(()=>window.QuidenceI18n&&document.querySelectorAll('.qa-node').length>0&&!document.getElementById('knowledge-map').hidden);
-  async function geometry(page){
+  async function geometry(page,chapter){
    await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
    const bounds=await page.evaluate(()=>{
     const overlaps=[],nodes=[...document.querySelectorAll('.qa-node')].filter(e=>e.offsetWidth).map(e=>({id:e.dataset.node,r:e.getBoundingClientRect()}));
@@ -49,10 +49,10 @@ async function main(){
     }
     return{overflow:document.documentElement.scrollWidth>innerWidth,overlaps,headerClipping,roadsThroughPlaces:[...throughPlaces],roads:roads.length};
    });
-   assert(bounds.roads>10,'the map draws its roads');output.roadsChecked+=bounds.roads;delete bounds.roads;
+   assert.equal(bounds.roads,MAP.chapters[chapter].links.length,'chapter '+chapter+' draws all its roads');output.roadsChecked+=bounds.roads;delete bounds.roads;
    assert.deepEqual(bounds,{overflow:false,overlaps:[],headerClipping:[],roadsThroughPlaces:[]});output.mapStates++;
   }
-  for(const [width,height]of [[1280,720],[1200,900],[1920,1080],[1920,1200],[1920,1320],[1024,768],[375,812],[320,812]]){
+  for(const [width,height]of [[1280,720],[1200,900],[1920,1080],[1920,1200],[1920,1400],[1024,768],[375,812],[320,812]]){
    const context=await browser.newContext({viewport:{width,height}}),page=await context.newPage();listen(page);
    await page.addInitScript(()=>localStorage.setItem('quidence_ui_theme_v1','classic'));await page.goto(origin+'/');await ready(page);
    await english(page,'home');
@@ -63,12 +63,12 @@ async function main(){
    // version is in storage: the page stays in English.
    for(const address of ['/','/?lang=es']){
     if(address!=='/'){await page.evaluate(key=>localStorage.setItem(key,'es'),LOCALE);await page.goto(origin+address);await ready(page);await english(page,'home '+address);}
-    for(let chapter=0;chapter<5;chapter++){await page.locator('button[data-chapter="'+chapter+'"]').click();await geometry(page);}
+    for(let chapter=0;chapter<6;chapter++){await page.locator('button[data-chapter="'+chapter+'"]').click();await geometry(page,chapter);}
     await page.locator('button[data-chapter="0"]').click();
     // The subject rail stays pinned only when all of it fits; otherwise it scrolls with the page and nothing in it is cut off.
-    // With twenty courses in five groups it needs about 1,250 px, so it scrolls at 1080 and 1200 px and stays pinned at 1320 px.
+    // With twenty-one courses in six groups it needs about 1,355 px, so it scrolls at 1080 and 1200 px and stays pinned at 1400 px.
     if(width>=960){const rail=await page.evaluate(()=>{const r=document.querySelector('.qf-left-rail'),p=r.querySelector('.qs-subject-panel');return{hidden:p.scrollHeight-p.clientHeight,position:getComputedStyle(r).position};});
-     assert(rail.hidden<=1,`${width}x${height} ${address}: ${rail.hidden}px of the subject rail is cut off`);assert.equal(rail.position,height>=1320?'sticky':'static',`${width}x${height} ${address} rail position`);}
+     assert(rail.hidden<=1,`${width}x${height} ${address}: ${rail.hidden}px of the subject rail is cut off`);assert.equal(rail.position,height>=1400?'sticky':'static',`${width}x${height} ${address} rail position`);}
     if(width===1280&&address==='/'){
      await page.evaluate(()=>scrollTo(0,0));await page.screenshot({path:path.join(__dirname,'../review/screenshots/home-map-1280-en.webp'),type:'webp'});
     }
@@ -80,9 +80,9 @@ async function main(){
    assert.equal(await page.locator('#goal-include-report').isChecked(),false,'New subject needs its own report opt-in');
    await page.locator('#goal-include-report').check();
    await page.locator('button[data-home-view="courses"]').click();
-   assert.equal(await page.locator('.subject-card:visible').count(),24);
-   assert.deepEqual(await page.locator('.group-heading h2').allTextContents(),['Middle School','High School','College Level','Computer Science','Contest Preparation','Cross-disciplinary Projects']);
-   const levels=await page.locator('.catalogue-group').evaluateAll(groups=>groups.map(g=>g.querySelectorAll('.subject-card').length));assert.deepEqual(levels,[2,8,8,1,1,4]);
+   assert.equal(await page.locator('.subject-card:visible').count(),25);
+   assert.deepEqual(await page.locator('.group-heading h2').allTextContents(),['Middle School','High School','College Level','Computer Science','Contest Preparation','Business','Cross-disciplinary Projects']);
+   const levels=await page.locator('.catalogue-group').evaluateAll(groups=>groups.map(g=>g.querySelectorAll('.subject-card').length));assert.deepEqual(levels,[2,8,8,1,1,1,4]);
    assert.equal(await page.locator('.home-map-view').isVisible(),false);
    assert.equal(await page.locator('#learning-goal').inputValue(),RAW);assert(await page.locator('#goal-include-report').isChecked());
    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
@@ -133,7 +133,7 @@ async function main(){
   }
   const unavailable=await browser.newContext(),blocked=await unavailable.newPage();listen(blocked);
   await blocked.addInitScript(()=>Object.defineProperty(window,'localStorage',{get(){throw Error('Storage denied');}}));
-  await blocked.goto(origin+'/');await chooseTheme(blocked,'classic');await ready(blocked);await blocked.locator('button[data-home-view="courses"]').click();assert.equal(await blocked.locator('.subject-card:visible').count(),24);await unavailable.close();
+  await blocked.goto(origin+'/');await chooseTheme(blocked,'classic');await ready(blocked);await blocked.locator('button[data-home-view="courses"]').click();assert.equal(await blocked.locator('.subject-card:visible').count(),25);await unavailable.close();
   const routes=['/','/assets/home.js','/assets/knowledge-map.js','/assets/knowledge-map-data.js'];let failed=0;
   for(let batch=0;batch<3;batch++)await Promise.all(Array.from({length:40},async(_,i)=>{const response=await fetch(origin+routes[i%routes.length]);if(response.status!==200||!(await response.text()).length)failed++;}));
   output.stress.localRequests={concurrency:40,total:120,failed};assert.equal(failed,0);

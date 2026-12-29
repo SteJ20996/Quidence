@@ -99,6 +99,8 @@ jobs:
         run: npm run test:reviewed:browser
       - name: Check Game Theory projects, cases, exports and record preservation
         run: npm run test:game-projects:browser
+      - name: Press Check, ask for the answer and go on, on every kind of question page
+        run: npm run test:check-flow:browser
 
   browser-intuition-lab:
     runs-on: ubuntu-latest
@@ -121,3 +123,5 @@ jobs:
         run: npm run test:minus:browser
       - name: Check the handout and topic pages on phones and desktops in every appearance
         run: npm run test:handouts:browser
+      - name: Play the four accounting lessons and the whole bookkeeping practice
+        run: npm run test:accounting:browser

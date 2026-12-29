@@ -5,14 +5,14 @@
 // overwritten. New work is then kept on screen and can be exported, and the saved original can be exported as it is.
 // There may be several banks (thinking problems, geometry problems). Each keeps its own answers in the record, but
 // only one timed set runs at a time, so there is a single clock.
-const K=QuidenceContest,B=QuidenceContestBank,BANK_IDS=Object.keys(B.BANKS),KEY='quidence_contest_problems_v1';
+const K=QuidenceContest,B=QuidenceContestBank,F=QuidenceCheckFlow,BANK_IDS=Object.keys(B.BANKS),KEY='quidence_contest_problems_v1';
 const storage={getItem:k=>(window.QuidenceStorage||window.localStorage).getItem(k),setItem:(k,v)=>(window.QuidenceStorage||window.localStorage).setItem(k,v),removeItem:k=>(window.QuidenceStorage||window.localStorage).removeItem(k)};
 const $=id=>document.getElementById(id),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let BANK,ORDER,PRACTICE;
 function useBank(id){BANK=B.BANKS[id];ORDER=BANK.units.flatMap(u=>u.problems);PRACTICE=ORDER.filter(x=>BANK.problems[x].kind==='practice');}
 useBank(BANK_IDS[0]);
 const bankOf=id=>BANK_IDS.find(b=>Object.hasOwn(B.BANKS[b].problems,id))||null;
-let rec=K.fresh(),view={kind:'problem',id:ORDER[0]},drafts={},setDrafts={},hintOpen={},retry={},toastTimer,tick=null;
+let rec=K.fresh(),view={kind:'problem',id:ORDER[0]},drafts={},setDrafts={},hintOpen={},retry={},answerOpen={},toastTimer,tick=null;
 let storeAvailable=true,blockedOriginal=null,lastStored=null,saveBlocked=false,blockedReason='unreadable',unsaved=false;
 
 const unitOf=id=>BANK.units.find(u=>u.problems.includes(id));
@@ -114,13 +114,14 @@ function renderPractice(p){
  const atts=bankRec().practice[p.id]||[],last=atts.at(-1),run=openRun();
  let html=`<div class="kicker"><span>PRACTICE · PROBLEM ${p.n}</span><span>${atts.length?`${atts.length} attempt${atts.length>1?'s':''} · the first one counts`:'Not tried yet'}</span></div><h3>${esc(p.title)}</h3>${statement(p)}`;
  if(run&&run.problems.includes(p.id))return html+`<p class="rule">This problem is in your timed set. Answer it there; its solution opens when the set is finished.</p><div class="actions"><button class="primary" data-go="set">Back to the timed set</button></div>`;
- if(last&&!retry[p.id])return html+choiceList(p,{mark:true,picked:last.choice})+result(p,last)+attemptList(atts)+`<div class="actions"><button id="retry">Try it again</button></div>`+(last.verdict==='right'?`<h4 class="next-prompt">Solution</h4>${solution(p)}`:`<details class="report-solution" id="sol"><summary>See the solution</summary><div>${solution(p)}</div></details>`);
+ const open=!!answerOpen[p.id],next=ORDER[ORDER.indexOf(p.id)+1];
+ if(last&&!retry[p.id])return html+choiceList(p,{mark:open,picked:last.choice})+result(p,last)+attemptList(atts)+F.panel({asks:false,shown:open,answer:F.answer({result:last.verdict==='right'?'correct':last.verdict==='wrong'?'revisit':'open',title:`The answer is (${p.answer}).`,body:solution(p),level:4})})+`<div class="actions">${next?`<button class="primary" data-problem="${next}" data-q-check>Next problem →</button>`:''}<button id="retry">Try it again</button></div>`;
  const d=drafts[p.id]||{choice:null,sure:null};
  html+=choiceList(p,{name:'choice',picked:d.choice});
  if(d.choice)html+=sureList('sure',d.sure);
  if(d.sure)html+=`<p class="rule">${esc(ruleText(d.sure))}</p>`;
  if(hintOpen[p.id])html+=`<p class="hint"><b>Ask yourself:</b> ${esc(p.hint)}</p>`;
- html+=`<div class="actions"><button class="primary" id="submit"${d.choice&&d.sure?'':' disabled'}>Check my answer${d.choice?` (${d.choice})`:''}</button><button id="blank">Leave it blank</button>${hintOpen[p.id]?'':'<button id="hint">Show a hint</button>'}${retry[p.id]?'<button id="cancel-retry">Keep my last attempt</button>':''}</div>`;
+ html+=`<div class="actions"><button class="primary" id="submit"${d.choice&&d.sure?'':' disabled'}>Check${d.choice?` (${d.choice})`:''}</button><button id="blank">Leave it blank</button>${hintOpen[p.id]?'':'<button id="hint">Show a hint</button>'}${retry[p.id]?'<button id="cancel-retry">Keep my last attempt</button>':''}</div>`;
  html+=`<p class="note">${d.choice&&d.sure?'If you leave it blank, your choice is kept as a private guess, so you can see whether answering would have paid.':'Pick a choice and say how sure you are to check it. You can also leave it blank for 1.5 points.'}${hintOpen[p.id]?'':' Using the hint is noted in your record.'}</p>`;
  return html;
 }
@@ -128,7 +129,7 @@ function result(p,a){
  const s=a.choice===null?null:K.sureOf(a.sure),d=s?K.decision(a.sure):null;
  let head,body=[];
  if(a.verdict==='right'){head='Right: 6 points.';}
- else if(a.verdict==='wrong'){head=`Not this time: 0 points. The answer is (${p.answer}).`;body.push('A blank would have given 1.5 points.');}
+ else if(a.verdict==='wrong'){head='Not this time: 0 points.';body.push('A blank would have given 1.5 points.');}
  else{head='Left blank: 1.5 points.';if(a.choice)body.push(`Your private guess (${a.choice}) was ${a.choice===p.answer?'right: answering would have given 6 points.':'wrong: answering would have given 0 points.'}`);}
  if(s){const said=`You said “${s.label}” (about ${chance(s)}).`;const answered=!a.blank;
   body.push(said+' '+(d==='either'?'At that level an answer and a blank are worth the same on average.':(d==='answer')===answered?`Following the 1/4 rule, you ${answered?'answered':'left it blank'}.`:`The 1/4 rule says ${d==='answer'?'answer':'leave it blank'} at that level; you ${answered?'answered':'left it blank'}.`));}
@@ -275,6 +276,7 @@ document.addEventListener('change',e=>{
 });
 document.addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b||b.disabled)return;const id=view.kind==='problem'?view.id:null,p=id&&BANK.problems[id];
+ if(b.dataset.qAnswer!==undefined&&p){answerOpen[id]=true;render();F.settle(document,true);return;}
  if(b.dataset.bank){if(b.dataset.bank!==BANK.id&&B.BANKS[b.dataset.bank]){useBank(b.dataset.bank);go({kind:'problem',id:ORDER[0]},false);announce(BANK.title+': '+ORDER.length+' problems.');}return;}
  if(b.dataset.problem){go({kind:'problem',id:b.dataset.problem});return;}
  if(b.dataset.go){b.dataset.go==='set'?go({kind:'set'}):go({kind:'problem',id:ORDER[0]});return;}
@@ -288,8 +290,8 @@ document.addEventListener('click',e=>{
   case'all-steps':K.example(rec,BANK,id,{shown:p.steps.length});changed();render();break;
   case'hint':hintOpen[id]=true;render();document.querySelector('.hint')?.setAttribute('tabindex','-1');document.querySelector('.hint')?.focus();break;
   case'submit':case'blank':{const d=drafts[id]||{},input=b.id==='submit'?{choice:d.choice,sure:d.sure,blank:false}:d.choice&&d.sure?{choice:d.choice,sure:d.sure,blank:true}:{choice:null};
-   const a=K.practise(rec,BANK,id,input,!!hintOpen[id]);if(!a)return;delete drafts[id];retry[id]=false;changed();render();$('result')?.focus();announce(a.verdict==='right'?'Right: 6 points.':a.verdict==='wrong'?'Wrong: 0 points.':'Left blank: 1.5 points.');break;}
-  case'retry':retry[id]=true;render();break;
+   const a=K.practise(rec,BANK,id,input,!!hintOpen[id]);if(!a)return;delete drafts[id];retry[id]=false;answerOpen[id]=false;changed();render();$('result')?.focus();announce(a.verdict==='right'?'Right: 6 points.':a.verdict==='wrong'?'Wrong: 0 points.':'Left blank: 1.5 points.');break;}
+  case'retry':retry[id]=true;answerOpen[id]=false;render();break;
   case'cancel-retry':retry[id]=false;delete drafts[id];render();break;
   case'finish':case'finish-bottom':{const run=openAny()?.run;if(!run)return;const left=run.problems.length-Object.keys(run.answers).length;if(left)showModal('Finish the set?',`<p>${left} problem${left>1?'s are':' is'} not answered and will count as blank${left>1?'s':''}, 1.5 points each.</p><div class="modal-actions"><button class="primary" id="confirm-finish">Finish now</button><button id="close-dialog">Keep working</button></div>`);else finish(run);break;}
   case'confirm-finish':{const run=openAny()?.run;if(run)finish(run);break;}

@@ -103,9 +103,10 @@ async function main(){
   await page.locator('#close-modal').click();await page.reload();await page.locator('#app').waitFor({state:'visible'});assert.equal(await page.locator('#f-why').inputValue(),RAW);
   // Opted-in learning criteria are captured with the check, rather than read retroactively.
   await page.evaluate(()=>QuidenceStorage.setItem('cluevera_learning_goal_v1',JSON.stringify({schema:'cluevera_learning_goal_v1',subject:'number-theory',text:'Explain gcd geometrically / 保留原文',includeInReport:true})));
-  await page.locator('#check').click();assert.equal(await page.evaluate(k=>JSON.parse(QuidenceStorage.getItem(k)).attempts.at(-1).learningRequest.text,KEY),'Explain gcd geometrically / 保留原文');
+  const checkAgain=async()=>{await page.locator('[data-step="1"]').click();await page.locator('#f-why').fill(RAW);await page.locator('#check').click();};
+  await checkAgain();assert.equal(await page.evaluate(k=>JSON.parse(QuidenceStorage.getItem(k)).attempts.at(-1).learningRequest.text,KEY),'Explain gcd geometrically / 保留原文');
   await page.evaluate(()=>QuidenceStorage.setItem('cluevera_learning_goal_v1',JSON.stringify({schema:'cluevera_learning_goal_v1',subject:'geometry',text:'Other course',includeInReport:true})));
-  await page.locator('#check').click();assert.equal(await page.evaluate(k=>JSON.parse(QuidenceStorage.getItem(k)).attempts.at(-1).learningRequest,KEY),null);
+  await checkAgain();assert.equal(await page.evaluate(k=>JSON.parse(QuidenceStorage.getItem(k)).attempts.at(-1).learningRequest,KEY),null);await page.locator('[data-step="1"]').click();
   for(const [width,height]of [[1920,1080],[1440,900],[1024,768],[768,1024],[375,812],[320,812]]){
    await page.setViewportSize({width,height});
    await page.locator('dialog[open]').count().then(async n=>{if(n)await page.locator('#close-modal').click();});

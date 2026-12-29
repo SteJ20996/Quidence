@@ -8,7 +8,8 @@ const data={
         "University Maths",
         "Physics and Applications",
         "Computer Science",
-        "Contest Preparation"
+        "Contest Preparation",
+        "Business"
       ],
       "layers": [
         [
@@ -39,6 +40,11 @@ const data={
         [
           "Entry Points",
           "Methods",
+          "Further Directions"
+        ],
+        [
+          "Entry Points",
+          "Ideas",
           "Further Directions"
         ]
       ],
@@ -277,6 +283,16 @@ const data={
         "en": "48 problems in two banks, thinking and geometry · Six timed sets"
       },
       "module": "contest-problems"
+    },
+    {
+      "id": "accounting",
+      "chapter": 5,
+      "node": "accounting",
+      "en": "Financial Accounting",
+      "scope": {
+        "en": "Four lessons · One month of a shop’s books to keep and ten entries to check"
+      },
+      "module": "accounting"
     }
   ],
   "bindings": {
@@ -431,6 +447,24 @@ const data={
     ],
     "reflect": [
       "contest"
+    ],
+    "businesspercent": [
+      "pre-algebra"
+    ],
+    "accounting": [
+      "accounting"
+    ],
+    "acctequation": [
+      "accounting"
+    ],
+    "acctstatements": [
+      "accounting"
+    ],
+    "acctentries": [
+      "accounting"
+    ],
+    "accttiming": [
+      "accounting"
     ]
   },
   "chapters": [
@@ -1766,6 +1800,135 @@ const data={
         ]
       ],
       "separate": true
+    },
+    {
+      "initial": [
+        "accounting"
+      ],
+      "groups": [
+        "entry",
+        "methods",
+        "frontier"
+      ],
+      "height": 760,
+      "regions": [
+        [
+          "acctequation",
+          "acctentries"
+        ],
+        [
+          "acctstatements",
+          "accttiming"
+        ]
+      ],
+      "nodes": [
+        {
+          "id": "businesspercent",
+          "x": 0.2,
+          "y": 0.92,
+          "layer": "entry",
+          "en": "Percentages"
+        },
+        {
+          "id": "accounting",
+          "x": 0.55,
+          "y": 0.9,
+          "layer": "entry",
+          "en": "Financial accounting"
+        },
+        {
+          "id": "acctequation",
+          "x": 0.2,
+          "y": 0.64,
+          "layer": "methods",
+          "en": "Assets, debts & equity"
+        },
+        {
+          "id": "acctstatements",
+          "x": 0.72,
+          "y": 0.64,
+          "layer": "methods",
+          "en": "Financial statements"
+        },
+        {
+          "id": "acctentries",
+          "x": 0.28,
+          "y": 0.4,
+          "layer": "methods",
+          "en": "Debits & credits"
+        },
+        {
+          "id": "accttiming",
+          "x": 0.72,
+          "y": 0.4,
+          "layer": "methods",
+          "en": "The right month"
+        },
+        {
+          "id": "acctaudit",
+          "x": 0.18,
+          "y": 0.13,
+          "layer": "frontier",
+          "en": "Auditing"
+        },
+        {
+          "id": "acctcost",
+          "x": 0.5,
+          "y": 0.13,
+          "layer": "frontier",
+          "en": "Costs & budgets"
+        },
+        {
+          "id": "acctfinance",
+          "x": 0.82,
+          "y": 0.13,
+          "layer": "frontier",
+          "en": "Corporate finance"
+        }
+      ],
+      "links": [
+        [
+          "businesspercent",
+          "accounting"
+        ],
+        [
+          "accounting",
+          "acctequation"
+        ],
+        [
+          "accounting",
+          "acctstatements"
+        ],
+        [
+          "acctequation",
+          "acctentries"
+        ],
+        [
+          "acctstatements",
+          "accttiming"
+        ],
+        [
+          "acctentries",
+          "accttiming",
+          "r"
+        ],
+        [
+          "acctentries",
+          "acctaudit",
+          "r"
+        ],
+        [
+          "accttiming",
+          "acctcost",
+          "r"
+        ],
+        [
+          "accttiming",
+          "acctfinance",
+          "r"
+        ]
+      ],
+      "separate": true
     }
   ],
   "bridges": [
@@ -2113,6 +2276,42 @@ const data={
     "olympiadgeo": {
       "en": "Proofs about triangles and circles: the next step after the geometry methods of multiple-choice contests.",
       "relatedModule": "geometry"
+    },
+    "businesspercent": {
+      "en": "Adding, subtracting and percentages are all the mathematics that a first course in accounting needs.",
+      "relatedModule": "pre-algebra"
+    },
+    "accounting": {
+      "en": "An available course: four lessons on assets and debts, the three statements, debits and credits, and the right month, then one month of a shop’s books to keep.",
+      "relatedModule": "accounting"
+    },
+    "acctequation": {
+      "en": "What a business has equals what it owes plus what is left for the owner. Every event keeps the two sides equal.",
+      "relatedModule": "accounting"
+    },
+    "acctstatements": {
+      "en": "The income statement and the cash flow statement cover a stretch of time; the balance sheet shows one moment. Two numbers connect them.",
+      "relatedModule": "accounting"
+    },
+    "acctentries": {
+      "en": "Debit means left and credit means right. Every entry has both, and the two sides add up to the same amount.",
+      "relatedModule": "accounting"
+    },
+    "accttiming": {
+      "en": "Revenue counts in the month the work is done, and an expense in the month something is used up, whenever the cash moves.",
+      "relatedModule": "accounting"
+    },
+    "acctaudit": {
+      "en": "How someone from outside checks, from a sample of the evidence, whether the books can be trusted.",
+      "relatedModule": "ae01"
+    },
+    "acctcost": {
+      "en": "What it costs to make one more, when sales cover all the costs, and how a plan compares with what happened.",
+      "relatedModule": "algebra-1"
+    },
+    "acctfinance": {
+      "en": "How a business chooses what to invest in, and what money received years from now is worth today.",
+      "relatedModule": "algebra-2"
     }
   }
 };

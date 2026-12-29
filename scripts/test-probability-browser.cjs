@@ -96,9 +96,10 @@ async function main(){
   await page.locator('#close-modal').click();await page.reload();await page.locator('#app').waitFor({state:'visible'});assert.equal(await page.locator('#f-averages').inputValue(),RAW);
   // Opted-in learning requests are captured only for this course.
   await page.evaluate(()=>QuidenceStorage.setItem('cluevera_learning_goal_v1',JSON.stringify({schema:'cluevera_learning_goal_v1',subject:'probability',text:'Explain conditional probability / conservar el original',includeInReport:true})));
-  await page.locator('#check').click();assert.equal(await page.evaluate(k=>JSON.parse(QuidenceStorage.getItem(k)).attempts.at(-1).learningRequest.text,KEY),'Explain conditional probability / conservar el original');
+  const checkAgain=async()=>{await page.locator('[data-step="3"]').click();await page.locator('#f-averages').fill(RAW);await page.locator('#check').click();await page.locator('#close-modal').click();};
+  await checkAgain();assert.equal(await page.evaluate(k=>JSON.parse(QuidenceStorage.getItem(k)).attempts.at(-1).learningRequest.text,KEY),'Explain conditional probability / conservar el original');
   await page.evaluate(()=>QuidenceStorage.setItem('cluevera_learning_goal_v1',JSON.stringify({schema:'cluevera_learning_goal_v1',subject:'number-theory',text:'Other course',includeInReport:true})));
-  await page.locator('#check').click();assert.equal(await page.evaluate(k=>JSON.parse(QuidenceStorage.getItem(k)).attempts.at(-1).learningRequest,KEY),null);
+  await checkAgain();assert.equal(await page.evaluate(k=>JSON.parse(QuidenceStorage.getItem(k)).attempts.at(-1).learningRequest,KEY),null);await page.locator('[data-step="3"]').click();
   for(const [width,height]of [[1920,1080],[1440,900],[1024,768],[768,1024],[375,812],[320,812]]){
    await page.setViewportSize({width,height});
    await page.locator('dialog[open]').count().then(async n=>{if(n)await page.locator('#close-modal').click();});

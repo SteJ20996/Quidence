@@ -23,7 +23,7 @@ for(const file of ['checks/app.js','checks/style.css','explain/app.js','explain/
 for(const name of ['app.mjs','content.mjs','core.mjs','lessons.mjs','style.css'])reportAssets.add('courses/coordinate-geometry/'+name);
 reportAssets.add('assets/speech-review.js');reportAssets.add('assets/speech-review.css');
 reportAssets.add('assets/graph-labels.js');reportAssets.add('handouts/style.css');reportAssets.add('handouts/topic.css');
-reportAssets.add('assets/course-catalog.js');reportAssets.add('assets/sync-policy.js');
+reportAssets.add('assets/check-flow.js');reportAssets.add('assets/course-catalog.js');reportAssets.add('assets/sync-policy.js');
 reportAssets.add('assets/exploration.css');reportAssets.add('assets/seo-config.js');reportAssets.add('assets/seo.js');
 for (const file of ['color-review.css', 'qidolab-lockup.svg', 'qidolab-water-puzzle.svg']) reportAssets.add('assets/' + file);
 for(const file of ['intuition/data.js','intuition/math.js','intuition/records.js','intuition/answer.js','intuition/lab.js','intuition/lab.css','assets/intuition-home.js','assets/intuition-home.css','assets/intuition-links.js','assets/intuition-links.css'])reportAssets.add(file);

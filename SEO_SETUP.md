@@ -8,10 +8,10 @@
 
 1. 開啟 https://search.google.com/search-console ，登入你自己的 Google 帳號。
 2. 如果已經有 `quidence.com` 這個資源，直接用它，跳到第 6 步。沒有的話，選 **Add property → Domain**，填 `quidence.com`，不要加 `https://` 或 `www`。
-3. 複製 Google 給你的 TXT 值。Google 有時會給 CNAME，照畫面上的類型做。
+3. Google 偵測到網域由 Cloudflare 管理時，畫面會直接請你登入 Cloudflare 並授權。照著做，Google 會自己加上 TXT 紀錄，不用找 TXT 值，可以跳過第 4 步。沒有出現這個畫面的話，複製 Google 給你的 TXT 值；有時給的是 CNAME，照畫面上的類型做。
 4. 在 Cloudflare 開啟 `quidence.com` → DNS → Records → Add record。Type 選 `TXT`，Name 填 `@`，Content 貼上完整的 `google-site-verification=...`，TTL 用 Auto。其他 DNS 紀錄都不要動。
 5. 回到 Search Console 按 **Verify**。新紀錄可能要兩三天才生效，失敗的話晚點再按。驗證成功後，這筆紀錄要一直留著，刪掉就會失去驗證。
-6. 在 **Sitemaps** 提交 `https://www.quidence.com/sitemap.xml`。
+6. 在 **Sitemaps** 提交 `https://www.quidence.com/sitemap.xml`。網頁的網址不要填在這裡，這一欄只收 sitemap 檔案。
 7. 在最上方的 **URL Inspection** 逐一貼上下面的網址，按 **Test live URL** 檢查，再按 **Request indexing**：
    - `https://www.quidence.com/`
    - `https://www.quidence.com/handouts/calculus/`
@@ -26,18 +26,16 @@
 
 ### 2. Cloudflare：把 http 轉到 https
 
-2026-12-25 檢查時，`http://www.quidence.com` 沒有轉到 `https`，會用沒加密的連線送出整頁。不帶 `www` 的 `quidence.com` 則正常轉到 `https://www.quidence.com`，並保留路徑和參數。
+**已完成。** 站主在 2026-12-25 打開了 Cloudflare 的 **Always Use HTTPS**（SSL/TLS → Edge Certificates）。同一天測試過：`http://www.quidence.com` 的頁面會轉到同一個網址的 `https` 版本，路徑和參數都保留。這個設定要一直開著。
 
-在 Cloudflare 開啟 SSL/TLS → Edge Certificates，打開 **Always Use HTTPS**。如果看不到這個選項，先確認 SSL/TLS 的加密模式不是 Off。
-
-打開以前要知道：學習紀錄存在瀏覽器裡，`http` 和 `https` 各存一份。如果有人一直用 `http://www.quidence.com` 作答，轉址以後他會看不到那邊的紀錄。紀錄不會被刪除，但也沒辦法從網站匯出。你自己用過 `http` 網址作答的話，先匯出再打開這個設定。
+學習紀錄存在瀏覽器裡，`http` 和 `https` 各存一份。以前用 `http://www.quidence.com` 作答的人，現在看不到那邊的紀錄。紀錄沒有被刪除，但也沒辦法從網站匯出。
 
 `.org` 和 `.app` 兩個網域不在這份設定的範圍內，不要替它們加上永久轉址。
 
 ## 網站已經做好的設定
 
 - **`robots.txt`：** 允許檢索公開頁面和它們的 CSS、JS，列出 sitemap，禁止檢索 `/api/`。
-- **`sitemap.xml`：** 列出首頁、各課程、三個講義頁、六個主題頁、Intuition Lab、跨科專題、賽局理論專題和資料使用說明，目前 34 個網址。清單由 `assets/seo-config.js` 產生，新增公開頁面時改那裡。
+- **`sitemap.xml`：** 列出首頁、各課程、三個講義頁、六個主題頁、Intuition Lab、跨科專題、賽局理論專題和資料使用說明，目前 35 個網址。清單由 `assets/seo-config.js` 產生，新增公開頁面時改那裡。
 - **標題和描述：** 每頁都有自己的英文標題和描述，直接寫在 HTML 裡。
 - **canonical：** 每頁只有一個標準網址，會去掉 `?lang=`、版本號、追蹤參數和 `#` 後面的部分，只在活動頁保留有效的 `module` 參數。網址固定的頁面直接寫在 HTML 裡，活動頁的標準網址要看 `module` 參數，所以由 JavaScript 加上。舊的 `?lang=es` 連結仍然顯示英文，標準網址是不帶參數的那一頁。
 - **課程頁的大標題：** 科目名稱和標語在同一個 `<h1>` 裡，看起來跟原本一樣。
