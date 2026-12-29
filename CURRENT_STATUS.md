@@ -7,7 +7,7 @@
   - Reasons, decisions and what research does and does not support: `review/accounting-second-set-20261229.md`.
 - **Checked:**
   - A second key written by hand, for every entry, balance and statement. Two AI readers answered the 51 questions without the key, one before and one after the wording was improved, and all answers agree with it.
-  - The accounting browser suite plays the whole second set. `npm test` passes. The run of all 27 browser suites in both fonts had not finished when this was written.
+  - The accounting browser suite plays the whole second set. `npm test` passes, and so do all 27 browser suites, with the Inter font and with the fallback font. CI runs all of them except the history stress test, which runs only locally.
 - **Open:** no accounting teacher has read either set. In 6 of the 12 lesson questions of the first set the right answer is the only one without a reason beside it, which gives it away. The second set avoids this.
 
 ## 2026-12-29 · Going back to earlier questions, and "Clear and start over"
