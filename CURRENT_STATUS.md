@@ -3,7 +3,7 @@
 - **What:** three sentences that a beginner would find hard to follow are simpler, one of them in both sets. They are new versions beside the published ones, and answers already saved keep the wording they were given to. In one of the four questions a wrong choice also lost the reason beside it. Details: `review/accounting-first-set-choices-20261229.md`.
 - **Checked:**
   - A third AI reader answered 13 questions without the key, and all its answers agree with it. One new sentence was then simplified once more.
-  - `npm test` passes. The 27 browser suites were still running when this was written; their result is not in yet.
+  - `npm test` passes, and so do all 27 browser suites, with the Inter font and with the fallback font.
 - **Open:** no accounting teacher has read either set.
 
 ## 2026-12-29 · Financial Accounting: new choices for six questions of the first set
