@@ -1,8 +1,8 @@
 (function(root){
 'use strict';
 // The practice of the Financial Accounting course, without any page code: what is asked, what an answer is worth and
-// which part of it to look at again. Three parts: tell assets from liabilities, keep one month of a shop's books, and
-// find what is wrong with entries that are already written. Totals come from assets/accounting-core.js.
+// which part of it to look at again. Four parts: tell assets from liabilities, keep one month of a shop's books, find
+// what is wrong with entries that are already written, and read the statements that the month ends with. Totals come from assets/accounting-core.js.
 // A saved record holds only what the learner chose and wrote. Results are worked out again each time it is read, so a
 // question, an answer or an order below never changes under a saved record: new questions get a set number of their own.
 const A=typeof module==='object'&&module.exports?require('./accounting-core.js'):root.QuidenceAccountingCore;
@@ -196,13 +196,47 @@ const EXAMPLES=[
   why:'The shop has done the work, so it has earned the $60. That is revenue, and revenue makes the owner’s part larger. The customer paid the same day, so Cash goes up too.'}
 ];
 // month and next: the month of part 2 and the one after it, which part 3 looks at.
+// 4. What a reader learns from the statements that part 2 ends with. An answer is the option that was chosen or the number
+// that was typed. value is worked out from the statements; an answer counts as right when it is within `within` of it.
+// slips: [what a known mistake gives, what to say about it], by number or by option.
+const CHANGES=n=>[['revenue',`Revenue goes up by ${n}. Cash does not change.`],['cash',`Cash goes up by ${n}. Revenue does not change.`],['both',`Revenue and cash both go up by ${n}.`],['none','Neither one changes.']];
+const NEAR='Current assets are cash and whatever should become cash, or be used up completely, within a year.';
+const READ=[
+ {id:'r1',text:'Did running the shop in March bring in more cash than it used? Leave out the money from Noor and the bank, and what the shop paid for its equipment. Which number answers this?',options:[['revenue','Repair Revenue, $2,100'],['income','Net income, $365'],['operating','Operating, −$300'],['end','Cash at the end, $5,900']],answer:'operating',why:'The first line of the cash flow statement is about everyday work. It used up $300 more than it brought in.',slips:[['revenue','Revenue is what the shop earned. It counts the part of the school’s bill that has not been paid, and it leaves out everything that the shop paid for.'],['income','Net income counts what was earned and used up in March, even when no cash moved. This question is about cash.'],['end','Noor and the bank put $9,000 into the shop. This number counts their money too, and what the shop paid for its equipment.']]},
+ {id:'r2',text:'Of each $100 of revenue in March, how many dollars are left as net income? Round to the nearest dollar.',ask:'Dollars left of each $100',value:36500/2100,within:.5,shown:'about $17',why:'$365 ÷ $2,100 ≈ 0.174, so about $17 of each $100 is left.',slips:[[173500/2100,'That is the part that the expenses take. Net income is what is left after them.'],[36500/1735,'You divided by the expenses. The question is about each $100 of revenue.'],[2100/365,'You divided revenue by net income. Divide net income by revenue, and then multiply by 100.']]},
+ {id:'r3',text:'Another bike shop had revenue of $5,000 in March and net income of $700. Which shop keeps more of each $100 of its revenue?',options:[['this','Pebble Lane Bike Repair'],['other','The other shop'],['same','Both keep the same']],answer:'this',why:'The other shop keeps $700 ÷ $5,000, which is $14 of each $100. Pebble Lane keeps about $17.',slips:[['other','Its net income is larger in dollars, but it needs much more revenue to make it.'],['same','Divide net income by revenue for each shop.']]},
+ {id:'r4',text:'Add up the shop’s current liabilities on March 31: what it has to pay or do within a year. The $3,000 loan has to be paid back in two years, not earlier. In April the shop will do the repairs that the cycling club has already paid for.',ask:'Current liabilities ($)',value:1165,within:0,shown:'$1,165',why:'$200 to the supplier, $150 to the helper, $15 of interest and $800 of repairs for the cycling club make $1,165.',slips:[[4165,'That counts the loan too. The loan itself is not due within a year.'],[365,'If you added $200, $150 and $15, you left out Unearned Revenue: the club has paid for repairs that the shop still has to do. If you used net income, that is not something the shop owes.'],[1150,'That leaves out the interest for March.'],[350,'That leaves out the interest for March and Unearned Revenue.']]},
+ {id:'r5',text:'How many dollars of current assets does the shop have for each $1 of current liabilities? '+NEAR+' Round to one decimal place.',ask:'Dollars for each $1',value:7780/1165,within:.05,shown:'about 6.7',why:'Current assets are $5,900 + $500 + $180 + $1,200 = $7,780, and $7,780 ÷ $1,165 ≈ 6.7. The shop has more than enough for its current liabilities on March 31. But this number does not say why it has so much cash: everyday work has used up $300 so far, and Noor and the bank put in $9,000.',slips:[[10130/1165,'That counts the equipment too. The shop will use it for four years.'],[10180/1165,'That counts the equipment too. The shop will use it for four years.'],[7780/4165,'That counts the loan with the current liabilities. It is not due within a year.'],[5900/1165,'That counts only the cash. What the school owes, the supplies and the prepaid rent are current assets too.'],[1165/7780,'That is the other way around: current liabilities for each $1 of current assets.']]},
+ {id:'r6',text:'In April the shop does all the repairs that the cycling club paid $800 for in March. What does this do to April’s numbers?',options:CHANGES('$800'),answer:'revenue',why:'The shop earns the $800 in April by doing the work. The cash already came in March. The $800 is then no longer a liability. The shop settles it by doing the work, not by paying cash.',slips:[['cash','The club paid in March. In April the shop does the work, and that is when it earns the money.'],['both','The club paid in March, so no cash comes in when the work is done.'],['none','Doing the work is what earns the money, so it is revenue in April.']]},
+ {id:'r7',text:'Net income is $365, but everyday work used up $300 of cash. Which of these is the biggest reason for the difference?',options:[['school','The school has not paid all of its bill yet.'],['rent','In March the shop paid the rent for April and May too.'],['tools','The shop bought a repair stand and tools.'],['owner','Noor took cash out of the shop.']],answer:'rent',why:'$1,200 of cash went out for April and May, and none of it is an expense of March. The school’s unpaid $500 also makes cash lower than net income, but it is smaller. The club’s $800 makes cash higher: it came in before the work was done.',slips:[['school','This is part of it: $500 is earned but has not come in. The rent for April and May is more.'],['tools','That cash is not on the operating line. It is under investing.'],['owner','That cash is not on the operating line. It is under financing.']]},
+ {id:'r8',text:'Noor worked in the shop for 16 hours in March. Paying somebody else for this work would have cost $320. What would net income be if this cost were one of the expenses?',ask:'Net income ($)',value:45,within:0,shown:'$45',why:'$365 − $320 = $45. The statements do not show this cost: Noor is the owner, not an employee of the shop. The $400 that Noor took out is not wages and not an expense, so it does not change net income.',slips:[[-35,'That subtracts the $400 that Noor took out. The cost of the work is $320.'],[-355,'That also subtracts the $400 that Noor took out. It is not an expense.'],[65,'That subtracts the $300 of cash that everyday work used up. The cost of the work is $320.'],[685,'That adds the cost. A cost makes net income smaller.'],[365,'That is net income without the cost of Noor’s work.']]},
+ {id:'r9',text:'Which of these questions do the statements not answer?',options:[['bank','How much of the loan does the shop still have to pay back?'],['rent','How much of the rent belongs to March?'],['late','How much of its bill will the school pay in April?'],['owner','How much money has Noor put into the shop?']],answer:'late',why:'The balance sheet says that the school still owes $500. It does not say when the money will come, or whether all of it will. The other three answers are there: $3,000, $600 and $6,000.',slips:[['bank','Note Payable on the balance sheet says it: $3,000.'],['rent','Rent Expense on the income statement says it: $600.'],['owner','The balance sheet says it, under owner’s equity: $6,000.']]}
+];
+const READ2=[
+ {id:'t1',text:'Did June’s work earn more than it cost? How much more? Count the work and the costs of June, even if the cash moves in another month. Which number answers this?',options:[['revenue','Repair Revenue, $2,450'],['income','Net income, $1,126'],['operating','Operating, $1,410'],['end','Cash at the end, $9,860']],answer:'income',why:'Net income is June’s revenue less June’s expenses: $2,450 − $1,324 = $1,126.',slips:[['revenue','Revenue is what the shop earned, before anything is taken away for what it used up.'],['operating','That line counts cash. It includes money for repairs that the shop has not done yet, and it leaves out what the helper has earned but not received.'],['end','Most of this cash came from Ines and the bank.']]},
+ {id:'t2',text:'Of each $100 of revenue in June, how many dollars are left as net income? Round to the nearest dollar.',ask:'Dollars left of each $100',value:112600/2450,within:.5,shown:'about $46',why:'$1,126 ÷ $2,450 ≈ 0.460, so about $46 of each $100 is left.',slips:[[132400/2450,'That is the part that the expenses take. Net income is what is left after them.'],[112600/1324,'You divided by the expenses. The question is about each $100 of revenue.'],[141000/2450,'You used the cash from everyday work. The question is about net income.'],[2450/1126,'You divided revenue by net income. Divide net income by revenue, and then multiply by 100.']]},
+ {id:'t3',text:'A larger instrument repair shop had revenue of $9,000 in June and net income of $4,500. Which shop keeps more of each $100 of its revenue?',options:[['this','Cedar Row Instrument Repair'],['other','The larger shop'],['same','Both keep the same']],answer:'other',why:'The larger shop keeps $4,500 ÷ $9,000, which is $50 of each $100. Cedar Row keeps about $46.',slips:[['this','A smaller shop does not always keep the larger share. Divide net income by revenue for each shop.'],['same','Divide net income by revenue for each shop. They are close, but not the same.']]},
+ {id:'t4',text:'Add up the shop’s current liabilities on June 30: what it has to pay or do within a year. The shop does not have to pay back any of the loan in the next 12 months. This summer the shop will do the other repairs that the orchestra has already paid for.',ask:'Current liabilities ($)',value:1284,within:0,shown:'$1,284',why:'$360 to the helper, $24 of interest and $900 of repairs for the orchestra make $1,284.',slips:[[5284,'That counts the loan too. None of the loan itself is due within a year.'],[384,'That leaves out Unearned Revenue. The orchestra has paid for repairs that the shop still has to do.'],[1260,'That leaves out the interest for June.'],[360,'That leaves out the interest for June and Unearned Revenue.']]},
+ {id:'t5',text:'How many dollars of current assets does the shop have for each $1 of current liabilities? '+NEAR+' Round to one decimal place.',ask:'Dollars for each $1',value:10890/1284,within:.05,shown:'about 8.5',why:'Current assets are $9,860 + $300 + $230 + $500 = $10,890, and $10,890 ÷ $1,284 ≈ 8.5. The shop has more than enough for its current liabilities on June 30. But this number does not say why it has so much cash: most of it came from Ines and the bank.',slips:[[12660/1284,'That counts the workbench and tools too. The shop will use them for five years.'],[12690/1284,'That counts the workbench and tools too. The shop will use them for five years.'],[10890/5284,'That counts the loan with the current liabilities. None of it is due within a year.'],[9860/1284,'That counts only the cash. What the theater owes, the supplies and the prepaid rent are current assets too.'],[1284/10890,'That is the other way around: current liabilities for each $1 of current assets.']]},
+ {id:'t6',text:'In July the theater pays the $300 that it still owes for June’s repair. What does this do to July’s numbers?',options:CHANGES('$300'),answer:'cash',why:'The shop earned this money in June, when it finished the repair. In July only the cash comes in: Accounts Receivable goes down by $300, and Cash goes up by $300.',slips:[['revenue','The repair was finished in June, so this is June’s revenue. In July the cash comes in.'],['both','The cash does come in. But the repair was finished in June, so this is June’s revenue.'],['none','The theater pays, so the shop has $300 more cash.']]},
+ {id:'t7',text:'Everyday work brought in $1,410 of cash, more than the net income of $1,126. Which of these is the biggest reason for the difference?',options:[['orchestra','The orchestra has paid for repairs that are not done yet.'],['bank','The bank lent the shop money.'],['helper','The helper has not been paid for June yet.'],['owner','Ines put money into the shop.']],answer:'orchestra',why:'$900 of the orchestra’s cash is for repairs that the shop still has to do. The helper’s unpaid $360 also makes cash higher than net income, but it is smaller. The rent for July, the supplies that are left and the theater’s unpaid $300 make cash lower.',slips:[['helper','This is part of it: $360 is an expense but has not been paid. The orchestra’s cash is more.'],['bank','That cash is not on the operating line. It is under financing.'],['owner','That cash is not on the operating line. It is under financing.']]},
+ {id:'t8',text:'Ines worked in the shop for 45 hours in June. Paying somebody else for this work would have cost $900. What would net income be if this cost were one of the expenses?',ask:'Net income ($)',value:226,within:0,shown:'$226',why:'$1,126 − $900 = $226. The statements do not show this cost: Ines is the owner, not an employee of the shop. The $550 that the shop paid for the apartment where Ines lives is not wages and not an expense of the shop, so it does not change net income.',slips:[[576,'That subtracts the $550 for the apartment where Ines lives. The cost of the work is $900.'],[-324,'That also subtracts the $550 for the apartment where Ines lives. It is not an expense of the shop.'],[2026,'That adds the cost. A cost makes net income smaller.'],[1126,'That is net income without the cost of Ines’s work.']]},
+ {id:'t9',text:'Which of these questions do the statements not answer?',options:[['supplies','What did the supplies that the shop used in June cost?'],['price','What price could Ines get for the workbench and tools today?'],['customers','How much do customers still owe the shop?'],['helper','How much does the shop owe its helper?']],answer:'price',why:'The workbench and tools were worth $1,800 on June 1. The balance sheet takes away $30 of depreciation for June, which leaves $1,770. That is not a price that anybody has offered. The other three answers are there: $410, $300 and $360.',slips:[['supplies','Supplies Expense on the income statement says it: $410.'],['customers','Accounts Receivable on the balance sheet says it: $300.'],['helper','Wages Payable on the balance sheet says it: $360.']]}
+];
+
 const SETS=[
- {set:1,shop:SHOP,month:'March',opens:'March 1',ends:'March 31',next:'April',sort:SORT,books:ENTRIES,mistakes:MISTAKES},
- {set:2,shop:SHOP2,month:'June',opens:'June 1',ends:'June 30',next:'July',sort:SORT2,books:ENTRIES2,mistakes:MISTAKES2}
+ {set:1,shop:SHOP,month:'March',opens:'March 1',ends:'March 31',next:'April',sort:SORT,books:ENTRIES,mistakes:MISTAKES,read:READ},
+ {set:2,shop:SHOP2,month:'June',opens:'June 1',ends:'June 30',next:'July',sort:SORT2,books:ENTRIES2,mistakes:MISTAKES2,read:READ2}
 ];
 const bank=n=>SETS.find(s=>s.set===n);
 // The set that the next round of a part takes: the first one to begin with, then the other one each time.
 const nextSet=runs=>runs.length?SETS.length-runs.at(-1).set+1:1;
+// Part 4 reads the month that was finished last in part 2, unless that is the one it has just read.
+function nextFor(record,part){
+ const month=part==='read'&&lastMonth(record);
+ return month&&record.read.at(-1)?.set!==month?month:nextSet(record[part]);
+}
+const lastMonth=record=>record.books.filter(r=>progress(r).done).at(-1)?.set;
 // The effect of a written entry on this month's net income, against the right one.
 function incomeOff(item){const net=x=>A.incomeStatement([x]).netIncome;return item.right?net(item.is)-net(item.right):0;}
 const incomeAnswer=item=>{const d=incomeOff(item);return d>0?'high':d<0?'low':'right';};
@@ -211,6 +245,14 @@ const incomeAnswer=item=>{const d=incomeOff(item);return d>0?'high':d<0?'low':'r
 function equityMove(item){const d=A.totals([item.entry]).equity;return d>0?'up':d<0?'down':'same';}
 const amountOf=item=>item.entry.lines[0].amount;
 function parseAmount(text){const s=String(text??'').trim().replace(/^\$/,'').replace(/,/g,'').trim();return/^\d{1,9}(\.\d{1,2})?$/.test(s)?Number(s):null;}
+
+// Part 4. A typed number may have a dollar sign, commas and a minus sign.
+function parseNumber(text){const s=String(text??'').trim().replace(/^[-−–]\s*/,'−').replace(/\$\s*/,'').replace(/,/g,'');return/^−?\d{1,9}(\.\d{1,4})?$/.test(s)?Number(s.replace('−','-')):null;}
+const near=(item,text,value)=>item.options?text===value:Math.abs(parseNumber(text)-value)<=item.within+1e-9;
+const readRight=(item,text)=>near(item,text,item.options?item.answer:item.value);
+// What to say about a wrong answer that comes from a known mistake, or ''.
+const readSlip=(item,text)=>readRight(item,text)?'':item.slips.find(([value])=>near(item,text,value))?.[1]||'';
+const readable=(item,text)=>typeof text==='string'&&text.length<=40&&(item.options?item.options.some(([k])=>k===text):parseNumber(text)!==null);
 
 // Checks an entry in the order in which a bookkeeper thinks: accounts, then up or down, then the side, then the amount.
 // Returns {ok:true}, or the first thing to look at again: {ok:false, kind, line, message}. null means that the answer
@@ -246,7 +288,7 @@ const KIND_RULE={
 };
 const KIND_TITLE={account:'Look at the accounts',period:'Look at the date',direction:'Look at up or down',side:'Look at debit and credit',amount:'Look at the amount'};
 
-function fresh(){return{schema:SCHEMA,version:1,sort:[],books:[],mistakes:[]};}
+function fresh(){return{schema:SCHEMA,version:1,sort:[],books:[],mistakes:[],read:[]};}
 // Where a run of the books stands: how many entries are posted, and which attempts belong to the one being worked on.
 function progress(run){
  let at=0;const results=[],entries=bank(run.set).books;
@@ -265,11 +307,14 @@ const reasoned=a=>typeof a.reason==='string'&&a.reason.length<=TEXT_LIMIT&&typeo
 // Reads a saved record. Anything that does not fit is refused as a whole and left in storage as it is.
 function hydrate(value){
  try{
-  const v=typeof value==='string'?JSON.parse(value):value;
-  if(!v||v.schema!==SCHEMA||v.version!==1||!['sort','books','mistakes'].every(k=>Array.isArray(v[k])))return null;
-  const runs=(part,ok)=>v[part].every(r=>{const items=r&&bank(r.set)?.[part];return items&&at(r.startedAt)&&Array.isArray(r.answers)&&r.answers.length<=items.length&&r.answers.every((a,i)=>a&&a.item===items[i].id&&at(a.at)&&reasoned(a)&&ok(a));});
+  let v=typeof value==='string'?JSON.parse(value):value;
+  // Records from before part 4 have no list for it.
+  if(v&&v.read===undefined)v={...v,read:[]};
+  if(!v||v.schema!==SCHEMA||v.version!==1||!['sort','books','mistakes','read'].every(k=>Array.isArray(v[k])))return null;
+  const runs=(part,ok)=>v[part].every(r=>{const items=r&&bank(r.set)?.[part];return items&&at(r.startedAt)&&Array.isArray(r.answers)&&r.answers.length<=items.length&&r.answers.every((a,i)=>a&&a.item===items[i].id&&at(a.at)&&reasoned(a)&&ok(a,items[i]));});
   if(!runs('sort',a=>KINDS.some(([k])=>k===a.choice)))return null;
   if(!runs('mistakes',a=>FAULTS.some(([k])=>k===a.what)&&INCOME.some(([k])=>k===a.income)))return null;
+  if(!runs('read',(a,item)=>readable(item,a.answer)))return null;
   for(const r of v.books){
    const entries=r&&bank(r.set)?.books;
    if(!entries||!at(r.startedAt)||!LEVELS.some(([k])=>k===r.level)||!Array.isArray(r.actions))return null;
@@ -283,6 +328,6 @@ function hydrate(value){
   return JSON.parse(JSON.stringify(v));
  }catch{return null;}
 }
-const api={SCHEMA,TEXT_LIMIT,SETS,EXAMPLES,bank,nextSet,KINDS,LEVELS,FAULTS,INCOME,KIND_TITLE,KIND_NAME,KIND_RULE,incomeOff,incomeAnswer,equityMove,amountOf,parseAmount,diagnose,fresh,progress,summary,hydrate};
+const api={SCHEMA,TEXT_LIMIT,SETS,EXAMPLES,bank,nextSet,nextFor,lastMonth,KINDS,LEVELS,FAULTS,INCOME,KIND_TITLE,KIND_NAME,KIND_RULE,incomeOff,incomeAnswer,equityMove,amountOf,parseAmount,parseNumber,readRight,readSlip,readable,diagnose,fresh,progress,summary,hydrate};
 if(typeof module==='object'&&module.exports)module.exports=api;else root.QuidenceAccountingBooks=api;
 })(typeof window==='undefined'?globalThis:window);
