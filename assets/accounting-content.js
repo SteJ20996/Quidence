@@ -106,8 +106,13 @@ const REVISED={
    explanation:'The shop has $2,000 more cash, and it owes the bank $2,000 more. The new money and the new debt are the same size, so the owner is neither richer nor poorer. In accounting, these things have names. What the shop has is its assets. What it owes is its liabilities. What is left for the owner, after the debts are taken away, is owner’s equity. So assets and liabilities both go up by $2,000, and owner’s equity does not change.'}],
  'l1-q2':{labels:['$7,000','$8,000','$6,000'],
   explanation:'Before the payment, 12,000 − 5,000 = 7,000. The payment takes $1,000 from assets and $1,000 from liabilities, and 11,000 − 4,000 is still 7,000. Paying a debt does not change the owner’s part: the shop has less cash, but it also owes less.'},
- 'l2-q1':{labels:['Net income is $2,000, and everyday work made cash go down by $1,000.','Net income is −$1,000, and everyday work made cash go down by $1,000.','Net income is $2,000, and everyday work made cash go up by $2,000.'],
+ 'l2-q1':[{labels:['Net income is $2,000, and everyday work made cash go down by $1,000.','Net income is −$1,000, and everyday work made cash go down by $1,000.','Net income is $2,000, and everyday work made cash go up by $2,000.'],
   explanation:'Net income is 5,000 − 3,000 = 2,000. It counts all the repairs done, paid for or not. Cash counts only the money that moved: 2,000 came in and 3,000 went out, so it went down by $1,000. The two results are $3,000 apart, and that is what customers still owe.'},
+  // Asked before the lesson that explains net income. "Profit" would not do instead: somebody who counts only the money
+  // received could defend a loss. Whether the owner is richer can be worked out from lesson 1.
+  {prompt:'In one month a shop does $5,000 of repairs. Its customers have paid $2,000 of that, and they will pay the rest next month. The month’s rent, wages and other costs are $3,000, and the shop has paid them all. What did the month’s work change?',
+   labels:['The owner is $2,000 richer, and the shop has $1,000 less cash.','The owner is $1,000 poorer, and the shop has $1,000 less cash.','The owner is $2,000 richer, and the shop has $2,000 more cash.'],
+   explanation:'The repairs are worth $5,000 and the month cost $3,000, so the owner is $2,000 richer. The $3,000 that customers still owe counts here, because it is something the shop has. Cash is different. Only $2,000 has come in so far, and $3,000 has gone out, so the shop has $1,000 less cash. In accounting, the $2,000 that the owner gains from the month’s work is called net income, or profit. So a shop can have net income and less cash in the same month.'}],
  'l2-q3':{labels:['$9,700','$10,200','$8,500'],
   explanation:'9,000 + 1,200 − 500 = 9,700. Net income adds to owner’s equity, and the $500 taken out lowers it. Money for the owner’s personal use is not an expense of the business, so it is not in net income and has to be subtracted here.'},
  'l3-q3':{labels:['Total debits and total credits agree, and the books still show the $250 bill as unpaid.','Total debits and total credits differ, and the books show the $250 bill as paid.','Total debits and total credits agree, and the books show the $250 bill as paid.'],
@@ -131,7 +136,7 @@ function create(){
   retired.push(...all.slice(0,-1));return all.at(-1);
  }
  const LESSONS=SPECS.map((spec,i)=>{const {questions,again,...lesson}=clone(spec),make=(list,set)=>{const [predict,...checks]=list.map((item,j)=>task(item,i,j,set));return{predict,checks};};return{id:id+'-lesson-'+(i+1),...lesson,...make(questions,''),again:make(again,'-set2')};});
- return{MODULE:id,TITLE:'Financial Accounting',reviewFocus:'accounting',predictFirst:true,VERSION:'accounting-5',PREVIOUS:[...['accounting-1','accounting-2','accounting-3'].map(version=>({version,lessons:4})),{version:'accounting-4',lessons:5,revised:true}],summaryHeadline:'Connect the entry\nto the statements.',
+ return{MODULE:id,TITLE:'Financial Accounting',reviewFocus:'accounting',predictFirst:true,VERSION:'accounting-6',PREVIOUS:[...['accounting-1','accounting-2','accounting-3'].map(version=>({version,lessons:4})),...['accounting-4','accounting-5'].map(version=>({version,lessons:5,revised:true}))],summaryHeadline:'Connect the entry\nto the statements.',
   eyebrow:'FINANCIAL ACCOUNTING',headline:'Keep the books.\nRead what they say.',
   lead:'Start with what a business has and what it owes. Then follow a small repair shop through its first month: predict what each event changes, record it, read the result in its financial statements, and close the month.',
   prerequisite:'You need addition, subtraction and percentages. No earlier business or accounting course is needed.',
