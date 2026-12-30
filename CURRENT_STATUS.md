@@ -1,3 +1,13 @@
+## 2026-12-30 · Financial Accounting: lesson 5, closing the month
+
+- **What:** a fifth lesson shows what happens to the books when a month ends: which accounts carry on and which start again at zero, the closing entries that move the month's result into Owner's Capital, why no money moves, and why the statements come first. It has a model of one shop, two sets of three questions, and a line at the end of the practice that leads to it. Rules, sources and limits: `review/accounting-lesson-5-20261230.md`.
+- **Saved answers:** the first four lessons did not change by a letter. Somebody who had started or finished the course finds every earlier answer and an empty place for lesson 5.
+- **Checked:**
+  - Tests work out the entries, the six answers and the mistake behind each wrong amount again, and follow the model through every state. Closing the two months of the practice ends at the owner's equity of their balance sheets.
+  - An AI reader without the key answered all six questions right. It found one sentence that was only half true (how the balance sheet reaches the owner's equity before closing) and several unclear ones. They were changed. The last three changes have not been read by anybody else.
+  - `npm test` passes. The full run of the 27 browser suites with both fonts is not finished yet; its result follows in the next commit.
+- **Open:** no accounting teacher has read it, and no learner has been watched using it. Closing itself is not practiced yet.
+
 ## 2026-12-30 · Financial Accounting: three field projects
 
 - **What:** the course now has three multi-step projects. One asks why a studio that makes a profit runs out of cash, one rebuilds a month from a bank statement, and one corrects the statements that a business wants to show to a lender. They have 29 numbers that are checked and 9 written reasons that are saved for a reader. None of them needs debit and credit. Why these three, what was left out, and the limits: `review/accounting-projects-20261230.md`.

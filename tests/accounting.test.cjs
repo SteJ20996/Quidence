@@ -1,5 +1,5 @@
 'use strict';
-// Financial Accounting (courses/accounting/): the bookkeeping behind the page, every state of the four models, every
+// Financial Accounting (courses/accounting/): the bookkeeping behind the page, every state of the five models, every
 // question of the lessons and every answer of the practice. The keys below are written out a second time by hand, so a
 // slip in the course and a slip here would have to agree. They check arithmetic and consistency; whether an event is
 // classified as an accounting teacher would do it is a matter for a human review (review/accounting-pilot-20261228.md).
@@ -70,7 +70,7 @@ test('the second set is as long as the first and repeats none of its questions, 
  for(const [set]of KEYS)for(const x of set.books)assert(x.date.startsWith(set.month+' '),x.id);for(const [set]of KEYS)for(const x of set.mistakes)assert(x.date.startsWith(set.next+' '),x.id);
  assert.deepEqual([[],[{set:1}],[{set:1},{set:1}],[{set:1},{set:2}]].map(B.nextSet),[1,2,2,1]);
 });
-test('every state of the four models draws, balances and shows no broken number',()=>{
+test('every state of the five models draws, balances and shows no broken number',()=>{
  let states=0;
  L.forEach((l,index)=>{const values=l.controls.map(c=>c.options?c.options.map(o=>Array.isArray(o)?o[0]:o.value):Array.from({length:Math.round((c.max-c.min)/c.step)+1},(_,k)=>c.min+k*c.step));
   const each=(k,s)=>{if(k<values.length){for(const v of values[k])each(k+1,{...s,[l.controls[k].name]:v});return;}
@@ -78,6 +78,13 @@ test('every state of the four models draws, balances and shows no broken number'
    if(index===1){const e=M.monthEntries(s),b=A.balanceSheet(e),i=A.incomeStatement(e),paid=s.revenue*s.collected/100;assert.equal(i.netIncome,s.revenue-s.expenses,where);assert.equal(A.cashFlow(e).operating,paid-s.expenses,where);assert.equal(A.cashFlow(e).change,8000+paid-s.expenses-s.equipment,where);assert(A.cashFlow(e).change>=0,where);assert.equal(b.totalAssets,b.totalClaims,where);assert.equal(b.equity,8000+i.netIncome,where);}
    if(index===2){const t=A.trialBalance([M.OPEN,M.recorded(s)]);assert.equal(t.debit===t.credit,s.how!=='half',where);assert.match(x.graph,s.how==='half'?/catches this mistake/:s.how==='right'?/the entry is right/:/does not catch this mistake/,where);}
    if(index===3){const r=M.monthRows(s),sum=k=>r.reduce((n,m)=>n+m[k],0);assert.equal(sum('cash'),s.amount,where);assert(Math.abs(sum('recorded')-s.amount)<1e-9,where);assert.equal(r.at(-1).waiting,0,where);assert(r.every(m=>m.waiting>=0),where);}
+   if(index===4){const april=M.aprilEntries(s),done=M.closed(s),now=[...april,...done],b=A.balances(now),net=s.revenue-1000-s.wages,at=M.CLOSING.indexOf(s.stage),t=A.trialBalance(now);
+    // Closing moves amounts inside the owner's part. The totals of the balance sheet and the cash never change.
+    assert.equal(done.length,at,where);assert(done.every(A.balanced),where);assert.equal(t.debit,t.credit,where);assert.deepEqual(A.totals(now),A.totals(april),where);assert.equal(A.balanceSheet(now).equity,6000+net-s.withdrawals,where);assert.equal(b.cash,5000+net-s.withdrawals,where);assert(b.cash>=0,where);
+    assert.equal(b.capital,6000+[0,s.revenue,net,net-s.withdrawals][at],where);// What the text says about the balance sheet at every stage: Owner's Capital and everything that is not closed yet.
+    assert.equal(b.capital+b.revenue-b.rent-b.wages-b.withdrawals,A.balanceSheet(now).equity,where);
+    assert.deepEqual([b.revenue,b.rent,b.wages,b.withdrawals],[at<1?s.revenue:0,at<2?1000:0,at<2?s.wages:0,at<3?s.withdrawals:0],where);
+    assert.equal(/can be made straight from the accounts/.test(x.graph),at===3,where);assert.equal(/Closing entry for/.test(x.graph),at>0,where);}
   };each(0,{});});
  assert(states>4000,states+' states');
  // Lesson 1: each event at its smallest and largest amount leaves the two sides equal and no account below zero.
@@ -90,17 +97,28 @@ test('the numbers that the lessons quote come out of their models',()=>{
  assert.deepEqual([t.assets,t.liabilities,t.equity],[8000,3000,5000]);assert.match(text(0),/\$8,000 of assets and owes \$3,000, so owner’s equity is \$5,000/);
  const e=M.monthEntries(L[1].defaults);assert.equal(A.incomeStatement(e).netIncome,1500);assert.equal(A.equityStatement(e).ending,9500);assert.equal(A.cashFlow(e).operating,-500);assert.equal(A.balances(e).receivable,2000);
  assert.match(text(1),/net income is \$1,500, and owner’s equity ends the month at \$9,500/);assert.match(text(1),/Operating cash is −\$500/);
+ // Lesson 5: the closing entries it describes, the $7,500 it ends with, and what is left in the accounts one month later.
+ const d=L[4].defaults,april=M.aprilEntries(d),end=M.closed({...d,stage:'all'}),[first,second,third]=end.map(e=>e.lines.map(l=>[l.account,l.side,l.amount]));
+ assert.deepEqual(first,[['revenue','debit',4500],['capital','credit',4500]]);assert.deepEqual(second,[['capital','debit',2500],['rent','credit',1000],['wages','credit',1500]]);assert.deepEqual(third,[['capital','debit',500],['withdrawals','credit',500]]);
+ assert.equal(A.balanceSheet(april).equity,7500);assert.equal(A.balances([...april,...end]).capital,7500);assert.match(text(4),/holds the \$6,000 from the start of April, plus \$2,000 of net income, minus the \$500 taken out: \$7,500/);assert.match(text(4),/credits Rent Expense \$1,000 and Wages Expense \$1,500, and debits Owner’s Capital \$2,500/);assert(text(4).includes('“On May 31, before May is closed”'));assert.match(text(4),/adds the revenue that is not closed yet, and subtracts the expenses and withdrawals that are not closed yet/);assert.match(M.model(4,d).graph,/On May 31, before May is closed/);assert(M.model(4,d).readout.startsWith('Owner’s Capital = '));assert.match(text(4),/The balance sheet for April 30 already said \$7,500/);assert.match(text(4),/from the \$6,000 it started with/);
+ assert.equal(A.balances(M.MAY).revenue,3500);assert.equal(A.balances([...april,...M.MAY]).revenue,8000);assert.match(text(4),/did \$4,500 of repairs in April and does \$3,500 in May/);
+ for(const [v,label]of L[4].controls[0].options)if(v!=='expenses')assert(text(4).includes('“'+label+'”')||v==='revenue'&&text(4).includes('“Revenue is closed”'),label);assert(text(4).includes('“Revenue and expenses are closed”'));
 });
-test('the twelve questions of each lesson set have one right answer each, recomputed where there is a number',()=>{
- const all=L.flatMap(l=>[l.predict,...l.checks]),more=L.flatMap(l=>[l.again.predict,...l.again.checks]);assert.equal(L.length,4);for(const k of['id','prompt'])assert.equal(new Set([...all,...more].map(q=>q[k])).size,24);
- for(const list of[all,more]){assert.equal(list.length,12);const place=[0,0,0];for(const q of list){const right=q.options.filter(o=>q.correct.includes(o.id));assert.equal(q.options.length,3,q.id);assert.equal(right.length,1,q.id);assert(q.explanation.length>40,q.id);place[q.options.indexOf(right[0])]++;}
- for(const n of place)assert(n>=3&&n<=5,'the right answer moves around: '+place);}
+test('the fifteen questions of each lesson set have one right answer each, recomputed where there is a number',()=>{
+ const all=L.flatMap(l=>[l.predict,...l.checks]),more=L.flatMap(l=>[l.again.predict,...l.again.checks]);assert.equal(L.length,5);for(const k of['id','prompt'])assert.equal(new Set([...all,...more].map(q=>q[k])).size,30);
+ for(const list of[all,more]){assert.equal(list.length,15);const place=[0,0,0];for(const q of list){const right=q.options.filter(o=>q.correct.includes(o.id));assert.equal(q.options.length,3,q.id);assert.equal(right.length,1,q.id);assert(q.explanation.length>40,q.id);place[q.options.indexOf(right[0])]++;}
+ for(const n of place)assert(n>=4&&n<=6,'the right answer moves around: '+place);}
  const said=q=>q.options.find(o=>q.correct.includes(o.id)).label,d=n=>'$'+n.toLocaleString('en-US');
  assert.equal(said(all[1]),d((12000-1000)-(5000-1000)));assert(said(all[3]).includes(d(5000-3000))&&said(all[3]).includes(d(3000-2000)));assert.equal(said(all[5]),d(9000+1200-500));assert(said(all[10]).includes(d(2400-3*200)));
  assert(said(more[0]).startsWith('Assets and liabilities both go up'));assert.equal(said(more[1]),d(10000+500-4000));assert.match(said(more[2]),/student still has to pay/);
  assert(said(more[3]).includes('Net income is '+d(3000-2000))&&said(more[3]).includes('down by '+d(2000+1500-3000)));assert.match(said(more[4]),/liability.*financing/);assert.equal(said(more[5]),d(7000-400+1000));
  assert.match(said(more[6]),/right-hand side/);assert.equal(said(more[7]),'Debit Owner’s Withdrawals $300, credit Cash $300');assert(said(more[8]).includes('differ by '+d(500-50)));
  assert.match(said(more[9]),/^In August/);assert(said(more[10]).startsWith(d(900-900/3)+' of Unearned Revenue, a liability'));assert.equal(said(more[11]),`Net income and assets are both ${d(1200/6)} too high.`);
+ // Lesson 5. Each wrong amount is what one mistake leads to: leaving out the withdrawal or the expenses, or, with a net
+ // loss, the loss itself or its sign; and in May, reading one month of the account only.
+ const labels=q=>['0','1','2'].map(x=>q.options.find(o=>o.id===x).label);assert.equal(said(all[12]),'Cash $3,200 and Repair Revenue $0');assert.deepEqual(labels(all[13]),[7000+6000-4500-800,7000+6000-4500,7000+6000-800].map(d));
+ const [debit,credit]=A.closingEntries([A.entry('rent','cash',900,'operating')]).expenses.lines;assert.equal(said(all[14]),`Debit ${A.ACCOUNTS[debit.account].name} ${d(debit.amount)}, credit ${A.ACCOUNTS[credit.account].name} ${d(credit.amount)}`);
+ assert.match(said(more[12]),/^Accounts Payable/);assert.deepEqual(['payable','wages','withdrawals'].map(A.countsOnePeriod),[false,true,true]);assert.deepEqual(labels(more[13]),[4000+1500-1900,4000,4000-1500+1900].map(d));assert.deepEqual(labels(more[14]),[3000+2500,2500,3000].map(d));
  // The right answer is never the only choice with, or the only one without, a reason beside it. In the second set and in
  // the six questions with new choices no choice has one.
  const why=o=>/because|, so /.test(o.label);
@@ -134,11 +152,11 @@ test('three hard sentences are simpler in four questions; everything else about 
 });
 test('answers saved under each earlier version keep the choices they were given to, also after going back, and clearing leads to the new ones',()=>{
  const l=L[0],old=[l.predict,...l.checks].map(t=>OLD[t.replaces?.[0]]||t),at=new Date().toISOString(),has=(h,s)=>h.app.innerHTML.includes(s),wrong=old[0].options.find(o=>o.id==='1').label;
- const h1=harness('accounting');h1.click('start');const done=h1.saved(),{E}=h1;done.contentVersion='accounting-1';
+ const h1=harness('accounting');h1.click('start');const done=h1.saved(),{E}=h1;done.contentVersion='accounting-1';done.lessons.pop();done.labs.pop();
  old.forEach((t,k)=>{const answer={choices:[k?'0':'1'],explanation:'Reason '+k,otherHelp:false};done.records[t.id]={draft:answer,status:'submitted',feedbackSeen:true,submissions:[{at,answer,result:k?'correct':'revisit',support:{phase:k?'check':'predict',lessonSeen:k>0,feedbackSeen:false,otherHelp:false}}]};});
  delete done.records[l.predict.id];Object.assign(done,{view:'lesson',lessonIndex:0,stage:'review',questionIndex:1});done.lessons[0]={seenSteps:[0,1,2,3],reviewed:true};
  const load=state=>harness('accounting',new Map([[E.SCHEMA,JSON.stringify(state)]])),press=(h,s)=>{const b=h.app.querySelector(s);assert(b,s);h.app.events.click({target:b});};
- const up=E.hydrate(done);assert(up);assert.equal(up.contentVersion,C.VERSION);assert.deepEqual(up.records,done.records);assert.equal(E.lessonDone(up,0),true);assert.deepEqual(up.events.at(-1).type,'questions_revised');
+ const up=E.hydrate(done);assert(up);assert.equal(up.contentVersion,C.VERSION);assert.deepEqual(up.records,done.records);assert.equal(E.lessonDone(up,0),true);assert.deepEqual([up.events.at(-1).type,up.events.at(-1).lessons],['lessons_added',[L[4].id]]);
  // The version after that: new choices in the first two questions, and the old sentence in the third.
  const mixed=JSON.parse(JSON.stringify(done)),mine=[l.predict,l.checks[0],old[2]];mixed.contentVersion='accounting-2';mine.forEach((t,k)=>{mixed.records[t.id]=JSON.parse(JSON.stringify(done.records[old[k].id]));if(t!==old[k])delete mixed.records[old[k].id];});
  const m=load(mixed);assert.deepEqual(E.hydrate(mixed).records,mixed.records);assert(has(m,old[2].options.find(o=>o.id==='0').label));assert(!has(m,wrong));assert.equal((m.app.innerHTML.match(/You answered an earlier wording of this question/g)||[]).length,1);assert.equal(E.questions(E.hydrate(mixed),0).checks[1].id,old[2].id);
@@ -149,6 +167,25 @@ test('answers saved under each earlier version keep the choices they were given 
  // Cleared once, the lesson asks its second set; cleared again, the first set with its new choices, whose answers have been seen.
  const s=E.hydrate(done);E.clearLesson(s,0);assert.equal(E.questions(s,0).predict.id,l.again.predict.id);E.clearLesson(s,0);assert.equal(E.questions(s,0).predict.id,l.predict.id);
  const c=load(s);assert(!has(c,wrong));c.choose('0',l.predict);c.submit();assert.equal(c.saved().records[l.predict.id].submissions[0].support.feedbackSeen,true);assert(E.hydrate(c.saved()));
+});
+test('lesson 5 is added after the four published lessons, which stay as they were, and a finished record goes on with it',()=>{
+ const asked=l=>[l.predict,...l.checks,l.again.predict,...l.again.checks];
+ assert.deepEqual(L.map(l=>frozen(asked(l)).slice(0,12)),['9a58e26b2cf6','733e93c03ade','3350c0f57a19','d03674c2df23','83797a678d57'],'a published question is changed only as a new version (REVISED)');
+ const h=harness('accounting'),{E}=h,s=E.fresh();
+ for(const [i,l]of L.slice(0,4).entries()){for(const [k,t]of[l.predict,...l.checks].entries()){E.update(s,t.id,{choices:[t.correct[0]],explanation:'Reason '+k,otherHelp:false});assert(E.submit(s,t.id,k?'check':'predict'));}s.lessons[i]={seenSteps:[0,1,2,3],reviewed:true};}
+ // The record as version 3 saved it: four lessons, all done, on the summary.
+ const done=JSON.parse(JSON.stringify(s));Object.assign(done,{contentVersion:'accounting-3',view:'summary',lessonIndex:3,stage:'review',questionIndex:1});done.lessons.pop();done.labs.pop();
+ const up=E.hydrate(done);assert(up,'a finished record was rejected');assert.equal(up.contentVersion,C.VERSION);assert.deepEqual(up.records,done.records);assert.deepEqual(up.lessons.slice(0,4),done.lessons);assert.deepEqual(up.labs.slice(0,4),done.labs);assert.deepEqual(up.events.slice(0,-1),done.events);
+ assert.deepEqual([up.view,up.lessonIndex,up.stage],['orientation',4,'predict']);assert.deepEqual(L.map((_,i)=>E.lessonDone(up,i)),[true,true,true,true,false]);assert.deepEqual(E.hydrate(JSON.parse(JSON.stringify(up))),up);
+ const g=harness('accounting',new Map([[E.SCHEMA,JSON.stringify(done)]]));assert.match(g.app.innerHTML,/Closing the month/);clean(g.app.innerHTML,'finished record');g.click('open',4);assert(g.app.innerHTML.includes(L[4].predict.prompt));
+ // One that says it is finished and is not stays refused.
+ const bad=JSON.parse(JSON.stringify(done));bad.lessons[2].reviewed=false;assert.equal(E.hydrate(bad),null);
+});
+test('closing the books of either practice month leaves the permanent accounts only, and Owner’s Capital with the owner’s equity of the balance sheet',()=>{
+ for(const [set,equity]of[[ONE,5965],[TWO,7376]]){const e=set.books.map(x=>x.entry),c=A.closingEntries(e),after=[...e,...Object.values(c)],b=A.balances(after);
+  assert.deepEqual(Object.keys(c),['revenue','expenses','withdrawals']);assert.equal(b.capital,equity);assert.equal(A.balanceSheet(e).equity,equity);assert.equal(A.balanceSheet(after).equity,equity);assert.deepEqual(A.cashFlow(after),A.cashFlow(e));
+  for(const id of A.IDS)if(A.countsOnePeriod(id))assert.equal(b[id],0,id);else if(id!=='capital')assert.equal(b[id],A.balances(e)[id],id);assert.deepEqual(A.closingEntries(after),{});}
+ assert.match(P.view(full(),{part:'books'}),/Lesson 5 shows how these books are closed, so that April can begin\./);
 });
 test('the lessons run from the prediction to the report through the shared course page',()=>{
  const h=harness('accounting');
@@ -274,6 +311,6 @@ test('a saved record from another tab, an unreadable one and blocked storage are
 test('the page, the catalogue, the cloud copy and the search settings know the course',()=>{
  const page=fs.readFileSync(path.join(root,'courses/accounting/index.html'),'utf8'),order=['accounting-core.js','accounting-content.js','accounting-models.js','accounting-books.js','books-practice.js'].map(f=>page.indexOf(f));
  assert(order.every(n=>n>0),'every script is on the page');assert(order[0]<order[2]&&order[0]<order[3]&&order[3]<order[4]&&order[2]<order[4],'each script comes after what it needs');assert.match(page,/id="books-practice"/);
- const c=require('../assets/course-catalog.js').COURSES.accounting;assert.equal(c.lessonCount,4);assert.match(c.scope,/not been reviewed by an accounting teacher/);assert.equal(c.project,'projects/?module=accounting');assert.equal(c.projectCount,3);assert.equal(c.challenge,undefined);assert.match(page,/<a href="\.\.\/\.\.\/projects\/\?module=accounting[^"]*"[^>]*>Field projects/);assert.doesNotMatch(page,/diagnostics\//);
+ const c=require('../assets/course-catalog.js').COURSES.accounting;assert.equal(c.lessonCount,L.length);assert.match(c.entryNote+c.scope,/^Five lessons .*Five introductory lessons/);assert.match(c.scope,/not been reviewed by an accounting teacher/);assert.equal(c.project,'projects/?module=accounting');assert.equal(c.projectCount,3);assert.equal(c.challenge,undefined);assert.match(page,/<a href="\.\.\/\.\.\/projects\/\?module=accounting[^"]*"[^>]*>Field projects/);assert.doesNotMatch(page,/diagnostics\//);
  const sync=fs.readFileSync(path.join(root,'assets/sync-policy.js'),'utf8');assert(sync.includes(B.SCHEMA));assert(sync.includes('accounting_beta01_session_v1'));
 });

@@ -1,11 +1,11 @@
 (function(root){
 'use strict';
-// The four explorable models of the Financial Accounting course, and the statement tables that its practice shares.
+// The five explorable models of the Financial Accounting course, and the statement tables that its practice shares.
 // Every number comes from assets/accounting-core.js. Tables are HTML, so they reflow on a phone and can be read aloud.
 const A=typeof module==='object'&&module.exports?require('./accounting-core.js'):root.QuidenceAccountingCore;
 const M=typeof module==='object'&&module.exports?require('./course-models.js'):root.QuidenceCourseModels;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const {ACCOUNTS,money}=A,COLOR={assets:'#087f76',liabilities:'#b4441f',equity:'#6542c0'};
+const {ACCOUNTS,money}=A,COLOR={assets:'#087f76',liabilities:'#b4441f',equity:'#6542c0'},TAKES='#8f5a12';
 // Amounts inside tables carry no dollar sign; the caption says that they are dollars.
 const plainAmount=n=>(n<0?'−':'')+Math.abs(n).toLocaleString('en-US'),signed=n=>(n>0?'+':'')+plainAmount(n);
 
@@ -151,7 +151,35 @@ function rightMonth(s){
   readout:`${c.cash} = ${list('cash').join(', ')} · ${c.word} = ${list('recorded').join(', ')} · ${c.wait}, end of March = ${money(rows[0].waiting)}`,
   formula:s.situation==='rent'?`${money(s.amount)} ÷ ${s.months} ${s.months===1?'month':'months'} = ${money(s.amount/s.months)} of rent expense a month`:`${c.word} in ${list('recorded')[0]}: ${money(s.amount)}. ${c.cash} in ${list('cash')[0]}: ${money(s.amount)}.`,note:c.say};
 }
-function model(index,s){return[equation,threeStatements,debitsCredits,rightMonth][index](s);}
-const api={model,books,figure,incomeTable,balanceTable,cashTable,journal,beside,effects,effectText,plainAmount,OPEN,EVENTS,WRONG,entryFor,recorded,monthEntries,monthRows,CASES};
+// Lesson 5: a shop at the end of April. Its month is one lump of revenue, rent, wages and what the owner took out.
+const APRIL_START={lines:[A.line('cash','debit',5000),A.line('equipment','debit',3000),A.line('note','credit',2000),A.line('capital','credit',6000)]};
+const RENT=1000,CLOSING=['before','revenue','expenses','all'];
+const aprilEntries=s=>[APRIL_START,A.entry('cash','revenue',s.revenue,'operating'),A.entry('rent','cash',RENT,'operating'),A.entry('wages','cash',s.wages,'operating'),A.entry('withdrawals','cash',s.withdrawals,'financing')];
+// The closing entries written so far, in their order.
+function closed(s){const c=A.closingEntries(aprilEntries(s));return[c.revenue,c.expenses,c.withdrawals].slice(0,CLOSING.indexOf(s.stage));}
+// What the shop does in May, whatever happened to April's accounts.
+const MAY=[A.entry('cash','revenue',3500,'operating'),A.entry('rent','cash',RENT,'operating'),A.entry('wages','cash',1200,'operating'),A.entry('withdrawals','cash',400,'financing')];
+const CLOSING_TEXT={revenue:'Closing entry for revenue',expenses:'Closing entry for the expenses',all:'Closing entry for the withdrawals'};
+function closing(s){
+ const april=aprilEntries(s),done=closed(s),now=[...april,...done],x=A.balances(april),y=A.balances(now),equity=A.balanceSheet(now).equity,net=A.incomeStatement(april).netIncome;
+ // A long name takes two lines, 34 units apart: a 12 px line on a 320 px phone is 30 to 32 units high.
+ const base=224,unit=184/12000,W=58,names={revenue:'Revenue',rent:'Rent',wages:'Wages',withdrawals:'Taken|out',capital:'Owner’s|Capital'},adds=id=>id==='revenue'||id==='capital';
+ const bar=(id,mid)=>{const h=y[id]*unit,was=x[id]*unit,color=adds(id)?COLOR.equity:TAKES,gone=id!=='capital'&&!y[id],top=base-(gone?was:h);
+  return(gone?`<rect x="${mid-W/2}" y="${top.toFixed(1)}" width="${W}" height="${was.toFixed(1)}" fill="none" stroke="${color}" stroke-width="1.5" stroke-dasharray="4 4"/>`:`<rect x="${mid-W/2}" y="${top.toFixed(1)}" width="${W}" height="${h.toFixed(1)}" fill="${color}"/>`)
+   +`<text x="${mid}" y="${(top-8).toFixed(1)}" text-anchor="middle" font-size="15" font-weight="700" fill="${color}">${esc(money(y[id]))}</text>`+names[id].split('|').map((word,k)=>`<text x="${mid}" y="${248+k*34}" text-anchor="middle" class="axis-label"${k?'':' data-gl-hang=""'}>${word}</text>`).join('');};
+ const body=`<path d="M18 ${base}H362M388 ${base}H502" stroke="#8391a5"/>`+['revenue','rent','wages','withdrawals'].map((id,i)=>bar(id,62+i*86)).join('')+bar('capital',445);
+ const picture=M.graphic('April’s accounts beside Owner’s Capital',`Revenue ${money(y.revenue)}, rent ${money(y.rent)}, wages ${money(y.wages)}, taken out by the owner ${money(y.withdrawals)}. Owner’s Capital ${money(y.capital)}.${done.length?' A dashed outline shows an amount that has been moved.':''}`,body);
+ const row=id=>({label:ACCOUNTS[id].name,cells:[x[id],y[id]]});
+ const accounts=books('All accounts on April 30, in dollars',['Account','Before closing','Now'],[{head:'Permanent: carry on into May'},...['cash','equipment','note','capital'].map(row),{head:'Temporary: have to start May at zero'},...['revenue','rent','wages','withdrawals'].map(row)],'three');
+ const entryTable=done.length?journal(CLOSING_TEXT[s.stage]+', in dollars',done.at(-1)):'';
+ const may=A.incomeStatement(MAY),shown=A.incomeStatement([...now,...MAY]),took=[MAY,[...now,...MAY]].map(e=>A.balances(e).withdrawals),same=shown.netIncome===may.netIncome&&took[0]===took[1];
+ const next=books('On May 31, before May is closed, in dollars',['Line','In May','In the accounts'],[{label:'Repair revenue',cells:[may.totalRevenue,shown.totalRevenue]},{label:'Expenses',cells:[may.totalExpenses,shown.totalExpenses]},{label:'Net income',cells:[may.netIncome,shown.netIncome],total:true},{label:'Taken out by the owner',cells:took}],'three');
+ const result=resultName(net).toLowerCase(),say={before:'Owner’s Capital still shows the amount from the start of April. The balance sheet also adds the revenue and subtracts the expenses and withdrawals that are not closed yet, so its owner’s equity is already right.',revenue:'All of April’s revenue is now in Owner’s Capital. No expense has been taken away from it yet.',expenses:`So far, Owner’s Capital has gone ${net<0?'down':net?'up':'neither up nor down'}${net?` by ${money(Math.abs(net))}: the ${result} of April`:''}.`,all:'Only the permanent accounts still hold an amount. May’s revenue and expenses start from zero.'};
+ return{graph:key([[COLOR.equity,'Owner’s Capital, and what adds to it'],[TAKES,'What takes away from it']])+picture+figure(entryTable+accounts+next,same?'May’s statements can be made straight from the accounts.':'If nothing more is closed, the accounts mix April with May.'),
+  readout:`Owner’s Capital = ${money(y.capital)} · Owner’s equity on the balance sheet = ${money(equity)} · Cash = ${money(y.cash)}`,
+  formula:`Owner’s Capital when everything is closed: ${money(x.capital)} ${net<0?'−':'+'} ${money(Math.abs(net))} − ${money(s.withdrawals)} = ${money(x.capital+net-s.withdrawals)}`,note:say[s.stage]};
+}
+function model(index,s){return[equation,threeStatements,debitsCredits,rightMonth,closing][index](s);}
+const api={model,books,figure,incomeTable,balanceTable,cashTable,journal,beside,effects,effectText,plainAmount,OPEN,EVENTS,WRONG,entryFor,recorded,monthEntries,monthRows,CASES,aprilEntries,closed,CLOSING,MAY};
 if(typeof module==='object'&&module.exports)module.exports=api;else root.QuidenceAccountingModels=api;
 })(typeof window==='undefined'?globalThis:window);
