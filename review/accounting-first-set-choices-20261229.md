@@ -58,6 +58,24 @@ A third AI reader answered the whole current first set and the question from the
 
 The practice has two things to sort with a sentence like the one in lesson 1 ("… has paid for and the shop has not done yet"). They are as published: no reader stopped at them.
 
+## 30 December: the very first question in everyday words
+
+The first question of the course is asked before the first lesson. Its choices were made of "assets", "liabilities" and "owner's equity", and the lesson explains these words only in its first two steps. Somebody new could only guess. The owner asked for a version in everyday words. It is the third version of this question (content version `accounting-5`).
+
+| | Before | Now |
+| --- | --- | --- |
+| Question | A shop borrows $2,000 from a bank. What happens? | A shop borrows $2,000 from a bank. It gets the money today and will pay it back next year. What does the loan change today? |
+| Right | Assets and liabilities both go up by $2,000. | The shop has $2,000 more, and it owes $2,000 more. |
+| Wrong | Assets and owner's equity both go up by $2,000. | The shop has $2,000 more, and its owner is $2,000 richer. |
+| Wrong | Liabilities go up and owner's equity goes down by $2,000. | The shop owes $2,000 more, and its owner is $2,000 poorer. |
+
+- Each choice still says the same thing as before, and a test compares them one by one. The explanation, which opens after an answer is saved, now gives the three words and says what each one means.
+- Both earlier wordings stay as they were published. An answer to either one counts, and is shown with the wording it was given to. A question that was only looked at opens in the new wording.
+- An AI reader who got only this question, without the course, chose the right answer and found no other choice that could be defended. It read "the two cancel out" in the explanation as if the money or the debt disappeared, and it asked for a clearer meaning of owner's equity. Both were changed, and nobody has read the changed sentences yet.
+- It also saw that "richer" and "poorer" mirror each other, so that the third choice looks like the odd one out. This weak hint stays, because it was in the version before as well: two choices say that the shop has more, two say that it owes more, and the right one is the only one that says both. Removing it would mean asking something else.
+- That everyday words make a better first question is a judgement. No learner has been watched answering either version.
+- Not changed: the question before lesson 2 speaks of "net income", which no earlier lesson explains. The question before lesson 3 asks what "debit" means, which is its purpose.
+
 ## What was checked
 
 - `tests/accounting.test.cjs`: the first wordings are unchanged, the right answers keep their places, every amount follows from the numbers in the question, and no question of either set can be answered from a missing or a lonely reason. Records from before the change load with every answer, finished or half done, and open in the wording they were given to.
