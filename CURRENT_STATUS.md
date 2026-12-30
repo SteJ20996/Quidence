@@ -5,7 +5,7 @@
 - **Checked:**
   - Tests work out the entries, the six answers and the mistake behind each wrong amount again, and follow the model through every state. Closing the two months of the practice ends at the owner's equity of their balance sheets.
   - An AI reader without the key answered all six questions right. It found one sentence that was only half true (how the balance sheet reaches the owner's equity before closing) and several unclear ones. They were changed. The last three changes have not been read by anybody else.
-  - `npm test` passes. The full run of the 27 browser suites with both fonts is not finished yet; its result follows in the next commit.
+  - `npm test` passes. So do all 27 browser suites, with the Inter font and with the fallback font.
 - **Open:** no accounting teacher has read it, and no learner has been watched using it. Closing itself is not practiced yet.
 
 ## 2026-12-30 · Financial Accounting: three field projects

@@ -71,3 +71,4 @@ The first four lessons and all their questions are unchanged, letter for letter;
 - The six answers, and the mistake behind each wrong amount, worked out again by the program.
 - The picture at 320, 375, 390 and 768 pixels in 80 states: no label touches another. The first version failed this on phones, so "Owner's Capital" and "Taken out" now take two lines.
 - In a real browser, at 1280 and 320 pixels: a finished four-lesson record opens, the new lesson is worked through and the summary opens.
+- `npm test` and all 27 browser suites, with the Inter font and with the fallback font, passed on the final text.
