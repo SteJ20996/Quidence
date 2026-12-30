@@ -1,9 +1,16 @@
+## 2026-12-30 · Financial Accounting: the question before lesson 2 in everyday words
+
+- **What:** its choices all spoke of "net income", which lesson 2 explains only afterwards. It now asks whether the owner is richer or poorer and whether the shop has more or less cash, with the same amounts. The explanation gives the term. Before and after, and why it does not say "profit": `review/accounting-first-set-choices-20261229.md`.
+- **Saved answers:** both earlier wordings are kept, and every answer is shown with the wording it was given to. Nothing else in the course changed.
+- **Checked:** a test compares both results in each choice with the choice it replaces, and the right one with the bookkeeping code. `npm test` passes. All 27 browser suites pass in both fonts (54 of 54).
+- **Open:** the form of the choices still gives a weak hint, as before. No accounting teacher and no learner has read the new question.
+
 ## 2026-12-30 · Financial Accounting: the first question in everyday words
 
 - **What:** the question before lesson 1 used words that the lesson explains only afterwards ("assets", "liabilities", "owner's equity"). It now asks the same thing in everyday words, and its explanation gives the terms. Before and after, and what an AI reader said: `review/accounting-first-set-choices-20261229.md`.
 - **Saved answers:** both earlier wordings are kept, and every answer is shown with the wording it was given to. Nothing else in the course changed.
 - **Checked:** a test compares each new choice with the one it replaces and fails if a term comes back. `npm test` passes. All 27 browser suites pass in both fonts (54 of 54).
-- **Open:** the question before lesson 2 uses "net income" before the course explains it. No accounting teacher and no learner has read the new question.
+- **Open:** the question before lesson 2 used "net income" before the course explains it; it was changed later the same day (above). No accounting teacher and no learner has read the new question.
 
 ## 2026-12-30 · Financial Accounting: lesson 5, closing the month
 

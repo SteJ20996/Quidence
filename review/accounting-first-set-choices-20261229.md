@@ -74,7 +74,23 @@ The first question of the course is asked before the first lesson. Its choices w
 - An AI reader who got only this question, without the course, chose the right answer and found no other choice that could be defended. It read "the two cancel out" in the explanation as if the money or the debt disappeared, and it asked for a clearer meaning of owner's equity. Both were changed, and nobody has read the changed sentences yet.
 - It also saw that "richer" and "poorer" mirror each other, so that the third choice looks like the odd one out. This weak hint stays, because it was in the version before as well: two choices say that the shop has more, two say that it owes more, and the right one is the only one that says both. Removing it would mean asking something else.
 - That everyday words make a better first question is a judgement. No learner has been watched answering either version.
-- Not changed: the question before lesson 2 speaks of "net income", which no earlier lesson explains. The question before lesson 3 asks what "debit" means, which is its purpose.
+- The question before lesson 2 spoke of "net income", which no earlier lesson explains. It was changed next (below). The question before lesson 3 asks what "debit" means, which is its purpose, so it stays.
+
+## Later on 30 December: the question before lesson 2
+
+All three choices began with "Net income is …", and lesson 2 is where net income is explained. This is the third version of the question too (content version `accounting-6`). The amounts are the same.
+
+| | Before | Now |
+| --- | --- | --- |
+| Question | In its first month a shop does $5,000 of repairs. Customers have paid $2,000 of that so far. Its expenses are $3,000, all paid in cash. Which is true? | In one month a shop does $5,000 of repairs. Its customers have paid $2,000 of that, and they will pay the rest next month. The month's rent, wages and other costs are $3,000, and the shop has paid them all. What did the month's work change? |
+| Right | Net income is $2,000, and everyday work made cash go down by $1,000. | The owner is $2,000 richer, and the shop has $1,000 less cash. |
+| Wrong | Net income is −$1,000, and everyday work made cash go down by $1,000. | The owner is $1,000 poorer, and the shop has $1,000 less cash. |
+| Wrong | Net income is $2,000, and everyday work made cash go up by $2,000. | The owner is $2,000 richer, and the shop has $2,000 more cash. |
+
+- **Why not simply "profit".** It is an everyday word, but in everyday use somebody may count only the money received, and then a loss of $1,000 could be defended. Whether the owner is richer can be worked out from lesson 1: money that others still owe you is something you have. The question now also says when the rest will be paid. The explanation gives the word: net income, or profit.
+- A test reads the two results out of each choice and compares them with the earlier version. For the right one it also compares them with what the bookkeeping code gives for the same month.
+- Another AI reader, without the course, chose the right answer. It called the defence of the second choice weak: whoever counts only cash leaves out what the customers owe. It found four sentences of the explanation loose or hard to follow. Three were changed or left out. "The owner is $2,000 richer" stays, because it is the everyday wording that the question is about. Nobody has read the result yet. It also read the new explanation of the question before lesson 1 and found no sentence wrong or hard to follow.
+- **A hint that stays.** In both wrong choices the two amounts are equal, and each of them shares one half with the right one. Somebody who looks only at the form can find the answer. The earlier version had the same weakness. It comes from the two mistakes themselves: counting only cash, or taking profit for cash, gives the same number twice.
 
 ## What was checked
 
