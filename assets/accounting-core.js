@@ -103,8 +103,16 @@ function closingEntries(entries){
  return out;
 }
 
+// What a reader looks at for the next twelve months. The note of this course is a loan that runs for years, so neither it
+// nor the equipment belongs here.
+const CURRENT={assets:['cash','receivable','supplies','prepaidRent'],liabilities:['payable','wagesPayable','interestPayable','unearned']};
+function currentPart(entries){
+ const b=balances(entries),part=ids=>ids.filter(id=>b[id]!==0).map(id=>({account:id,amount:b[id]})),assets=part(CURRENT.assets),liabilities=part(CURRENT.liabilities);
+ return{assets,liabilities,totalAssets:add(assets),totalLiabilities:add(liabilities)};
+}
+
 // A dollar amount as the course writes it, with a true minus sign (U+2212).
 const money=n=>(n<0?'−':'')+'$'+Math.abs(n).toLocaleString('en-US');
-const api={TYPES,ACCOUNTS,IDS,ACTIVITIES,typeOf,other,sideFor,directionFor,line,entry,total,balanced,balances,totals,trialBalance,incomeStatement,equityStatement,balanceSheet,cashFlow,countsOnePeriod,closingEntries,money};
+const api={TYPES,ACCOUNTS,IDS,ACTIVITIES,typeOf,other,sideFor,directionFor,line,entry,total,balanced,balances,totals,trialBalance,incomeStatement,equityStatement,balanceSheet,cashFlow,countsOnePeriod,closingEntries,currentPart,money};
 if(typeof module==='object'&&module.exports)module.exports=api;else root.QuidenceAccountingCore=api;
 })(typeof window==='undefined'?globalThis:window);

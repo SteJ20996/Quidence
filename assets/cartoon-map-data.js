@@ -90,7 +90,7 @@ const maps=[
  note:tr('Accounting needs only careful arithmetic and percentages. It leads on to costs, corporate finance and auditing.'),
  selected:'accounting',nodes:[
  node('businessbridge',20,283,tr('Percentages'),'bridge','numberline',tr('Adding, subtracting and percentages are all the mathematics that a first course in accounting needs.')),
- node('accounting',260,283,tr('Financial Accounting'),'course','ledger',tr('An available course: five lessons on assets and debts, the three statements, debits and credits, the right month and closing it, then a shop’s books to keep.')),
+ node('accounting',260,283,tr('Financial Accounting'),'course','ledger',tr('An available course: six lessons on assets and debts, the three statements, debits and credits, the right month, closing it and reading the results, then a shop’s books to keep.')),
  node('acctequation',500,60,tr('Assets & debts'),'concept','balance',tr('What a business has equals what it owes plus what is left for the owner.')),
  node('acctstatements',500,283,tr('Three statements'),'concept','bars',tr('The income statement, the balance sheet and the cash flow statement tell one story from three sides.')),
  node('acctentries',500,506,tr('Debits & credits'),'concept','flow',tr('Every entry has a left and a right side of the same amount.')),

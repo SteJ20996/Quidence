@@ -1,3 +1,10 @@
+## 2026-12-30 · Financial Accounting: lesson 6, reading the statements
+
+- **What:** a sixth lesson on what somebody can learn from finished statements: net income as a share of revenue, what is due within a year, the way from net income to cash, and what the statements leave out. It has a model of two invented shops and two sets of three questions. Rules, sources and their gaps, and limits: `review/accounting-lesson-6-20261230.md`.
+- **Saved answers:** lessons 1 to 5 are unchanged, letter for letter. Records from all earlier versions open with every answer and an empty lesson 6.
+- **Checked:** both shops are worked out twice in every state of the model, by the bookkeeping code and by formulas written by hand. An AI reader without the key answered all six questions right; its points were changed, the last three without another reading. `npm test` passes. All 27 browser suites pass in both fonts (54 of 54).
+- **Open:** no accounting teacher and no learner has read the lesson. Reading statements is not practiced in the practice part yet. The page gives no evidence that this order of steps helps, and claims none.
+
 ## 2026-12-30 · Financial Accounting: the question before lesson 2 in everyday words
 
 - **What:** its choices all spoke of "net income", which lesson 2 explains only afterwards. It now asks whether the owner is richer or poorer and whether the shop has more or less cash, with the same amounts. The explanation gives the term. Before and after, and why it does not say "profit": `review/accounting-first-set-choices-20261229.md`.
