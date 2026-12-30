@@ -57,4 +57,4 @@ The other three parts are unchanged, letter for letter; a test keeps a fingerpri
 - Which month comes next, records from before this part, and records that do not fit.
 - Ten mistakes were planted one after another, among them a wrong total, a wrong key, a wrong quoted number, an answer that is shown at once and old records that are refused. The tests found all ten.
 - In a real browser, at 1280 and 320 pixels: both rounds from the finished books to the result, an empty and an unreadable number, a wrong answer with its message, a reload in the middle, going back and starting over.
-- `npm test` passes, and so does the browser suite of this course. The run of all 27 browser suites in both fonts is still going.
+- `npm test` and all 27 browser suites, with the Inter font and with the fallback font, passed on the final text.
