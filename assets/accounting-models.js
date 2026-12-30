@@ -1,6 +1,6 @@
 (function(root){
 'use strict';
-// The five explorable models of the Financial Accounting course, and the statement tables that its practice shares.
+// The six explorable models of the Financial Accounting course, and the statement tables that its practice shares.
 // Every number comes from assets/accounting-core.js. Tables are HTML, so they reflow on a phone and can be read aloud.
 const A=typeof module==='object'&&module.exports?require('./accounting-core.js'):root.QuidenceAccountingCore;
 const M=typeof module==='object'&&module.exports?require('./course-models.js'):root.QuidenceCourseModels;
@@ -179,7 +179,66 @@ function closing(s){
   readout:`Owner’s Capital = ${money(y.capital)} · Owner’s equity on the balance sheet = ${money(equity)} · Cash = ${money(y.cash)}`,
   formula:`Owner’s Capital when everything is closed: ${money(x.capital)} ${net<0?'−':'+'} ${money(Math.abs(net))} − ${money(s.withdrawals)} = ${money(x.capital+net-s.withdrawals)}`,note:say[s.stage]};
 }
-function model(index,s){return[equation,threeStatements,debitsCredits,rightMonth,closing][index](s);}
-const api={model,books,figure,incomeTable,balanceTable,cashTable,journal,beside,effects,effectText,plainAmount,OPEN,EVENTS,WRONG,entryFor,recorded,monthEntries,monthRows,CASES,aprilEntries,closed,CLOSING,MAY};
+// Lesson 6: two shops at the end of June, each with the balance sheet it started the month with and one lump for each
+// kind of June event. The names are directions, so that neither shop is anybody's.
+const NORTH={start:{lines:[A.line('cash','debit',3000),A.line('supplies','debit',500),A.line('equipment','debit',24000),A.line('accumulated','credit',6000),A.line('payable','credit',8000),A.line('note','credit',8000),A.line('capital','credit',5500)]},
+ june:()=>[A.entry('cash','revenue',14000,'operating'),A.entry('receivable','revenue',6000),A.entry('rent','cash',3000,'operating'),A.entry('wages','cash',10000,'operating'),A.entry('wages','wagesPayable',2000),A.entry('suppliesUsed','cash',2500,'operating'),A.entry('depreciation','accumulated',500)]};
+const SOUTH={start:{lines:[A.line('cash','debit',4000),A.line('supplies','debit',500),A.line('equipment','debit',9000),A.line('accumulated','credit',3000),A.line('payable','credit',1500),A.line('capital','credit',9000)]},
+ june:s=>{const paid=s.revenue*s.collected/100,owed=s.revenue-paid,out=[];if(paid)out.push(A.entry('cash','revenue',paid,'operating'));if(owed)out.push(A.entry('receivable','revenue',owed));
+  return[...out,A.entry('rent','cash',1000,'operating'),A.entry('wages','cash',1500,'operating'),A.entry('wages','wagesPayable',500),A.entry('suppliesUsed','cash',1000,'operating'),A.entry('depreciation','accumulated',500)];}};
+// What a reader works out from one shop's statements. The walk from net income to cash is taken from the accounts, and a
+// test checks that it ends at the operating line of the cash flow statement.
+function readShop(shop,s){
+ const june=shop.june(s),all=[shop.start,...june],i=A.incomeStatement(june),c=A.currentPart(all),b=A.balances(june),cash=A.balances(all).cash;
+ return{june,all,revenue:i.totalRevenue,expenses:i.totalExpenses,net:i.netIncome,margin:i.netIncome/i.totalRevenue,cash,soon:c.totalAssets,due:c.totalLiabilities,parts:c,ratio:c.totalAssets/c.totalLiabilities,uncollected:b.receivable,depreciation:b.accumulated,unpaid:b.wagesPayable,operating:A.cashFlow(june).operating};
+}
+// One decimal place, half up; the division leaves noise in the last binary digits, so 28.75 may arrive as 28.749999….
+const exact=n=>Number(n.toFixed(9)),tenth=n=>(n<0?'−':'')+String(Math.round(exact(Math.abs(n)*10))/10),percent=share=>tenth(share*100)+'%';
+// “= 25%” when that is all of it, “≈ 35.7%” when it is rounded.
+const equals=share=>`${Number.isInteger(exact(share*1000))?'=':'≈'} ${percent(share)}`;
+// Rows of flat bars. Names stand on the left and amounts in a column on the right, so no label can meet a bar.
+// A row is {name, say, from, to, color, open?}: the bar runs between two values, and `open` is the part drawn as an outline.
+function flat(groups,zero,right=404){
+ let y=30,b='';
+ for(const g of groups){const px=v=>zero+v/g.max*(right-zero);b+=`<text x="14" y="${y}" class="axis-label" font-weight="700">${esc(g.title)}</text>`;const top=y+14;
+  g.rows.forEach((r,k)=>{y+=36;const lo=px(Math.min(r.from||0,r.to)),hi=px(Math.max(r.from||0,r.to)),rect=(x,w,open)=>w>0?`<rect x="${x.toFixed(1)}" y="${y-15}" width="${w.toFixed(1)}" height="20" ${open?`fill="none" stroke="${r.color}" stroke-width="2"`:`fill="${r.color}"`}/>`:'',solid=r.open===undefined?hi:px(r.solid);
+   b+=rect(lo,solid-lo)+(r.open?rect(solid+3,hi-solid-4,true):'')+(r.next!==undefined?`<path d="M${px(r.next).toFixed(1)} ${y+5}V${y+21}" stroke="#8391a5" stroke-dasharray="3 3"/>`:'')
+    +`<text x="14" y="${y}" class="tick">${esc(r.name)}</text><text x="508" y="${y}" text-anchor="end" font-size="15" font-weight="700" fill="${r.color}">${esc(r.say)}</text>`;});
+  b+=`<path d="M${zero} ${top}V${y+10}" stroke="#8391a5"/>`;y+=48;}
+ return b;
+}
+function reading(s){
+ const n=readShop(NORTH,s),o=readShop(SOUTH,s),worth=s.worth,left=o.net-worth,counted=left/o.revenue,purple=COLOR.equity,line=(label,a,b,extra)=>({label,cells:[a,b],...extra});
+ // The scales are fixed, so a bar gets longer or shorter only when its amount changes. The largest share is 43.75%, and
+ // the smallest is −12.5%, or −57.5% with the owner’s work counted.
+ const shares=(title,a,b)=>({title,max:.4375,rows:[{name:'North',to:a,say:percent(a),color:purple},{name:'South',to:b,say:percent(b),color:purple}]});
+ const net=x=>`${x<0?'a net loss':'net income'} of ${money(Math.abs(x))}`,compare=(a,b,what)=>Math.abs(a-b)<1e-9?`Both shops have the same ${what}.`:`${a>b?'North':'South'} has the higher ${what}.`;
+ if(s.look==='soon'){
+  const rows=x=>[{name:'Has',to:x.soon,solid:x.cash,open:true,say:money(x.soon),color:COLOR.assets},{name:'Must pay',to:x.due,say:money(x.due),color:COLOR.liabilities}],title=(name,x)=>`${name}: ${plainAmount(x.soon)} ÷ ${plainAmount(x.due)} = ${tenth(x.ratio)}`;
+  const picture=M.graphic('What is due within a year',[['North',n],['South',o]].map(([name,x])=>`${name} has ${money(x.soon)} of current assets (${money(x.cash)} of it is cash) and ${money(x.due)} of current liabilities.`).join(' '),flat([{title:title('North',n),max:10000,rows:rows(n)},{title:title('South',o),max:10000,rows:rows(o)}],150,392),{height:250});
+  const at=(x,group,id)=>x.parts[group].find(r=>r.account===id)?.amount||0,ids=group=>[...new Set([...n.parts[group],...o.parts[group]].map(r=>r.account))];
+  const table=books('From the balance sheets for June 30, in dollars',['Line','North','South'],[{head:'Current assets'},...ids('assets').map(id=>line(ACCOUNTS[id].name,at(n,'assets',id),at(o,'assets',id))),line('Total',n.soon,o.soon,{total:true}),{head:'Current liabilities'},...ids('liabilities').map(id=>line(ACCOUNTS[id].name,at(n,'liabilities',id),at(o,'liabilities',id))),line('Total',n.due,o.due,{total:true}),line('Current ratio',tenth(n.ratio),tenth(o.ratio),{total:true})],'three');
+  return{graph:key([[COLOR.assets,'Cash'],[COLOR.liabilities,'Current liabilities']]).replace('</div>',`<span><i class="books-key" style="border:2px solid ${COLOR.assets};box-sizing:border-box"></i>Other current assets</span></div>`)+picture+figure(table,'Equipment is not in this table, and neither is North’s bank loan, which is due in three years.'),
+   readout:`Current ratio: North = ${tenth(n.ratio)} · South = ${tenth(o.ratio)}`,formula:`Current ratio = current assets ÷ current liabilities. South: ${plainAmount(o.soon)} ÷ ${plainAmount(o.due)} = ${tenth(o.ratio)}`,
+   note:o.cash<o.due?`South has ${money(o.cash)} of cash and must soon pay ${money(o.due)}. It needs its customers to pay in time, and the ratio does not show that.`:`South could pay its ${money(o.due)} from its cash alone.`};
+ }
+ if(s.look==='cash'){
+  const a=o.net,b=a-o.uncollected,c=b+o.depreciation,d=c+o.unpaid,step=(name,from,to)=>({name,from,to,say:signed(to-from).replace(/^([+−]?)/,'$1$'),color:TAKES,next:to});
+  const picture=M.graphic('From South’s net income to its cash from operating activities',`Start with ${net(a)}. Not collected yet: subtract ${money(o.uncollected)}. Depreciation: add ${money(o.depreciation)}. Wages not paid yet: add ${money(o.unpaid)}. The result is ${money(d)}.`,flat([{title:'South, June',max:4500,rows:[{name:'Net income',to:a,say:money(a),color:purple,next:a},step('Not collected',a,b),step('Depreciation',b,c),step('Wages owed',c,d),{name:'Cash',to:d,say:money(d),color:COLOR.assets}]}],294),{height:232});
+  const table=books('From net income to cash in June, in dollars',['Line','North','South'],[line('Net income',n.net,o.net),line('Repairs that customers have not paid for yet',-n.uncollected,-o.uncollected,{note:'revenue, but no cash yet'}),line('Depreciation',n.depreciation,o.depreciation,{note:'an expense, but no cash in June'}),line('Wages not paid yet',n.unpaid,o.unpaid,{note:'an expense, but no cash yet'}),line('Cash from operating activities',n.operating,o.operating,{total:true})],'three');
+  return{graph:picture+figure(table,'The last line is also the operating line of each shop’s cash flow statement. Nothing else is needed. When June began, customers owed the shops nothing, and the shops owed no wages. Supplies and Accounts Payable were the same on June 30 as on June 1.'),readout:`South: ${resultName(a).toLowerCase()} = ${money(a)} · cash from operating activities = ${money(o.operating)}`,
+   formula:`${money(a)} − ${money(o.uncollected)} + ${money(o.depreciation)} + ${money(o.unpaid)} = ${money(o.operating)}`,note:o.uncollected?`Customers still owe South ${money(o.uncollected)} for June. When they pay sooner, this amount gets smaller and the cash gets larger. Net income does not change.`:'Every June customer has paid. Cash is higher than net income, because two of the expenses did not cost any cash in June.'};
+ }
+ if(s.look==='work'){
+  const picture=M.graphic('Net income as a share of revenue, without and with the owner’s work',`On the statements: North ${percent(n.margin)}, South ${percent(o.margin)}. With ${money(worth)} counted for the work of South’s owner: North ${percent(n.margin)}, South ${percent(counted)}.`,flat([shares('On the statements',n.margin,o.margin),shares('With the owner’s work',n.margin,counted)],280),{height:250});
+  const table=books('June, in dollars. The second line is not on any statement',['Line','North','South'],[line('Net income on the statement',n.net,o.net),line('Pay for the owner’s work',0,-worth,{note:'North already pays for all its repairs'}),line('What would be left',n.net,left,{total:true}),line('As a share of revenue',percent(n.margin),percent(counted),{total:true})],'three');
+  return{graph:picture+figure(table,'A reader cannot find this pay in the statements. It has to be asked for, or estimated.'),readout:`With ${money(worth)} counted for the owner’s work: North ${equals(n.margin)} · South ${equals(counted)}`,formula:`South: (${plainAmount(o.net)} − ${plainAmount(worth)}) ÷ ${plainAmount(o.revenue)} ${equals(counted)}`,note:`On the statements: ${compare(n.margin,o.margin,'share')} With ${money(worth)} counted for the owner’s work: ${compare(n.margin,counted,'share')}`};
+ }
+ const picture=M.graphic('Net income in dollars and as a share of revenue',`Net income: North ${money(n.net)}, South ${money(o.net)}. As a share of revenue: North ${percent(n.margin)}, South ${percent(o.margin)}.`,flat([{title:'In dollars',max:3500,rows:[{name:'North',to:n.net,say:money(n.net),color:purple},{name:'South',to:o.net,say:money(o.net),color:purple}]},shares('As a share of revenue',n.margin,o.margin)],178),{height:250});
+ const table=books('Income statements for June, in dollars',['Line','North','South'],[line('Revenue',n.revenue,o.revenue),line('Expenses',-n.expenses,-o.expenses),line(o.net<0?'Net income or net loss':'Net income',n.net,o.net,{total:true}),line('Net profit margin',percent(n.margin),percent(o.margin),{total:true})],'three');
+ return{graph:picture+figure(table,'South’s expenses stay at $4,500 here, whatever its revenue is.'),readout:`Net profit margin: North ${equals(n.margin)} · South ${equals(o.margin)}`,formula:`Net profit margin = net income ÷ revenue. South: ${plainAmount(o.net)} ÷ ${plainAmount(o.revenue)} ${equals(o.margin)}`,note:`${compare(n.net,o.net,'net income')} ${compare(n.margin,o.margin,'net profit margin')}`};
+}
+function model(index,s){return[equation,threeStatements,debitsCredits,rightMonth,closing,reading][index](s);}
+const api={model,books,figure,incomeTable,balanceTable,cashTable,journal,beside,effects,effectText,plainAmount,OPEN,EVENTS,WRONG,entryFor,recorded,monthEntries,monthRows,CASES,aprilEntries,closed,CLOSING,MAY,NORTH,SOUTH,readShop};
 if(typeof module==='object'&&module.exports)module.exports=api;else root.QuidenceAccountingModels=api;
 })(typeof window==='undefined'?globalThis:window);
