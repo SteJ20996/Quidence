@@ -1,3 +1,9 @@
+## 2026-12-30 · Classic appearance: the logo waits for the page's styles
+
+- **What:** on a short page, the dark logo could be chosen before the header had its color, and then be visible for a moment on Classic's dark header. `assets/themes.js` now waits for the stylesheets there too. The themes browser test covers it. Cause and measurements: `review/logo-load-20261101.md`, third follow-up.
+- **Changed pages:** 49 pages carry the new version of the script. No text, question or saved answer changed.
+- **Checked:** `npm test` passes, and the new test fails without the fix. The run of all browser suites is still going; its result comes with the next commit.
+
 ## 2026-12-30 · Financial Accounting: practice part 4, read the statements
 
 - **What:** nine questions about the statements that part 2 of the practice ends with, for each of its two months (18 in all). Four of the nine ask for a number. Known mistakes have a message of their own, which appears with the answer. Details, limits and what the reader found: `review/accounting-practice-reading-20261230.md`.
