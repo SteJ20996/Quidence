@@ -230,6 +230,41 @@ test('the panel shows each question, check and result, and writes nothing a lear
  // A reason is asked for after an answer without one, and an answer never waits for it.
  const quiet=B.fresh();quiet.sort.push(run(1,ONE.sort,()=>({choice:'asset',reason:''})));assert(B.hydrate(quiet),'An answer without a reason is a full answer');assert.match(P.view(quiet,{part:'sort',at:0}),/Now say why/);assert.doesNotMatch(P.view(quiet,{part:'sort'}),/optional|required/i);
 });
+// The examples before part 2: a key written by hand, and the panel at every stage in both levels.
+const WORKED={w1:['equipment','cash',400,'same',2],w2:['supplies','payable',150,'same',1],w3:['cash','revenue',60,'up',0]};
+const stage=(level,at,more={})=>P.view(B.fresh(),{part:'books',eg:{level,at,done:[],miss:[],draft:[],...more}}),words=html=>html.replace(/<dl class="books-glossary">.*?<\/dl>/gs,'').replace(/<[^>]+>/g,' ');
+test('the three examples match a key written by hand, and are none of the events that follow',()=>{
+ assert.deepEqual(Object.fromEntries(B.EXAMPLES.map(x=>[x.id,[x.entry.lines[0].account,x.entry.lines[1].account,B.amountOf(x),B.equityMove(x),x.given]])),WORKED);
+ for(const x of B.EXAMPLES){assert(A.balanced(x.entry));assert(x.text.includes('$'+B.amountOf(x)),x.id);assert(!B.SETS.some(s=>s.books.some(y=>y.text===x.text||y.id===x.id)),x.id);
+  for(const id of Object.keys(x.traps)){assert(A.ACCOUNTS[id],id);assert(!x.entry.lines.some(l=>l.account===id),id);}
+  for(const level of['effects','sides'])assert.deepEqual(B.diagnose(x,answer(x,level),level),{ok:true});}
+});
+test('the examples go from worked out to the learner alone, and never name a side to someone who has not met debit and credit',()=>{
+ const book=B.EXAMPLES;
+ for(const level of['effects','sides'])for(const at of[0,1,2])for(const more of[{},{done:['read','right','right'],draft:[,,{equity:'up'}]},{done:['read','shown','shown'],draft:[,,{equity:'down'}]}]){const html=stage(level,at,more);clean(html,level+at);assert(html.includes(book[at].text));assert.equal(/debit|credit/i.test(words(html)),level==='sides',level+at);
+  const fields=(html.match(/data-bp-account=/g)||[]).length;assert.equal(fields,at&&!more.done?2-book[at].given:0,level+at);}
+ // What is still to be found is not on the screen: not in example 2, whose menu is left out here, and not in example 3.
+ const open=at=>words(stage('sides',at).replace(/<select.*?<\/select>/gs,''));assert.doesNotMatch(open(1),/Accounts Payable/);assert.doesNotMatch(open(2),/Repair Revenue|earned/);assert.match(words(stage('sides',1,{done:['read','right']})),/Accounts Payable.*Liabilities go up with a credit/s);
+ // A wrong answer names the part to look at and offers the answer; before the first check nothing does.
+ const miss=B.diagnose(book[1],answer(book[1],'sides',{1:{account:'cash',direction:'down'}}),'sides'),wrong=stage('sides',1,{done:['read'],miss:[,miss]});assert.equal(miss.kind,'period');assert.match(wrong,/No cash has moved yet/);assert.match(wrong,/data-q-answer/);assert.doesNotMatch(stage('sides',1),/data-q-answer/);
+ assert.match(stage('sides',2,{done:['read','right','shown'],draft:[,,{equity:'down'}]}),/You predicted that owner’s equity goes down\. It goes up\./);
+ // The way out: to the books, or to the event that was waiting.
+ const all={done:['read','right','right'],draft:[,,{equity:'up'}]};assert.match(stage('sides',2,all),/data-bp="start-books"/);assert.match(stage('sides',2,{...all,back:4}),/Back to event 5 →/);assert.doesNotMatch(stage('sides',2,{...all,back:4}),/start-books/);
+ // They come first for somebody who has never kept the books, and stay at hand later.
+ const start=P.view(B.fresh(),{part:'books'});assert.match(start,/class="btn primary" data-bp="examples"/);const going={...B.fresh(),books:[{set:1,level:'effects',startedAt:NOW,actions:[]}]};assert.match(P.view(going,{part:'books'}),/data-bp="examples"/);
+});
+test('what the examples say about the first answer holds for every event of both sets',()=>{
+ const why={equity:'up',revenue:'up',contraEquity:'down',expense:'down'},all=[...B.EXAMPLES,...B.SETS.flatMap(s=>s.books)];assert.equal(all.length,37);
+ for(const x of all){const reasons=x.entry.lines.filter(l=>why[A.ACCOUNTS[l.account].type]),move=B.equityMove(x);
+  if(move==='same')assert.equal(reasons.length,0,x.id);
+  else{assert.equal(reasons.length,1,x.id);assert.equal(why[A.ACCOUNTS[reasons[0].account].type],move,x.id);assert.equal(A.directionFor(reasons[0].account,reasons[0].side),'up',x.id);}}
+});
+test('looking at the examples saves nothing',()=>{
+ const host={innerHTML:'',events:{},addEventListener(k,f){this.events[k]=f;},querySelector:()=>null,querySelectorAll:()=>[]},map=new Map,box={getItem:k=>map.has(k)?map.get(k):null,setItem:(k,v)=>map.set(k,v)},press=name=>host.events.click({target:{closest:s=>s==='[data-bp]'?{dataset:{bp:name}}:s==='[data-bp-part]'&&name==='books'?{dataset:{bpPart:'books'}}:null},preventDefault(){}});
+ const panel=P.mount(host,box);press('books');press('examples');assert.match(host.innerHTML,/Example 1 of 3/);press('next');assert.match(host.innerHTML,/Example 2 of 3/);press('leave-examples');assert.match(host.innerHTML,/See three examples first/);
+ assert.equal(map.size,0);assert.deepEqual(panel.record,B.fresh());
+ press('start-books');assert.equal(map.size,1);const kept=map.get(B.SCHEMA);press('examples');press('leave-examples');assert.match(host.innerHTML,/Event 1 of 17/);assert.equal(map.get(B.SCHEMA),kept);
+});
 test('a saved record from another tab, an unreadable one and blocked storage are never written over',()=>{
  const host=()=>({innerHTML:'',events:{},addEventListener(k,f){this.events[k]=f;},querySelector:()=>null,querySelectorAll:()=>[]}),click=(h,name)=>h.events.click({target:{closest:s=>s==='[data-bp]'?{dataset:{bp:name}}:null},preventDefault(){}}),box=map=>({getItem:k=>map.has(k)?map.get(k):null,setItem:(k,v)=>map.set(k,v)});
  const map=new Map,one=host(),two=host(),a=P.mount(one,box(map)),b=P.mount(two,box(map));click(one,'start-sort');const saved=map.get(B.SCHEMA);assert(B.hydrate(saved));click(two,'start-sort');assert.equal(b.ui.saving,'conflict');assert.equal(map.get(B.SCHEMA),saved);assert.match(two.innerHTML,/changed in another tab/);assert.equal(a.ui.saving,undefined);
@@ -239,6 +274,6 @@ test('a saved record from another tab, an unreadable one and blocked storage are
 test('the page, the catalogue, the cloud copy and the search settings know the course',()=>{
  const page=fs.readFileSync(path.join(root,'courses/accounting/index.html'),'utf8'),order=['accounting-core.js','accounting-content.js','accounting-models.js','accounting-books.js','books-practice.js'].map(f=>page.indexOf(f));
  assert(order.every(n=>n>0),'every script is on the page');assert(order[0]<order[2]&&order[0]<order[3]&&order[3]<order[4]&&order[2]<order[4],'each script comes after what it needs');assert.match(page,/id="books-practice"/);
- const c=require('../assets/course-catalog.js').COURSES.accounting;assert.equal(c.lessonCount,4);assert.match(c.scope,/not been reviewed by an accounting teacher/);assert.equal(c.project,undefined);assert.equal(c.challenge,undefined);
+ const c=require('../assets/course-catalog.js').COURSES.accounting;assert.equal(c.lessonCount,4);assert.match(c.scope,/not been reviewed by an accounting teacher/);assert.equal(c.project,'projects/?module=accounting');assert.equal(c.projectCount,3);assert.equal(c.challenge,undefined);assert.match(page,/<a href="\.\.\/\.\.\/projects\/\?module=accounting[^"]*"[^>]*>Field projects/);assert.doesNotMatch(page,/diagnostics\//);
  const sync=fs.readFileSync(path.join(root,'assets/sync-policy.js'),'utf8');assert(sync.includes(B.SCHEMA));assert(sync.includes('accounting_beta01_session_v1'));
 });

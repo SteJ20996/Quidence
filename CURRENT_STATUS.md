@@ -1,3 +1,22 @@
+## 2026-12-30 · Financial Accounting: three field projects
+
+- **What:** the course now has three multi-step projects. One asks why a studio that makes a profit runs out of cash, one rebuilds a month from a bank statement, and one corrects the statements that a business wants to show to a lender. They have 29 numbers that are checked and 9 written reasons that are saved for a reader. None of them needs debit and credit. Why these three, what was left out, and the limits: `review/accounting-projects-20261230.md`.
+- **Shared project page:** a subject without an understanding check no longer gets a link to one, a story can show its facts as a numbered list, and a table can have headings between its rows. No earlier project changed. The project bank is version 10, and saved projects open as they were.
+- **Checked:**
+  - `scripts/audit-projects.py` works out all 29 numbers again from small sets of books, without the answer key.
+  - An AI reader without the key got the same 29 numbers. Two sentences that could be read in two ways, and some that were hard to follow, were changed after that reading. Nobody has read the changed sentences yet.
+  - `npm test` passes, and so do all 27 browser suites, with the Inter font and with the fallback font. The activity suite failed at first because it counts the activity links on the homepage and there is one more now. The count was corrected and the suite was run again in both fonts. CI runs all suites except the history stress test, which runs only locally.
+- **Open:** no accounting teacher has read them, and the page says so. No learner has been watched doing them, so their difficulty is a guess.
+
+## 2026-12-30 · Financial Accounting: three examples before the books are opened
+
+- **What:** part 2 of the practice now offers three short examples first. The first is worked out, the second has one account left to fill in, and the third is the learner's own. They can also be opened in the middle of an event, which waits as it was. Nothing about them is saved or counted, and no published question or saved record changed. Reasons, sources and limits: `review/accounting-worked-examples-20261230.md`.
+- **Checked:**
+  - An AI reader found no wrong entry. Six points of wording were changed after that reading, and nobody has read the changed sentences yet.
+  - New tests check the entries against a key written by hand, and the closing list against all 34 events.
+  - `npm test` passes, and so do all 27 browser suites, with the Inter font and with the fallback font. CI runs all of them except the history stress test, which runs only locally.
+- **Open:** no accounting teacher has read them. They do not cover an expense or an amount that has to be worked out.
+
 ## 2026-12-29 · Financial Accounting: simpler wording in four lesson questions
 
 - **What:** three sentences that a beginner would find hard to follow are simpler, one of them in both sets. They are new versions beside the published ones, and answers already saved keep the wording they were given to. In one of the four questions a wrong choice also lost the reason beside it. Details: `review/accounting-first-set-choices-20261229.md`.

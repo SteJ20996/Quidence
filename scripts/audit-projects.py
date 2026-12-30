@@ -155,6 +155,50 @@ fruit=[]
 for split in product(*(range(min(part[k],extra)+1) for k in outside)):
     if sum(split)==extra:fruit.append(size(lambda f,v,a:f and a)+sum(c for k,c in zip(outside,split) if k[0]))
 put('bl-p02',dict(none=part[(0,0,0)],onlyFruit=part[(1,0,0)],fruitVeg=part[(1,1,0)],appNotFruit=size(lambda f,v,a:a and not f),vegApp=size(lambda f,v,a:v and a),fruitNotVeg=size(lambda f,v,a:f and not v),minFruit=min(fruit),maxFruit=max(fruit)), 'Eight Venn parts recovered from the totals and checked against every total; claims counted part by part; every placement of the 7 receipts outside the app users tried.')
+# Financial Accounting: small sets of books, written from the stories. Each payment and each month-end count is one entry with equal sides.
+from fractions import Fraction
+KIND=dict(cash='A',owed='A',supplies='A',equipment='A',bills='L',wagesDue='L',workDue='L',loan='L',owner='E',taken='E',revenue='I',suppliesUsed='X',wages='X',rent='X',wear='X')
+class Books:
+    # Every balance is kept as debits minus credits, so the balances of a set of books always add up to zero.
+    def __init__(self):self.b={k:Fraction(0) for k in KIND}
+    def move(self,to,source,amount):self.b[to]+=amount;self.b[source]-=amount
+    def total(self,kind):return sum(v for k,v in self.b.items() if KIND[k]==kind)
+    def assets(self):return self.total('A')
+    def liabilities(self):return -self.total('L')
+    def equity(self):return self.assets()-self.liabilities()
+    def income(self):return -self.total('I')-self.total('X')
+whole=lambda v:int(v) if v==int(v) else float(v)
+def studio(now,put):
+    # now: the part of the price that is paid when the shirts are picked up.
+    b=Books();b.move('cash','owner',put);cash=[];income=[];unpaid=Fraction(0)
+    for orders,ink in [(3000,1200),(5000,2000),(8000,3200)]:
+        before=b.income();b.move('cash','owed',unpaid);b.move('owed','revenue',orders);b.move('cash','owed',orders*now);unpaid=orders*(1-now)
+        for account,paid in [('suppliesUsed',ink),('rent',900),('wages',600)]:b.move(account,'cash',paid)
+        cash.append(b.b['cash']);income.append(b.income()-before)
+    assert b.b['owed']==unpaid and b.b['cash']+unpaid==put+sum(income)
+    return cash,income,unpaid
+c,i,_=studio(Fraction(0),3000);ch,ih,owed=studio(Fraction(1,2),3000)
+needed=next(p for p in range(0,20000) if min(studio(Fraction(0),p)[0])>=0)
+put('fa-p01',dict(niSep=whole(i[0]),niOct=whole(i[1]),niNov=whole(i[2]),cashSep=whole(c[0]),cashOct=whole(c[1]),cashNov=whole(c[2]),needed=needed,cashHalf=whole(ch[2]),owedHalf=whole(owed),niHalf=whole(sum(ih))),'Books kept month by month for both payment rules; the amount to put in is the first of 0, 1, 2, … that keeps every balance at or above zero.')
+def dog(owedEnd):
+    b=Books()
+    for account,amount in [('cash',1500),('owed',300),('supplies',250)]:b.move(account,'owner',amount)
+    start,cash=b.equity(),b.b['cash']
+    b.move('cash','workDue',200);b.move('cash','owed',4600-200)                                   # what customers paid in
+    for account,amount in [('supplies',700),('rent',1000),('wages',1200),('equipment',960),('taken',800)]:b.move(account,'cash',amount)
+    assert b.b['cash']==1440
+    b.move('owed','revenue',owedEnd-b.b['owed']);b.move('suppliesUsed','supplies',b.b['supplies']-150);b.move('wages','wagesDue',100);b.move('wear','equipment',Fraction(960,48))
+    return b,start,cash
+b,start,cash=dog(900);other,_,_=dog(800)
+change=b.equity()-start;assert change+800==b.income();assert other.income()==b.income()-100==other.equity()-start+800
+put('fa-p02',dict(equityStart=whole(start),assetsEnd=whole(b.assets()),liabilitiesEnd=whole(b.liabilities()),equityEnd=whole(b.equity()),revenue=whole(-b.b['revenue']),supplies=whole(b.b['suppliesUsed']),wages=whole(b.b['wages']),netIncome=whole(b.income()),equityChange=whole(change),netIncomeCheck=whole(change+800),cashChange=whole(b.b['cash']-cash)),'The month recorded entry by entry; the closing line of the bank statement and the second way to net income are checked against it.')
+# Catering: April as it happened. The first statements are rebuilt from the same books by undoing the five corrections.
+b=Books();b.move('cash','owner',4300);b.move('cash','loan',4000);b.move('equipment','cash',4800);b.move('cash','revenue',9000-1800);b.move('owed','revenue',1800);b.move('supplies','bills',1100);b.move('supplies','cash',3400+900-1100);b.move('suppliesUsed','supplies',3400)
+for account,amount in [('wages',2300),('rent',1500),('taken',600)]:b.move(account,'cash',amount)
+assert (b.b['cash'],b.b['supplies'],b.assets(),b.liabilities(),b.equity(),b.income()-b.b['taken'])==(3100,900,10600,5100,5500,1200)
+b.move('revenue','workDue',1500);b.move('suppliesUsed','supplies',b.b['supplies']-500);b.move('wear','equipment',Fraction(4800,48));b.move('wages','wagesDue',300)
+assert 4300+b.income()-600==b.equity()
+put('fa-p03',dict(revenue=whole(-b.b['revenue']),expenses=whole(b.total('X')),netIncome=whole(b.income()),assets=whole(b.assets()),liabilities=whole(b.liabilities()),equity=whole(b.equity()),dueMay=whole(-b.b['bills']-b.b['wagesDue']),cashFree=whole(b.b['cash']+b.b['workDue'])),'April recorded as it happened; the friend’s fifteen lines agree with the books before the corrections, and the answers come from the books after them.')
 target=Path(__file__).resolve().parent.parent/'review/project-math-audit.json'
 target.parent.mkdir(exist_ok=True);target.write_text(json.dumps(result,indent=2)+'\n')
 print(json.dumps({'projects':len(questions),'numericComponents':sum(len(q['numbers']) for q in questions.values()),'formulaComponents':sum(len(q['formulas']) for q in questions.values()),'drawings':sum(len(q['drawings']) for q in questions.values())}))
