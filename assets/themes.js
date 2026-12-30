@@ -60,7 +60,8 @@
     root.document?.querySelector('meta[name="theme-color"]')?.setAttribute('content', THEMES[value].page);
     if (save) { try { root.localStorage.setItem(KEY, value); persistent = true; } catch { persistent = false; } }
     render();
-    if (root.document?.readyState === 'loading') queueLogos(); else updateLogos();
+    // A short page can be fully parsed while its styles are still loading. The header's color is not known until then.
+    if (root.document?.readyState === 'loading' || stylesPending()) queueLogos(); else updateLogos();
     if(root.document?.dispatchEvent&&root.CustomEvent)root.document.dispatchEvent(new root.CustomEvent('quidence:theme',{detail:{theme:value,illustrated:value!=='classic'}}));
     return true;
   }
@@ -96,7 +97,7 @@
   }
   // A logo can be settled as soon as it is parsed, before anything is painted: every header is light in the illustrated
   // appearances, and Classic's header colors are known once the page's styles have loaded. Otherwise it waits, hidden.
-  const stylesPending = () => [...root.document.querySelectorAll('link[rel="stylesheet"]')].some(link => !link.sheet && !link.disabled);
+  const stylesPending = () => [...root.document?.querySelectorAll?.('link[rel="stylesheet"]') || []].some(link => !link.sheet && !link.disabled);
   function settleLogo(logo) {
     if (current !== 'classic') showLogo(logo, logo.dataset.logoLightSrc);
     else if (!stylesPending()) showLogo(logo, logoSource(logo));

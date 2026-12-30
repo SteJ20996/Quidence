@@ -225,6 +225,16 @@ async function main(){
    await s.waitForFunction(()=>[...document.querySelectorAll('img.q-brand-logo')].every(e=>/quidence-logo-dark\.svg/.test(e.getAttribute('src'))&&e.complete&&e.naturalWidth&&e.hasAttribute('data-logo-ready')));
    await s.goto(origin+'/data-use/',{waitUntil:'commit'});await s.waitForTimeout(300);
    assert.deepEqual(cancelled,[],'a logo request is not cancelled when the logo changes version');result.logoLoadChecks++;await slow.close();}
+  // A short page can be parsed before its stylesheets arrive, and the appearance bar is added right then. The header has
+  // no color yet, so the logo must stay hidden. Delay the styles, and apply the appearance as the bar does once the page
+  // is parsed: the logo must never be marked ready in another version than its final one.
+  {const late=await browser.newContext();await late.addInitScript(k=>{try{localStorage.setItem(k,'classic');}catch{}},KEY);await late.addInitScript(recordLogo);
+   await late.addInitScript(()=>document.addEventListener('readystatechange',()=>{if(document.readyState!=='interactive')return;window.__stylesLate=[...document.querySelectorAll('link[rel="stylesheet"]')].some(l=>!l.sheet);window.QuidenceThemes.apply(window.QuidenceThemes.current);}));
+   await late.route(/\.css(\?|$)/,async r=>{await new Promise(s=>setTimeout(s,500));await r.continue().catch(()=>{});});
+   const l=await late.newPage();listen(l);await l.goto(origin+'/modules/ac01/dist/projects/index.html');
+   await l.waitForFunction(()=>[...document.querySelectorAll('img.q-brand-logo')].every(e=>/quidence-logo-dark\.svg/.test(e.getAttribute('src'))&&e.complete&&e.naturalWidth&&e.hasAttribute('data-logo-ready')));
+   const seen=await l.evaluate(()=>({late:window.__stylesLate,wrong:window.__quidenceLogo.states.filter(s=>s.ready&&s.src&&!/quidence-logo-dark\.svg/.test(s.src)).map(s=>s.src)}));
+   assert.equal(seen.late,true,'the styles arrive after the page is parsed');assert.deepEqual(seen.wrong,[],'the logo waits for the styles before it is shown');result.logoLoadChecks++;await late.close();}
   assert.deepEqual(result.errors,[]);assert.deepEqual(result.failures,[]);console.log(JSON.stringify(result));
  }finally{await browser?.close();await new Promise(r=>server.close(r));}
 }
