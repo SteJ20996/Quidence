@@ -73,4 +73,4 @@ The first five lessons and all their questions are unchanged, letter for letter;
 - Four mistakes were planted, one after another, to see whether the tests notice: a loan due in three years counted as current, a wrong wage, a wrong choice and a wrong number in the text. They found all four.
 - The pictures at 320, 375, 768 and 1280 pixels in 112 states: no label touches a bar or another label. The first version failed this on phones.
 - In a real browser, at 1280 and 320 pixels: a finished four-lesson record opens, lessons 5 and 6 are worked through and the summary opens.
-- `npm test` passes, and so does the browser suite of this course. The run of all 27 browser suites in both fonts is still going.
+- `npm test` and all 27 browser suites, with the Inter font and with the fallback font, passed on the final text.
