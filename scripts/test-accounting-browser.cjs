@@ -62,6 +62,31 @@ const [ONE,TWO]=B.SETS;
   await act('start-mistakes');const small=await H.locator('.answer-option').evaluateAll(es=>es.filter(e=>{const r=e.getBoundingClientRect(),i=e.querySelector('input').getBoundingClientRect();return r.height<44||i.left-r.left<4;}).map(e=>e.textContent));assert.deepEqual(small,[],where+' small choices');
   await context.close();
  }
+ // The three examples before part 2: read, half filled in, done alone, looked at again, cleared, and opened once more from
+ // an event that is half filled in. Nothing about them is saved, and the event waits as it was.
+ async function examples(theme,width,level){
+  const {context,page}=await open(theme,width),where=`${theme} ${width} examples`,H=page.locator('#books-practice'),act=n=>H.locator(`[data-bp="${n}"]`).click(),kept=()=>page.evaluate(k=>localStorage.getItem(k),B.SCHEMA),[,two,three]=B.EXAMPLES,sides=level==='sides';
+  const at=async n=>{assert.match(await H.locator('[data-bp-form]').innerText(),new RegExp('^Example '+n+' of 3'));assert.equal(await page.evaluate(()=>document.activeElement.id),'bp-prompt');},said=async()=>{assert(await page.evaluate(()=>document.activeElement.hasAttribute('data-bp-feedback')));return H.locator('[data-bp-feedback]').innerText();};
+  const line=async(x,n,change={})=>{const e=x.entry.lines[n],l={account:e.account,direction:A.directionFor(e.account,e.side),side:e.side,...change};await H.locator(`[name="bp-account-${n}"]`).selectOption(l.account);await H.locator(`[name="bp-direction-${n}"]`).selectOption(l.direction);if(sides)await H.locator(`[name="bp-side-${n}"]`).selectOption(l.side);};
+  await page.goto(url);await H.locator('[data-bp-part="books"]').click();await H.locator(`[name="bp-level"][value="${level}"]`).check();await tidy(page,where+' start','#books-practice');await act('examples');
+  await at(1);assert.equal(await H.locator('.books-steps li').count(),sides?5:4);await tidy(page,where+' 1','#books-practice');await act('next');
+  await at(2);await act('check');assert.match(await H.locator('.quick-error').innerText(),/Choose an account for the second account/);assert.equal(await H.locator('[data-q-answer]').count(),0);
+  await line(two,1,{account:'cash',direction:'down'});await act('check');assert.match(await said(),/^Look at the date\. Cash: No cash has moved yet/);assert.equal(await H.locator('.books-line.look-again').count(),1);await tidy(page,where+' 2','#books-practice');
+  await line(two,1);await act('check');assert.match(await said(),/^Right\./);await act('next');
+  // The answer opens as soon as it is asked for, and the prediction made before it is not lost.
+  await at(3);await H.locator('[name="bp-equity"][value="same"]').check();await line(three,0,{direction:'down'});await line(three,1);await act('check');assert.match(await said(),/^Look at up or down\./);await H.locator('[data-q-answer]').click();assert.match(await said(),/^Here is the entry\.[^]*You predicted that owner’s equity stays the same\. It goes up\./);await tidy(page,where+' 3','#books-practice');
+  // Back to an example that is done, and all of them cleared.
+  await H.locator('[data-q-back]').click();await at(2);assert.match(await H.locator('[data-bp-feedback]').innerText(),/^Right\./);await H.locator('[data-q-over]').click();const over=page.locator('dialog.q-over');assert.match(await over.innerText(),/The books that you keep for the shop are not changed/);await over.locator('[data-q-clear]').click();
+  await at(1);assert.equal(await H.locator('[data-q-go="2"]').isDisabled(),true);assert.equal(await kept(),null);
+  await act('next');await line(two,1);await act('check');await act('next');await H.locator('[name="bp-equity"][value="up"]').check();for(const n of[0,1])await line(three,n);await act('check');assert.match(await said(),/That is right\./);await act('start-books');
+  // The books open at the level that was chosen. A half filled event waits while the examples are open.
+  assert.match(await H.locator('[data-bp-form]').innerText(),/^Event 1 of 17/);assert.equal(await H.locator('[name="bp-side-0"]').count(),sides?1:0);const before=await kept();assert(B.hydrate(before));
+  await H.locator('[name="bp-account-0"]').selectOption('cash');await act('examples');await H.locator('[data-q-go="2"]').click();await at(3);await tidy(page,where+' from an event','#books-practice');await act('leave-examples');
+  assert.match(await H.locator('[data-bp-form]').innerText(),/^Event 1 of 17/);assert.equal(await H.locator('[name="bp-account-0"]').inputValue(),'cash');assert.equal(await kept(),before);
+  // Another part of the practice in between leaves the examples, and the event is still there.
+  await act('examples');await H.locator('[data-bp-part="sort"]').click();await H.locator('[data-bp-part="books"]').click();assert.match(await H.locator('[data-bp-form]').innerText(),/^Event 1 of 17/);assert.equal(await H.locator('[name="bp-account-0"]').inputValue(),'cash');
+  await context.close();
+ }
  // A lesson answered before six of its questions got new choices: it opens with the choices the answers were given to, also
  // after going back, and starting over twice leads to the new ones.
  async function earlierChoices(theme,width){
@@ -107,9 +132,9 @@ const [ONE,TWO]=B.SETS;
   const broken=await browser.newContext(),p=await broken.newPage();await p.addInitScript(k=>localStorage.setItem(k,'{broken'),B.SCHEMA);await p.goto(url);await p.locator('#books-practice [data-bp="start-sort"]').click();assert.equal(await p.evaluate(k=>localStorage.getItem(k),B.SCHEMA),'{broken');await broken.close();
  }
  try{
-  const jobs=[()=>lessons('classic',1280),()=>lessons('atlas',320),()=>practice('studio',1280,'sides'),()=>practice('paper',320,'effects'),()=>practice('classic',375,'sides'),()=>secondSet('atlas',1280),()=>secondSet('studio',375),()=>earlierChoices('studio',320),twoTabs];
+  const jobs=[()=>lessons('classic',1280),()=>lessons('atlas',320),()=>practice('studio',1280,'sides'),()=>practice('paper',320,'effects'),()=>practice('classic',375,'sides'),()=>secondSet('atlas',1280),()=>secondSet('studio',375),()=>examples('studio',1280,'sides'),()=>examples('paper',320,'effects'),()=>examples('atlas',375,'sides'),()=>examples('classic',320,'sides'),()=>earlierChoices('studio',320),twoTabs];
   // Two at a time.
   await Promise.all([0,1].map(async()=>{while(jobs.length)await jobs.shift()();}));
-  assert.deepEqual(errors,[]);console.log(JSON.stringify({accounting:'passed',lessons:2,practice:3,secondSet:2,earlierChoices:1}));
+  assert.deepEqual(errors,[]);console.log(JSON.stringify({accounting:'passed',lessons:2,practice:3,secondSet:2,examples:4,earlierChoices:1}));
  }finally{await browser.close();server.close();}
 })().catch(e=>{console.error(e);process.exit(1);});

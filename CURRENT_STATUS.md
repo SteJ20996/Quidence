@@ -1,3 +1,12 @@
+## 2026-12-30 · Financial Accounting: three examples before the books are opened
+
+- **What:** part 2 of the practice now offers three short examples first. The first is worked out, the second has one account left to fill in, and the third is the learner's own. They can also be opened in the middle of an event, which waits as it was. Nothing about them is saved or counted, and no published question or saved record changed. Reasons, sources and limits: `review/accounting-worked-examples-20261230.md`.
+- **Checked:**
+  - An AI reader found no wrong entry. Six points of wording were changed after that reading, and nobody has read the changed sentences yet.
+  - New tests check the entries against a key written by hand, and the closing list against all 34 events.
+  - `npm test` passes, and so do all 27 browser suites, with the Inter font and with the fallback font.
+- **Open:** no accounting teacher has read them. They do not cover an expense or an amount that has to be worked out.
+
 ## 2026-12-29 · Financial Accounting: simpler wording in four lesson questions
 
 - **What:** three sentences that a beginner would find hard to follow are simpler, one of them in both sets. They are new versions beside the published ones, and answers already saved keep the wording they were given to. In one of the four questions a wrong choice also lost the reason beside it. Details: `review/accounting-first-set-choices-20261229.md`.

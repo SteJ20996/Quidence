@@ -181,6 +181,20 @@ const MISTAKES2=[
  {id:'n9',date:'July 31',text:'Another month of the equipment’s cost is used up: $30.',is:e('accumulated','depreciation',30),right:e('depreciation','accumulated',30),what:'swapped',why:'Depreciation Expense went up, so it is debited. Accumulated Depreciation is taken away from an asset and went up, so it is credited. As written, the entry lowers the expense by $30 when it should raise it by $30, so the expense is $60 too low.'},
  {id:'n10',date:'July 31',text:'The shop pays back $400 of its bank loan in cash. This is part of the loan itself, not interest.',is:e('interest','cash',400),right:e('note','cash',400),what:'account',why:'Paying back a loan lowers cash and lowers what the shop owes. It is not an expense. Only the interest, the price of borrowing, is one.'}
 ];
+// Three entries to look at before the books of part 2 open. The first is worked out, the second has one account left to
+// fill in (given counts the lines that are there already), and the third is the learner's own. They belong to a watch
+// repair shop that comes up nowhere else, and nothing about them is saved. said gives the reason for each step in turn.
+const EXAMPLES=[
+ {id:'w1',given:2,text:'The shop buys a workbench for $400 and pays in cash.',entry:e('equipment','cash',400,'investing'),traps:{},
+  said:{equity:'The shop has a workbench now, and $400 less in cash. It has swapped one thing for another, and it owes nobody anything new.',account:'The shop will use the workbench for years, so it belongs in Equipment. It paid with money, so Cash changes too.',direction:'The shop has more equipment and less money.',side:'Both accounts are assets. Assets go up with a debit and down with a credit.',amount:'That is what the workbench cost.'}},
+ {id:'w2',given:1,text:'Watch batteries and oil worth $150 arrive, with the supplier’s bill. The shop will pay the bill next month.',entry:e('supplies','payable',150),
+  said:{equity:'The shop has $150 more in supplies, and it owes $150 more. The two are equal, so nothing is added to the owner’s part.',account:'Batteries and oil are used up in repairs, so they are Supplies. They have arrived, so the shop has more of them.',side:'Supplies are an asset, and assets go up with a debit.',ask:'The second account is yours. What else changed for the shop when the batteries and the oil arrived?'},
+  traps:{cash:[PERIOD,'No cash has moved yet. The shop will pay the bill next month.'],suppliesUsed:[PERIOD,'The batteries and the oil have only just arrived. They become an expense when they are used.'],note:[ACCOUNT,'A note is a signed promise to pay, such as a bank loan. This is only a supplier’s bill.'],equipment:[ACCOUNT,'Equipment lasts for years. Batteries and oil are used up.'],receivable:[ACCOUNT,'Receivable means that a customer owes the shop. Here the shop owes someone.']},
+  why:'The shop has the supplies and still has to pay for them. What it owes a supplier is Accounts Payable, a liability, and there is more of it now.'},
+ {id:'w3',given:0,text:'The shop repairs a watch. The customer picks it up the same day and pays $60 in cash.',entry:e('cash','revenue',60,'operating'),
+  traps:{receivable:[ACCOUNT,'The customer has paid, so nobody owes the shop anything here.'],unearned:[PERIOD,'The watch is repaired, so the shop does not owe the customer any more work.'],...Object.fromEntries(['supplies','suppliesUsed'].map(id=>[id,[ACCOUNT,'Nothing here says that parts were used. The shop works out what it has used at the end of the month.']])),capital:[ACCOUNT,'The owner did not put this money in. The shop earned it.']},
+  why:'The shop has done the work, so it has earned the $60. That is revenue, and revenue makes the owner’s part larger. The customer paid the same day, so Cash goes up too.'}
+];
 // month and next: the month of part 2 and the one after it, which part 3 looks at.
 const SETS=[
  {set:1,shop:SHOP,month:'March',opens:'March 1',ends:'March 31',next:'April',sort:SORT,books:ENTRIES,mistakes:MISTAKES},
@@ -269,6 +283,6 @@ function hydrate(value){
   return JSON.parse(JSON.stringify(v));
  }catch{return null;}
 }
-const api={SCHEMA,TEXT_LIMIT,SETS,bank,nextSet,KINDS,LEVELS,FAULTS,INCOME,KIND_TITLE,KIND_NAME,KIND_RULE,incomeOff,incomeAnswer,equityMove,amountOf,parseAmount,diagnose,fresh,progress,summary,hydrate};
+const api={SCHEMA,TEXT_LIMIT,SETS,EXAMPLES,bank,nextSet,KINDS,LEVELS,FAULTS,INCOME,KIND_TITLE,KIND_NAME,KIND_RULE,incomeOff,incomeAnswer,equityMove,amountOf,parseAmount,diagnose,fresh,progress,summary,hydrate};
 if(typeof module==='object'&&module.exports)module.exports=api;else root.QuidenceAccountingBooks=api;
 })(typeof window==='undefined'?globalThis:window);
