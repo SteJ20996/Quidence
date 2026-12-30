@@ -274,6 +274,6 @@ test('a saved record from another tab, an unreadable one and blocked storage are
 test('the page, the catalogue, the cloud copy and the search settings know the course',()=>{
  const page=fs.readFileSync(path.join(root,'courses/accounting/index.html'),'utf8'),order=['accounting-core.js','accounting-content.js','accounting-models.js','accounting-books.js','books-practice.js'].map(f=>page.indexOf(f));
  assert(order.every(n=>n>0),'every script is on the page');assert(order[0]<order[2]&&order[0]<order[3]&&order[3]<order[4]&&order[2]<order[4],'each script comes after what it needs');assert.match(page,/id="books-practice"/);
- const c=require('../assets/course-catalog.js').COURSES.accounting;assert.equal(c.lessonCount,4);assert.match(c.scope,/not been reviewed by an accounting teacher/);assert.equal(c.project,undefined);assert.equal(c.challenge,undefined);
+ const c=require('../assets/course-catalog.js').COURSES.accounting;assert.equal(c.lessonCount,4);assert.match(c.scope,/not been reviewed by an accounting teacher/);assert.equal(c.project,'projects/?module=accounting');assert.equal(c.projectCount,3);assert.equal(c.challenge,undefined);assert.match(page,/<a href="\.\.\/\.\.\/projects\/\?module=accounting[^"]*"[^>]*>Field projects/);assert.doesNotMatch(page,/diagnostics\//);
  const sync=fs.readFileSync(path.join(root,'assets/sync-policy.js'),'utf8');assert(sync.includes(B.SCHEMA));assert(sync.includes('accounting_beta01_session_v1'));
 });

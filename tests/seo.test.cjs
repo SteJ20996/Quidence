@@ -14,6 +14,8 @@ test('canonical URLs keep subjects but drop languages, tracking, versions and fr
   // Number Theory and Coordinate Geometry have understanding checks, but their projects live on the course page.
   const numberTheory=SEO.resolve('/diagnostics/?module=number-theory&lang=es');assert.equal(numberTheory.noindex,false);assert.match(numberTheory.title,/^Number Theory · /);
   const coordinate=SEO.resolve('/diagnostics/?module=coordinate-geometry');assert.equal(coordinate.noindex,false);assert.match(coordinate.title,/^Coordinate Geometry · /);
+  // Financial Accounting has field projects and no checks.
+  const accounting=SEO.resolve('/projects/?module=accounting');assert.equal(accounting.noindex,false);assert.match(accounting.title,/^Financial Accounting · /);assert(SEO.resolve('/diagnostics/?module=accounting').noindex);assert(SEO.resolve('/foundations/?module=accounting').noindex);
   assert(!SEO.resolve('/foundations/?module=aa01').noindex);assert(!SEO.resolve('/foundations/?module=ac01').noindex);assert.equal(SEO.resolve('/unpublished/'),null);
 });
 test('all active courses have unique English metadata and no language alternatives',()=>{

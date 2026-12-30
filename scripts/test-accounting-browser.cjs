@@ -1,6 +1,6 @@
 'use strict';
 // Plays the Financial Accounting page in a real browser: every step of the four lessons with its model, and the whole
-// practice, answered, checked, saved, reloaded and carried on, at desktop and phone widths, with no page errors.
+// practice, answered, checked, saved, reloaded and carried on, and the three field projects from the course page to the report, at desktop and phone widths, with no page errors.
 const assert=require('node:assert/strict');
 const {chromium}=require('playwright'),{createServer}=require('../backend/server.cjs'),{pageProblems}=require('./accessibility-audit.cjs');
 const A=require('../assets/accounting-core.js'),B=require('../assets/accounting-books.js'),C=require('../courses/accounting/content.js');
@@ -8,7 +8,7 @@ const [ONE,TWO]=B.SETS;
 (async()=>{
  const server=createServer();await new Promise(r=>server.listen(0,'127.0.0.1',r));const origin='http://127.0.0.1:'+server.address().port,url=origin+'/courses/accounting/';
  const browser=await chromium.launch(),errors=[];
- const open=async(theme,width)=>{const context=await browser.newContext({viewport:{width,height:900},reducedMotion:'reduce'});await context.addInitScript(t=>localStorage.setItem('quidence_ui_theme_v1',t),theme);
+ const open=async(theme,width)=>{const context=await browser.newContext({viewport:{width,height:900},reducedMotion:'reduce'});await context.addInitScript(t=>{try{localStorage.setItem('quidence_ui_theme_v1',t);}catch{/* A new tab is an empty page without storage for a moment. */}},theme);
   const page=await context.newPage();page.setDefaultTimeout(10000);page.on('pageerror',e=>errors.push(`${theme} ${width}: ${e.message}`));page.on('console',m=>{if(m.type()==='error')errors.push(`${theme} ${width}: ${m.text()}`);});return{context,page};};
  // Nothing runs off the screen, no broken number shows, and the page passes the accessibility checks as it is now.
  const tidy=async(page,where,selector)=>{
@@ -124,6 +124,26 @@ const [ONE,TWO]=B.SETS;
   const saved=await page.evaluate(k=>JSON.parse(localStorage.getItem(k)),B.SCHEMA);assert(B.hydrate(saved));assert.deepEqual(['sort','books','mistakes'].map(p=>saved[p].map(r=>r.set)),[[1,2,1],[1,2],[1,2,1]]);
   await context.close();
  }
+ // The three field projects: opened from the course page, answered, looked up, gone back to, reloaded and reported.
+ async function projects(theme,width){
+  const {context,page}=await open(theme,width),where=`${theme} ${width} projects`;await page.goto(url);
+  const [work]=await Promise.all([context.waitForEvent('page'),page.locator('.subject-home-nav a[href*="projects/?module=accounting"]').click()]);
+  work.setDefaultTimeout(10000);work.on('pageerror',e=>errors.push(where+': '+e.message));await work.locator('[data-f-action="resume"]').waitFor();
+  const tasks=await work.evaluate(()=>{const M=QuidenceProjectBank.MODULES.accounting;return M.tasks.map(t=>({id:t.id,title:t.title,solution:t.solution,facts:t.prompt.split('\n').length-1,headings:t.table.rows.filter(r=>r.length===1).length,fields:t.fields.map(f=>({id:f.id,kind:f.kind,answer:f.answer}))}));});
+  assert.equal(tasks.length,3);assert.equal(await work.locator('a[href*="diagnostics/"]').count(),0,where+': a link to a check that does not exist');await tidy(work,where+' overview','main');
+  await work.locator('[data-f-action="resume"]').click();const check=()=>work.locator('form[data-f-answer] button[type="submit"], [data-q-check]').first().click();
+  for(const [i,t]of tasks.entries()){
+   assert.equal(await work.locator('#f-heading').innerText(),t.title);assert.equal(await work.locator('.f-facts li').count(),t.facts,where+' '+t.id);assert.equal(await work.locator('.f-table-wrap th[colspan]').count(),t.headings);
+   // The numbers of the list stay inside the page.
+   assert(await work.locator('.f-facts').evaluate(e=>e.getBoundingClientRect().left+parseFloat(getComputedStyle(e).paddingLeft)>16));
+   for(const f of t.fields)await work.locator(`[data-f-field="${f.id}"]`).fill(f.kind==='number'?String(f.answer).replace('-','−'):'My reason for '+f.id);
+   await work.locator('[data-f-explanation]').fill('A second way gives the same number.');await tidy(work,where+' '+t.id,'main');await check();
+   const ask=work.locator('[data-q-answer]');await ask.waitFor();if(i===0){await ask.click();await work.getByText(t.solution.slice(0,60)).waitFor();}
+   await check();}
+  await work.locator('h1#f-heading').waitFor();assert.match(await work.locator('main').innerText(),/29 answer components matched · 0 need another check/);await tidy(work,where+' report','main');
+  const before=await work.evaluate(()=>localStorage.getItem('cluevera_project_portfolio_v1'));await work.reload();await work.locator('#f-heading').waitFor();assert.equal(await work.evaluate(()=>localStorage.getItem('cluevera_project_portfolio_v1')),before,where+': reloading changed the saved work');assert.match(await work.locator('main').innerText(),/My reason for/);
+  await context.close();
+ }
  async function twoTabs(){
   const {context,page}=await open('studio',1280);await page.goto(url);const other=await context.newPage();await other.goto(url);
   await page.locator('#books-practice [data-bp="start-sort"]').click();const kept=await page.evaluate(k=>localStorage.getItem(k),B.SCHEMA);assert(kept);
@@ -132,9 +152,9 @@ const [ONE,TWO]=B.SETS;
   const broken=await browser.newContext(),p=await broken.newPage();await p.addInitScript(k=>localStorage.setItem(k,'{broken'),B.SCHEMA);await p.goto(url);await p.locator('#books-practice [data-bp="start-sort"]').click();assert.equal(await p.evaluate(k=>localStorage.getItem(k),B.SCHEMA),'{broken');await broken.close();
  }
  try{
-  const jobs=[()=>lessons('classic',1280),()=>lessons('atlas',320),()=>practice('studio',1280,'sides'),()=>practice('paper',320,'effects'),()=>practice('classic',375,'sides'),()=>secondSet('atlas',1280),()=>secondSet('studio',375),()=>examples('studio',1280,'sides'),()=>examples('paper',320,'effects'),()=>examples('atlas',375,'sides'),()=>examples('classic',320,'sides'),()=>earlierChoices('studio',320),twoTabs];
+  const jobs=[()=>lessons('classic',1280),()=>lessons('atlas',320),()=>practice('studio',1280,'sides'),()=>practice('paper',320,'effects'),()=>practice('classic',375,'sides'),()=>secondSet('atlas',1280),()=>secondSet('studio',375),()=>examples('studio',1280,'sides'),()=>examples('paper',320,'effects'),()=>examples('atlas',375,'sides'),()=>examples('classic',320,'sides'),()=>earlierChoices('studio',320),()=>projects('studio',1280),()=>projects('paper',320),()=>projects('atlas',375),()=>projects('classic',320),twoTabs];
   // Two at a time.
   await Promise.all([0,1].map(async()=>{while(jobs.length)await jobs.shift()();}));
-  assert.deepEqual(errors,[]);console.log(JSON.stringify({accounting:'passed',lessons:2,practice:3,secondSet:2,examples:4,earlierChoices:1}));
+  assert.deepEqual(errors,[]);console.log(JSON.stringify({accounting:'passed',lessons:2,practice:3,secondSet:2,examples:4,earlierChoices:1,projects:4}));
  }finally{await browser.close();server.close();}
 })().catch(e=>{console.error(e);process.exit(1);});

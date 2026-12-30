@@ -447,6 +447,56 @@
       "formulas": {},
       "drawings": {},
       "method": "Eight Venn parts recovered from the totals and checked against every total; claims counted part by part; every placement of the 7 receipts outside the app users tried."
+    },
+    "fa-p01": {
+      "numbers": {
+        "niSep": "300",
+        "niOct": "1500",
+        "niNov": "3300",
+        "cashSep": "300",
+        "cashOct": "-200",
+        "cashNov": "100",
+        "needed": "3200",
+        "cashHalf": "4100",
+        "owedHalf": "4000",
+        "niHalf": "5100"
+      },
+      "formulas": {},
+      "drawings": {},
+      "method": "Books kept month by month for both payment rules; the amount to put in is the first of 0, 1, 2, \u2026 that keeps every balance at or above zero."
+    },
+    "fa-p02": {
+      "numbers": {
+        "equityStart": "2050",
+        "assetsEnd": "3430",
+        "liabilitiesEnd": "300",
+        "equityEnd": "3130",
+        "revenue": "5000",
+        "supplies": "800",
+        "wages": "1300",
+        "netIncome": "1880",
+        "equityChange": "1080",
+        "netIncomeCheck": "1880",
+        "cashChange": "-60"
+      },
+      "formulas": {},
+      "drawings": {},
+      "method": "The month recorded entry by entry; the closing line of the bank statement and the second way to net income are checked against it."
+    },
+    "fa-p03": {
+      "numbers": {
+        "revenue": "7500",
+        "expenses": "8000",
+        "netIncome": "-500",
+        "assets": "10100",
+        "liabilities": "6900",
+        "equity": "3200",
+        "dueMay": "1400",
+        "cashFree": "1600"
+      },
+      "formulas": {},
+      "drawings": {},
+      "method": "April recorded as it happened; the friend\u2019s fifteen lines agree with the books before the corrections, and the answers come from the books after them."
     }
   }
 }

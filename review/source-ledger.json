@@ -38773,14 +38773,14 @@
       "module": "ab01",
       "taskId": "la-p01",
       "title": "Three sensors cannot all be right",
-      "bankVersion": "quidence-projects-9",
+      "bankVersion": "quidence-projects-10",
       "availability": "active",
       "fingerprint": "fbc477a13ea42b6522a3bad9feed54005c9bbf050905acc182f9140ff0f45502",
       "fingerprintScope": "task definition excluding provenance label",
       "sourceFiles": [
         {
           "path": "assets/project-bank.js",
-          "sha256": "71238546f572e14340bc2767b56c9aae2d882af61e8571f004ed6ca487a775c8"
+          "sha256": "4079451a861f4698585f24a5ad9dafb5b90ea5399bb40b3019db32cd651ff632"
         },
         {
           "path": "assets/project-bank-v1.js",
@@ -38821,6 +38821,10 @@
         {
           "path": "assets/basic-logic-project-bank.js",
           "sha256": "fd75a7a7430402d99225f2e10a64b7489f41863c575e788d3e24362eb6ab10a2"
+        },
+        {
+          "path": "assets/accounting-project-bank.js",
+          "sha256": "a08dfef9cb082537c639f4c38cb39aef4e961d52816b7a0de4a2906be420e6ea"
         }
       ],
       "sourceReview": {
@@ -38841,14 +38845,14 @@
       "module": "ab01",
       "taskId": "la-p02",
       "title": "A route map that stretches before it turns",
-      "bankVersion": "quidence-projects-9",
+      "bankVersion": "quidence-projects-10",
       "availability": "active",
       "fingerprint": "b14b3b8d9bcd4b82a3769d812c071b0313b6375e4a3f2b9c4edb3641323b1ca1",
       "fingerprintScope": "task definition excluding provenance label",
       "sourceFiles": [
         {
           "path": "assets/project-bank.js",
-          "sha256": "71238546f572e14340bc2767b56c9aae2d882af61e8571f004ed6ca487a775c8"
+          "sha256": "4079451a861f4698585f24a5ad9dafb5b90ea5399bb40b3019db32cd651ff632"
         },
         {
           "path": "assets/project-bank-v1.js",
@@ -38889,6 +38893,10 @@
         {
           "path": "assets/basic-logic-project-bank.js",
           "sha256": "fd75a7a7430402d99225f2e10a64b7489f41863c575e788d3e24362eb6ab10a2"
+        },
+        {
+          "path": "assets/accounting-project-bank.js",
+          "sha256": "a08dfef9cb082537c639f4c38cb39aef4e961d52816b7a0de4a2906be420e6ea"
         }
       ],
       "sourceReview": {
@@ -38904,19 +38912,19 @@
       "automatedReference": "review/project-math-audit.json"
     },
     {
-      "id": "project:ad01:ca-p01",
+      "id": "project:accounting:fa-p01",
       "family": "project",
-      "module": "ad01",
-      "taskId": "ca-p01",
-      "title": "The rider turns back twice",
-      "bankVersion": "quidence-projects-9",
+      "module": "accounting",
+      "taskId": "fa-p01",
+      "title": "It makes a profit. Why is there no money in the bank?",
+      "bankVersion": "quidence-projects-10",
       "availability": "active",
-      "fingerprint": "4527e61220680f8603f01803f0a59799eb34b05903d9132142ab50e82e1608f3",
+      "fingerprint": "87acc888730e6016b94ad725313b2dcfbc3ec1ad3667d11353f142d00f3b09e8",
       "fingerprintScope": "task definition excluding provenance label",
       "sourceFiles": [
         {
           "path": "assets/project-bank.js",
-          "sha256": "71238546f572e14340bc2767b56c9aae2d882af61e8571f004ed6ca487a775c8"
+          "sha256": "4079451a861f4698585f24a5ad9dafb5b90ea5399bb40b3019db32cd651ff632"
         },
         {
           "path": "assets/project-bank-v1.js",
@@ -38957,6 +38965,229 @@
         {
           "path": "assets/basic-logic-project-bank.js",
           "sha256": "fd75a7a7430402d99225f2e10a64b7489f41863c575e788d3e24362eb6ab10a2"
+        },
+        {
+          "path": "assets/accounting-project-bank.js",
+          "sha256": "a08dfef9cb082537c639f4c38cb39aef4e961d52816b7a0de4a2906be420e6ea"
+        }
+      ],
+      "sourceReview": {
+        "status": "not-cleared",
+        "reviewer": null,
+        "evidence": [],
+        "next": "Compare wording, scene, data, solution and every diagram against known inspirations; document human edits and permissions where needed."
+      },
+      "mathematicsReview": {
+        "status": "not-human-certified",
+        "automatedReference": "review/project-math-audit.json"
+      },
+      "automatedReference": "review/project-math-audit.json",
+      "sourceConcern": "Written with an AI tool, with invented businesses and numbers. Not compared with accounting textbooks or problem collections, and not checked by an accounting teacher (review/accounting-projects-20261230.md)."
+    },
+    {
+      "id": "project:accounting:fa-p02",
+      "family": "project",
+      "module": "accounting",
+      "taskId": "fa-p02",
+      "title": "Rebuild a month from the bank statement",
+      "bankVersion": "quidence-projects-10",
+      "availability": "active",
+      "fingerprint": "c7582836a4f268974f94a5d63404e9fd88f4c403ff2287261b8993e3de51d498",
+      "fingerprintScope": "task definition excluding provenance label",
+      "sourceFiles": [
+        {
+          "path": "assets/project-bank.js",
+          "sha256": "4079451a861f4698585f24a5ad9dafb5b90ea5399bb40b3019db32cd651ff632"
+        },
+        {
+          "path": "assets/project-bank-v1.js",
+          "sha256": "45aa74ee3e2c57573c5cf8b82e407dd1838e88aaf761792597f379a14199a859"
+        },
+        {
+          "path": "assets/project-bank-v2.js",
+          "sha256": "94f3014f2d83491a8f6b3406883406e3b47c1b16db9ca5549a0c4e27c5a0d21f"
+        },
+        {
+          "path": "assets/project-bank-v3.js",
+          "sha256": "c0d049cc0bc0eb738bb66263c397b0dfd637d6b946ebe66c43fecd5fdcee2176"
+        },
+        {
+          "path": "assets/physics-bank.js",
+          "sha256": "753994ecdf71b331850bbf54979efb61413fc1ef2d075608a98964c322d2e04d"
+        },
+        {
+          "path": "assets/project-bank-v4.js",
+          "sha256": "10daf1fa1e2624c8b6a93370367106981bc3e66b7a438b7de6f2665203e27ee8"
+        },
+        {
+          "path": "assets/physics-foundation-bank-v1.js",
+          "sha256": "c7281aa4b84f299f4a7feb293f976a917ecf909d6dd3375fc87eb516e28ec30d"
+        },
+        {
+          "path": "assets/project-bank-v5.js",
+          "sha256": "82f9771f37f0c2491885ebdb6d43014ce97a2635708fc2a8127dc2a6e2e2960e"
+        },
+        {
+          "path": "assets/physics-foundation-bank.js",
+          "sha256": "f4a3d34dd7643b98835bc4c16b1c359932a1c3d53781a9b77bb1267bebd4d9d3"
+        },
+        {
+          "path": "assets/project-bank-v6.js",
+          "sha256": "2f75e61c4c5523fa87e5e18df6baa0fa06e5f5b5e7b2abd2b27ebad020b39b62"
+        },
+        {
+          "path": "assets/basic-logic-project-bank.js",
+          "sha256": "fd75a7a7430402d99225f2e10a64b7489f41863c575e788d3e24362eb6ab10a2"
+        },
+        {
+          "path": "assets/accounting-project-bank.js",
+          "sha256": "a08dfef9cb082537c639f4c38cb39aef4e961d52816b7a0de4a2906be420e6ea"
+        }
+      ],
+      "sourceReview": {
+        "status": "not-cleared",
+        "reviewer": null,
+        "evidence": [],
+        "next": "Compare wording, scene, data, solution and every diagram against known inspirations; document human edits and permissions where needed."
+      },
+      "mathematicsReview": {
+        "status": "not-human-certified",
+        "automatedReference": "review/project-math-audit.json"
+      },
+      "automatedReference": "review/project-math-audit.json",
+      "sourceConcern": "Written with an AI tool, with invented businesses and numbers. Not compared with accounting textbooks or problem collections, and not checked by an accounting teacher (review/accounting-projects-20261230.md)."
+    },
+    {
+      "id": "project:accounting:fa-p03",
+      "family": "project",
+      "module": "accounting",
+      "taskId": "fa-p03",
+      "title": "Correct the statements before the lender reads them",
+      "bankVersion": "quidence-projects-10",
+      "availability": "active",
+      "fingerprint": "a1bafc8368695dbdf4da000c7863a9a5847d8baf17a5812de56f473f90eac807",
+      "fingerprintScope": "task definition excluding provenance label",
+      "sourceFiles": [
+        {
+          "path": "assets/project-bank.js",
+          "sha256": "4079451a861f4698585f24a5ad9dafb5b90ea5399bb40b3019db32cd651ff632"
+        },
+        {
+          "path": "assets/project-bank-v1.js",
+          "sha256": "45aa74ee3e2c57573c5cf8b82e407dd1838e88aaf761792597f379a14199a859"
+        },
+        {
+          "path": "assets/project-bank-v2.js",
+          "sha256": "94f3014f2d83491a8f6b3406883406e3b47c1b16db9ca5549a0c4e27c5a0d21f"
+        },
+        {
+          "path": "assets/project-bank-v3.js",
+          "sha256": "c0d049cc0bc0eb738bb66263c397b0dfd637d6b946ebe66c43fecd5fdcee2176"
+        },
+        {
+          "path": "assets/physics-bank.js",
+          "sha256": "753994ecdf71b331850bbf54979efb61413fc1ef2d075608a98964c322d2e04d"
+        },
+        {
+          "path": "assets/project-bank-v4.js",
+          "sha256": "10daf1fa1e2624c8b6a93370367106981bc3e66b7a438b7de6f2665203e27ee8"
+        },
+        {
+          "path": "assets/physics-foundation-bank-v1.js",
+          "sha256": "c7281aa4b84f299f4a7feb293f976a917ecf909d6dd3375fc87eb516e28ec30d"
+        },
+        {
+          "path": "assets/project-bank-v5.js",
+          "sha256": "82f9771f37f0c2491885ebdb6d43014ce97a2635708fc2a8127dc2a6e2e2960e"
+        },
+        {
+          "path": "assets/physics-foundation-bank.js",
+          "sha256": "f4a3d34dd7643b98835bc4c16b1c359932a1c3d53781a9b77bb1267bebd4d9d3"
+        },
+        {
+          "path": "assets/project-bank-v6.js",
+          "sha256": "2f75e61c4c5523fa87e5e18df6baa0fa06e5f5b5e7b2abd2b27ebad020b39b62"
+        },
+        {
+          "path": "assets/basic-logic-project-bank.js",
+          "sha256": "fd75a7a7430402d99225f2e10a64b7489f41863c575e788d3e24362eb6ab10a2"
+        },
+        {
+          "path": "assets/accounting-project-bank.js",
+          "sha256": "a08dfef9cb082537c639f4c38cb39aef4e961d52816b7a0de4a2906be420e6ea"
+        }
+      ],
+      "sourceReview": {
+        "status": "not-cleared",
+        "reviewer": null,
+        "evidence": [],
+        "next": "Compare wording, scene, data, solution and every diagram against known inspirations; document human edits and permissions where needed."
+      },
+      "mathematicsReview": {
+        "status": "not-human-certified",
+        "automatedReference": "review/project-math-audit.json"
+      },
+      "automatedReference": "review/project-math-audit.json",
+      "sourceConcern": "Written with an AI tool, with invented businesses and numbers. Not compared with accounting textbooks or problem collections, and not checked by an accounting teacher (review/accounting-projects-20261230.md)."
+    },
+    {
+      "id": "project:ad01:ca-p01",
+      "family": "project",
+      "module": "ad01",
+      "taskId": "ca-p01",
+      "title": "The rider turns back twice",
+      "bankVersion": "quidence-projects-10",
+      "availability": "active",
+      "fingerprint": "4527e61220680f8603f01803f0a59799eb34b05903d9132142ab50e82e1608f3",
+      "fingerprintScope": "task definition excluding provenance label",
+      "sourceFiles": [
+        {
+          "path": "assets/project-bank.js",
+          "sha256": "4079451a861f4698585f24a5ad9dafb5b90ea5399bb40b3019db32cd651ff632"
+        },
+        {
+          "path": "assets/project-bank-v1.js",
+          "sha256": "45aa74ee3e2c57573c5cf8b82e407dd1838e88aaf761792597f379a14199a859"
+        },
+        {
+          "path": "assets/project-bank-v2.js",
+          "sha256": "94f3014f2d83491a8f6b3406883406e3b47c1b16db9ca5549a0c4e27c5a0d21f"
+        },
+        {
+          "path": "assets/project-bank-v3.js",
+          "sha256": "c0d049cc0bc0eb738bb66263c397b0dfd637d6b946ebe66c43fecd5fdcee2176"
+        },
+        {
+          "path": "assets/physics-bank.js",
+          "sha256": "753994ecdf71b331850bbf54979efb61413fc1ef2d075608a98964c322d2e04d"
+        },
+        {
+          "path": "assets/project-bank-v4.js",
+          "sha256": "10daf1fa1e2624c8b6a93370367106981bc3e66b7a438b7de6f2665203e27ee8"
+        },
+        {
+          "path": "assets/physics-foundation-bank-v1.js",
+          "sha256": "c7281aa4b84f299f4a7feb293f976a917ecf909d6dd3375fc87eb516e28ec30d"
+        },
+        {
+          "path": "assets/project-bank-v5.js",
+          "sha256": "82f9771f37f0c2491885ebdb6d43014ce97a2635708fc2a8127dc2a6e2e2960e"
+        },
+        {
+          "path": "assets/physics-foundation-bank.js",
+          "sha256": "f4a3d34dd7643b98835bc4c16b1c359932a1c3d53781a9b77bb1267bebd4d9d3"
+        },
+        {
+          "path": "assets/project-bank-v6.js",
+          "sha256": "2f75e61c4c5523fa87e5e18df6baa0fa06e5f5b5e7b2abd2b27ebad020b39b62"
+        },
+        {
+          "path": "assets/basic-logic-project-bank.js",
+          "sha256": "fd75a7a7430402d99225f2e10a64b7489f41863c575e788d3e24362eb6ab10a2"
+        },
+        {
+          "path": "assets/accounting-project-bank.js",
+          "sha256": "a08dfef9cb082537c639f4c38cb39aef4e961d52816b7a0de4a2906be420e6ea"
         }
       ],
       "sourceReview": {
@@ -38977,14 +39208,14 @@
       "module": "ad01",
       "taskId": "ca-p02",
       "title": "What does the solar inverter throw away?",
-      "bankVersion": "quidence-projects-9",
+      "bankVersion": "quidence-projects-10",
       "availability": "active",
       "fingerprint": "636ca35f8009e4b41229b697e1ad4c671b99131a903faba04d4d6e8a96b3bb9e",
       "fingerprintScope": "task definition excluding provenance label",
       "sourceFiles": [
         {
           "path": "assets/project-bank.js",
-          "sha256": "71238546f572e14340bc2767b56c9aae2d882af61e8571f004ed6ca487a775c8"
+          "sha256": "4079451a861f4698585f24a5ad9dafb5b90ea5399bb40b3019db32cd651ff632"
         },
         {
           "path": "assets/project-bank-v1.js",
@@ -39025,6 +39256,10 @@
         {
           "path": "assets/basic-logic-project-bank.js",
           "sha256": "fd75a7a7430402d99225f2e10a64b7489f41863c575e788d3e24362eb6ab10a2"
+        },
+        {
+          "path": "assets/accounting-project-bank.js",
+          "sha256": "a08dfef9cb082537c639f4c38cb39aef4e961d52816b7a0de4a2906be420e6ea"
         }
       ],
       "sourceReview": {
@@ -39045,14 +39280,14 @@
       "module": "ae01",
       "taskId": "st-p01",
       "title": "Same riders, two training routines",
-      "bankVersion": "quidence-projects-9",
+      "bankVersion": "quidence-projects-10",
       "availability": "active",
       "fingerprint": "6c861cebdf91f11fda92309f09c29ed971eb3f5ae204f937cbd8d32e74423de0",
       "fingerprintScope": "task definition excluding provenance label",
       "sourceFiles": [
         {
           "path": "assets/project-bank.js",
-          "sha256": "71238546f572e14340bc2767b56c9aae2d882af61e8571f004ed6ca487a775c8"
+          "sha256": "4079451a861f4698585f24a5ad9dafb5b90ea5399bb40b3019db32cd651ff632"
         },
         {
           "path": "assets/project-bank-v1.js",
@@ -39093,6 +39328,10 @@
         {
           "path": "assets/basic-logic-project-bank.js",
           "sha256": "fd75a7a7430402d99225f2e10a64b7489f41863c575e788d3e24362eb6ab10a2"
+        },
+        {
+          "path": "assets/accounting-project-bank.js",
+          "sha256": "a08dfef9cb082537c639f4c38cb39aef4e961d52816b7a0de4a2906be420e6ea"
         }
       ],
       "sourceReview": {
@@ -39113,14 +39352,14 @@
       "module": "ae01",
       "taskId": "st-p02",
       "title": "Equal sample sizes, unequal coastline",
-      "bankVersion": "quidence-projects-9",
+      "bankVersion": "quidence-projects-10",
       "availability": "active",
       "fingerprint": "bc734d2a5b006f3a1e990df5d4faea96c85707d734d66d2ee07ec9f2d6e2e348",
       "fingerprintScope": "task definition excluding provenance label",
       "sourceFiles": [
         {
           "path": "assets/project-bank.js",
-          "sha256": "71238546f572e14340bc2767b56c9aae2d882af61e8571f004ed6ca487a775c8"
+          "sha256": "4079451a861f4698585f24a5ad9dafb5b90ea5399bb40b3019db32cd651ff632"
         },
         {
           "path": "assets/project-bank-v1.js",
@@ -39161,6 +39400,10 @@
         {
           "path": "assets/basic-logic-project-bank.js",
           "sha256": "fd75a7a7430402d99225f2e10a64b7489f41863c575e788d3e24362eb6ab10a2"
+        },
+        {
+          "path": "assets/accounting-project-bank.js",
+          "sha256": "a08dfef9cb082537c639f4c38cb39aef4e961d52816b7a0de4a2906be420e6ea"
         }
       ],
       "sourceReview": {
@@ -39181,14 +39424,14 @@
       "module": "af01",
       "taskId": "pc-p01",
       "title": "A tide-shaped model with two crossings",
-      "bankVersion": "quidence-projects-9",
+      "bankVersion": "quidence-projects-10",
       "availability": "active",
       "fingerprint": "cadff6a81cbbd1c116a6f9e1c0f8d5205c8add1a7c0146f41842af13451ab6e5",
       "fingerprintScope": "task definition excluding provenance label",
       "sourceFiles": [
         {
           "path": "assets/project-bank.js",
-          "sha256": "71238546f572e14340bc2767b56c9aae2d882af61e8571f004ed6ca487a775c8"
+          "sha256": "4079451a861f4698585f24a5ad9dafb5b90ea5399bb40b3019db32cd651ff632"
         },
         {
           "path": "assets/project-bank-v1.js",
@@ -39229,6 +39472,10 @@
         {
           "path": "assets/basic-logic-project-bank.js",
           "sha256": "fd75a7a7430402d99225f2e10a64b7489f41863c575e788d3e24362eb6ab10a2"
+        },
+        {
+          "path": "assets/accounting-project-bank.js",
+          "sha256": "a08dfef9cb082537c639f4c38cb39aef4e961d52816b7a0de4a2906be420e6ea"
         }
       ],
       "sourceReview": {
@@ -39249,14 +39496,14 @@
       "module": "af01",
       "taskId": "pc-p02",
       "title": "Find the trail connector, not the wrong bearing",
-      "bankVersion": "quidence-projects-9",
+      "bankVersion": "quidence-projects-10",
       "availability": "active",
       "fingerprint": "198c0c2a9497a89c659a9c2bdbf5e9f3f36162a4afcaa4ac4077de4f4e6aeeb8",
       "fingerprintScope": "task definition excluding provenance label",
       "sourceFiles": [
         {
           "path": "assets/project-bank.js",
-          "sha256": "71238546f572e14340bc2767b56c9aae2d882af61e8571f004ed6ca487a775c8"
+          "sha256": "4079451a861f4698585f24a5ad9dafb5b90ea5399bb40b3019db32cd651ff632"
         },
         {
           "path": "assets/project-bank-v1.js",
@@ -39297,6 +39544,10 @@
         {
           "path": "assets/basic-logic-project-bank.js",
           "sha256": "fd75a7a7430402d99225f2e10a64b7489f41863c575e788d3e24362eb6ab10a2"
+        },
+        {
+          "path": "assets/accounting-project-bank.js",
+          "sha256": "a08dfef9cb082537c639f4c38cb39aef4e961d52816b7a0de4a2906be420e6ea"
         }
       ],
       "sourceReview": {
@@ -39317,14 +39568,14 @@
       "module": "algebra-1",
       "taskId": "a1-p01",
       "title": "A basketball trip that almost balances",
-      "bankVersion": "quidence-projects-9",
+      "bankVersion": "quidence-projects-10",
       "availability": "active",
       "fingerprint": "1b05cd0817102a5682572cb8125f66ffe0c53fdf342eeef210287d64b23e2543",
       "fingerprintScope": "task definition excluding provenance label",
       "sourceFiles": [
         {
           "path": "assets/project-bank.js",
-          "sha256": "71238546f572e14340bc2767b56c9aae2d882af61e8571f004ed6ca487a775c8"
+          "sha256": "4079451a861f4698585f24a5ad9dafb5b90ea5399bb40b3019db32cd651ff632"
         },
         {
           "path": "assets/project-bank-v1.js",
@@ -39365,6 +39616,10 @@
         {
           "path": "assets/basic-logic-project-bank.js",
           "sha256": "fd75a7a7430402d99225f2e10a64b7489f41863c575e788d3e24362eb6ab10a2"
+        },
+        {
+          "path": "assets/accounting-project-bank.js",
+          "sha256": "a08dfef9cb082537c639f4c38cb39aef4e961d52816b7a0de4a2906be420e6ea"
         }
       ],
       "sourceReview": {
@@ -39385,14 +39640,14 @@
       "module": "algebra-1",
       "taskId": "a1-p02",
       "title": "Design shade beside a community court",
-      "bankVersion": "quidence-projects-9",
+      "bankVersion": "quidence-projects-10",
       "availability": "active",
       "fingerprint": "6091cfa69286f3621c4e46edc6ab2538159e9a86a1dcd21ce0af99ea3b7d427b",
       "fingerprintScope": "task definition excluding provenance label",
       "sourceFiles": [
         {
           "path": "assets/project-bank.js",
-          "sha256": "71238546f572e14340bc2767b56c9aae2d882af61e8571f004ed6ca487a775c8"
+          "sha256": "4079451a861f4698585f24a5ad9dafb5b90ea5399bb40b3019db32cd651ff632"
         },
         {
           "path": "assets/project-bank-v1.js",
@@ -39433,6 +39688,10 @@
         {
           "path": "assets/basic-logic-project-bank.js",
           "sha256": "fd75a7a7430402d99225f2e10a64b7489f41863c575e788d3e24362eb6ab10a2"
+        },
+        {
+          "path": "assets/accounting-project-bank.js",
+          "sha256": "a08dfef9cb082537c639f4c38cb39aef4e961d52816b7a0de4a2906be420e6ea"
         }
       ],
       "sourceReview": {
@@ -39453,14 +39712,14 @@
       "module": "algebra-2",
       "taskId": "a2-p01",
       "title": "Two times at hoop height",
-      "bankVersion": "quidence-projects-9",
+      "bankVersion": "quidence-projects-10",
       "availability": "active",
       "fingerprint": "42043c2fb4bb0410e4d7558a9799873c7af1f0370e895884d66c738524db6b24",
       "fingerprintScope": "task definition excluding provenance label",
       "sourceFiles": [
         {
           "path": "assets/project-bank.js",
-          "sha256": "71238546f572e14340bc2767b56c9aae2d882af61e8571f004ed6ca487a775c8"
+          "sha256": "4079451a861f4698585f24a5ad9dafb5b90ea5399bb40b3019db32cd651ff632"
         },
         {
           "path": "assets/project-bank-v1.js",
@@ -39501,6 +39760,10 @@
         {
           "path": "assets/basic-logic-project-bank.js",
           "sha256": "fd75a7a7430402d99225f2e10a64b7489f41863c575e788d3e24362eb6ab10a2"
+        },
+        {
+          "path": "assets/accounting-project-bank.js",
+          "sha256": "a08dfef9cb082537c639f4c38cb39aef4e961d52816b7a0de4a2906be420e6ea"
         }
       ],
       "sourceReview": {
@@ -39521,14 +39784,14 @@
       "module": "algebra-2",
       "taskId": "a2-p02",
       "title": "Which classroom decay model fits your question?",
-      "bankVersion": "quidence-projects-9",
+      "bankVersion": "quidence-projects-10",
       "availability": "active",
       "fingerprint": "52c97a2ff0f9d4a0ac6132ec4689c8f0171d03962a5d6b5ecb88fac5002a1b4b",
       "fingerprintScope": "task definition excluding provenance label",
       "sourceFiles": [
         {
           "path": "assets/project-bank.js",
-          "sha256": "71238546f572e14340bc2767b56c9aae2d882af61e8571f004ed6ca487a775c8"
+          "sha256": "4079451a861f4698585f24a5ad9dafb5b90ea5399bb40b3019db32cd651ff632"
         },
         {
           "path": "assets/project-bank-v1.js",
@@ -39569,6 +39832,10 @@
         {
           "path": "assets/basic-logic-project-bank.js",
           "sha256": "fd75a7a7430402d99225f2e10a64b7489f41863c575e788d3e24362eb6ab10a2"
+        },
+        {
+          "path": "assets/accounting-project-bank.js",
+          "sha256": "a08dfef9cb082537c639f4c38cb39aef4e961d52816b7a0de4a2906be420e6ea"
         }
       ],
       "sourceReview": {
@@ -39589,14 +39856,14 @@
       "module": "basic-logic",
       "taskId": "bl-p01",
       "title": "Who may use the power tools?",
-      "bankVersion": "quidence-projects-9",
+      "bankVersion": "quidence-projects-10",
       "availability": "active",
       "fingerprint": "50490f0c10acc49bdb0f857a28d3cd013c171817f8dabe8d6700c2daa3729058",
       "fingerprintScope": "task definition excluding provenance label",
       "sourceFiles": [
         {
           "path": "assets/project-bank.js",
-          "sha256": "71238546f572e14340bc2767b56c9aae2d882af61e8571f004ed6ca487a775c8"
+          "sha256": "4079451a861f4698585f24a5ad9dafb5b90ea5399bb40b3019db32cd651ff632"
         },
         {
           "path": "assets/project-bank-v1.js",
@@ -39637,6 +39904,10 @@
         {
           "path": "assets/basic-logic-project-bank.js",
           "sha256": "fd75a7a7430402d99225f2e10a64b7489f41863c575e788d3e24362eb6ab10a2"
+        },
+        {
+          "path": "assets/accounting-project-bank.js",
+          "sha256": "a08dfef9cb082537c639f4c38cb39aef4e961d52816b7a0de4a2906be420e6ea"
         }
       ],
       "sourceReview": {
@@ -39657,14 +39928,14 @@
       "module": "basic-logic",
       "taskId": "bl-p02",
       "title": "Which claims does the market survey support?",
-      "bankVersion": "quidence-projects-9",
+      "bankVersion": "quidence-projects-10",
       "availability": "active",
       "fingerprint": "684d6c0982d9233f48fb49ee814f51bfb009717d846e98ad0a89975864ad2292",
       "fingerprintScope": "task definition excluding provenance label",
       "sourceFiles": [
         {
           "path": "assets/project-bank.js",
-          "sha256": "71238546f572e14340bc2767b56c9aae2d882af61e8571f004ed6ca487a775c8"
+          "sha256": "4079451a861f4698585f24a5ad9dafb5b90ea5399bb40b3019db32cd651ff632"
         },
         {
           "path": "assets/project-bank-v1.js",
@@ -39705,6 +39976,10 @@
         {
           "path": "assets/basic-logic-project-bank.js",
           "sha256": "fd75a7a7430402d99225f2e10a64b7489f41863c575e788d3e24362eb6ab10a2"
+        },
+        {
+          "path": "assets/accounting-project-bank.js",
+          "sha256": "a08dfef9cb082537c639f4c38cb39aef4e961d52816b7a0de4a2906be420e6ea"
         }
       ],
       "sourceReview": {
@@ -39725,14 +40000,14 @@
       "module": "geometry",
       "taskId": "ge-p01",
       "title": "Survey a coastal picnic space",
-      "bankVersion": "quidence-projects-9",
+      "bankVersion": "quidence-projects-10",
       "availability": "active",
       "fingerprint": "e6d87f31fd6e064cc5472dc7fd2053c1168b6eb6c27ca559e15ae778193b8e1f",
       "fingerprintScope": "task definition excluding provenance label",
       "sourceFiles": [
         {
           "path": "assets/project-bank.js",
-          "sha256": "71238546f572e14340bc2767b56c9aae2d882af61e8571f004ed6ca487a775c8"
+          "sha256": "4079451a861f4698585f24a5ad9dafb5b90ea5399bb40b3019db32cd651ff632"
         },
         {
           "path": "assets/project-bank-v1.js",
@@ -39773,6 +40048,10 @@
         {
           "path": "assets/basic-logic-project-bank.js",
           "sha256": "fd75a7a7430402d99225f2e10a64b7489f41863c575e788d3e24362eb6ab10a2"
+        },
+        {
+          "path": "assets/accounting-project-bank.js",
+          "sha256": "a08dfef9cb082537c639f4c38cb39aef4e961d52816b7a0de4a2906be420e6ea"
         }
       ],
       "sourceReview": {
@@ -39793,14 +40072,14 @@
       "module": "geometry",
       "taskId": "ge-p02",
       "title": "Rotate a cycling route and check a shortcut",
-      "bankVersion": "quidence-projects-9",
+      "bankVersion": "quidence-projects-10",
       "availability": "active",
       "fingerprint": "7c0640bd61a728074139da6ef7cee0403251bfb382c97a718f84aef4113aed03",
       "fingerprintScope": "task definition excluding provenance label",
       "sourceFiles": [
         {
           "path": "assets/project-bank.js",
-          "sha256": "71238546f572e14340bc2767b56c9aae2d882af61e8571f004ed6ca487a775c8"
+          "sha256": "4079451a861f4698585f24a5ad9dafb5b90ea5399bb40b3019db32cd651ff632"
         },
         {
           "path": "assets/project-bank-v1.js",
@@ -39841,6 +40120,10 @@
         {
           "path": "assets/basic-logic-project-bank.js",
           "sha256": "fd75a7a7430402d99225f2e10a64b7489f41863c575e788d3e24362eb6ab10a2"
+        },
+        {
+          "path": "assets/accounting-project-bank.js",
+          "sha256": "a08dfef9cb082537c639f4c38cb39aef4e961d52816b7a0de4a2906be420e6ea"
         }
       ],
       "sourceReview": {
@@ -39861,14 +40144,14 @@
       "module": "physics-1",
       "taskId": "p1-p01",
       "title": "A school-club cart and a collision check",
-      "bankVersion": "quidence-projects-9",
+      "bankVersion": "quidence-projects-10",
       "availability": "active",
       "fingerprint": "564d2481b894a6bf6cd1b121068ef18fb02f68223edb35b1708ad8c8b0d8c73d",
       "fingerprintScope": "task definition excluding provenance label",
       "sourceFiles": [
         {
           "path": "assets/project-bank.js",
-          "sha256": "71238546f572e14340bc2767b56c9aae2d882af61e8571f004ed6ca487a775c8"
+          "sha256": "4079451a861f4698585f24a5ad9dafb5b90ea5399bb40b3019db32cd651ff632"
         },
         {
           "path": "assets/project-bank-v1.js",
@@ -39909,6 +40192,10 @@
         {
           "path": "assets/basic-logic-project-bank.js",
           "sha256": "fd75a7a7430402d99225f2e10a64b7489f41863c575e788d3e24362eb6ab10a2"
+        },
+        {
+          "path": "assets/accounting-project-bank.js",
+          "sha256": "a08dfef9cb082537c639f4c38cb39aef4e961d52816b7a0de4a2906be420e6ea"
         }
       ],
       "sourceReview": {
@@ -39929,14 +40216,14 @@
       "module": "physics-1",
       "taskId": "p1-p02",
       "title": "A floating sensor at an invented coastal field day",
-      "bankVersion": "quidence-projects-9",
+      "bankVersion": "quidence-projects-10",
       "availability": "active",
       "fingerprint": "81fc74add75611d64af0d5aed906fba771295d92689257c014012b793c5fe364",
       "fingerprintScope": "task definition excluding provenance label",
       "sourceFiles": [
         {
           "path": "assets/project-bank.js",
-          "sha256": "71238546f572e14340bc2767b56c9aae2d882af61e8571f004ed6ca487a775c8"
+          "sha256": "4079451a861f4698585f24a5ad9dafb5b90ea5399bb40b3019db32cd651ff632"
         },
         {
           "path": "assets/project-bank-v1.js",
@@ -39977,6 +40264,10 @@
         {
           "path": "assets/basic-logic-project-bank.js",
           "sha256": "fd75a7a7430402d99225f2e10a64b7489f41863c575e788d3e24362eb6ab10a2"
+        },
+        {
+          "path": "assets/accounting-project-bank.js",
+          "sha256": "a08dfef9cb082537c639f4c38cb39aef4e961d52816b7a0de4a2906be420e6ea"
         }
       ],
       "sourceReview": {
@@ -39997,14 +40288,14 @@
       "module": "physics-2",
       "taskId": "p2-p01",
       "title": "An insulated drink station for an invented sports day",
-      "bankVersion": "quidence-projects-9",
+      "bankVersion": "quidence-projects-10",
       "availability": "active",
       "fingerprint": "4d4621968a96f2d7553bf58d955f065fc871418d63e63f63dcaf4c52ea2b699d",
       "fingerprintScope": "task definition excluding provenance label",
       "sourceFiles": [
         {
           "path": "assets/project-bank.js",
-          "sha256": "71238546f572e14340bc2767b56c9aae2d882af61e8571f004ed6ca487a775c8"
+          "sha256": "4079451a861f4698585f24a5ad9dafb5b90ea5399bb40b3019db32cd651ff632"
         },
         {
           "path": "assets/project-bank-v1.js",
@@ -40045,6 +40336,10 @@
         {
           "path": "assets/basic-logic-project-bank.js",
           "sha256": "fd75a7a7430402d99225f2e10a64b7489f41863c575e788d3e24362eb6ab10a2"
+        },
+        {
+          "path": "assets/accounting-project-bank.js",
+          "sha256": "a08dfef9cb082537c639f4c38cb39aef4e961d52816b7a0de4a2906be420e6ea"
         }
       ],
       "sourceReview": {
@@ -40065,14 +40360,14 @@
       "module": "physics-2",
       "taskId": "p2-p02",
       "title": "An optical counting station and its power supply",
-      "bankVersion": "quidence-projects-9",
+      "bankVersion": "quidence-projects-10",
       "availability": "active",
       "fingerprint": "37be50b0ca7a3b21a3934bb4fe18d0c9e12de59c378976687c63d0a8821e862b",
       "fingerprintScope": "task definition excluding provenance label",
       "sourceFiles": [
         {
           "path": "assets/project-bank.js",
-          "sha256": "71238546f572e14340bc2767b56c9aae2d882af61e8571f004ed6ca487a775c8"
+          "sha256": "4079451a861f4698585f24a5ad9dafb5b90ea5399bb40b3019db32cd651ff632"
         },
         {
           "path": "assets/project-bank-v1.js",
@@ -40113,6 +40408,10 @@
         {
           "path": "assets/basic-logic-project-bank.js",
           "sha256": "fd75a7a7430402d99225f2e10a64b7489f41863c575e788d3e24362eb6ab10a2"
+        },
+        {
+          "path": "assets/accounting-project-bank.js",
+          "sha256": "a08dfef9cb082537c639f4c38cb39aef4e961d52816b7a0de4a2906be420e6ea"
         }
       ],
       "sourceReview": {
@@ -40133,14 +40432,14 @@
       "module": "physics",
       "taskId": "ph-p01",
       "title": "Can the campus model cart stop in the marked zone?",
-      "bankVersion": "quidence-projects-9",
+      "bankVersion": "quidence-projects-10",
       "availability": "historical-only",
       "fingerprint": "82212ce0cfb98e8b1ec29249139c14c8911051c9202622519600028356f0c722",
       "fingerprintScope": "task definition excluding provenance label",
       "sourceFiles": [
         {
           "path": "assets/project-bank.js",
-          "sha256": "71238546f572e14340bc2767b56c9aae2d882af61e8571f004ed6ca487a775c8"
+          "sha256": "4079451a861f4698585f24a5ad9dafb5b90ea5399bb40b3019db32cd651ff632"
         },
         {
           "path": "assets/project-bank-v1.js",
@@ -40181,6 +40480,10 @@
         {
           "path": "assets/basic-logic-project-bank.js",
           "sha256": "fd75a7a7430402d99225f2e10a64b7489f41863c575e788d3e24362eb6ab10a2"
+        },
+        {
+          "path": "assets/accounting-project-bank.js",
+          "sha256": "a08dfef9cb082537c639f4c38cb39aef4e961d52816b7a0de4a2906be420e6ea"
         }
       ],
       "sourceReview": {
@@ -40201,14 +40504,14 @@
       "module": "physics",
       "taskId": "ph-p02",
       "title": "Can the school event keep its lights on?",
-      "bankVersion": "quidence-projects-9",
+      "bankVersion": "quidence-projects-10",
       "availability": "historical-only",
       "fingerprint": "5e47d669d739ab46043c66b52cfc57f8128ff8f97d89930f621dacc740d54bc8",
       "fingerprintScope": "task definition excluding provenance label",
       "sourceFiles": [
         {
           "path": "assets/project-bank.js",
-          "sha256": "71238546f572e14340bc2767b56c9aae2d882af61e8571f004ed6ca487a775c8"
+          "sha256": "4079451a861f4698585f24a5ad9dafb5b90ea5399bb40b3019db32cd651ff632"
         },
         {
           "path": "assets/project-bank-v1.js",
@@ -40249,6 +40552,10 @@
         {
           "path": "assets/basic-logic-project-bank.js",
           "sha256": "fd75a7a7430402d99225f2e10a64b7489f41863c575e788d3e24362eb6ab10a2"
+        },
+        {
+          "path": "assets/accounting-project-bank.js",
+          "sha256": "a08dfef9cb082537c639f4c38cb39aef4e961d52816b7a0de4a2906be420e6ea"
         }
       ],
       "sourceReview": {
@@ -40269,14 +40576,14 @@
       "module": "pre-algebra",
       "taskId": "pa-p01",
       "title": "Can the running club serve everyone?",
-      "bankVersion": "quidence-projects-9",
+      "bankVersion": "quidence-projects-10",
       "availability": "active",
       "fingerprint": "c16504273193cf17380e2c23db0bffd87154ac9d39ecf1028577eebc39e4194c",
       "fingerprintScope": "task definition excluding provenance label",
       "sourceFiles": [
         {
           "path": "assets/project-bank.js",
-          "sha256": "71238546f572e14340bc2767b56c9aae2d882af61e8571f004ed6ca487a775c8"
+          "sha256": "4079451a861f4698585f24a5ad9dafb5b90ea5399bb40b3019db32cd651ff632"
         },
         {
           "path": "assets/project-bank-v1.js",
@@ -40317,6 +40624,10 @@
         {
           "path": "assets/basic-logic-project-bank.js",
           "sha256": "fd75a7a7430402d99225f2e10a64b7489f41863c575e788d3e24362eb6ab10a2"
+        },
+        {
+          "path": "assets/accounting-project-bank.js",
+          "sha256": "a08dfef9cb082537c639f4c38cb39aef4e961d52816b7a0de4a2906be420e6ea"
         }
       ],
       "sourceReview": {
@@ -40337,14 +40648,14 @@
       "module": "pre-algebra",
       "taskId": "pa-p02",
       "title": "A field-trip map and a bus deadline",
-      "bankVersion": "quidence-projects-9",
+      "bankVersion": "quidence-projects-10",
       "availability": "active",
       "fingerprint": "511bce71265595d91b55f09a3b823f5d636e07f79f9f852607a9b5fd46249576",
       "fingerprintScope": "task definition excluding provenance label",
       "sourceFiles": [
         {
           "path": "assets/project-bank.js",
-          "sha256": "71238546f572e14340bc2767b56c9aae2d882af61e8571f004ed6ca487a775c8"
+          "sha256": "4079451a861f4698585f24a5ad9dafb5b90ea5399bb40b3019db32cd651ff632"
         },
         {
           "path": "assets/project-bank-v1.js",
@@ -40385,6 +40696,10 @@
         {
           "path": "assets/basic-logic-project-bank.js",
           "sha256": "fd75a7a7430402d99225f2e10a64b7489f41863c575e788d3e24362eb6ab10a2"
+        },
+        {
+          "path": "assets/accounting-project-bank.js",
+          "sha256": "a08dfef9cb082537c639f4c38cb39aef4e961d52816b7a0de4a2906be420e6ea"
         }
       ],
       "sourceReview": {
