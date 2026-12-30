@@ -2,7 +2,7 @@
 
 - **What:** the question before lesson 1 used words that the lesson explains only afterwards ("assets", "liabilities", "owner's equity"). It now asks the same thing in everyday words, and its explanation gives the terms. Before and after, and what an AI reader said: `review/accounting-first-set-choices-20261229.md`.
 - **Saved answers:** both earlier wordings are kept, and every answer is shown with the wording it was given to. Nothing else in the course changed.
-- **Checked:** a test compares each new choice with the one it replaces and fails if a term comes back. `npm test` passes. The 27 browser suites are still running in both fonts; the result follows in the next commit.
+- **Checked:** a test compares each new choice with the one it replaces and fails if a term comes back. `npm test` passes. All 27 browser suites pass in both fonts (54 of 54).
 - **Open:** the question before lesson 2 uses "net income" before the course explains it. No accounting teacher and no learner has read the new question.
 
 ## 2026-12-30 · Financial Accounting: lesson 5, closing the month
