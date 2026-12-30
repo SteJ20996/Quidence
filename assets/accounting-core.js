@@ -89,8 +89,22 @@ function cashFlow(entries){
  return{...flow,change:flow.operating+flow.investing+flow.financing};
 }
 
+// Closing the books at the end of a period. The accounts that count one period (revenue, expenses and withdrawals) are
+// emptied into the owner's capital, each by writing its balance on its other side. A part with nothing in it has no entry.
+const PERIOD_TYPES=['revenue','expense','contraEquity'];
+const countsOnePeriod=id=>PERIOD_TYPES.includes(ACCOUNTS[id].type);
+function closingEntries(entries){
+ const b=balances(entries),out={};
+ for(const [part,type]of[['revenue','revenue'],['expenses','expense'],['withdrawals','contraEquity']]){
+  const emptied=IDS.filter(id=>ACCOUNTS[id].type===type&&b[id]!==0).map(id=>line(id,other(typeOf(id).up),b[id]));if(!emptied.length)continue;
+  const capital=line('capital',other(emptied[0].side),add(emptied.map(l=>({amount:l.amount}))));
+  out[part]={lines:capital.side==='debit'?[capital,...emptied]:[...emptied,capital]};
+ }
+ return out;
+}
+
 // A dollar amount as the course writes it, with a true minus sign (U+2212).
 const money=n=>(n<0?'−':'')+'$'+Math.abs(n).toLocaleString('en-US');
-const api={TYPES,ACCOUNTS,IDS,ACTIVITIES,typeOf,other,sideFor,directionFor,line,entry,total,balanced,balances,totals,trialBalance,incomeStatement,equityStatement,balanceSheet,cashFlow,money};
+const api={TYPES,ACCOUNTS,IDS,ACTIVITIES,typeOf,other,sideFor,directionFor,line,entry,total,balanced,balances,totals,trialBalance,incomeStatement,equityStatement,balanceSheet,cashFlow,countsOnePeriod,closingEntries,money};
 if(typeof module==='object'&&module.exports)module.exports=api;else root.QuidenceAccountingCore=api;
 })(typeof window==='undefined'?globalThis:window);

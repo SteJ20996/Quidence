@@ -1,5 +1,5 @@
 'use strict';
-// Plays the Financial Accounting page in a real browser: every step of the four lessons with its model, and the whole
+// Plays the Financial Accounting page in a real browser: every step of the five lessons with its model, and the whole
 // practice, answered, checked, saved, reloaded and carried on, and the three field projects from the course page to the report, at desktop and phone widths, with no page errors.
 const assert=require('node:assert/strict');
 const {chromium}=require('playwright'),{createServer}=require('../backend/server.cjs'),{pageProblems}=require('./accessibility-audit.cjs');
@@ -92,12 +92,34 @@ const [ONE,TWO]=B.SETS;
  async function earlierChoices(theme,width){
   const {context,page}=await open(theme,width),where=`${theme} ${width} earlier choices`,E=require('../assets/course-engine.js').create(C),l=C.LESSONS[0],state=E.fresh(),old=t=>C.RETIRED.find(r=>r.id===t.replaces?.[0])||t,first=old(l.predict),lesson=page.locator('#answer-form');
   state.lessons[0].seenSteps=[0,1,2,3];for(const [k,t]of[l.predict,...l.checks].map(old).entries()){E.update(state,t.id,{choices:[k?t.correct[0]:'1'],explanation:'Reason '+k,otherHelp:false});assert(E.submit(state,t.id,k?'check':'predict'));}
-  Object.assign(state,{contentVersion:'accounting-1',lessonIndex:0,view:'lesson',stage:'review'});state.lessons[0].reviewed=true;
+  Object.assign(state,{contentVersion:'accounting-1',lessonIndex:0,view:'lesson',stage:'review'});state.lessons[0].reviewed=true;state.lessons.pop();state.labs.pop();
   await page.goto(url);await page.evaluate(([k,v])=>localStorage.setItem(k,v),[E.SCHEMA,JSON.stringify(state)]);await page.reload();
   assert.match(await page.locator('#app .review').innerText(),/You answered an earlier wording of this question/);assert((await page.locator('#app .review').innerText()).includes('because the shop has more money'));
   await page.locator('[data-phase="predict"]').click();assert.deepEqual((await lesson.locator('.answer-option span').allInnerTexts()).sort(),[...first.options.map(o=>o.label),'I’m not sure yet'].sort());assert.equal(await lesson.locator('input:checked').count(),1);assert.equal(await lesson.locator('[name="explanation"]').inputValue(),'Reason 0');await tidy(page,where,'#app');
   for(let i=0;i<2;i++){await page.locator('#app [data-q-over]').click();await page.locator('dialog.q-over [data-q-clear]').click();if(!i){await lesson.locator('input[value="unsure"]').check();await lesson.locator('button[type="submit"]').click();}}
   assert.deepEqual((await lesson.locator('.answer-option span').allInnerTexts()).sort(),[...l.predict.options.map(o=>o.label),'I’m not sure yet'].sort());assert.equal(await lesson.locator('input:checked').count(),0);await tidy(page,where+' new','#app');
+  await context.close();
+ }
+ // Someone who finished the four lessons before the fifth one came: the page says that there is a new lesson, every answer
+ // is still there, and lesson 5 can be worked through, with right answers, up to the summary of all five.
+ async function fifthLesson(theme,width){
+  const {context,page}=await open(theme,width),where=`${theme} ${width} lesson 5`,E=require('../assets/course-engine.js').create(C),state=E.fresh(),l=C.LESSONS[4],form=page.locator('#answer-form'),saved=()=>page.evaluate(k=>JSON.parse(localStorage.getItem(k)),E.SCHEMA);
+  for(const [i,x]of C.LESSONS.slice(0,4).entries()){for(const [k,t]of[x.predict,...x.checks].entries()){E.update(state,t.id,{choices:[t.correct[0]],explanation:`Reason ${i} ${k}`,otherHelp:false});assert(E.submit(state,t.id,k?'check':'predict'));}state.lessons[i]={seenSteps:[0,1,2,3],reviewed:true};}
+  Object.assign(state,{contentVersion:'accounting-3',view:'summary',lessonIndex:3,stage:'review',questionIndex:1});state.lessons.pop();state.labs.pop();
+  await page.goto(url);await page.evaluate(([k,v])=>localStorage.setItem(k,v),[E.SCHEMA,JSON.stringify(state)]);await page.reload();
+  assert.match(await page.locator('.course-update').innerText(),/A new lesson was added after you started/);await tidy(page,where+' start','#app');
+  await page.locator('[data-action="open"][data-index="4"]').first().click();
+  // The value of a choice in the page is its place, not its answer, so the right one is found by its words.
+  const answer=async t=>{await form.locator('.answer-option span').getByText(t.options.find(o=>o.id===t.correct[0]).label,{exact:true}).click();await form.locator('[name="explanation"]').fill('My reason.');await form.locator('button[type="submit"]').click();await page.locator('[data-q-check]').click();};
+  await answer(l.predict);
+  const said=()=>page.locator('#lab-graphs').innerText(),capital=['$6,000','$10,500','$8,000','$7,500'];
+  for(let step=0;step<4;step++){await page.locator('#step-prediction').fill('My guess');await page.locator('[data-action="save-step-prediction"]').click();await page.locator('#lab-graphs .books-table').first().waitFor();
+   const stage=l.controls[0].options[step][0];await page.locator('[data-lab="stage"]').selectOption(stage);assert((await said()).includes('Owner’s Capital '+capital[step]+'.'),stage);assert.equal(/Closing entry for/.test(await said()),step>0,stage);
+   await page.locator('[data-action="next-step"]').click();}
+  for(const t of l.checks)await answer(t);
+  await page.locator('#app .review').waitFor();await tidy(page,where+' review','#app');
+  const now=await saved();assert(E.hydrate(now));assert.equal(now.contentVersion,C.VERSION);for(const [id,r]of Object.entries(state.records))assert.deepEqual(now.records[id],r,id);assert.equal(l.checks.every(t=>now.records[t.id].draft.choices[0]===t.correct[0]),true);
+  await page.locator('[data-action="continue"]').click();assert.match(await page.locator('#app').innerText(),/Closing the month/);assert.equal((await saved()).view,'summary');await tidy(page,where+' summary','#app');
   await context.close();
  }
  // Starting over changes to the second set, in a lesson and in every part of the practice, and says so first; the round
@@ -152,9 +174,9 @@ const [ONE,TWO]=B.SETS;
   const broken=await browser.newContext(),p=await broken.newPage();await p.addInitScript(k=>localStorage.setItem(k,'{broken'),B.SCHEMA);await p.goto(url);await p.locator('#books-practice [data-bp="start-sort"]').click();assert.equal(await p.evaluate(k=>localStorage.getItem(k),B.SCHEMA),'{broken');await broken.close();
  }
  try{
-  const jobs=[()=>lessons('classic',1280),()=>lessons('atlas',320),()=>practice('studio',1280,'sides'),()=>practice('paper',320,'effects'),()=>practice('classic',375,'sides'),()=>secondSet('atlas',1280),()=>secondSet('studio',375),()=>examples('studio',1280,'sides'),()=>examples('paper',320,'effects'),()=>examples('atlas',375,'sides'),()=>examples('classic',320,'sides'),()=>earlierChoices('studio',320),()=>projects('studio',1280),()=>projects('paper',320),()=>projects('atlas',375),()=>projects('classic',320),twoTabs];
+  const jobs=[()=>lessons('classic',1280),()=>lessons('atlas',320),()=>practice('studio',1280,'sides'),()=>practice('paper',320,'effects'),()=>practice('classic',375,'sides'),()=>secondSet('atlas',1280),()=>secondSet('studio',375),()=>examples('studio',1280,'sides'),()=>examples('paper',320,'effects'),()=>examples('atlas',375,'sides'),()=>examples('classic',320,'sides'),()=>earlierChoices('studio',320),()=>fifthLesson('studio',1280),()=>fifthLesson('paper',320),()=>projects('studio',1280),()=>projects('paper',320),()=>projects('atlas',375),()=>projects('classic',320),twoTabs];
   // Two at a time.
   await Promise.all([0,1].map(async()=>{while(jobs.length)await jobs.shift()();}));
-  assert.deepEqual(errors,[]);console.log(JSON.stringify({accounting:'passed',lessons:2,practice:3,secondSet:2,examples:4,earlierChoices:1,projects:4}));
+  assert.deepEqual(errors,[]);console.log(JSON.stringify({accounting:'passed',lessons:2,practice:3,secondSet:2,examples:4,earlierChoices:1,fifthLesson:2,projects:4}));
  }finally{await browser.close();server.close();}
 })().catch(e=>{console.error(e);process.exit(1);});
