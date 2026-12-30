@@ -72,7 +72,7 @@ const corrected=item=>item.right?`${T.journal('What should have been written',it
 
 // Part 2: the accounts, grouped as they stand in the books.
 const GROUPS=[['Assets: what the shop has',['asset','contraAsset']],['Liabilities: what it owes',['liability']],['Owner’s equity',['equity','contraEquity']],['Revenue',['revenue']],['Expenses',['expense']]];
-const inGroup=types=>A.IDS.filter(id=>types.includes(ACCOUNTS[id].type));
+const inGroup=types=>A.IDS.filter(id=>types.includes(ACCOUNTS[id].type)&&!ACCOUNTS[id].lessonOnly);
 const options=chosen=>`<option value="">Choose an account</option>`+GROUPS.map(([g,types])=>`<optgroup label="${esc(g)}">${inGroup(types).map(id=>`<option value="${id}" ${chosen===id?'selected':''}>${esc(ACCOUNTS[id].name)}</option>`).join('')}</optgroup>`).join('');
 const choose=(list,chosen,empty)=>`<option value="">${esc(empty)}</option>`+list.map(([v,l])=>`<option value="${v}" ${chosen===v?'selected':''}>${esc(l)}</option>`).join('');
 const gloss=id=>Object.hasOwn(ACCOUNTS,id||'')?`Holds ${ACCOUNTS[id].plain}.`:'';

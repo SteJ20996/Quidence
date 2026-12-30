@@ -42,8 +42,8 @@ function build(){
  // Financial Accounting: the lesson questions and the practice. Written for Quidence without opening an accounting textbook;
  // nobody has compared them with one, and no accounting teacher has checked how the events are classified.
  const accounting=require('../courses/accounting/content.js'),books=require('../assets/accounting-books.js'),accountingNote='Written with an AI tool, with an invented shop and numbers chosen for Quidence. Not compared with accounting textbooks or problem collections, and not checked by an accounting teacher (review/accounting-pilot-20261228.md).',secondNote=accountingNote.replace('.md)','.md, review/accounting-second-set-20261229.md)'),choicesNote=accountingNote.replace('.md)','.md, review/accounting-first-set-choices-20261229.md)');
- // Lessons 5 and 6 came later, each with both of its sets at once.
- const later=lesson=>/^accounting-lesson-[56]$/.test(lesson.id)?accountingNote.replace('.md)',`.md, review/${lesson.id}-20261230.md)`):null;
+ // Lessons 5 to 7 came later, each with both of its sets at once.
+ const later=lesson=>/^accounting-lesson-[567]$/.test(lesson.id)?accountingNote.replace('.md)',`.md, review/${lesson.id}-20261230.md)`):null;
  for(const lesson of accounting.LESSONS)for(const task of [lesson.predict,...lesson.checks])add('lesson','accounting',task,['assets/accounting-content.js'],{bankVersion:accounting.VERSION,automatedReference:'tests/accounting.test.cjs',sourceConcern:task.replaces?choicesNote:later(lesson)||accountingNote});
  const reading=accountingNote.replace('.md)','.md, review/accounting-practice-reading-20261230.md)');
  const practice=set=>{for(const task of [...set.sort,...set.books,...set.mistakes,...set.read])add('accounting-practice','accounting',{...task,title:task.text},['assets/accounting-books.js'],{bankVersion:'accounting-books-'+set.set,automatedReference:'tests/accounting.test.cjs',sourceConcern:set.read.includes(task)?reading:set.set===1?accountingNote:secondNote});};

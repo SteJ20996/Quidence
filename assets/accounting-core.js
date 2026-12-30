@@ -33,7 +33,9 @@ const ACCOUNTS={
  suppliesUsed:{name:'Supplies Expense',type:'expense',plain:'the cost of the supplies used up'},
  wages:{name:'Wages Expense',type:'expense',plain:'the cost of the helper’s work'},
  depreciation:{name:'Depreciation Expense',type:'expense',plain:'the part of the equipment’s cost that belongs to this month'},
- interest:{name:'Interest Expense',type:'expense',plain:'the cost of borrowing for the time that has passed'}
+ interest:{name:'Interest Expense',type:'expense',plain:'the cost of borrowing for the time that has passed'},
+ // Only lesson 7 uses this account, so the practice does not offer it.
+ bankFees:{name:'Bank Fees Expense',type:'expense',plain:'what the bank charges for keeping the account',lessonOnly:true}
 };
 // plain says what an account holds, in everyday words.
 const IDS=Object.keys(ACCOUNTS);
