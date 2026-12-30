@@ -1,3 +1,10 @@
+## 2026-12-30 · Financial Accounting: practice part 4, read the statements
+
+- **What:** nine questions about the statements that part 2 of the practice ends with, for each of its two months (18 in all). Four of the nine ask for a number. Known mistakes have a message of their own, which appears with the answer. Details, limits and what the reader found: `review/accounting-practice-reading-20261230.md`.
+- **Saved answers:** parts 1 to 3 are unchanged, letter for letter. A record from before this part opens with every answer.
+- **Checked:** all numbers are worked out again from the entries of each month. An AI reader without the key answered all 18 as the key does, and named five claims or numbers that were wrong or misleading; they were corrected. The last wording changes had no other reader. `npm test` passes. All 27 browser suites pass in both fonts (54 of 54).
+- **Open:** no accounting teacher and no learner has seen the questions. No study was found on whether reading one's own statements teaches more.
+
 ## 2026-12-30 · Financial Accounting: lesson 6, reading the statements
 
 - **What:** a sixth lesson on what somebody can learn from finished statements: net income as a share of revenue, what is due within a year, the way from net income to cash, and what the statements leave out. It has a model of two invented shops and two sets of three questions. Rules, sources and their gaps, and limits: `review/accounting-lesson-6-20261230.md`.

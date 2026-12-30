@@ -309,8 +309,10 @@ test('amounts are read as a learner writes them',()=>{
  for(const [s,n]of[['600',600],['$600',600],['1,200',1200],[' 15.00 ',15],['0.5',.5]])assert.equal(B.parseAmount(s),n,s);for(const s of['','abc','-5','6e2','1/2','600 dollars',null])assert.equal(B.parseAmount(s),null,String(s));
 });
 
-const run=(answers,items,make)=>({set:B.SETS.find(s=>s.sort===items||s.mistakes===items).set,startedAt:NOW,answers:items.slice(0,answers).map((x,i)=>({item:x.id,reason:'The shop has it.',unsure:false,at:NOW,...make(x,i)}))});
-function full(level='sides',set=ONE){const r=B.fresh();r.sort.push(run(12,set.sort,s=>({choice:s.answer})));r.mistakes.push(run(10,set.mistakes,m=>({what:m.what,income:B.incomeAnswer(m)})));
+const run=(answers,items,make)=>({set:B.SETS.find(s=>[s.sort,s.mistakes,s.read].includes(items)).set,startedAt:NOW,answers:items.slice(0,answers).map((x,i)=>({item:x.id,reason:'The shop has it.',unsure:false,at:NOW,...make(x,i)}))});
+// The right answer to a question about the statements, as a learner would type or choose it.
+const solved=x=>({answer:x.options?x.answer:x.id[1]==='2'?String(Math.round(x.value)):x.id[1]==='5'?x.value.toFixed(1):A.money(x.value)});
+function full(level='sides',set=ONE){const r=B.fresh();r.sort.push(run(12,set.sort,s=>({choice:s.answer})));r.mistakes.push(run(10,set.mistakes,m=>({what:m.what,income:B.incomeAnswer(m)})));r.read.push(run(9,set.read,solved));
  r.books.push({set:set.set,level,startedAt:NOW,actions:set.books.map(x=>({type:'try',entry:x.id,at:NOW,...answer(x,level)}))});return r;}
 test('a record keeps the answers only, and results are worked out from it',()=>{
  for(const set of B.SETS){const r=full('sides',set),again=B.hydrate(JSON.stringify(r));assert.deepEqual(again,r);assert.doesNotMatch(JSON.stringify(r),/correct|score/);
@@ -321,12 +323,12 @@ test('a record keeps the answers only, and results are worked out from it',()=>{
  const w=B.summary(B.hydrate(wrong).books[0]);assert.deepEqual([w.posted,w.first,w.shown,w.kinds.account],[3,2,1,1]);
 });
 test('a record that does not fit is refused as a whole',()=>{
- const broken=[r=>{r.schema='other';},r=>{r.version=2;},r=>{r.sort='';},r=>{r.sort[0].set=2;},r=>{r.books[0].set=2;},r=>{r.mistakes[0].set=3;},r=>{delete r.sort[0].set;},r=>{r.sort[0].answers[0].choice='both';},r=>{r.sort[0].answers[0].item='s2';},r=>{r.sort[0].answers[0].reason=null;},r=>{delete r.sort[0].answers[0].reason;},r=>{r.sort[0].answers[0].shownAt='soon';},r=>{r.sort[0].answers[0].reason='x'.repeat(B.TEXT_LIMIT+1);},r=>{r.sort[0].answers.push(r.sort[0].answers[0]);},r=>{r.mistakes[0].answers[0].income='up';},r=>{r.books[0].level='hard';},r=>{r.books[0].actions[0].entry='b2';},r=>{r.books[0].actions[0].lines.pop();},r=>{r.books[0].actions[0].equity='';},r=>{r.books[0].actions[0].at='soon';},r=>{r.books[0].actions[0].lines[0].account='constructor';},r=>{r.books[0].actions[0].type='edit';}];
+ const broken=[r=>{r.schema='other';},r=>{r.version=2;},r=>{r.sort='';},r=>{r.sort[0].set=2;},r=>{r.books[0].set=2;},r=>{r.mistakes[0].set=3;},r=>{delete r.sort[0].set;},r=>{r.sort[0].answers[0].choice='both';},r=>{r.sort[0].answers[0].item='s2';},r=>{r.sort[0].answers[0].reason=null;},r=>{delete r.sort[0].answers[0].reason;},r=>{r.sort[0].answers[0].shownAt='soon';},r=>{r.sort[0].answers[0].reason='x'.repeat(B.TEXT_LIMIT+1);},r=>{r.sort[0].answers.push(r.sort[0].answers[0]);},r=>{r.mistakes[0].answers[0].income='up';},r=>{r.books[0].level='hard';},r=>{r.books[0].actions[0].entry='b2';},r=>{r.books[0].actions[0].lines.pop();},r=>{r.books[0].actions[0].equity='';},r=>{r.books[0].actions[0].at='soon';},r=>{r.books[0].actions[0].lines[0].account='constructor';},r=>{r.books[0].actions[0].type='edit';},r=>{r.read='';},r=>{r.read=null;},r=>{r.read[0].set=2;},r=>{r.read[0].answers[0].answer='up';},r=>{r.read[0].answers[1].answer='many';},r=>{r.read[0].answers[1].answer=17;},r=>{r.read[0].answers[1].answer='1'.repeat(41);},r=>{r.read[0].answers.push(r.read[0].answers[0]);}];
  for(const [i,change]of broken.entries()){const r=full();change(r);assert.equal(B.hydrate(r),null,'change '+i);}
  for(const x of['{broken','null','[]',null,undefined,5])assert.equal(B.hydrate(x),null);
 });
 test('the panel shows each question, check and result, and writes nothing a learner typed as markup',()=>{
- const empty=B.fresh();for(const part of['sort','books','mistakes'])clean(P.view(empty,{part}),part);
+ const empty=B.fresh();for(const part of['sort','books','mistakes','read'])clean(P.view(empty,{part}),part);
  for(const set of B.SETS)for(const n of[0,1,5,12]){const r=B.fresh();r.sort.push(run(n,set.sort,(s,i)=>({choice:i!==2?s.answer:s.answer==='asset'?'neither':'asset'})));const html=P.view(r,{part:'sort'});clean(html,'sort '+n);assert.match(html,n===12?/11 of 12 right/:new RegExp(`${n+1} of 12`));if(n&&n<12){const asked=P.view(r,{part:'sort',at:n-1}),open=P.view(r,{part:'sort',at:n-1,shown:true});clean(asked,'sort answered');clean(open,'sort answer opened');assert.match(asked,/Want to see the answer\?/);assert.doesNotMatch(asked,/id="q-answer"/,'The answer waits until the learner asks');assert.match(open,/id="q-answer"/);}}
  for(const set of B.SETS)set.mistakes.forEach((m,i)=>{const r=B.fresh();r.mistakes.push(run(i+1,set.mistakes,x=>({what:x.what,income:B.incomeAnswer(x)})));const html=P.view(r,{part:'mistakes',at:i,shown:true});clean(html,m.id);assert.match(html,/Right\./);assert.equal(/What should have been written/.test(html),!!m.right,m.id);
   // The effect named under the right entry agrees with the answer about net income.
@@ -335,11 +337,66 @@ test('the panel shows each question, check and result, and writes nothing a lear
  const done=P.view(full(),{part:'books'});for(const s of['made $365 in March, but its everyday work used up $300 of cash','10,130','5,965','Balance sheet, March 31'])assert(done.includes(s),s);
  const june=P.view(full('sides',TWO),{part:'books'});for(const s of['made $1,126 in June, and its everyday work brought in $1,410 of cash','12,660','7,376','Balance sheet, June 30'])assert(june.includes(s),s);
  // Where the next round goes: to new questions the first time, and back to the earlier ones after that.
- for(const part of['sort','books','mistakes']){const once=full(),twice=full();twice[part].push(full('sides',TWO)[part][0]);assert.match(P.view(once,{part}),/(?:new questions, about another shop|another shop, with new events): Cedar Row/,part);const back=P.view(twice,{part});assert.match(back,/(?:goes back to the questions about|the books of) Pebble Lane/,part);for(const s of B.SETS)assert(back.includes(`<small>${s.shop.name}`),'the list of rounds says which questions they had');}
+ for(const part of['sort','books','mistakes','read']){const once=full(),twice=full();twice[part].push(full('sides',TWO)[part][0]);assert.match(P.view(once,{part}),/(?:new questions, about another shop|another shop, with new events): Cedar Row/,part);const back=P.view(twice,{part});assert.match(back,/(?:goes back to the questions about|the books of) Pebble Lane/,part);for(const s of B.SETS)assert(back.includes(`<small>${s.shop.name}`),'the list of rounds says which questions they had');}
  assert.match(P.view(full('sides',TWO),{part:'mistakes',at:0}),/July’s net income is…/);
  const evil=B.fresh();evil.sort.push(run(1,ONE.sort,()=>({choice:'asset',reason:'<img src=x onerror=alert(1)>'})));for(const shown of[false,true])assert.doesNotMatch(P.view(evil,{part:'sort',at:0,shown}),/<img/);
  // A reason is asked for after an answer without one, and an answer never waits for it.
  const quiet=B.fresh();quiet.sort.push(run(1,ONE.sort,()=>({choice:'asset',reason:''})));assert(B.hydrate(quiet),'An answer without a reason is a full answer');assert.match(P.view(quiet,{part:'sort',at:0}),/Now say why/);assert.doesNotMatch(P.view(quiet,{part:'sort'}),/optional|required/i);
+});
+// Part 4. The key is written by hand here, and every number is worked out again from the entries of the month.
+const READ_KEY=[['operating',17,'this',1165,6.7,'revenue','rent',45,'late'],['income',46,'other',1284,8.5,'cash','orchestra',226,'price']];
+const figures=set=>{const e=set.books.map(x=>x.entry),i=A.incomeStatement(e),b=A.balances(e),c=A.cashFlow(e),current=b.cash+b.receivable+b.supplies+b.prepaidRent,due=b.payable+b.wagesPayable+b.interestPayable+b.unearned;return{e,i,b,c,current,due};};
+test('the nine questions of each month match a key written by hand, and every number comes out of the statements',()=>{
+ B.SETS.forEach((set,k)=>{const q=set.read,{i,b,c,current,due}=figures(set),net=i.netIncome,rev=i.totalRevenue,[,share,,owed,ratio,,,work]=q;
+  assert.deepEqual(q.map(x=>x.id),READ_KEY[k].map((_,n)=>'rt'[k]+(n+1)));q.forEach((x,n)=>{const key=READ_KEY[k][n];assert.equal(B.readRight(x,String(key)),true,x.id);assert(x.text.length<330&&x.why.length>40,x.id);
+   if(x.options){assert.equal(x.answer,key);const ids=x.options.map(o=>o[0]);assert.equal(new Set(ids).size,ids.length);assert.deepEqual(x.slips.map(s=>s[0]).sort(),ids.filter(v=>v!==x.answer).sort(),x.id+': every other choice has its message');}
+   else for(const [v,say]of x.slips){assert(Math.abs(v-x.value)>2*x.within,`${x.id}: ${v} would count as right`);const typed=x.within===0?String(v):v.toFixed(x.within<.1?1:0);assert.equal(B.readSlip(x,typed),say,`${x.id} ${typed}`);}});
+  assert(Math.abs(share.value-100*net/rev)<1e-9);assert.equal(owed.value,due);assert.equal(ratio.value,current/due);assert.equal(A.currentPart(set.books.map(x=>x.entry)).assets.reduce((n,x)=>n+x.amount,0),current);
+  // What each known mistake gives.
+  const has=(x,list)=>assert.deepEqual(x.slips.map(s=>Math.round(s[0]*1e6)/1e6).sort(),list.map(v=>Math.round(v*1e6)/1e6).sort(),x.id),all=A.balanceSheet(set.books.map(x=>x.entry)).totalAssets,loan=b.note,out=b.withdrawals;
+  has(share,[100*i.totalExpenses/rev,100*net/i.totalExpenses,rev/net,...(k?[100*c.operating/rev]:[])]);
+  has(owed,[due+loan,due-b.unearned,due-b.interestPayable,due-b.interestPayable-b.unearned]);
+  has(ratio,[all/due,(all+b.accumulated)/due,current/(due+loan),b.cash/due,due/current]);
+  const pay=[320,900][k];assert(work.text.includes('$'+pay));assert.equal(work.value,net-pay);has(work,[net-out,net-out-pay,net+pay,net,...(k?[]:[net+c.operating])]);
+  // The numbers that are quoted in the choices and the explanations.
+  const said=(x,list)=>{const text=[x.why,...(x.options||[]).map(o=>o[1]),...x.slips.map(s=>s[1])].join(' ');for(const n of list)assert(text.includes(typeof n==='number'?A.money(n).replace('-','−'):n),`${x.id}: ${n}`);};
+  said(q[0],[rev,net,c.operating,b.cash,...(k?[]:[b.capital+loan])]);said(share,[net,rev]);said(owed,[b.wagesPayable,b.interestPayable,b.unearned,due,...(k?[]:[b.payable])]);said(ratio,[b.cash,b.receivable,b.supplies,b.prepaidRent,current,due,...(k?[]:[-c.operating,b.capital+loan])]);said(work,[net,pay,out,net-pay]);
+  said(q[8],k?[b.equipment,b.accumulated,b.equipment-b.accumulated,b.suppliesUsed,b.receivable,b.wagesPayable]:[b.receivable,loan,b.rent,b.capital]);
+  // The way from net income to cash: what the seventh question compares.
+  const way={receivable:-b.receivable,supplies:-b.supplies,rent:-b.prepaidRent,depreciation:b.depreciation,payable:b.payable,wages:b.wagesPayable,interest:b.interestPayable,unearned:b.unearned};assert.equal(net+Object.values(way).reduce((n,v)=>n+v,0),c.operating);
+  assert.equal(Math.sign(c.operating-net),k?1:-1);const same=Object.entries(way).filter(([,v])=>Math.sign(v)===(k?1:-1)).sort((x,y)=>Math.abs(y[1])-Math.abs(x[1])).map(x=>x[0]);assert.deepEqual(same.slice(0,2),k?['unearned','wages']:['rent','receivable']);said(q[6],k?[b.unearned,b.wagesPayable,b.receivable]:[b.prepaidRent,b.receivable,b.unearned]);
+  // The other shop of question 3.
+  const [r2,n2]=[[5000,700],[9000,4500]][k];assert(q[2].text.includes(A.money(r2))&&q[2].text.includes(A.money(n2)));assert.equal(n2/r2>net/rev,!!k);assert(n2>net);said(q[2],[100*n2/r2,k?'about $46':'about $17']);});
+ // Question 6, posted as an entry of the next month: what it does to revenue and to cash.
+ assert.equal(figures(ONE).b.unearned,800);assert.equal(figures(TWO).b.receivable,300);
+ const next=[{lines:[A.line('unearned','debit',800),A.line('revenue','credit',800)]},{lines:[A.line('cash','debit',300),A.line('receivable','credit',300)],cash:'operating'}].map(x=>[A.incomeStatement([x]).totalRevenue,x.cash?A.cashFlow([x]).operating:0]);assert.deepEqual(next,[[800,0],[0,300]]);
+ // Most of the cash came from the owner and the bank.
+ assert(figures(ONE).c.operating<0);const j=figures(TWO).c;assert(j.financing>j.operating);
+});
+test('numbers are read as a learner writes them, near answers count, and a wrong one brings the message that fits it',()=>{
+ for(const [s,n]of[['17',17],['$17',17],['17.38',17.38],['1,165',1165],[' $ 65 ',65],['-35',-35],['−35',-35],['−$35',-35],['- 35',-35],['6.678',6.678]])assert.equal(B.parseNumber(s),n,s);for(const s of['','abc','17 dollars','1/2','6e2','--3',null])assert.equal(B.parseNumber(s),null,String(s));
+ const [,share,,owed,ratio,,,work]=ONE.read;for(const s of['17','17.4','17.38','$17'])assert(B.readRight(share,s),s);for(const s of['16','18','83'])assert(!B.readRight(share,s),s);for(const s of['6.7','6.68','6.678'])assert(B.readRight(ratio,s),s);for(const s of['6.6','6.8','7'])assert(!B.readRight(ratio,s),s);assert(!B.readRight(owed,'1166'));
+ assert.match(B.readSlip(owed,'$4,165'),/counts the loan/);assert.match(B.readSlip(work,'−35'),/\$400 that Noor took out/);assert.equal(B.readSlip(owed,'7'),'');assert.equal(B.readSlip(owed,'1165'),'');assert.match(B.readSlip(ONE.read[0],'income'),/no cash moved/);
+});
+test('part 4 shows the statements that part 2 ends with, takes the month that was finished last, and leaves records from before it as they are',()=>{
+ for(const set of B.SETS)for(let n=0;n<=9;n++){const r=B.fresh();r.read.push(run(n,set.read,solved));const html=P.view(r,{part:'read'});clean(html,'read '+n);assert.match(html,n===9?/9 of 9 right/:new RegExp(`${n+1} of 9`));assert.equal(html.includes('Balance sheet, '+set.ends),n<9);
+  if(n){const x=set.read[n-1],asked=P.view(r,{part:'read',at:n-1}),open=P.view(r,{part:'read',at:n-1,shown:true});clean(asked,x.id);clean(open,x.id);assert.match(asked,/Want to see the answer\?/);assert.doesNotMatch(asked,/id="q-answer"/);assert.match(open,/Right\./);assert(open.includes(P.view(r,{part:'read',at:n-1}).match(/<p class="quick-prompt"[^>]*>[^<]*/)[0]));
+   for(const [v,say]of x.slips){const w=JSON.parse(JSON.stringify(r)),typed=x.options?v:x.within===0?String(v):v.toFixed(x.within<.1?1:0);w.read[0].answers[n-1].answer=typed;assert(B.hydrate(w),x.id+typed);const miss=P.view(w,{part:'read',at:n-1,shown:true});clean(miss,x.id+typed);assert.match(miss,/Not yet\./);assert(miss.includes(say.replace(/&/g,'&amp;')),x.id+typed);if(n===9)assert.match(P.view(w,{part:'read'}),/8 of 9 right/);}}}
+ // Nothing says "optional", and the answer is never on the screen before it is asked for.
+ assert.doesNotMatch(P.view(full(),{part:'read'})+P.view(B.fresh(),{part:'read'}),/optional/i);
+ // Which month comes next: the one finished last in part 2, then the other one.
+ const books=(...sets)=>sets.map(s=>full('effects',s).books[0]),half=full('effects',TWO).books[0];half.actions=half.actions.slice(0,5);const next=(b,...r)=>B.nextFor({...B.fresh(),books:b,read:r.map(set=>({set}))},'read');
+ assert.deepEqual([next([]),next(books(ONE)),next(books(ONE,TWO)),next([...books(ONE),half]),next(books(ONE,TWO),1),next(books(ONE),1),next(books(ONE,TWO),2),next([],1)],[1,1,2,1,2,2,1,2]);
+ assert.equal(B.nextFor(full(),'sort'),2);
+ // Somebody who has not kept these books yet is told that the statements show their result.
+ const told=/If you want to work them out yourself first/;assert.match(P.view(B.fresh(),{part:'read'}),told);assert.match(P.view({...B.fresh(),books:[half]},{part:'read'}),told);assert.doesNotMatch(P.view({...B.fresh(),books:books(TWO)},{part:'read'}),told);assert.match(P.view({...B.fresh(),books:books(TWO)},{part:'read'}),/Cedar Row/);
+ assert.match(P.view(full(),{part:'books'}),/data-bp="go-read"/);
+ // A record that was saved before part 4: every answer stays, and nothing is written until the learner does something.
+ const old=full();delete old.read;const text=JSON.stringify(old),map=new Map([[B.SCHEMA,text]]),host={innerHTML:'',events:{},addEventListener(k,f){this.events[k]=f;},querySelector:()=>null,querySelectorAll:()=>[]},up=B.hydrate(text);assert.deepEqual(up,{...old,read:[]});
+ const panel=P.mount(host,{getItem:k=>map.get(k)??null,setItem:(k,v)=>map.set(k,v)});assert.equal(panel.ui.saving,undefined);assert.equal(map.get(B.SCHEMA),text);assert.match(host.innerHTML,/12 of 12 right/);
+ const press=(k,v)=>host.events.click({target:{closest:s=>s==='[data-'+k+']'?{dataset:{[k==='bp'?'bp':'bpPart']:v}}:null},preventDefault(){}});press('bp-part','read');press('bp','start-read');const now=JSON.parse(map.get(B.SCHEMA));assert.deepEqual([now.sort,now.books,now.mistakes],[old.sort,old.books,old.mistakes]);assert.deepEqual(now.read.map(r=>[r.set,r.answers.length]),[[1,0]]);
+ // What was published in the other parts has not changed.
+ const {createHash}=require('crypto'),print=x=>createHash('sha256').update(JSON.stringify(x)).digest('hex').slice(0,12);assert.deepEqual(B.SETS.map(s=>[s.sort,s.books,s.mistakes].map(print)),[["aae30fe27b37","df197017e33e","49ee244303b3"],["1287f898ceac","1ca0f8569238","33b5a9c78f4e"]]);
 });
 // The examples before part 2: a key written by hand, and the panel at every stage in both levels.
 const WORKED={w1:['equipment','cash',400,'same',2],w2:['supplies','payable',150,'same',1],w3:['cash','revenue',60,'up',0]};

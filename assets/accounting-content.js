@@ -158,7 +158,7 @@ function create(){
   lead:'Start with what a business has and what it owes. Then follow a small repair shop through its first month: predict what each event changes, record it, read the result in its financial statements, and close the month. At the end, compare two shops the way a reader would.',
   prerequisite:'You need addition, subtraction and percentages. No earlier business or accounting course is needed.',
   scope:'Six introductory lessons, then practice with one month of a shop’s books. Selected foundations under U.S. rules, not a complete course: inventory costs, bonds, taxes and shares of stock are not covered. The businesses are invented, and nothing here is financial, tax or legal advice.',
-  bridge:{href:'#books-practice',label:'Go to the practice: sort, record and correct a shop’s books ↓'},LESSONS,
+  bridge:{href:'#books-practice',label:'Go to the practice: sort, record, correct and read a shop’s books ↓'},LESSONS,
   // Earlier wordings of revised questions, kept so saved answers validate and show as they were answered.
   RETIRED:retired};
 }

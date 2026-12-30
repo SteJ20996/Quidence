@@ -57,9 +57,20 @@ const [ONE,TWO]=B.SETS;
   await H.locator('[data-bp-part="mistakes"]').click();await act('start-mistakes');
   for(const m of ONE.mistakes){await H.locator(`[name="bp-what"][value="${m.what}"]`).check();await H.locator(`[name="bp-income"][value="${B.incomeAnswer(m)}"]`).check();await H.locator('[name="bp-unsure"]').check();await act('check');await H.locator('[data-q-answer]').click();assert.match(await H.locator('.q-answer').innerText(),/^Right\./,m.id);if(m.id==='m10')await tidy(page,where+' mistakes','#books-practice');await act('next');}
   assert.match(await H.locator('.quick-result').innerText(),/10 of 10 right/);
-  const saved=await record();assert(B.hydrate(saved));assert.equal(saved.sort[0].answers.length,12);assert.equal(saved.mistakes[0].answers.length,10);assert.equal(B.summary(saved.books[0]).posted,17);assert.equal(B.summary(saved.books[0]).shown,1);
+  // Part 4, opened from the finished books: the same statements, an empty and an unreadable number, a known mistake.
+  await H.locator('[data-bp-part="books"]').click();await act('go-read');assert.doesNotMatch(await H.innerText(),/work them out yourself first/);await act('start-read');assert.equal(await focused(),'bp-prompt');assert.equal(await H.locator('table').count(),3);
+  for(const [i,x]of ONE.read.entries()){const field=H.locator('[name="bp-answer"]');assert.equal(await H.locator('#bp-prompt').innerText(),x.text);
+   if(!i){await act('check');assert.match(await H.locator('.quick-error').innerText(),/Choose one answer/);assert.equal(await focused(),'bp-answer');}
+   if(i===3){for(const typed of['','about 1000']){await field.fill(typed);await act('check');assert.match(await H.locator('.quick-error').innerText(),/as a number/);assert.equal(await field.inputValue(),typed);assert.equal(await focused(),'bp-answer');}
+    await field.fill('4,165');await H.locator('[data-bp-part="sort"]').click();await H.locator('[data-bp-part="read"]').click();assert.equal(await field.inputValue(),'4,165','a number waits while another part is open');}
+   else if(x.options)await H.locator(`[name="bp-answer"][value="${x.answer}"]`).check();else await field.fill(x.within?x.value.toFixed(2):A.money(x.value));
+   await H.locator('#bp-reason').fill('It is in the statements.');await act('check');assert.equal(await H.locator('.q-answer').count(),0);await H.locator('[data-q-answer]').click();assert.match(await H.locator('.q-answer').innerText(),i===3?/^Not yet\.\s+That counts the loan too/:/^Right\./,x.id);
+   if([1,3,5].includes(i))await tidy(page,where+' '+x.id,'#books-practice');
+   if(i===4){await page.reload();await H.locator('[data-bp-part="read"]').click();assert.match(await H.locator('[data-bp-form]').innerText(),/^6 of 9/);}else await act('next');}
+  const read=await H.locator('.quick-result').innerText();assert.match(read,/8 of 9 right/);assert.match(read,/The answer is \$1,165\./);await tidy(page,where+' read','#books-practice');
+  const saved=await record();assert(B.hydrate(saved));assert.equal(saved.sort[0].answers.length,12);assert.equal(saved.mistakes[0].answers.length,10);assert.equal(B.summary(saved.books[0]).posted,17);assert.equal(B.summary(saved.books[0]).shown,1);assert.deepEqual(saved.read.map(r=>[r.set,r.answers.length,r.answers[3].answer]),[[1,9,'4,165']]);
   // Every choice can be tapped: at least 24 px high, radio buttons clear of the edge of their box.
-  await act('start-mistakes');const small=await H.locator('.answer-option').evaluateAll(es=>es.filter(e=>{const r=e.getBoundingClientRect(),i=e.querySelector('input').getBoundingClientRect();return r.height<44||i.left-r.left<4;}).map(e=>e.textContent));assert.deepEqual(small,[],where+' small choices');
+  await H.locator('[data-bp-part="mistakes"]').click();await act('start-mistakes');const small=await H.locator('.answer-option').evaluateAll(es=>es.filter(e=>{const r=e.getBoundingClientRect(),i=e.querySelector('input').getBoundingClientRect();return r.height<44||i.left-r.left<4;}).map(e=>e.textContent));assert.deepEqual(small,[],where+' small choices');
   await context.close();
  }
  // The three examples before part 2: read, half filled in, done alone, looked at again, cleared, and opened once more from
@@ -149,7 +160,10 @@ const [ONE,TWO]=B.SETS;
   await enter(ONE.books[0],false);await H.locator('[data-q-over]').click();assert.match(await over.innerText(),/on June 1\. They are the books of another shop, Cedar Row Instrument Repair, with new events\./);await over.locator('[data-q-clear]').click();
   for(const x of TWO.books){assert.equal(await H.locator('#bp-prompt').innerText(),x.text);await enter(x,false);await act('next');}
   assert.match(await H.locator('.quick-result').innerText(),/made \$1,126 in June, and its everyday work brought in \$1,410 of cash/);await tidy(page,where+' statements','#books-practice');
-  const saved=await page.evaluate(k=>JSON.parse(localStorage.getItem(k)),B.SCHEMA);assert(B.hydrate(saved));assert.deepEqual(['sort','books','mistakes'].map(p=>saved[p].map(r=>r.set)),[[1,2,1],[1,2],[1,2,1]]);
+  // Part 4 takes the month that has just been finished, and goes to the other one after that.
+  await act('go-read');await act('start-read');for(const x of TWO.read){assert.equal(await H.locator('#bp-prompt').innerText(),x.text);if(x.options)await H.locator(`[name="bp-answer"][value="${x.answer}"]`).check();else await H.locator('[name="bp-answer"]').fill(String(x.within===0?x.value:Math.round(x.value*10)/10));await act('check');await act('next');}
+  assert.match(await H.locator('.quick-result').innerText(),/9 of 9 right/);await H.locator('[data-q-go="8"]').click();assert.match(await H.locator('[data-bp-form]').innerText(),/^9 of 9/);await H.locator('[data-q-over]').click();assert.match(await over.innerText(),/another shop, Pebble Lane Bike Repair/);await over.locator('[data-q-clear]').click();assert.equal(await H.locator('#bp-prompt').innerText(),ONE.read[0].text);
+  const saved=await page.evaluate(k=>JSON.parse(localStorage.getItem(k)),B.SCHEMA);assert(B.hydrate(saved));assert.deepEqual(['sort','books','mistakes','read'].map(p=>saved[p].map(r=>r.set)),[[1,2,1],[1,2],[1,2,1],[2,1]]);
   await context.close();
  }
  // The three field projects: opened from the course page, answered, looked up, gone back to, reloaded and reported.
