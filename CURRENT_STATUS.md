@@ -2,7 +2,7 @@
 
 - **What:** its choices all spoke of "net income", which lesson 2 explains only afterwards. It now asks whether the owner is richer or poorer and whether the shop has more or less cash, with the same amounts. The explanation gives the term. Before and after, and why it does not say "profit": `review/accounting-first-set-choices-20261229.md`.
 - **Saved answers:** both earlier wordings are kept, and every answer is shown with the wording it was given to. Nothing else in the course changed.
-- **Checked:** a test compares both results in each choice with the choice it replaces, and the right one with the bookkeeping code. `npm test` passes. The 27 browser suites are still running in both fonts; the result follows in the next commit.
+- **Checked:** a test compares both results in each choice with the choice it replaces, and the right one with the bookkeeping code. `npm test` passes. All 27 browser suites pass in both fonts (54 of 54).
 - **Open:** the form of the choices still gives a weak hint, as before. No accounting teacher and no learner has read the new question.
 
 ## 2026-12-30 · Financial Accounting: the first question in everyday words
