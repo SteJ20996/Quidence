@@ -4,7 +4,7 @@
 - **Checked:**
   - An AI reader found no wrong entry. Six points of wording were changed after that reading, and nobody has read the changed sentences yet.
   - New tests check the entries against a key written by hand, and the closing list against all 34 events.
-  - `npm test` passes, and so does the accounting browser suite with the Inter font. The full run of all 27 browser suites in both fonts is still going; its result is not in yet.
+  - `npm test` passes, and so do all 27 browser suites, with the Inter font and with the fallback font. CI runs all of them except the history stress test, which runs only locally.
 - **Open:** no accounting teacher has read them. They do not cover an expense or an amount that has to be worked out.
 
 ## 2026-12-29 · Financial Accounting: simpler wording in four lesson questions
