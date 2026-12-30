@@ -95,9 +95,15 @@ const SPECS=[
 // be picked out without knowing any accounting. They ask the same thing with the same numbers, and their choices are
 // new; the last one now says when the insurance starts.
 // The first wordings above stay as they were published. Every answer saved with one is shown with the wording it was given to.
+// A question that changed more than once has a list, the earliest change first.
 const REVISED={
- 'l1-q1':{labels:['Assets and liabilities both go up by $2,000.','Assets and owner’s equity both go up by $2,000.','Liabilities go up and owner’s equity goes down by $2,000.'],
+ 'l1-q1':[{labels:['Assets and liabilities both go up by $2,000.','Assets and owner’s equity both go up by $2,000.','Liabilities go up and owner’s equity goes down by $2,000.'],
   explanation:'The shop has $2,000 more cash, an asset, and it owes the bank $2,000 more, a liability. Owner’s equity does not change, because the extra cash is matched by an equal debt.'},
+  // It is asked before the lesson, which is where these three words are explained. So it asks the same thing without them,
+  // and the explanation gives the words.
+  {prompt:'A shop borrows $2,000 from a bank. It gets the money today and will pay it back next year. What does the loan change today?',
+   labels:['The shop has $2,000 more, and it owes $2,000 more.','The shop has $2,000 more, and its owner is $2,000 richer.','The shop owes $2,000 more, and its owner is $2,000 poorer.'],
+   explanation:'The shop has $2,000 more cash, and it owes the bank $2,000 more. The new money and the new debt are the same size, so the owner is neither richer nor poorer. In accounting, these things have names. What the shop has is its assets. What it owes is its liabilities. What is left for the owner, after the debts are taken away, is owner’s equity. So assets and liabilities both go up by $2,000, and owner’s equity does not change.'}],
  'l1-q2':{labels:['$7,000','$8,000','$6,000'],
   explanation:'Before the payment, 12,000 − 5,000 = 7,000. The payment takes $1,000 from assets and $1,000 from liabilities, and 11,000 − 4,000 is still 7,000. Paying a debt does not change the owner’s part: the shop has less cash, but it also owes less.'},
  'l2-q1':{labels:['Net income is $2,000, and everyday work made cash go down by $1,000.','Net income is −$1,000, and everyday work made cash go down by $1,000.','Net income is $2,000, and everyday work made cash go up by $2,000.'],
@@ -117,14 +123,15 @@ const REVISED={
 };
 function create(){
  const id='accounting',build=(item,tid,turn)=>({id:tid,prompt:item.prompt,options:[0,1,2].map(k=>{const value=String((k+turn)%3);return{id:value,label:item.labels[Number(value)]};}),correct:['0'],explanation:item.explanation}),retired=[];
- // A new version has an id of its own, names the one it replaces, and keeps the place of its right answer.
+ // A new version has an id of its own, names the ones it replaces, the latest first, and keeps the place of its right answer.
  // It is still the same question: whoever has seen the answer to the earlier wording has seen this one's.
  function task(item,i,j,set){
-  const place=`l${i+1}${set}-q${j+1}`,turn=i+j+(set?1:0),first=build(item,id+'-'+place,turn),rev=REVISED[place];if(!rev)return first;
-  retired.push(first);return{...build({...item,...rev},first.id+'-r2',turn),replaces:[first.id],sameQuestion:true};
+  const place=`l${i+1}${set}-q${j+1}`,turn=i+j+(set?1:0),all=[build(item,id+'-'+place,turn)],now={...item};
+  for(const rev of [].concat(REVISED[place]||[]))all.push({...build(Object.assign(now,rev),all[0].id+'-r'+(all.length+1),turn),replaces:all.map(t=>t.id).reverse(),sameQuestion:true});
+  retired.push(...all.slice(0,-1));return all.at(-1);
  }
  const LESSONS=SPECS.map((spec,i)=>{const {questions,again,...lesson}=clone(spec),make=(list,set)=>{const [predict,...checks]=list.map((item,j)=>task(item,i,j,set));return{predict,checks};};return{id:id+'-lesson-'+(i+1),...lesson,...make(questions,''),again:make(again,'-set2')};});
- return{MODULE:id,TITLE:'Financial Accounting',reviewFocus:'accounting',predictFirst:true,VERSION:'accounting-4',PREVIOUS:['accounting-1','accounting-2','accounting-3'].map(version=>({version,lessons:4})),summaryHeadline:'Connect the entry\nto the statements.',
+ return{MODULE:id,TITLE:'Financial Accounting',reviewFocus:'accounting',predictFirst:true,VERSION:'accounting-5',PREVIOUS:[...['accounting-1','accounting-2','accounting-3'].map(version=>({version,lessons:4})),{version:'accounting-4',lessons:5,revised:true}],summaryHeadline:'Connect the entry\nto the statements.',
   eyebrow:'FINANCIAL ACCOUNTING',headline:'Keep the books.\nRead what they say.',
   lead:'Start with what a business has and what it owes. Then follow a small repair shop through its first month: predict what each event changes, record it, read the result in its financial statements, and close the month.',
   prerequisite:'You need addition, subtraction and percentages. No earlier business or accounting course is needed.',

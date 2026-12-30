@@ -90,7 +90,7 @@ const [ONE,TWO]=B.SETS;
  // A lesson answered before six of its questions got new choices: it opens with the choices the answers were given to, also
  // after going back, and starting over twice leads to the new ones.
  async function earlierChoices(theme,width){
-  const {context,page}=await open(theme,width),where=`${theme} ${width} earlier choices`,E=require('../assets/course-engine.js').create(C),l=C.LESSONS[0],state=E.fresh(),old=t=>C.RETIRED.find(r=>r.id===t.replaces?.[0])||t,first=old(l.predict),lesson=page.locator('#answer-form');
+  const {context,page}=await open(theme,width),where=`${theme} ${width} earlier choices`,E=require('../assets/course-engine.js').create(C),l=C.LESSONS[0],state=E.fresh(),old=t=>C.RETIRED.find(r=>r.id===t.replaces?.at(-1))||t,first=old(l.predict),lesson=page.locator('#answer-form');
   state.lessons[0].seenSteps=[0,1,2,3];for(const [k,t]of[l.predict,...l.checks].map(old).entries()){E.update(state,t.id,{choices:[k?t.correct[0]:'1'],explanation:'Reason '+k,otherHelp:false});assert(E.submit(state,t.id,k?'check':'predict'));}
   Object.assign(state,{contentVersion:'accounting-1',lessonIndex:0,view:'lesson',stage:'review'});state.lessons[0].reviewed=true;state.lessons.pop();state.labs.pop();
   await page.goto(url);await page.evaluate(([k,v])=>localStorage.setItem(k,v),[E.SCHEMA,JSON.stringify(state)]);await page.reload();
@@ -103,8 +103,8 @@ const [ONE,TWO]=B.SETS;
  // Someone who finished the four lessons before the fifth one came: the page says that there is a new lesson, every answer
  // is still there, and lesson 5 can be worked through, with right answers, up to the summary of all five.
  async function fifthLesson(theme,width){
-  const {context,page}=await open(theme,width),where=`${theme} ${width} lesson 5`,E=require('../assets/course-engine.js').create(C),state=E.fresh(),l=C.LESSONS[4],form=page.locator('#answer-form'),saved=()=>page.evaluate(k=>JSON.parse(localStorage.getItem(k)),E.SCHEMA);
-  for(const [i,x]of C.LESSONS.slice(0,4).entries()){for(const [k,t]of[x.predict,...x.checks].entries()){E.update(state,t.id,{choices:[t.correct[0]],explanation:`Reason ${i} ${k}`,otherHelp:false});assert(E.submit(state,t.id,k?'check':'predict'));}state.lessons[i]={seenSteps:[0,1,2,3],reviewed:true};}
+  const {context,page}=await open(theme,width),where=`${theme} ${width} lesson 5`,then=t=>t.replaces?.length>1?C.RETIRED.find(r=>r.id===t.replaces[0]):t,E=require('../assets/course-engine.js').create(C),state=E.fresh(),l=C.LESSONS[4],form=page.locator('#answer-form'),saved=()=>page.evaluate(k=>JSON.parse(localStorage.getItem(k)),E.SCHEMA);
+  for(const [i,x]of C.LESSONS.slice(0,4).entries()){for(const [k,t]of[x.predict,...x.checks].map(then).entries()){E.update(state,t.id,{choices:[t.correct[0]],explanation:`Reason ${i} ${k}`,otherHelp:false});assert(E.submit(state,t.id,k?'check':'predict'));}state.lessons[i]={seenSteps:[0,1,2,3],reviewed:true};}
   Object.assign(state,{contentVersion:'accounting-3',view:'summary',lessonIndex:3,stage:'review',questionIndex:1});state.lessons.pop();state.labs.pop();
   await page.goto(url);await page.evaluate(([k,v])=>localStorage.setItem(k,v),[E.SCHEMA,JSON.stringify(state)]);await page.reload();
   assert.match(await page.locator('.course-update').innerText(),/A new lesson was added after you started/);await tidy(page,where+' start','#app');

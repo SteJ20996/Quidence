@@ -124,7 +124,8 @@ test('the fifteen questions of each lesson set have one right answer each, recom
  const why=o=>/because|, so /.test(o.label);
  for(const q of[...all,...more]){const right=why(q.options.find(o=>q.correct.includes(o.id)));assert(q.options.filter(o=>why(o)===right).length>1,q.id);if(more.includes(q)||q.replaces)assert(!q.options.some(why),q.id);}
 });
-const NEWER=L.flatMap(l=>[l.predict,...l.checks,l.again.predict,...l.again.checks]).filter(t=>t.replaces),OLD=Object.fromEntries(C.RETIRED.map(t=>[t.id,t]));
+// One question has a third version (below); here its second one stands in its place, as it was published.
+const OLD=Object.fromEntries(C.RETIRED.map(t=>[t.id,t])),second=t=>t.replaces?.length>1?OLD[t.replaces.at(-2)]:t,FIRST=C.RETIRED.filter(t=>!t.replaces),NEWER=L.flatMap(l=>[l.predict,...l.checks,l.again.predict,...l.again.checks]).map(second).filter(t=>t.replaces);
 const CHOICES=['l1-q1','l1-q2','l2-q1','l2-q3','l3-q3','l4-q2'].map(x=>'accounting-'+x),REVISED=NEWER.filter(t=>CHOICES.includes(t.replaces[0])),frozen=list=>require('node:crypto').createHash('sha256').update(JSON.stringify(list)).digest('hex');
 test('six questions of the first set have new choices: the numbers and the place of the right answer stay, and the published wording is frozen',()=>{
  assert.deepEqual(REVISED.map(t=>t.id),CHOICES.map(x=>x+'-r2'));
@@ -139,27 +140,40 @@ test('six questions of the first set have new choices: the numbers and the place
  assert.deepEqual([says(2,'1'),says(2,'2')],['Net income is −$1,000, and everyday work made cash go down by $1,000.','Net income is $2,000, and everyday work made cash go up by $2,000.']);assert.deepEqual([says(3,'1'),says(3,'2')],[d(9000+1200),d(9000-500)]);
  // forgetting the adjusting entry, or counting two months from October 1 to December 31.
  assert.deepEqual([says(5,'1'),says(5,'2')],[2400,2400-2*200].map(n=>d(n)+' of Prepaid Insurance'));
- assert.equal(frozen(C.RETIRED.filter(t=>CHOICES.includes(t.id))),'73e2a9a56bde8e94fb27acafdbf807a228688f15314b2bc8fa356f1aa5efe487');
+ assert.equal(frozen(FIRST.filter(t=>CHOICES.includes(t.id))),'73e2a9a56bde8e94fb27acafdbf807a228688f15314b2bc8fa356f1aa5efe487');
 });
 test('three hard sentences are simpler in four questions; everything else about them stays, and the published wording is frozen',()=>{
- const simpler=NEWER.filter(t=>!REVISED.includes(t)),label=(t,x)=>t.options.find(o=>o.id===x).label;assert.deepEqual(simpler.map(t=>t.id),['l1-q3','l4-q1','l4-q3','l4-set2-q1'].map(x=>'accounting-'+x+'-r2'));assert.equal(C.RETIRED.length,NEWER.length);
+ const simpler=NEWER.filter(t=>!REVISED.includes(t)),label=(t,x)=>t.options.find(o=>o.id===x).label;assert.deepEqual(simpler.map(t=>t.id),['l1-q3','l4-q1','l4-q3','l4-set2-q1'].map(x=>'accounting-'+x+'-r2'));assert.equal(FIRST.length,NEWER.length);
  for(const t of simpler){const old=OLD[t.replaces[0]];assert.equal(t.sameQuestion,true);assert.equal(t.explanation,old.explanation);assert.deepEqual(t.correct,old.correct);assert.deepEqual(t.options.map(o=>o.id),old.options.map(o=>o.id));}
  const [repair,band,wages,lawn]=simpler,was=t=>OLD[t.replaces[0]];
  assert.equal(repair.prompt,was(repair).prompt);assert.deepEqual(repair.options.filter(o=>o.id!=='0'),was(repair).options.filter(o=>o.id!=='0'));assert.equal(label(was(repair),'0'),'A repair that a customer has already paid $150 for and the shop has not done yet');assert.equal(label(repair,'0'),'A $150 repair that a customer has already paid for, but the shop has not done yet');
  assert.equal(band.prompt,was(band).prompt.replace('When is the $1,000 revenue?','When does the $1,000 count as revenue?'));assert.equal(lawn.prompt,was(lawn).prompt.replace('when is the $120 revenue?','when does the $120 count as revenue?'));for(const t of[band,lawn]){assert.notEqual(t.prompt,was(t).prompt);assert.deepEqual(t.options,was(t).options);}
  assert.equal(wages.prompt,was(wages).prompt.replace('has earned and not yet been paid','has earned but has not been paid yet'));assert.notEqual(wages.prompt,was(wages).prompt);assert.deepEqual(wages.options.filter(o=>o.id!=='1'),was(wages).options.filter(o=>o.id!=='1'));assert.equal(label(wages,'1'),'Nothing is wrong with them.');
- assert.equal(frozen(C.RETIRED),'82116e040f4fcf71b35e668f9c1c0a895459ee24b5576a5cfc00390f0fbe588a');
+ assert.equal(frozen(FIRST),'82116e040f4fcf71b35e668f9c1c0a895459ee24b5576a5cfc00390f0fbe588a');
+});
+test('the question asked before lesson 1 uses everyday words, says the same as the version before it, and gives the terms in its explanation',()=>{
+ const t=L[0].predict,was=OLD['accounting-l1-q1-r2'],label=(x,id)=>x.options.find(o=>o.id===id).label;
+ assert.deepEqual([t.id,t.replaces,t.sameQuestion,t.correct],['accounting-l1-q1-r3',['accounting-l1-q1-r2','accounting-l1-q1'],true,was.correct]);assert.deepEqual(t.options.map(o=>o.id),was.options.map(o=>o.id));assert.equal(C.RETIRED.length,FIRST.length+1);assert(t.prompt.startsWith('A shop borrows $2,000 from a bank.'));
+ // No word that the lesson is there to explain. Everything it does explain is in the explanation.
+ const terms=/asset|liabilit|equity|debit|credit|account|payable|receivable|revenue|expense|net income|balance sheet/i;assert.doesNotMatch(t.prompt+t.options.map(o=>o.label).join(),terms);assert.match(was.options.map(o=>o.label).join(),terms);for(const w of ['assets','liabilities','owner’s equity'])assert(t.explanation.includes(w),w);
+ // Each choice says in plain words what its place in the earlier version said, worked out from the choice itself:
+ // what the shop has, what it owes, and what is left for the owner.
+ const plain=s=>({has:/has \$2,000 more/.test(s)?1:0,owes:/owes \$2,000 more/.test(s)?1:0,left:/richer/.test(s)?1:/poorer/.test(s)?-1:0}),said=s=>{const up=/^(.*?) (?:both )?go up/.exec(s)[1];return{has:/assets/i.test(up)?1:0,owes:/liabilities/i.test(up)?1:0,left:/equity/.test(up)?1:/equity goes down/.test(s)?-1:0};};
+ for(const o of t.options)assert.deepEqual(plain(o.label),said(label(was,o.id)),o.label);
+ // The right one is what the loan does in the books.
+ const loan=[A.entry('cash','note',2000,'financing')],s=A.balanceSheet(loan);assert.deepEqual([s.totalAssets,s.totalLiabilities,s.equity],[2000,2000,0]);assert.deepEqual(plain(label(t,'0')),{has:1,owes:1,left:0});
+ const n=t.options.map(o=>o.label.length);assert(Math.max(...n)<=1.5*Math.min(...n));
 });
 test('answers saved under each earlier version keep the choices they were given to, also after going back, and clearing leads to the new ones',()=>{
- const l=L[0],old=[l.predict,...l.checks].map(t=>OLD[t.replaces?.[0]]||t),at=new Date().toISOString(),has=(h,s)=>h.app.innerHTML.includes(s),wrong=old[0].options.find(o=>o.id==='1').label;
+ const l=L[0],old=[l.predict,...l.checks].map(t=>OLD[t.replaces?.at(-1)]||t),at=new Date().toISOString(),has=(h,s)=>h.app.innerHTML.includes(s),wrong=old[0].options.find(o=>o.id==='1').label;
  const h1=harness('accounting');h1.click('start');const done=h1.saved(),{E}=h1;done.contentVersion='accounting-1';done.lessons.pop();done.labs.pop();
  old.forEach((t,k)=>{const answer={choices:[k?'0':'1'],explanation:'Reason '+k,otherHelp:false};done.records[t.id]={draft:answer,status:'submitted',feedbackSeen:true,submissions:[{at,answer,result:k?'correct':'revisit',support:{phase:k?'check':'predict',lessonSeen:k>0,feedbackSeen:false,otherHelp:false}}]};});
  delete done.records[l.predict.id];Object.assign(done,{view:'lesson',lessonIndex:0,stage:'review',questionIndex:1});done.lessons[0]={seenSteps:[0,1,2,3],reviewed:true};
  const load=state=>harness('accounting',new Map([[E.SCHEMA,JSON.stringify(state)]])),press=(h,s)=>{const b=h.app.querySelector(s);assert(b,s);h.app.events.click({target:b});};
  const up=E.hydrate(done);assert(up);assert.equal(up.contentVersion,C.VERSION);assert.deepEqual(up.records,done.records);assert.equal(E.lessonDone(up,0),true);assert.deepEqual([up.events.at(-1).type,up.events.at(-1).lessons],['lessons_added',[L[4].id]]);
  // The version after that: new choices in the first two questions, and the old sentence in the third.
- const mixed=JSON.parse(JSON.stringify(done)),mine=[l.predict,l.checks[0],old[2]];mixed.contentVersion='accounting-2';mine.forEach((t,k)=>{mixed.records[t.id]=JSON.parse(JSON.stringify(done.records[old[k].id]));if(t!==old[k])delete mixed.records[old[k].id];});
- const m=load(mixed);assert.deepEqual(E.hydrate(mixed).records,mixed.records);assert(has(m,old[2].options.find(o=>o.id==='0').label));assert(!has(m,wrong));assert.equal((m.app.innerHTML.match(/You answered an earlier wording of this question/g)||[]).length,1);assert.equal(E.questions(E.hydrate(mixed),0).checks[1].id,old[2].id);
+ const mixed=JSON.parse(JSON.stringify(done)),mine=[second(l.predict),l.checks[0],old[2]];mixed.contentVersion='accounting-2';mine.forEach((t,k)=>{mixed.records[t.id]=JSON.parse(JSON.stringify(done.records[old[k].id]));if(t!==old[k])delete mixed.records[old[k].id];});
+ const m=load(mixed);assert.deepEqual(E.hydrate(mixed).records,mixed.records);assert(has(m,old[2].options.find(o=>o.id==='0').label));assert(!has(m,wrong));assert.equal((m.app.innerHTML.match(/You answered an earlier wording of this question/g)||[]).length,2);assert.equal(E.questions(E.hydrate(mixed),0).checks[1].id,old[2].id);
  const h=load(done);assert(has(h,wrong));assert.match(h.app.innerHTML,/You answered an earlier wording of this question/);
  press(h,'[data-phase="predict"]');assert(has(h,wrong));assert.equal(h.app.querySelector('[name="explanation"]').value,'Reason 0');assert.match(h.app.innerHTML,/You began an earlier wording of this question/);
  // Half done: the answered question stays as it was, and the next one is asked with its new choices.
@@ -170,9 +184,9 @@ test('answers saved under each earlier version keep the choices they were given 
 });
 test('lesson 5 is added after the four published lessons, which stay as they were, and a finished record goes on with it',()=>{
  const asked=l=>[l.predict,...l.checks,l.again.predict,...l.again.checks];
- assert.deepEqual(L.map(l=>frozen(asked(l)).slice(0,12)),['9a58e26b2cf6','733e93c03ade','3350c0f57a19','d03674c2df23','83797a678d57'],'a published question is changed only as a new version (REVISED)');
+ assert.deepEqual(L.map(l=>frozen(asked(l).map(second)).slice(0,12)),['9a58e26b2cf6','733e93c03ade','3350c0f57a19','d03674c2df23','83797a678d57'],'a published question is changed only as a new version (REVISED)');assert.equal(frozen(L[0].predict).slice(0,12),'6851b91fdd5f');
  const h=harness('accounting'),{E}=h,s=E.fresh();
- for(const [i,l]of L.slice(0,4).entries()){for(const [k,t]of[l.predict,...l.checks].entries()){E.update(s,t.id,{choices:[t.correct[0]],explanation:'Reason '+k,otherHelp:false});assert(E.submit(s,t.id,k?'check':'predict'));}s.lessons[i]={seenSteps:[0,1,2,3],reviewed:true};}
+ for(const [i,l]of L.slice(0,4).entries()){for(const [k,t]of[l.predict,...l.checks].map(second).entries()){E.update(s,t.id,{choices:[t.correct[0]],explanation:'Reason '+k,otherHelp:false});assert(E.submit(s,t.id,k?'check':'predict'));}s.lessons[i]={seenSteps:[0,1,2,3],reviewed:true};}
  // The record as version 3 saved it: four lessons, all done, on the summary.
  const done=JSON.parse(JSON.stringify(s));Object.assign(done,{contentVersion:'accounting-3',view:'summary',lessonIndex:3,stage:'review',questionIndex:1});done.lessons.pop();done.labs.pop();
  const up=E.hydrate(done);assert(up,'a finished record was rejected');assert.equal(up.contentVersion,C.VERSION);assert.deepEqual(up.records,done.records);assert.deepEqual(up.lessons.slice(0,4),done.lessons);assert.deepEqual(up.labs.slice(0,4),done.labs);assert.deepEqual(up.events.slice(0,-1),done.events);
@@ -180,6 +194,19 @@ test('lesson 5 is added after the four published lessons, which stay as they wer
  const g=harness('accounting',new Map([[E.SCHEMA,JSON.stringify(done)]]));assert.match(g.app.innerHTML,/Closing the month/);clean(g.app.innerHTML,'finished record');g.click('open',4);assert(g.app.innerHTML.includes(L[4].predict.prompt));
  // One that says it is finished and is not stays refused.
  const bad=JSON.parse(JSON.stringify(done));bad.lessons[2].reviewed=false;assert.equal(E.hydrate(bad),null);
+});
+test('a record of all five lessons opens after the first question changed: finished, half done or only begun, with the wording it was given',()=>{
+ const {E}=harness('accounting'),s=E.fresh(),q=L[0].predict,was=second(q),load=r=>harness('accounting',new Map([[E.SCHEMA,JSON.stringify(r)]])),has=(h,x)=>h.app.innerHTML.includes(x),mine=was.options.find(o=>o.id==='1').label,mark=/an earlier wording of this question/;
+ for(const [i,l]of L.entries()){for(const [k,t]of[l.predict,...l.checks].map(second).entries()){E.update(s,t.id,{choices:[i||k?t.correct[0]:'1'],explanation:'Reason '+i+k,otherHelp:false});assert(E.submit(s,t.id,k?'check':'predict'));}s.lessons[i]={seenSteps:[0,1,2,3],reviewed:true};}
+ Object.assign(s,{contentVersion:'accounting-4',view:'summary',lessonIndex:4,stage:'review',questionIndex:1});
+ // Finished: still on the summary, every answer as it was.
+ const up=E.hydrate(s);assert(up);assert.equal(up.contentVersion,C.VERSION);assert.equal(up.view,'summary');assert.deepEqual(up.records,s.records);assert.deepEqual(up.events.at(-1).type,'questions_revised');assert.equal(E.allDone(up),true);const f=load(s);clean(f.app.innerHTML,'finished');f.click('open',0);assert(has(f,mine));assert(!has(f,q.prompt));assert.match(f.app.innerHTML,mark);
+ // Only a choice was made, and nothing checked: the old wording waits with it. Only looked at: the new wording.
+ const some=(record)=>{const r=E.fresh();r.contentVersion='accounting-4';Object.assign(r,{view:'lesson',lessonIndex:0});if(record)r.records[was.id]=record;return r;};
+ const draft=load(some({draft:{choices:['1'],explanation:'',otherHelp:false},status:'draft',feedbackSeen:false,submissions:[]}));assert(has(draft,mine));assert.match(draft.app.innerHTML,mark);
+ for(const h of[load(some({draft:{choices:[],explanation:'',otherHelp:false},status:'draft',feedbackSeen:false,submissions:[]})),load(some())]){assert(has(h,q.prompt));assert(!has(h,mine));assert.doesNotMatch(h.app.innerHTML,mark);}
+ // Cleared twice, the lesson asks the new wording. The answer was open before, so it counts as seen.
+ up.records[was.id].feedbackSeen=true;E.clearLesson(up,0);E.clearLesson(up,0);assert.equal(E.questions(up,0).predict.id,q.id);assert.equal(E.record(up,q.id).feedbackSeen,true);
 });
 test('closing the books of either practice month leaves the permanent accounts only, and Owner’s Capital with the owner’s equity of the balance sheet',()=>{
  for(const [set,equity]of[[ONE,5965],[TWO,7376]]){const e=set.books.map(x=>x.entry),c=A.closingEntries(e),after=[...e,...Object.values(c)],b=A.balances(after);

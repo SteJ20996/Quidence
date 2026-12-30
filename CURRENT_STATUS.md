@@ -1,3 +1,10 @@
+## 2026-12-30 · Financial Accounting: the first question in everyday words
+
+- **What:** the question before lesson 1 used words that the lesson explains only afterwards ("assets", "liabilities", "owner's equity"). It now asks the same thing in everyday words, and its explanation gives the terms. Before and after, and what an AI reader said: `review/accounting-first-set-choices-20261229.md`.
+- **Saved answers:** both earlier wordings are kept, and every answer is shown with the wording it was given to. Nothing else in the course changed.
+- **Checked:** a test compares each new choice with the one it replaces and fails if a term comes back. `npm test` passes. The 27 browser suites are still running in both fonts; the result follows in the next commit.
+- **Open:** the question before lesson 2 uses "net income" before the course explains it. No accounting teacher and no learner has read the new question.
+
 ## 2026-12-30 · Financial Accounting: lesson 5, closing the month
 
 - **What:** a fifth lesson shows what happens to the books when a month ends: which accounts carry on and which start again at zero, the closing entries that move the month's result into Owner's Capital, why no money moves, and why the statements come first. It has a model of one shop, two sets of three questions, and a line at the end of the practice that leads to it. Rules, sources and limits: `review/accounting-lesson-5-20261230.md`.
