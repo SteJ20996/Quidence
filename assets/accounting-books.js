@@ -1,8 +1,9 @@
 (function(root){
 'use strict';
 // The practice of the Financial Accounting course, without any page code: what is asked, what an answer is worth and
-// which part of it to look at again. Four parts: tell assets from liabilities, keep one month of a shop's books, find
-// what is wrong with entries that are already written, and read the statements that the month ends with. Totals come from assets/accounting-core.js.
+// which part of it to look at again. Five parts: tell assets from liabilities, keep one month of a shop's books, find
+// what is wrong with entries that are already written, read the statements that the month ends with, and compare the
+// shop's cash with its bank. Totals come from assets/accounting-core.js.
 // A saved record holds only what the learner chose and wrote. Results are worked out again each time it is read, so a
 // question, an answer or an order below never changes under a saved record: new questions get a set number of their own.
 const A=typeof module==='object'&&module.exports?require('./accounting-core.js'):root.QuidenceAccountingCore;
@@ -224,9 +225,69 @@ const READ2=[
  {id:'t9',text:'Which of these questions do the statements not answer?',options:[['supplies','What did the supplies that the shop used in June cost?'],['price','What price could Ines get for the workbench and tools today?'],['customers','How much do customers still owe the shop?'],['helper','How much does the shop owe its helper?']],answer:'price',why:'The workbench and tools were worth $1,800 on June 1. The balance sheet takes away $30 of depreciation for June, which leaves $1,770. That is not a price that anybody has offered. The other three answers are there: $410, $300 and $360.',slips:[['supplies','Supplies Expense on the income statement says it: $410.'],['customers','Accounts Receivable on the balance sheet says it: $300.'],['helper','Wages Payable on the balance sheet says it: $360.']]}
 ];
 
+// 5. One month in two records: the Cash account in the shop's books, and the bank statement. pair names the line of the
+// other record that is about the same money; two of a pair can have different dates, and in May two amounts differ.
+const MAY={month:'May',start:'May 1',end:'May 31',
+ shop:{start:5200,end:5600,lines:[
+  {id:'s1',date:'May 4',text:'Deposit, cash from customers',amount:640,pair:'b1'},
+  {id:'s2',date:'May 8',text:'Check 21, to a supplier',amount:-280,pair:'b2'},
+  {id:'s3',date:'May 12',text:'Deposit, cash from customers',amount:570,pair:'b3'},
+  {id:'s4',date:'May 15',text:'Check 22, the helper’s pay',amount:-600,pair:'b4'},
+  {id:'s5',date:'May 29',text:'Check 23, to a supplier',amount:-350},
+  {id:'s6',date:'May 31',text:'Deposit, cash from customers',amount:420}]},
+ bank:{start:5200,end:6185,lines:[
+  {id:'b1',date:'May 4',text:'Deposit',amount:640,pair:'s1'},
+  {id:'b2',date:'May 11',text:'Check 21',amount:-280,pair:'s2'},
+  {id:'b3',date:'May 12',text:'Deposit',amount:750,pair:'s3'},
+  {id:'b4',date:'May 18',text:'Check 22',amount:-600,pair:'s4'},
+  {id:'b5',date:'May 20',text:'Payment from a school',amount:500},
+  {id:'b6',date:'May 31',text:'Bank fee',amount:-25}]}};
+const AUGUST={month:'August',start:'August 1',end:'August 31',
+ shop:{start:9400,end:9630,lines:[
+  {id:'s1',date:'August 3',text:'Deposit, cash from customers',amount:720,pair:'b1'},
+  {id:'s2',date:'August 7',text:'Check 34, rent',amount:-500,pair:'b3'},
+  {id:'s3',date:'August 14',text:'Check 35, the helper’s pay',amount:-480,pair:'b4'},
+  {id:'s4',date:'August 21',text:'Deposit, cash from customers',amount:610,pair:'b6'},
+  {id:'s5',date:'August 28',text:'Check 36, to a supplier',amount:-380},
+  {id:'s6',date:'August 31',text:'Deposit, cash from customers',amount:260}]},
+ bank:{start:9700,end:9990,lines:[
+  {id:'b1',date:'August 3',text:'Deposit',amount:720,pair:'s1'},
+  {id:'b2',date:'August 4',text:'Check 33',amount:-300},
+  {id:'b3',date:'August 10',text:'Check 34',amount:-500,pair:'s2'},
+  {id:'b4',date:'August 17',text:'Check 35',amount:-480,pair:'s3'},
+  {id:'b5',date:'August 19',text:'Payment from a theater',amount:340},
+  {id:'b6',date:'August 21',text:'Deposit',amount:610,pair:'s4'},
+  {id:'b7',date:'August 25',text:'Withdrawal',amount:-85},
+  {id:'b8',date:'August 31',text:'Bank fee',amount:-15}]}};
+const COMPARE='Compare the two records, line by line. The same check can have two different dates. Mark each line that is in only one of these two records. Then give one reason why a line can be missing from the other record.';
+const CORRECTED=(check,deposit)=>`The bank does not know about ${check} and the deposit of ${deposit} yet. What is the bank’s corrected balance, the number that the statement would show if it had both lines?`;
+const APART=(bank,books)=>`So far, the bank’s corrected balance is ${bank}, and the books say ${books}. The two sides still do not agree. Look at the two records again. Which line explains the difference?`;
+const CASH=[
+ {id:'c1',text:COMPARE,marks:MAY,shown:'four lines: check 23 and the deposit of May 31 in the shop’s books, and the payment from a school and the bank fee on the statement',why:'By the end of May the bank had not heard of the first two. The shop had not written down the other two yet.'},
+ {id:'c2',text:'On the evening of May 31 the shop took $420 to the bank. The bank adds it to the account on June 1. What does the shop do about this line when it compares the two records for May 31?',options:[['again','It writes the $420 into its Cash account once more.'],['add','It adds $420 to the bank’s balance, on paper.'],['out','It takes the $420 out of its Cash account until the bank shows it.'],['less','It subtracts $420 from the bank’s balance, on paper.']],answer:'add',why:'The money is on its way into the account. The shop’s books have it already, so only the bank’s number is not up to date. The shop does not write an entry.',slips:[['again','The shop wrote it down on May 31. A second entry would count the same money twice.'],['out','The books are right: the shop did take in this money in May. The bank’s number does not have it yet.'],['less','The bank’s number will go up when the bank adds this money.']]},
+ {id:'c3',text:CORRECTED('check 23','May 31'),ask:'The bank’s corrected balance ($)',value:6255,within:0,shown:'$6,255',why:'6,185 + 420 − 350 = 6,255. The deposit will raise the bank’s number, and the check will lower it. The $6,185 has the school’s payment and the bank fee already.',slips:[[6185,'That is the number on the statement. It does not have the deposit and the check yet.'],[6605,'That leaves out check 23.'],[5835,'That leaves out the deposit of May 31.'],[6115,'That turns the two around. The deposit raises the bank’s number, and the check lowers it.'],[6955,'That adds both. The check lowers the bank’s number.'],[5415,'That subtracts both. The deposit raises the bank’s number.'],[6230,'That takes the bank fee off a second time. The bank has taken it already.'],[6755,'That adds the school’s payment a second time. The bank’s number has it already.'],[6730,'That counts the school’s payment and the bank fee a second time. The bank’s number has both already.'],[5600,'That is the Cash account in the shop’s books. Begin with the number on the statement.'],[5670,'You began with the Cash account in the shop’s books. Begin with the number on the statement.']]},
+ {id:'c4',text:'The $500 from the school pays a bill for repairs. In April the shop finished the repairs, sent the bill, and wrote it into its books. Which entry does the shop write now?',options:[['revenue','Debit Cash $500, credit Repair Revenue $500'],['none','No entry, because the bank has the money already'],['receivable','Debit Cash $500, credit Accounts Receivable $500'],['turned','Debit Accounts Receivable $500, credit Cash $500']],answer:'receivable',why:'Cash goes up, so it is debited. The school does not owe the $500 any more, so Accounts Receivable goes down and is credited. The revenue was recorded in April.',slips:[['revenue','The shop earned this money in April and recorded the revenue then. This entry would count the same work twice.'],['none','The bank’s record has the money, but the shop’s books do not. They still say that the school owes $500.'],['turned','The two sides are swapped. Cash is an asset and goes up, so it is debited.']]},
+ {id:'c5',text:'Now the shop has written an entry for each of the two lines that only the bank had: the school’s payment and the bank fee. What does its Cash account say?',ask:'Cash in the shop’s books ($)',value:6075,within:0,shown:'$6,075',why:'5,600 + 500 − 25 = 6,075. The $5,600 has check 23 and the deposit of May 31 already.',slips:[[6100,'That leaves out the bank fee.'],[5575,'That leaves out the school’s payment.'],[6125,'That adds the bank fee. The bank took this money, so Cash goes down.'],[5125,'That turns the two around. The school’s payment raises Cash, and the fee lowers it.'],[5075,'That subtracts both. The school’s payment raises Cash.'],[6185,'That is the number on the bank statement. The statement does not have check 23 and the deposit of May 31, and the books do.'],[6660,'You began with the number on the bank statement, which has both lines already. Begin with the $5,600 in the books.'],[6255,'That is the bank’s corrected balance. These two entries alone do not bring the books that far, and the next question asks why.'],[6145,'That counts check 23 and the deposit of May 31 a second time. The books have both already.'],[5600,'That is the Cash account before the two entries.']]},
+ {id:'c6',text:APART('$6,255','$6,075'),options:[['may12','The deposit of May 12'],['check','Check 23'],['may31','The deposit of May 31'],['fee','The bank fee']],answer:'may12',why:'The two sides are $180 apart. The books have $570 for this deposit, and the bank has $750. That is $180 more. Somebody has swapped two digits.',slips:[['check','Both sides count this check now. The books had it from the start, and it was subtracted from the bank’s balance.'],['may31','Both sides count this deposit now. The books had it from the start, and it was added to the bank’s balance.'],['fee','Both sides count the fee now. The bank took it, and the shop has written its entry.']]},
+ {id:'c7',text:'The shop’s receipts show that customers paid $750 on May 12, for repairs that were finished on that day. The shop wrote $570 into Cash and into Repair Revenue. This entry stays in the books. What should the shop do now?',options:[['full','Debit Cash $750, credit Repair Revenue $750'],['bank','Ask the bank to lower its number by $180'],['turned','Debit Repair Revenue $180, credit Cash $180'],['rest','Debit Cash $180, credit Repair Revenue $180']],answer:'rest',why:'The bank was right, and the shop had written $180 too little. The first entry stays, and this one adds what was missing. Now the books say 6,075 + 180 = 6,255, and the two sides agree.',slips:[['full','The books have $570 of this money already. This entry would add the whole $750 to it.'],['bank','The receipts say $750, and the bank says the same. The mistake is in the shop’s books.'],['turned','This entry makes Cash $180 lower. The books have $570 and need $750, so Cash has to go up.']]},
+ {id:'c8',text:'Before the comparison, the books said that May’s net income was $700. Then the shop wrote three entries: the school’s $500 for the repairs of April, the bank fee of $25, and the $180 that was missing for May 12. What is May’s net income now?',ask:'Net income ($)',value:855,within:0,shown:'$855',why:'700 − 25 + 180 = 855. The fee is an expense, and the $180 is revenue of May. The school’s $500 is not revenue of May: the shop recorded it in April, when it did the work.',slips:[[1355,'That counts the school’s $500 as revenue again. The shop recorded it in April, when it did the work.'],[1175,'That counts the school’s $500 as revenue again, and it leaves out the $180.'],[1405,'That adds all three. The school’s $500 was recorded in April, and the fee is an expense, so it makes net income smaller.'],[880,'That leaves out the bank fee. It is an expense.'],[675,'That leaves out the $180. It is revenue of May.'],[495,'That subtracts the $180. The shop had written down too little revenue, so net income goes up.'],[905,'That adds the bank fee. An expense makes net income smaller.'],[700,'That is net income before the three entries.']]},
+ {id:'c9',text:'This comparison found the mistake of May 12. Which of these mistakes would stay hidden?',options:[['twice','A check that is in the books twice'],['digits','A check for $280 that is in the books as $820'],['account','The helper’s pay of $600 that is in the books as Supplies Expense'],['lost','A deposit that is on the statement and not in the books']],answer:'account',why:'The pay lowers Cash by the same amount, whichever expense account it is written into. So the two sides agree, and nobody notices. The comparison explains the amount of cash. It does not check the other accounts.',slips:[['twice','Then Cash would be too low in the books, and the two sides would not agree.'],['digits','Then Cash would be $540 too low in the books, and the two sides would not agree.'],['lost','Then Cash would be too low in the books, and the two sides would not agree.']]}
+];
+const CASH2=[
+ {id:'k1',text:COMPARE,marks:AUGUST,shown:'six lines: check 36 and the deposit of August 31 in the shop’s books, and check 33, the payment from a theater, the withdrawal and the bank fee on the statement',why:'By the end of August the bank had not heard of the first two. The other four are missing in the shop’s August list for different reasons, and the next questions look at them. The next one also shows why August begins with two different numbers.'},
+ {id:'k2',text:'Check 33 is on the bank statement for August, but not in the shop’s list for August. The shop mailed this check on July 30 and wrote it into its books on the same day. What should the shop do about it now?',options:[['write','Write it into the books for August.'],['less','Subtract it from the bank’s balance, on paper.'],['ask','Ask the bank to put the $300 back.'],['nothing','Mark it as paid by the bank, and write no entry.']],answer:'nothing',why:'The shop took the $300 off its Cash account in July, and the bank took it off in August. Now both records have it. This is also why August begins with two different numbers: 9,700 − 300 = 9,400.',slips:[['write','The shop wrote it into its books in July. A second entry would take the $300 off twice.'],['less','The bank took the $300 off on August 4, so its balance for August 31 has this check already.'],['ask','The bank did what the check says. The shop wrote it to pay somebody.']]},
+ {id:'k3',text:CORRECTED('check 36','August 31'),ask:'The bank’s corrected balance ($)',value:9870,within:0,shown:'$9,870',why:'9,990 + 260 − 380 = 9,870. The deposit will raise the bank’s number, and the check will lower it. The $9,990 has the other lines of the statement already.',slips:[[9990,'That is the number on the statement. It does not have the deposit and the check yet.'],[10250,'That leaves out check 36.'],[9610,'That leaves out the deposit of August 31.'],[10110,'That turns the two around. The deposit raises the bank’s number, and the check lowers it.'],[10630,'That adds both. The check lowers the bank’s number.'],[9350,'That subtracts both. The deposit raises the bank’s number.'],[9570,'That takes check 33 off a second time. The bank paid it on August 4.'],[9855,'That takes the bank fee off a second time. The bank has taken it already.'],[10210,'That adds the theater’s payment a second time. The bank’s number has it already.'],[10195,'That counts the theater’s payment and the bank fee a second time. The bank’s number has both already.'],[9955,'That puts the $85 of the withdrawal back too. Nobody has explained this line yet, so leave it for now.'],[9630,'That is the Cash account in the shop’s books. Begin with the number on the statement.'],[9510,'You began with the Cash account in the shop’s books. Begin with the number on the statement.']]},
+ {id:'k4',text:'The theater’s $340 pays a bill for a repair. In July the shop finished the repair, sent the bill, and wrote it into its books. Now the shop writes one entry for this payment and one for the bank fee of $15. What do the two entries together do to August’s net income?',options:[['both','They raise it by $325.'],['fee','They lower it by $15.'],['theater','They raise it by $340.'],['none','They do not change it.']],answer:'fee',why:'The fee is an expense of August. The theater’s payment is not revenue now: the shop recorded the revenue in July, when it did the work. The payment turns what the theater owed into cash.',slips:[['both','That is what the two entries do to Cash. The theater’s payment is not revenue of August.'],['theater','The shop recorded this revenue in July, when it did the work. And the bank fee is an expense.'],['none','This is true for the theater’s payment. The bank fee is an expense.']]},
+ {id:'k5',text:'The shop has written both entries, for the theater’s payment and for the bank fee. What does its Cash account say now?',ask:'Cash in the shop’s books ($)',value:9955,within:0,shown:'$9,955',why:'9,630 + 340 − 15 = 9,955. The $9,630 has check 36 and the deposit of August 31 already. Check 33 is in it too, because the shop took it off in July.',slips:[[9970,'That leaves out the bank fee.'],[9615,'That leaves out the theater’s payment.'],[9985,'That adds the bank fee. The bank took this money, so Cash goes down.'],[9305,'That turns the two around. The theater’s payment raises Cash, and the fee lowers it.'],[9275,'That subtracts both. The theater’s payment raises Cash.'],[9655,'That takes check 33 off a second time. The shop took it off in July.'],[9870,'That is the bank’s corrected balance. If you subtracted the withdrawal of $85, wait: the shop has no entry for it, because nobody has explained it yet.'],[9990,'That is the number on the bank statement. The statement does not have check 36 and the deposit of August 31, and the books do.'],[10315,'You began with the number on the bank statement, which has both lines already. Begin with the $9,630 in the books.'],[9835,'That counts check 36 and the deposit of August 31 a second time. The books have both already.'],[9630,'That is the Cash account before the two entries.']]},
+ {id:'k6',text:APART('$9,870','$9,955'),options:[['check','Check 33'],['deposit','The deposit of August 31'],['out','The withdrawal of August 25'],['fee','The bank fee']],answer:'out',why:'The two sides are $85 apart. The bank took out $85 on August 25, and the shop’s books do not have this line. Both sides count every other line now.',slips:[['check','Both sides count this check: the shop took it off in July, and the bank took it off in August.'],['deposit','Both sides count this deposit now. The books had it from the start, and it was added to the bank’s balance.'],['fee','Both sides count the fee now. The bank took it, and the shop has written its entry.']]},
+ {id:'k7',text:'On August 25 the bank took $85 out of the shop’s account. Nobody in the shop knows what this withdrawal was for, and there is no receipt. What should the shop do first?',options:[['expense','Write the $85 down as a bank fee.'],['add','Add $85 to the bank’s balance, on paper.'],['ask','Ask the bank what this withdrawal was.'],['wait','Wait for the next bank statement.']],answer:'ask',why:'The numbers do not say which side is wrong. The shop may have forgotten a payment, the bank may have made a mistake, or somebody may have taken the money. First the shop needs an explanation, and it should ask at once. A shop that waits too long can lose its right to get the money back.',slips:[['expense','Nobody knows that it is a fee. The two sides would agree, and a mistake or a theft would stay hidden.'],['add','That says that the bank is wrong. Nobody knows that yet.'],['wait','If this is a mistake or a theft, each week makes it harder to get the money back.']]},
+ {id:'k8',text:'The bank answers that it made a mistake: it should have taken the $85 from another customer. It will put the money back in September. What does the shop do about the $85 when it compares the two records for August 31?',options:[['fee','It writes the $85 into its books as a bank fee.'],['bank','It adds $85 to the bank’s balance, on paper.'],['later','It takes $85 out of Cash now and puts it back in September.'],['less','It subtracts $85 from the bank’s balance, on paper.']],answer:'bank',why:'This time the bank’s side was wrong, so only this side is corrected: 9,870 + 85 = 9,955. The money belonged to the shop on August 31, although the bank puts it back later. The books said $9,955 all along. So the two sides agree, and the shop writes no entry for the $85.',slips:[['fee','The shop did not have to pay this money, and the bank gives it back. So it is not an expense.'],['later','The money belonged to the shop on August 31, even if the bank’s number did not have it. The books were right, so they stay as they are.'],['less','The bank has taken the $85 off already. This would take it off a second time.']]},
+ {id:'k9',text:'This comparison found a withdrawal that nobody in the shop knew about. Which of these mistakes would stay hidden?',options:[['owed','Wages that the shop still owes and that are not in the books'],['digits','Rent of $500 that is in the books as $50'],['card','A payment by debit card that is not in the books'],['drawer','A deposit of August 3 that is in the books and never reached the bank']],answer:'owed',why:'No cash has moved for these wages yet, so neither record of the cash shows them. The books still need them: the helper has done the work, and the shop owes the money. The comparison explains the amount of cash. It does not check the other accounts.',slips:[['digits','Then Cash would be $450 too high in the books, and the two sides would not agree.'],['card','Then the bank would have this payment and the books would not, and the two sides would not agree.'],['drawer','Then the books would have this deposit, and at the end of the month the statement would still not have it. A deposit does not take four weeks, so the shop would ask what happened.']]}
+];
+
 const SETS=[
- {set:1,shop:SHOP,month:'March',opens:'March 1',ends:'March 31',next:'April',sort:SORT,books:ENTRIES,mistakes:MISTAKES,read:READ},
- {set:2,shop:SHOP2,month:'June',opens:'June 1',ends:'June 30',next:'July',sort:SORT2,books:ENTRIES2,mistakes:MISTAKES2,read:READ2}
+ {set:1,shop:SHOP,month:'March',opens:'March 1',ends:'March 31',next:'April',sort:SORT,books:ENTRIES,mistakes:MISTAKES,read:READ,cash:CASH},
+ {set:2,shop:SHOP2,month:'June',opens:'June 1',ends:'June 30',next:'July',sort:SORT2,books:ENTRIES2,mistakes:MISTAKES2,read:READ2,cash:CASH2}
 ];
 const bank=n=>SETS.find(s=>s.set===n);
 // The set that the next round of a part takes: the first one to begin with, then the other one each time.
@@ -248,11 +309,23 @@ function parseAmount(text){const s=String(text??'').trim().replace(/^\$/,'').rep
 
 // Part 4. A typed number may have a dollar sign, commas and a minus sign.
 function parseNumber(text){const s=String(text??'').trim().replace(/^[-−–]\s*/,'−').replace(/\$\s*/,'').replace(/,/g,'');return/^−?\d{1,9}(\.\d{1,4})?$/.test(s)?Number(s.replace('−','-')):null;}
+// Part 5. The lines that are marked in the two records, as ids with a space between them. A line that is in one record only
+// has to be marked. One whose partner has another amount may be: it is in both records, but something is odd about it.
+const linesOf=month=>[...month.shop.lines,...month.bank.lines],marked=text=>String(text??'').split(' ').filter(Boolean);
+const alone=month=>linesOf(month).filter(l=>!l.pair).map(l=>l.id);
+const uneven=month=>linesOf(month).filter(l=>l.pair&&linesOf(month).find(x=>x.id===l.pair).amount!==l.amount).map(l=>l.id);
+function markSlip(month,text){
+ const got=marked(text),only=alone(month),odd=uneven(month),found=only.filter(id=>got.includes(id)).length,both=linesOf(month).filter(l=>got.includes(l.id)&&l.pair&&!odd.includes(l.id)),said=[];
+ if(found<only.length)said.push(`You found ${found} of the ${only.length} lines.`);
+ if(both.length)said.push(`${both.length===1?'One line that you marked is':both.length+' lines that you marked are'} in both records: ${both.map(l=>`“${l.text}”, ${l.date}`).join('; ')}. The bank can show a check a few days later than the shop.`);
+ const pair=linesOf(month).filter(l=>got.includes(l.id)&&odd.includes(l.id));if(pair.length)said.push(`You also marked the deposit of ${pair[0].date}. It is in both records, but the two amounts are different. Remember this line.`);
+ return said.join(' ');
+}
 const near=(item,text,value)=>item.options?text===value:Math.abs(parseNumber(text)-value)<=item.within+1e-9;
-const readRight=(item,text)=>near(item,text,item.options?item.answer:item.value);
+const readRight=(item,text)=>item.marks?alone(item.marks).every(id=>marked(text).includes(id))&&marked(text).every(id=>[...alone(item.marks),...uneven(item.marks)].includes(id)):near(item,text,item.options?item.answer:item.value);
 // What to say about a wrong answer that comes from a known mistake, or ''.
-const readSlip=(item,text)=>readRight(item,text)?'':item.slips.find(([value])=>near(item,text,value))?.[1]||'';
-const readable=(item,text)=>typeof text==='string'&&text.length<=40&&(item.options?item.options.some(([k])=>k===text):parseNumber(text)!==null);
+const readSlip=(item,text)=>item.marks?markSlip(item.marks,text):readRight(item,text)?'':item.slips.find(([value])=>near(item,text,value))?.[1]||'';
+const readable=(item,text)=>typeof text==='string'&&(item.marks?marked(text).length>0&&linesOf(item.marks).filter(l=>marked(text).includes(l.id)).map(l=>l.id).join(' ')===text:text.length<=40&&(item.options?item.options.some(([k])=>k===text):parseNumber(text)!==null));
 
 // Checks an entry in the order in which a bookkeeper thinks: accounts, then up or down, then the side, then the amount.
 // Returns {ok:true}, or the first thing to look at again: {ok:false, kind, line, message}. null means that the answer
@@ -288,7 +361,7 @@ const KIND_RULE={
 };
 const KIND_TITLE={account:'Look at the accounts',period:'Look at the date',direction:'Look at up or down',side:'Look at debit and credit',amount:'Look at the amount'};
 
-function fresh(){return{schema:SCHEMA,version:1,sort:[],books:[],mistakes:[],read:[]};}
+function fresh(){return{schema:SCHEMA,version:1,sort:[],books:[],mistakes:[],read:[],cash:[]};}
 // Where a run of the books stands: how many entries are posted, and which attempts belong to the one being worked on.
 function progress(run){
  let at=0;const results=[],entries=bank(run.set).books;
@@ -308,13 +381,13 @@ const reasoned=a=>typeof a.reason==='string'&&a.reason.length<=TEXT_LIMIT&&typeo
 function hydrate(value){
  try{
   let v=typeof value==='string'?JSON.parse(value):value;
-  // Records from before part 4 have no list for it.
-  if(v&&v.read===undefined)v={...v,read:[]};
-  if(!v||v.schema!==SCHEMA||v.version!==1||!['sort','books','mistakes','read'].every(k=>Array.isArray(v[k])))return null;
+  // Records from before part 4 or part 5 have no list for it.
+  for(const part of['read','cash'])if(v&&v[part]===undefined)v={...v,[part]:[]};
+  if(!v||v.schema!==SCHEMA||v.version!==1||!['sort','books','mistakes','read','cash'].every(k=>Array.isArray(v[k])))return null;
   const runs=(part,ok)=>v[part].every(r=>{const items=r&&bank(r.set)?.[part];return items&&at(r.startedAt)&&Array.isArray(r.answers)&&r.answers.length<=items.length&&r.answers.every((a,i)=>a&&a.item===items[i].id&&at(a.at)&&reasoned(a)&&ok(a,items[i]));});
   if(!runs('sort',a=>KINDS.some(([k])=>k===a.choice)))return null;
   if(!runs('mistakes',a=>FAULTS.some(([k])=>k===a.what)&&INCOME.some(([k])=>k===a.income)))return null;
-  if(!runs('read',(a,item)=>readable(item,a.answer)))return null;
+  if(!['read','cash'].every(part=>runs(part,(a,item)=>readable(item,a.answer))))return null;
   for(const r of v.books){
    const entries=r&&bank(r.set)?.books;
    if(!entries||!at(r.startedAt)||!LEVELS.some(([k])=>k===r.level)||!Array.isArray(r.actions))return null;
@@ -328,6 +401,6 @@ function hydrate(value){
   return JSON.parse(JSON.stringify(v));
  }catch{return null;}
 }
-const api={SCHEMA,TEXT_LIMIT,SETS,EXAMPLES,bank,nextSet,nextFor,lastMonth,KINDS,LEVELS,FAULTS,INCOME,KIND_TITLE,KIND_NAME,KIND_RULE,incomeOff,incomeAnswer,equityMove,amountOf,parseAmount,parseNumber,readRight,readSlip,readable,diagnose,fresh,progress,summary,hydrate};
+const api={SCHEMA,TEXT_LIMIT,SETS,EXAMPLES,bank,nextSet,nextFor,lastMonth,KINDS,LEVELS,FAULTS,INCOME,KIND_TITLE,KIND_NAME,KIND_RULE,incomeOff,incomeAnswer,equityMove,amountOf,parseAmount,parseNumber,linesOf,marked,alone,uneven,readRight,readSlip,readable,diagnose,fresh,progress,summary,hydrate};
 if(typeof module==='object'&&module.exports)module.exports=api;else root.QuidenceAccountingBooks=api;
 })(typeof window==='undefined'?globalThis:window);

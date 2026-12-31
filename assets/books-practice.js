@@ -6,7 +6,7 @@
 const node=typeof module==='object'&&module.exports;
 const B=node?require('./accounting-books.js'):root.QuidenceAccountingBooks,A=node?require('./accounting-core.js'):root.QuidenceAccountingCore,T=node?require('./accounting-models.js'):root.QuidenceAccountingModels,F=node?require('./check-flow.js'):root.QuidenceCheckFlow;
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const {ACCOUNTS,money}=A,PARTS=[['sort','1. Have it or owe it?'],['books','2. Keep the books'],['mistakes','3. Find the mistake'],['read','4. Read the statements']];
+const {ACCOUNTS,money}=A,PARTS=[['sort','1. Have it or owe it?'],['books','2. Keep the books'],['mistakes','3. Find the mistake'],['read','4. Read the statements'],['cash','5. Check cash with the bank']];
 const SHOW_AFTER=2;
 const last=record=>part=>record[part].at(-1);
 // The set a round is about, or the first set before there is one. Every question, name and month below comes from it.
@@ -15,7 +15,7 @@ const setOf=run=>B.bank(run?run.set:1),itemsOf=(part,run)=>setOf(run)[part];
 const upNext=(record,part)=>{const set=B.bank(B.nextFor(record,part));return{...set,fresh:!record[part].some(r=>r.set===set.set)};};
 const day=s=>new Date(s).toLocaleDateString('en-US',{month:'short',day:'numeric'});
 const label=(list,id)=>list.find(([k])=>k===id)?.[1]||'';
-const RIGHT={sort:(a,item)=>a.choice===item.answer,mistakes:(a,item)=>a.what===item.what&&a.income===B.incomeAnswer(item),read:(a,item)=>B.readRight(item,a.answer)};
+const RIGHT={sort:(a,item)=>a.choice===item.answer,mistakes:(a,item)=>a.what===item.what&&a.income===B.incomeAnswer(item),read:(a,item)=>B.readRight(item,a.answer),cash:(a,item)=>B.readRight(item,a.answer)};
 const rightCount=(part,run)=>run.answers.filter((a,i)=>RIGHT[part](a,itemsOf(part,run)[i])).length;
 // The questions of a round as a row of numbers: every one that was answered opens again, with its answer.
 const trail=(count,done,at,over)=>F.trail({at,back:at!==0&&F.BACK,name:'Questions in this round',over:over&&F.OVER,items:Array.from({length:count},(_,k)=>({done:k<done,open:k<=done}))});
@@ -36,12 +36,20 @@ function history(record,part){
 
 // The three statements that a month ends with.
 const statements=(entries,when,sheet,flow=true)=>T.beside(T.incomeTable(entries,'Income statement, '+when)+(flow?T.cashTable(entries,'Cash flow statement, '+when):''),T.balanceTable(entries,sheet));
+// Part 5: the two records of one month. d is there while the learner marks lines: each line then has a box of its own.
+// open: the answer is on the screen, so the lines that are in one record only say so.
+const cashRecord=(month,which,d,off,open)=>{
+ const {start,end,lines}=month[which],alone=open?B.alone(month):[],edge=(label,note,amount,total)=>({label,note,cells:d?[amount,'']:[amount],total}),box=l=>({html:`<label class="books-mark"><input type="checkbox" name="bp-answer" value="${l.id}" aria-label="${esc(`${which==='shop'?'Only in the shop’s books':'Only on the bank statement'}: ${l.text}, ${l.date}`)}"${B.marked(d.answer).includes(l.id)?' checked':''}${off?' disabled':''}></label>`});
+ return T.books(which==='shop'?`The shop’s books: Cash, ${month.month}`:`The bank statement, ${month.month}`,['Line','Dollars',...(d?['Only here?']:[])],[edge('Beginning',month.start,start),...lines.map(l=>({label:l.text,note:l.date+(alone.includes(l.id)?' · only here':''),cells:d?[l.amount,box(l)]:[l.amount]})),edge('End',month.end,end,true)],d?'three':'statement');
+};
+const cashRecords=(month,...more)=>T.beside(cashRecord(month,'shop',...more),cashRecord(month,'bank',...more));
 const INTRO={
  sort:()=>'Twelve things in and around the shop. For each one, ask two questions. Is it the shop’s own, and still useful to it? Does the shop still have to pay or do something for someone? If both answers are no, it is neither one.',
  mistakes:set=>`Ten entries from the shop’s ${set.next} books, already written by someone else. Some are right. Look at each one on its own, as if everything else in the books were right. Say what is wrong, if anything, and what it does to ${set.next}’s net income.`,
- read:set=>`The books of ${set.shop.name} for ${set.month} are finished, and its three statements are ready. Nine questions ask what a reader can learn from them, and what they leave out. Lesson 6 explains the ideas.`
+ read:set=>`The books of ${set.shop.name} for ${set.month} are finished, and its three statements are ready. Nine questions ask what a reader can learn from them, and what they leave out. Lesson 6 explains the ideas.`,
+ cash:set=>`${set.shop.name} keeps all of its cash in one bank account. At the end of ${set.cash[0].marks.month} it compares its own books with the bank statement. Nine questions go through this comparison step by step. Lesson 7 explains the ideas.`
 };
-// Parts 1, 3 and 4: one question at a time. The first Check saves the answer and asks for a reason if none is written; the
+// Parts 1, 3, 4 and 5: one question at a time. The first Check saves the answer and asks for a reason if none is written; the
 // second goes on. The answer opens as soon as the learner asks for it.
 function quiz(record,ui,part){
  const run=last(record)(part),items=itemsOf(part,run),answered=ui.at!==undefined,open=run&&(run.answers.length<items.length||answered),set=run?setOf(run):upNext(record,part);
@@ -49,22 +57,22 @@ function quiz(record,ui,part){
   let result='';
   if(run){const n=rightCount(part,run),again=run.answers.map((a,i)=>({a,i})).filter(({a,i})=>!RIGHT[part](a,items[i])),next=upNext(record,part);
    result=`<div class="quick-result" tabindex="-1" data-bp-feedback><p><strong>${n} of ${items.length} right.</strong> ${again.length?'Read these again, then try another round:':part==='sort'?'You can go on to part 2.':'There is nothing to read again.'}</p>${again.length?`<ul class="books-again">${again.map(({i})=>`<li><strong>${esc(items[i].text)}</strong> ${esc(answerText(part,items[i]))} ${esc(items[i].why)}</li>`).join('')}</ul>`:''}<p>${next.fresh?`The next round has new questions, about another shop: ${esc(next.shop.name)}.`:`The next round goes back to the questions about ${esc(next.shop.name)}.`}</p></div>`;}
-  const next=part==='sort'&&run?action('go-books','Go to part 2: keep the books',false):'';
+  const next=part==='sort'&&run?action('go-books','Go to part 2: keep the books',false):part==='read'&&run?action('go-cash','Go to part 5: check cash with the bank',false):'';
   const ahead=part==='read'&&!run&&!record.books.some(r=>r.set===set.set&&B.progress(r).done)?`<p>These are the statements that part 2 ends with. If you want to work them out yourself first, begin with part 2.</p>`:'';
   return`<p class="muted">${esc(INTRO[part](set))}</p>${ahead}${result}<div class="actions">${action('start-'+part,run?'Start another round':'Start')}${next}</div>${run?trail(items.length,items.length,-1):''}${history(record,part)}`;
  }
  const i=answered?ui.at:run.answers.length,item=items[i],d=answered?run.answers[i]:ui.draft||{},off=answered,shown=answered&&(!!ui.shown||!!d.shownAt);
- const question=part==='read'?readQuestion(d,item,off):part==='sort'?radios('bp-choice','For the shop, this is…',B.KINDS,d.choice,off):`${T.journal('What was written, in dollars',item.is)}${radios('bp-what','What is wrong?',B.FAULTS,d.what,off)}${radios('bp-income','With this entry as it is written, and everything else right, '+set.next+'’s net income is…',B.INCOME,d.income,off)}`;
+ const asks=part==='read'||part==='cash',question=asks?readQuestion(d,item,off,shown):part==='sort'?radios('bp-choice','For the shop, this is…',B.KINDS,d.choice,off):`${T.journal('What was written, in dollars',item.is)}${radios('bp-what','What is wrong?',B.FAULTS,d.what,off)}${radios('bp-income','With this entry as it is written, and everything else right, '+set.next+'’s net income is…',B.INCOME,d.income,off)}`;
  let check='';
  if(answered){const ok=RIGHT[part](d,item);const flow={next:i+1<items.length?'for the next one':'to see how it went',nextLabel:i+1<items.length?'Next →':'See how it went →',reason:!!d.reason.trim(),shown};
-  flow.answer=shown?F.answer({result:ok?'correct':'revisit',title:ok?'Right.':part==='mistakes'&&d.what===item.what?'You found what is wrong. Look again at net income.':'Not yet.',body:`${part==='read'&&B.readSlip(item,d.answer)?`<p>${esc(B.readSlip(item,d.answer))}</p>`:''}<p>${esc(answerText(part,item))} ${esc(item.why)}</p>${part==='mistakes'?corrected(item):''}`}):'';
+  flow.answer=shown?F.answer({result:ok?'correct':'revisit',title:ok?'Right.':part==='mistakes'&&d.what===item.what?'You found what is wrong. Look again at net income.':'Not yet.',body:`${asks&&B.readSlip(item,d.answer)?`<p>${esc(B.readSlip(item,d.answer))}</p>`:''}<p>${esc(answerText(part,item))} ${esc(item.why)}</p>${part==='mistakes'?corrected(item):''}`}):'';
   check=F.panel(flow)+`<div class="actions"><button type="button" class="btn primary" data-bp="next" data-q-check${shown?'':' aria-describedby="q-check-note"'}>${F.button(flow)}</button></div>`;}
- return`<form data-bp-form novalidate><p class="tiny">${i+1} of ${items.length}${item.date?' · '+esc(item.date):part==='read'?' · The three statements are below.':''}</p><p class="quick-prompt" id="bp-prompt" tabindex="-1">${esc(item.text)}</p>${question}${reason(d,off,answered?!shown&&!d.reason.trim():undefined)}${answered?check:`${errorText(ui)}<div class="actions">${action('check','Check')}</div>`}</form>${trail(items.length,run.answers.length,i,run.answers.length>0)}${part==='read'?`<h3 class="books-heading">The three statements</h3>${statements(set.books.map(x=>x.entry),'for '+set.month,'Balance sheet, '+set.ends)}`:''}`;
+ return`<form data-bp-form novalidate><p class="tiny">${i+1} of ${items.length}${item.date?' · '+esc(item.date):part==='read'?' · The three statements are below.':part==='cash'&&!item.marks?' · The two records are below.':''}</p><p class="quick-prompt" id="bp-prompt" tabindex="-1">${esc(item.text)}</p>${question}${reason(d,off,answered?!shown&&!d.reason.trim():undefined)}${answered?check:`${errorText(ui)}<div class="actions">${action('check','Check')}</div>`}</form>${trail(items.length,run.answers.length,i,run.answers.length>0)}${part==='read'?`<h3 class="books-heading">The three statements</h3>${statements(set.books.map(x=>x.entry),'for '+set.month,'Balance sheet, '+set.ends)}`:part==='cash'&&!item.marks?`<h3 class="books-heading">The two records</h3>${cashRecords(items[0].marks)}`:''}`;
 }
-const readQuestion=(d,item,off)=>item.options?radios('bp-answer','Choose one answer',item.options,d.answer,off):`<label class="quick-answer">${esc(item.ask)}<input type="text" inputmode="decimal" autocomplete="off" maxlength="40" name="bp-answer" value="${esc(d.answer??'')}" ${off?'disabled':''}></label>`;
+const readQuestion=(d,item,off,open)=>item.marks?cashRecords(item.marks,d,off,open):item.options?radios('bp-answer','Choose one answer',item.options,d.answer,off):`<label class="quick-answer">${esc(item.ask)}<input type="text" inputmode="decimal" autocomplete="off" maxlength="40" name="bp-answer" value="${esc(d.answer??'')}" ${off?'disabled':''}></label>`;
 function answerText(part,item){
  if(part==='sort')return({asset:'It is an asset.',liability:'It is a liability.',neither:'It is neither one.'})[item.answer];
- if(part==='read'){const said=item.options?`“${label(item.options,item.answer)}”`:item.shown;return`The answer is ${said}${/[.?]”$/.test(said)?'':'.'}`;}
+ if(part==='read'||part==='cash'){const said=item.options?`“${label(item.options,item.answer)}”`:item.shown;return`The answer is ${said}${/[.?]”$/.test(said)?'':'.'}`;}
  const off=Math.abs(B.incomeOff(item)),k=B.incomeAnswer(item);
  return`${label(B.FAULTS,item.what)}, and net income is ${k==='right'?'right':`${money(off)} too ${k==='high'?'high':'low'}`}.`;
 }
@@ -135,7 +143,7 @@ function keep(record,ui){
 function view(record,ui={}){
  const part=ui.part||'sort',now=last(record)(part),state=k=>{const r=last(record)(k);if(!r)return'';const n=k==='books'?B.progress(r).at:r.answers.length,all=itemsOf(k,r).length;return n<all?` · ${n} of ${all}`:' · done';};
  const warn=ui.saving==='conflict'?'This practice was changed in another tab. What you do here now is not saved. Reload the page to continue from the saved version.':ui.saving==='unreadable'?'The saved record of this practice could not be read, so it was left as it is. What you do on this visit is not saved.':ui.saving==='off'?'This browser cannot save the practice, so it lasts until you leave the page.':'';
- return`<p class="eyebrow">PRACTICE</p><h2 id="books-practice-title">Keep a shop’s books</h2><p class="muted">${esc((now?setOf(now):upNext(record,part)).shop.name)} is an invented shop. Part 1 goes with lesson 1. Part 2 follows one month of the shop, and part 3 looks for mistakes in the next one. Part 4 reads the statements that part 2 ends with.</p><div class="books-parts" role="group" aria-label="Parts of the practice">${PARTS.map(([k,l])=>`<button type="button" class="btn${k===part?' primary':''}" data-bp-part="${k}" aria-pressed="${k===part}">${esc(l)}${esc(state(k))}</button>`).join('')}</div>${warn?`<p class="quick-error" role="alert">${esc(warn)}</p>`:''}<div class="books-part">${part==='books'?keep(record,ui):quiz(record,ui,part)}</div>`;
+ return`<p class="eyebrow">PRACTICE</p><h2 id="books-practice-title">Keep a shop’s books</h2><p class="muted">${esc((now?setOf(now):upNext(record,part)).shop.name)} is an invented shop. Part 1 goes with lesson 1. Part 2 follows one month of the shop, and part 3 looks for mistakes in the next one. Part 4 reads the statements that part 2 ends with. Part 5 goes with lesson 7: it compares the shop’s cash with its bank.</p><div class="books-parts" role="group" aria-label="Parts of the practice">${PARTS.map(([k,l])=>`<button type="button" class="btn${k===part?' primary':''}" data-bp-part="${k}" aria-pressed="${k===part}">${esc(l)}${esc(state(k))}</button>`).join('')}</div>${warn?`<p class="quick-error" role="alert">${esc(warn)}</p>`:''}<div class="books-part">${part==='books'?keep(record,ui):quiz(record,ui,part)}</div>`;
 }
 function mount(host,storage=root.QuidenceStorage||root.localStorage,now=()=>Date.now()){
  // eg: the three examples, which last for this visit and are kept apart from the saved record.
@@ -150,7 +158,7 @@ function mount(host,storage=root.QuidenceStorage||root.localStorage,now=()=>Date
  const field=name=>host.querySelector(`[name="${name}"]`);
  // What is filled in on the open question, so that it waits there while an earlier one is read again.
  const lineAt=n=>({account:field('bp-account-'+n).value,direction:field('bp-direction-'+n).value,...(field('bp-side-'+n)?{side:field('bp-side-'+n).value}:{})});
- const chosen=()=>ui.part==='books'?{equity:val('bp-equity'),lines:[0,1].map(lineAt),amountText:field('bp-amount')?.value||''}:{reason:(field('bp-reason').value||'').slice(0,B.TEXT_LIMIT),unsure:!!field('bp-unsure').checked,...(ui.part==='read'?{answer:items()[count()].options?val('bp-answer'):field('bp-answer').value.trim()}:ui.part==='sort'?{choice:val('bp-choice')}:{what:val('bp-what'),income:val('bp-income')})};
+ const chosen=()=>ui.part==='books'?{equity:val('bp-equity'),lines:[0,1].map(lineAt),amountText:field('bp-amount')?.value||''}:{reason:(field('bp-reason').value||'').slice(0,B.TEXT_LIMIT),unsure:!!field('bp-unsure').checked,...(ui.part==='read'||ui.part==='cash'?{answer:items()[count()].marks?[...host.querySelectorAll('input[name="bp-answer"]')].filter(x=>x.checked).map(x=>x.value).join(' '):items()[count()].options?val('bp-answer'):field('bp-answer').value.trim()}:ui.part==='sort'?{choice:val('bp-choice')}:{what:val('bp-what'),income:val('bp-income')})};
  const count=()=>ui.part==='books'?B.progress(run()).at:run().answers.length,items=()=>itemsOf(ui.part,run()),size=()=>items().length;
  const hold=()=>{if(ui.eg)holdExample();else if(host.querySelector('[data-bp-form]')&&ui.at===undefined)held[ui.part]=chosen();};
  const fail=(draft,error,focus)=>{ui.draft=draft;ui.error=error;render(focus);};
@@ -175,7 +183,7 @@ function mount(host,storage=root.QuidenceStorage||root.localStorage,now=()=>Date
   if(part==='sort'&&!d.choice)return fail(d,'Choose one answer.','input[name="bp-choice"]');
   if(part==='mistakes'&&!d.what)return fail(d,'Say what is wrong, or that nothing is.','input[name="bp-what"]');
   if(part==='mistakes'&&!d.income)return fail(d,'Say what the entry does to net income.','input[name="bp-income"]');
-  if(part==='read'){const item=items()[count()];if(!B.readable(item,d.answer))return fail(d,item.options?'Choose one answer.':'Enter the answer as a number, such as 250 or 2.5.','input[name="bp-answer"]');}
+  if(part==='read'||part==='cash'){const item=items()[count()];if(!B.readable(item,d.answer))return fail(d,item.marks?'Mark the lines that are in only one of the two records.':item.options?'Choose one answer.':'Enter the answer as a number, such as 250 or 2.5.','input[name="bp-answer"]');}
   const r=run();r.answers.push({item:items()[r.answers.length].id,...d,at:stamp()});persist();delete held[part];reset({at:r.answers.length-1});render('[data-q-check]');
  }
  // A reason written after the first Check joins the answer it explains; a reason already saved is never changed.
@@ -215,11 +223,11 @@ function mount(host,storage=root.QuidenceStorage||root.localStorage,now=()=>Date
   const tab=ev.target.closest?.('[data-bp-part]');
   if(tab){addReason();hold();ui.part=tab.dataset.bpPart;reset({draft:held[tab.dataset.bpPart]});render(`[data-bp-part="${ui.part}"]`);return;}
   const act=ev.target.closest?.('[data-bp]')?.dataset.bp;if(!act)return;ev.preventDefault();
-  if(act==='start-sort'||act==='start-mistakes'||act==='start-read')begin();
+  if(['start-sort','start-mistakes','start-read','start-cash'].includes(act))begin();
   if(act==='start-books'){ui.level=val('bp-level')||ui.level||'effects';begin();}
   if(act==='examples')openExamples();
   if(act==='leave-examples'){const back=eg.back;hold();if(back===undefined){reset();render('[data-bp="examples"]');}else openQuestion(back);}
-  if(act==='go-books'||act==='go-read'){ui.part=act.slice(3);reset();render(`[data-bp-part="${ui.part}"]`);}
+  if(['go-books','go-read','go-cash'].includes(act)){ui.part=act.slice(3);reset();render(`[data-bp-part="${ui.part}"]`);}
   if(act==='check'){if(ui.eg)checkExample();else if(ui.part==='books')checkEntry();else checkQuiz();}
   if(act==='show'){const r=run(),p=B.progress(r);r.actions.push({type:'show',entry:items()[p.at].id,at:stamp()});persist();delete held.books;reset({at:p.at});render('[data-bp-feedback]');}
   if(act==='next'){if(ui.eg){openExample(eg.at+1);return;}if(ui.at+1<size())openQuestion(ui.at+1);else{addReason();reset();render('[data-bp-feedback]');}}
