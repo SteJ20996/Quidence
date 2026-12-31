@@ -78,4 +78,4 @@ The source inventory had one id for two different questions in nine cases: the q
 - The answer never appears before the learner asks for it, and the two records are there with every question.
 - Nine mistakes were planted one after another, among them a wrong amount, a wrong key, a line with a false partner, old records that are refused and an answer that is shown too early. The tests found all nine.
 - In a real browser, at 1280 and 320 pixels: May from the empty form to the result, with marks that wait while another part is open, a wrong number with its message, a reload in the middle and going back. August after starting over. The boxes are at least 44 pixels high and wide.
-- `npm test` passes on the final text, and so does the accounting suite with the Inter font on the text before the last wording changes. The run of all 27 browser suites in both fonts had not finished when this was written.
+- `npm test` and all 27 browser suites, with the Inter font and with the fallback font (54 of 54), passed on the final text.

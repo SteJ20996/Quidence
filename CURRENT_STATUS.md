@@ -3,7 +3,7 @@
 - **What:** a full bank reconciliation for each of two shops, nine questions each (18 in all). The learner first marks the lines that are in only one of the two records. In the first month the shop's books are wrong, in the second one the bank is. Details, studies and their gaps, limits, and what the readers found: `review/accounting-practice-bank-20261231.md`.
 - **Saved answers:** parts 1 to 4 are unchanged, letter for letter. A record from before this part opens with every answer.
 - **Also fixed:** nine questions of part 4 shared an id with other questions in the source inventory. The ids in saved records did not change.
-- **Checked:** all numbers are worked out again from the lines of the two records. Two AI readers without the key answered all 18 as the key does, and named questions with a second possible answer; they were corrected. The last wording changes had no other reader. `npm test` passes. The run of all 27 browser suites in both fonts had not finished when this was written.
+- **Checked:** all numbers are worked out again from the lines of the two records. Two AI readers without the key answered all 18 as the key does, and named questions with a second possible answer; they were corrected. The last wording changes had no other reader. `npm test` passes. All 27 browser suites pass in both fonts (54 of 54).
 - **Open:** no accounting teacher and no learner has seen the questions. Three small studies on this topic were found, and none shows which steps go wrong or which order helps.
 
 ## 2026-12-30 · Financial Accounting: lesson 7, checking cash with the bank
