@@ -46,7 +46,10 @@ function build(){
  const later=lesson=>/^accounting-lesson-[567]$/.test(lesson.id)?accountingNote.replace('.md)',`.md, review/${lesson.id}-20261230.md)`):null;
  for(const lesson of accounting.LESSONS)for(const task of [lesson.predict,...lesson.checks])add('lesson','accounting',task,['assets/accounting-content.js'],{bankVersion:accounting.VERSION,automatedReference:'tests/accounting.test.cjs',sourceConcern:task.replaces?choicesNote:later(lesson)||accountingNote});
  const reading=accountingNote.replace('.md)','.md, review/accounting-practice-reading-20261230.md)');
- const practice=set=>{for(const task of [...set.sort,...set.books,...set.mistakes,...set.read])add('accounting-practice','accounting',{...task,title:task.text},['assets/accounting-books.js'],{bankVersion:'accounting-books-'+set.set,automatedReference:'tests/accounting.test.cjs',sourceConcern:set.read.includes(task)?reading:set.set===1?accountingNote:secondNote});};
+ const cash=accountingNote.replace('.md)','.md, review/accounting-practice-bank-20261231.md)');
+ // Two parts of the second set number their questions t1, t2 and so on; an id of its own keeps the later part apart.
+ const apart=(set,task)=>set.set===2&&set.read.includes(task)?{id:'accounting-practice:accounting:read-'+task.id}:{};
+ const practice=set=>{for(const task of [...set.sort,...set.books,...set.mistakes,...set.read,...set.cash])add('accounting-practice','accounting',{...task,title:task.text},['assets/accounting-books.js'],{bankVersion:'accounting-books-'+set.set,automatedReference:'tests/accounting.test.cjs',sourceConcern:set.read.includes(task)?reading:set.cash.includes(task)?cash:set.set===1?accountingNote:secondNote,...apart(set,task)});};
  // The three examples that can be looked at before part 2 of the practice.
  const examples=()=>{for(const task of books.EXAMPLES)add('accounting-practice','accounting',{...task,title:task.text},['assets/accounting-books.js'],{bankVersion:'accounting-books-examples',automatedReference:'tests/accounting.test.cjs',sourceConcern:accountingNote.replace('.md)','.md, review/accounting-worked-examples-20261230.md)')});};
  practice(books.bank(1));

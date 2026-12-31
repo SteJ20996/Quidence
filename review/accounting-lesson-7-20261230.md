@@ -42,6 +42,7 @@ What is known about learners is thin:
 - The paper reports that 85 students rated such an exercise. The mean for "helped me to understand how a bank statement and a company accounting system can have different cash balances" is 5.7 out of 7. These are opinions. There was no comparison group and no test of what was learned, although the paper calls it "evidence that students appear to have … benefited significantly".
 - In the same paper 14 students were frustrated because they had too little information at the start. The authors leave open whether more background would have helped. The lesson therefore says beforehand what to look for and how many lines there are.
 - The search found no experiment on how beginners learn this. Whether this order of steps helps has not been measured, and the page does not claim it.
+  (31 December 2026: a second search found one comparison of two classes and two other small studies on this topic. They do not answer the question either. See `accounting-practice-bank-20261231.md`.)
 
 ## Limits
 
@@ -49,7 +50,7 @@ What is known about learners is thin:
 - The lesson uses checks, because they show best why two records differ. Many small shops hardly use them today. The deposit and the customer's payment do not depend on checks.
 - The shop puts all of its cash into one bank account. In the rest of the course Cash also covers coins and paper money.
 - Field project 2 of this course rebuilds a month from a bank statement. It takes for granted that nothing was on its way to or from the bank, and it does not say so. The project was not changed.
-- The practice does not contain a bank reconciliation yet.
+- The practice did not contain a bank reconciliation when this was written. Part 5, added on 31 December 2026, does.
 - No accounting teacher has read the lesson, and no learner has been watched using it.
 
 ## Reading by a second AI
