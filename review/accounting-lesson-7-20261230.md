@@ -85,4 +85,4 @@ The first six lessons and all their questions are unchanged, letter for letter; 
 - Both records in every state that the controls allow, worked out a second time by formulas written by hand: the two balances, both corrections and the gap. The bank's balance comes from the bank's lines and the shop's from its entries, so the code does not find one by using the other.
 - Every number that the text quotes, and what its try-outs lead to. The six answers, and the mistake behind each wrong amount.
 - The pictures at 320, 375, 768 and 1280 pixels in 192 states: no label touches a bar or another label, and no table has to be scrolled sideways.
-- In a real browser, at 1280 and 320 pixels: a finished four-lesson record opens, lessons 5 to 7 are worked through and the summary opens.
+- In a real browser, at 1280 and 320 pixels: a finished four-lesson record opens, lessons 5 to 7 are worked through and the summary opens. All 27 browser suites of the site pass in both fonts (54 of 54).
