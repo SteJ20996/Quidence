@@ -1,3 +1,10 @@
+## 2026-12-30 · Financial Accounting: lesson 7, checking cash with the bank
+
+- **What:** a seventh lesson on bank reconciliation: why a shop's books and its bank statement show different amounts, which side each difference belongs to, which entries the shop then writes, and what an agreement does not prove. It has a model of one invented shop with four choices for what went wrong, and two sets of three questions. Rules, sources and their gaps, and limits: `review/accounting-lesson-7-20261230.md`.
+- **Saved answers:** lessons 1 to 6 are unchanged, letter for letter. Records from all earlier versions open with every answer and an empty lesson 7.
+- **Checked:** both records are worked out twice in every state of the model, by the bookkeeping code and by formulas written by hand. Eight mistakes planted in a copy were all found by the tests. An AI reader without the key answered all six questions right and found one question with more than one answer; it was corrected. `npm test` passes. All 27 browser suites pass in both fonts (54 of 54). The last changes to the text had no other reader.
+- **Open:** no accounting teacher and no learner has read the lesson. The practice part has no bank reconciliation yet. No experiment was found on how beginners learn it.
+
 ## 2026-12-30 · Classic appearance: the logo waits for the page's styles
 
 - **What:** on a short page, the dark logo could be chosen before the header had its color, and then be visible for a moment on Classic's dark header. `assets/themes.js` now waits for the stylesheets there too. The themes browser test covers it. Cause and measurements: `review/logo-load-20261101.md`, third follow-up.

@@ -27,7 +27,7 @@ const COURSES={
   'integrated-science':['/courses/integrated-science/','Integrated Science 6–10','Explore cells, energy, atoms, forces, ecosystems, evolution, inheritance, reactions and climate through interactive models aligned with California’s integrated science, Living Earth, and Chemistry in the Earth System courses.'],
   'physics-2':['/courses/physics-2/','Physics 2 Foundations','Explore heat, electric fields, circuits, magnetism, optics, waves, and photons after basic mechanics.'],
   algorithms:['/courses/algorithms/','Algorithms','Follow classic algorithms step by step as flowcharts, numbered steps and code in Python, Java and MATLAB, then find counterexamples, bottlenecks and improvements.'],
-  accounting:['/courses/accounting/','Financial Accounting','Learn financial accounting from the beginning: assets and liabilities, the income statement, balance sheet and cash flow statement, debits and credits, accrual accounting, closing the month and reading the statements, then keep one month of a small shop’s books.'],
+  accounting:['/courses/accounting/','Financial Accounting','Learn financial accounting from the beginning: assets and liabilities, the income statement, balance sheet and cash flow statement, debits and credits, accrual accounting, closing the month, reading the statements and bank reconciliation, then keep one month of a small shop’s books.'],
   'contest-problems':['/courses/contest-problems/','Contest Problem Solving','Practise multiple-choice contest problems, thinking and geometry, for students preparing for contests such as the AMC 10: worked examples, hints, timed sets, and when to answer or leave a question blank.'],
 };
 const PAGES={
