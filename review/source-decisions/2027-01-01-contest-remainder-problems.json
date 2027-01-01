@@ -1,0 +1,602 @@
+{
+ "schema": "quidence-source-preliminary-1",
+ "date": "2027-01-01",
+ "status": "preliminary-not-cleared",
+ "scope": "The 24 remainder problems written for Contest Problem Solving on 2027-01-01 (bank contest-remainders-1), and the drafts replaced before any of them was added.",
+ "request": "The user asked for a bank of problems on remainders, built like the other two: eight units by method, three problems each, screened the same way. A draft open to an objection is not used.",
+ "preparedBy": "AI-assisted screening (Claude Code). Not legal advice, and not a human reviewer's decision.",
+ "humanReviewer": null,
+ "criteria": {
+  "principle": "The same standard as review/source-decisions/2026-12-03-contest-new-problems.json: methods are free to use, and a problem is not used if it keeps a published problem's setup and question (W1), shares 3 or more of its answer choices or uses its answer as a choice (W2), or shares distinctive wording (W3). W1 applies to any problem found, from a contest or a textbook.",
+  "standard": "A draft that is a standard exercise with many close versions was also replaced, even when no single version was found."
+ },
+ "sourcesUsed": {
+  "collection": "project-numina/NuminaMath-1.5 on Hugging Face, 896,215 problems from contests, olympiads, textbooks and synthetic sets, downloaded and read by a program on 2027-01-01. 69,533 of its statements contain a word that a problem of this kind would need, such as remainder, divided by, divisible, digit, decimal, whole part, factorial or clock, and the searches ran on those.",
+  "checks": "Two or three searches per problem, listed in words with each problem. Each ran as a text pattern over the statements, with powers and roots written in one common form, and the nearest results of each were read. Statements are described here in our own words; no text from the collection is copied into the site."
+ },
+ "limits": [
+  "A search by text pattern finds problems that are told in similar words or with similar formulas; a problem told in very different words can be missed.",
+  "Remainders of powers are one of the most common subjects of contest problems. 18 drafts were replaced, so near matches that the search missed are likely too.",
+  "The collection is large but not complete, so finding no match does not prove that none exists.",
+  "Problems 6 and 22 use settings that are standard for their method. No problem found has their question, but a human reviewer should look at them first.",
+  "The same AI wrote the problems and screened them. W1 is a judgement made by reading."
+ ],
+ "interpretation": "The 24 problems remain not-cleared in review/source-ledger.json until a human reviewer records a decision. Any change to a problem changes its fingerprint and needs a new entry here; tests/contest-problems.test.cjs checks this.",
+ "items": [
+  {
+   "taskId": "r01",
+   "title": "A display with one digit",
+   "unit": "cycle",
+   "bankVersion": "contest-remainders-1",
+   "fingerprint": "4ffe392e6ec80802f47c7cad3701c5c882b94576e0d1c77a200e738ea9af008f",
+   "queries": [
+    "a calculator, display or machine that shows only the last digit",
+    "how many powers or terms have a given last digit"
+   ],
+   "nearest": {
+    "found": "A number on a screen that changes every second by a rule about its last digit, asking what it shows at the end; lists of powers, asking for one last digit.",
+    "differs": "Ours counts how often one digit is shown while the same key is pressed, from a start that is not 1. No problem found asks this."
+   },
+   "outcome": "kept",
+   "reasons": [
+    "None of W1–W3 applies: no problem found keeps its setup and question, and it shares no answer choices or distinctive wording with the problems found."
+   ]
+  },
+  {
+   "taskId": "r02",
+   "title": "Thirty steps later",
+   "unit": "cycle",
+   "bankVersion": "contest-remainders-1",
+   "fingerprint": "a69df6b9b876a68d0fb43a5827ac234e437585097b565ce609c82098026bb8de",
+   "queries": [
+    "2ⁿ followed by 2 to a power a few steps later, and its remainder",
+    "what a power with n + k in the exponent leaves when it is divided"
+   ],
+   "nearest": {
+    "found": "A problem that first finds the exponent n from a binomial sum and then asks what 2 to the power n + 4 leaves by 7.",
+    "differs": "In ours the exponent is never found: only one remainder is known, and the step is 30. The divisor and the numbers differ."
+   },
+   "outcome": "kept",
+   "reasons": [
+    "None of W1–W3 applies: no problem found keeps its setup and question, and it shares no answer choices or distinctive wording with the problems found."
+   ]
+  },
+  {
+   "taskId": "r03",
+   "title": "The same remainder twice",
+   "unit": "cycle",
+   "bankVersion": "contest-remainders-1",
+   "fingerprint": "81f1fc7a7b63bf4c9a614b42acff1095683a70c239e450557708dcf0d6613e74",
+   "queries": [
+    "how many n give the same remainder for two different powers",
+    "2ⁿ divided by 7 and 3ⁿ divided by 5",
+    "two powers with the same last digit"
+   ],
+   "nearest": {
+    "found": "Pairs (n, 3ⁿ) with the same last digit, asking for the 2013th one; how many n make 2ⁿ − n² divisible by 7.",
+    "differs": "Ours compares the remainders of two powers by two different divisors, 7 and 5. No problem found compares two divisors."
+   },
+   "outcome": "kept",
+   "reasons": [
+    "None of W1–W3 applies: no problem found keeps its setup and question, and it shares no answer choices or distinctive wording with the problems found."
+   ]
+  },
+  {
+   "taskId": "r04",
+   "title": "The minute hand",
+   "unit": "split",
+   "bankVersion": "contest-remainders-1",
+   "fingerprint": "d99397f1fca16ba2388028fbd5f76ed911ee67e6b7187e28997c76481660952e",
+   "queries": [
+    "an alarm, a bell, a clock or a minute hand with doubling times",
+    "a power of 2 minutes or hours after a given time",
+    "powers of 2 divided by 60"
+   ],
+   "nearest": {
+    "found": "A counter that moves 1, 4, 27, … (n to the power n) steps round a circle, asking where it ends.",
+    "differs": "Ours is about doubling minutes and a minute hand; the point of it is that no power of 2 leaves 1 by 60. The numbers, the setting and the question differ."
+   },
+   "outcome": "kept",
+   "reasons": [
+    "None of W1–W3 applies: no problem found keeps its setup and question, and it shares no answer choices or distinctive wording with the problems found."
+   ]
+  },
+  {
+   "taskId": "r05",
+   "title": "Which remainder is possible?",
+   "unit": "split",
+   "bankVersion": "contest-remainders-1",
+   "fingerprint": "c5c517073cbb30e7c22d2beccee828fd0c2496fa6c223d98df078cb9b862caf2",
+   "queries": [
+    "which number can, or cannot, be a remainder or the last two digits of a power",
+    "a power that can or cannot leave a given remainder"
+   ],
+   "nearest": {
+    "found": "The set of all remainders of the powers of 2, or of 3, by 1000 or 500, asking for its sum.",
+    "differs": "Ours gives five numbers and asks which single one appears by 70; the answer comes from two cycles that have to agree, not from listing or adding."
+   },
+   "outcome": "kept",
+   "reasons": [
+    "None of W1–W3 applies: no problem found keeps its setup and question, and it shares no answer choices or distinctive wording with the problems found."
+   ]
+  },
+  {
+   "taskId": "r06",
+   "title": "Remainders that never come back",
+   "unit": "split",
+   "bankVersion": "contest-remainders-1",
+   "fingerprint": "e3789bb492bb8d6283a08c30503d33fa4c0a7ef00e18184aa863f9fbb083e84e",
+   "queries": [
+    "all possible remainders of the powers of 2 by one fixed number",
+    "the number of different remainders of 2ⁿ",
+    "remainders that appear only once or never come back"
+   ],
+   "nearest": {
+    "found": "The set of all remainders of 2ⁿ by 1000, asking what the sum of the set leaves by 1000: a well-known contest problem.",
+    "differs": "Ours has another divisor and asks how many remainders never come back. The setting, the list of all remainders of the powers of 2 by one number, is shared."
+   },
+   "outcome": "kept",
+   "reasons": [
+    "W1 was considered. The list of remainders is shared with the well-known problem, but the question is a different one: that problem adds the whole set, ours asks for the part before the cycle. Neither the answer nor the working of one gives the other. W2 and W3 do not apply.",
+    "A reviewer should look at this one early."
+   ]
+  },
+  {
+   "taskId": "r07",
+   "title": "A little below 100",
+   "unit": "reduce",
+   "bankVersion": "contest-remainders-1",
+   "fingerprint": "16b2883b906d1a73932cb16f82b88d2005acfc421fcabcd80b446751a26679f6",
+   "queries": [
+    "99 + 98², or powers of 98 and 97 in one sum",
+    "the last two digits of a product of numbers just below 100"
+   ],
+   "nearest": {
+    "found": "Remainders of products of numbers near a multiple of the divisor; alternating sums such as 100² + 99² − 98² − … by 1000.",
+    "differs": "Ours adds a first, a second and a third power of three numbers just below 100. No problem found has this sum."
+   },
+   "outcome": "kept",
+   "reasons": [
+    "None of W1–W3 applies: no problem found keeps its setup and question, and it shares no answer choices or distinctive wording with the problems found."
+   ]
+  },
+  {
+   "taskId": "r08",
+   "title": "Two unknown numbers",
+   "unit": "reduce",
+   "bankVersion": "contest-remainders-1",
+   "fingerprint": "ede82bc0c962da510ee9f59b4a98922cb1dd96f9712491fb31512405bf7664fd",
+   "queries": [
+    "two unknown numbers with given remainders by 15 and the remainder of a product of their powers",
+    "m divided by one number, n divided by another, and a product of powers of m and n"
+   ],
+   "nearest": {
+    "found": "Problems that give the quotient and the remainder of one unknown number and ask for another remainder.",
+    "differs": "Ours has two unknown numbers whose product works like −1, with one factor left over. No problem found does this."
+   },
+   "outcome": "kept",
+   "reasons": [
+    "None of W1–W3 applies: no problem found keeps its setup and question, and it shares no answer choices or distinctive wording with the problems found."
+   ]
+  },
+  {
+   "taskId": "r09",
+   "title": "Cubes that leave 1",
+   "unit": "reduce",
+   "bankVersion": "contest-remainders-1",
+   "fingerprint": "e8b8776ab5606a3c9facffd4fe912974126e3691f02b2d19ebca48af95f4908f",
+   "queries": [
+    "how many cubes leave 1 or are divisible by 7",
+    "how many n make n³ − 1 divisible by 7",
+    "the cubes 1³, 2³, … divided by a number"
+   ],
+   "nearest": {
+    "found": "How many numbers 3ⁿ + n³ with n up to 2015 are divisible by 7.",
+    "differs": "Ours counts the cubes alone, up to 100³, that leave 1. The counting by blocks of 7 is the method, not the problem."
+   },
+   "outcome": "kept",
+   "reasons": [
+    "None of W1–W3 applies: no problem found keeps its setup and question, and it shares no answer choices or distinctive wording with the problems found."
+   ]
+  },
+  {
+   "taskId": "r10",
+   "title": "A zero that is not the end",
+   "unit": "vanish",
+   "bankVersion": "contest-remainders-1",
+   "fingerprint": "929a44dbd1fcf2eff7881f6913964e9745a7d27bff8fa9c75473a9d040168403",
+   "queries": [
+    "1² × 2 + 2² × 2² and so on",
+    "sums of n² times a power of 2 and their remainder"
+   ],
+   "nearest": {
+    "found": "Sums such as 1 + 3 + 3² + … or 1¹ + 2² + 3³ + …, asking for a remainder.",
+    "differs": "No problem found has the terms n² × 2ⁿ. In ours the second term leaves 0 and the third does not, which is the point."
+   },
+   "outcome": "kept",
+   "reasons": [
+    "None of W1–W3 applies: no problem found keeps its setup and question, and it shares no answer choices or distinctive wording with the problems found."
+   ]
+  },
+  {
+   "taskId": "r11",
+   "title": "Odd numbers to even powers",
+   "unit": "vanish",
+   "bankVersion": "contest-remainders-1",
+   "fingerprint": "59a8d30e94872bf1d93958580890cc50dde6c96e30308d132c1dc95ed04a973d",
+   "queries": [
+    "1² + 3⁴ and so on, or 1¹ + 3³ and so on",
+    "odd numbers to even powers, or squares of odd numbers, divided by 8"
+   ],
+   "nearest": {
+    "found": "The sum 1² + 2³ + 3⁴ + … for which n it is divisible by 3; the sum 1¹ + 3³ + 5⁵ + … and the powers of 2 that divide it (a proof).",
+    "differs": "Ours has only odd bases with even exponents and asks what the sum leaves by 8. The bases, the exponents, the divisor and the question differ."
+   },
+   "outcome": "kept",
+   "reasons": [
+    "None of W1–W3 applies: no problem found keeps its setup and question, and it shares no answer choices or distinctive wording with the problems found."
+   ]
+  },
+  {
+   "taskId": "r12",
+   "title": "When the remainder settles",
+   "unit": "vanish",
+   "bankVersion": "contest-remainders-1",
+   "fingerprint": "63dc9b6c41df168919f96d0a26db1f6cecb02ca327b90e6b745016a29e7795fd",
+   "queries": [
+    "the sum 1! + 2! + … and the first, smallest or constant remainder",
+    "1! + 2! + … divided by a number"
+   ],
+   "nearest": {
+    "found": "What 1! + 2! + … + 50! leaves by 15, 20 or 24: a standard exercise with many versions.",
+    "differs": "Ours asks from which total on the remainder by 125 stays the same, not what it is. The exercise is the method; no problem found asks when the remainder settles."
+   },
+   "outcome": "kept",
+   "reasons": [
+    "None of W1–W3 applies: no problem found keeps its setup and question, and it shares no answer choices or distinctive wording with the problems found."
+   ]
+  },
+  {
+   "taskId": "r13",
+   "title": "Seven pairs",
+   "unit": "group",
+   "bankVersion": "contest-remainders-1",
+   "fingerprint": "074ff52fd2bce3f1e6b0acdb050688da3e5e89f844215053960285a043f85198",
+   "queries": [
+    "numbers put into pairs whose products leave the same remainder",
+    "the remainder of the product of each pair"
+   ],
+   "nearest": {
+    "found": "Proofs about products of numbers without a common factor. No problem with such pairs was found.",
+    "differs": "Ours puts 2 to 15 into pairs by 17 and asks for the largest product. That every number has such a partner is a well-known fact, used here as the method."
+   },
+   "outcome": "kept",
+   "reasons": [
+    "None of W1–W3 applies: no problem found keeps its setup and question, and it shares no answer choices or distinctive wording with the problems found."
+   ]
+  },
+  {
+   "taskId": "r14",
+   "title": "The lost card",
+   "unit": "group",
+   "bankVersion": "contest-remainders-1",
+   "fingerprint": "4b2f5e98c5806782596452963d5f5a80c2942c1f59f77a2f4d313dc655b6d23c",
+   "queries": [
+    "cubes of which one is removed, erased, missing or lost",
+    "the sum of the cubes that are left"
+   ],
+   "nearest": {
+    "found": "Perfect cubes with some digits erased, asking for the number.",
+    "differs": "Ours loses one of thirteen cubes and uses only what the sum of the rest leaves by 11. No problem found has a lost card."
+   },
+   "outcome": "kept",
+   "reasons": [
+    "None of W1–W3 applies: no problem found keeps its setup and question, and it shares no answer choices or distinctive wording with the problems found."
+   ]
+  },
+  {
+   "taskId": "r15",
+   "title": "Three cards with powers of 2",
+   "unit": "group",
+   "bankVersion": "contest-remainders-1",
+   "fingerprint": "c01df04f7b3334efac923343e2e0b88f98ce6076984dd8598a651fc1abe1a99a",
+   "queries": [
+    "cards or balls with powers of 2 and a probability or a count",
+    "three cards or numbers whose sum is divisible by 7",
+    "a probability about powers of 2 and divisibility"
+   ],
+   "nearest": {
+    "found": "207 cards with powers of 2 and of 3, asking in how many ways three cards have a product that is a square divisible by 6.",
+    "differs": "Ours has twelve cards and asks for the probability that a sum, not a product, is divisible by 7. Three groups by remainder take the place of even and odd exponents."
+   },
+   "outcome": "kept",
+   "reasons": [
+    "None of W1–W3 applies: no problem found keeps its setup and question, and it shares no answer choices or distinctive wording with the problems found."
+   ]
+  },
+  {
+   "taskId": "r16",
+   "title": "24, again and again",
+   "unit": "blocks",
+   "bankVersion": "contest-remainders-1",
+   "fingerprint": "276b07fbba0d66253f612b3db00934400f58e5de6da7f24aaf5c52ce31a388d5",
+   "queries": [
+    "a two-digit number repeated and divisible by 99, 33 or 11",
+    "how many times digits must be written to give a multiple"
+   ],
+   "nearest": {
+    "found": "The smallest number made only of ones that is divisible by a number made only of threes.",
+    "differs": "Ours repeats a block of two digits that brings one factor 3 itself. The number, the divisor and the question differ."
+   },
+   "outcome": "kept",
+   "reasons": [
+    "None of W1–W3 applies: no problem found keeps its setup and question, and it shares no answer choices or distinctive wording with the problems found."
+   ]
+  },
+  {
+   "taskId": "r17",
+   "title": "The sixth card",
+   "unit": "blocks",
+   "bankVersion": "contest-remainders-1",
+   "fingerprint": "4de6b7ef35debdb9792bbdc2d782170ca545ff4b57d2e3e9c8c1dc3fb3ce9ac7",
+   "queries": [
+    "a missing or last card and a number made from the cards that is divisible",
+    "any order of numbers or cards and divisibility by 99, 11 or 33"
+   ],
+   "nearest": {
+    "found": "The three-digit numbers 111 to 999 written in any order give a number divisible by 37 (a proof).",
+    "differs": "Ours asks for the unknown sixth card, and the divisor is 99. The fact that the order does not matter is the method."
+   },
+   "outcome": "kept",
+   "reasons": [
+    "None of W1–W3 applies: no problem found keeps its setup and question, and it shares no answer choices or distinctive wording with the problems found."
+   ]
+  },
+  {
+   "taskId": "r18",
+   "title": "Three blocks of three digits",
+   "unit": "blocks",
+   "bankVersion": "contest-remainders-1",
+   "fingerprint": "ae699d16687b341a865e39fa62e1097e43343d2c9c5bd2102da88ae12663e808",
+   "queries": [
+    "a nine-digit or six-digit number divisible by 7, 11 and 13",
+    "blocks of three digits and 1001"
+   ],
+   "nearest": {
+    "found": "A three-digit number written twice is divisible by 7, 11 and 13 (many versions).",
+    "differs": "Ours has three different blocks with the middle one unknown, and the middle block is subtracted. No problem found has this question."
+   },
+   "outcome": "kept",
+   "reasons": [
+    "None of W1–W3 applies: no problem found keeps its setup and question, and it shares no answer choices or distinctive wording with the problems found."
+   ]
+  },
+  {
+   "taskId": "r19",
+   "title": "Squares as exponents",
+   "unit": "tower",
+   "bankVersion": "contest-remainders-1",
+   "fingerprint": "ef56148b4fd1583cf40b42dff60c9018f6db31e382cbd5500cc0c85466877eb1",
+   "queries": [
+    "2¹ + 2⁴ + 2⁹ and so on",
+    "powers whose exponents are squares and their last digit"
+   ],
+   "nearest": {
+    "found": "None with squares as exponents. Sums of powers with exponents 1, 2, 3, … are common.",
+    "differs": "No problem found has squares as exponents and asks for the last digit of their sum."
+   },
+   "outcome": "kept",
+   "reasons": [
+    "None of W1–W3 applies: no problem found keeps its setup and question, and it shares no answer choices or distinctive wording with the problems found."
+   ]
+  },
+  {
+   "taskId": "r20",
+   "title": "How often does it leave 5?",
+   "unit": "tower",
+   "bankVersion": "contest-remainders-1",
+   "fingerprint": "c764dbd0f4fb3f2f10fa19b77c765489d1a23150e9e969ae72bf30f8112bc5a2",
+   "queries": [
+    "2 to the power 3ⁿ and a remainder or last digit",
+    "how many n make a power with a power as its exponent leave a given remainder"
+   ],
+   "nearest": {
+    "found": "The last digit of 2^(3ⁿ) + 1 for one large n; a proof that a power of 3 divides 2^(3ⁿ) + 1.",
+    "differs": "Ours counts the n up to 30 for which the number leaves 5 by 13. The count, the divisor and the use of a second cycle are its own."
+   },
+   "outcome": "kept",
+   "reasons": [
+    "None of W1–W3 applies: no problem found keeps its setup and question, and it shares no answer choices or distinctive wording with the problems found."
+   ]
+  },
+  {
+   "taskId": "r21",
+   "title": "Right by accident",
+   "unit": "tower",
+   "bankVersion": "contest-remainders-1",
+   "fingerprint": "fb833f4a582164286bfd3b9b4945168217429c304b67f8629ca589bc0e9e3c13",
+   "queries": [
+    "the right last digit by a wrong method",
+    "a power of a power read in the wrong order",
+    "3 to the power 2ⁿ and its last digit"
+   ],
+   "nearest": {
+    "found": "None close. The last digit of 3 to the power 2ⁿ for one n is a standard exercise.",
+    "differs": "Ours asks how often a wrong reading gives the right digit. No problem found does this."
+   },
+   "outcome": "kept",
+   "reasons": [
+    "None of W1–W3 applies: no problem found keeps its setup and question, and it shares no answer choices or distinctive wording with the problems found."
+   ]
+  },
+  {
+   "taskId": "r22",
+   "title": "In front of the decimal point",
+   "unit": "partner",
+   "bankVersion": "contest-remainders-1",
+   "fingerprint": "d5677765e8651603834f06f4f809d89f125d4e599575ec6b2c8c7a97a9fc67b9",
+   "queries": [
+    "the last digit of the whole part of a power of a sum with a root",
+    "x + 1/x and the last digit of a high power",
+    "how many powers have a whole part of a given kind"
+   ],
+   "nearest": {
+    "found": "The last digit of the whole part of one high power, such as (√2 + √3) to the power 2012 or (√3 + √2) to the power 2006; a proof that the whole part of (2 + √3)ⁿ is odd.",
+    "differs": "Ours gives only x + 1/x = 6 and counts for how many n up to 50 the digit is 3. The whole part of a high power of a number with a root is a standard setting of the method."
+   },
+   "outcome": "kept",
+   "reasons": [
+    "W1 was considered. The setting, the whole part of a high power, is standard for this method, but no problem found starts from x + 1/x and counts the powers with a given digit. W2 and W3 do not apply.",
+    "A reviewer should look at this one early."
+   ]
+  },
+  {
+   "taskId": "r23",
+   "title": "Almost a whole number",
+   "unit": "partner",
+   "bankVersion": "contest-remainders-1",
+   "fingerprint": "a20d76e564d70e5aa1de5b350907b31951937a2fc8ff7751899a083050f9ccee",
+   "queries": [
+    "a power of a number with a root that is close to a whole number",
+    "how far a power is from the nearest whole number"
+   ],
+   "nearest": {
+    "found": "The first digits after the decimal point of (9 + 4√5) to the power 2021 or (1 + √2) to the power 2017.",
+    "differs": "Ours asks for the first power whose gap is below 1/1000. The problems found ask for a digit of one fixed power."
+   },
+   "outcome": "kept",
+   "reasons": [
+    "None of W1–W3 applies: no problem found keeps its setup and question, and it shares no answer choices or distinctive wording with the problems found."
+   ]
+  },
+  {
+   "taskId": "r24",
+   "title": "A square minus three squares",
+   "unit": "partner",
+   "bankVersion": "contest-remainders-1",
+   "fingerprint": "ba3abd494601f92f349fec52ba512adfb7e4ff09aa4adf4fd51d7e7ab1c0254f",
+   "queries": [
+    "a + b√2 as a power and a² − 2b²",
+    "a² minus a multiple of b²"
+   ],
+   "nearest": {
+    "found": "A high power of 1 + √2 written as a + b√2, asking for the last digit of a × b or what a × b or b leaves.",
+    "differs": "Ours asks for a² − 3b², which is the product of the number and its partner. The number, the exponent and the question differ."
+   },
+   "outcome": "kept",
+   "reasons": [
+    "None of W1–W3 applies: no problem found keeps its setup and question, and it shares no answer choices or distinctive wording with the problems found."
+   ]
+  }
+ ],
+ "replaced": [
+  {
+   "draft": "Which of five numbers 2ⁿ + 1 is divisible by 11.",
+   "nearest": "The sum of all n below 1000 for which 2ⁿ + 1 is divisible by 11.",
+   "criterion": "W1",
+   "reason": "Same setup; only the question is reduced to five cases."
+  },
+  {
+   "draft": "How many n from 1 to 100 make 2ⁿ − n divisible by 5.",
+   "nearest": "How many n below 10,000 make 2ⁿ − n² divisible by 7.",
+   "criterion": "W1",
+   "reason": "Same setup and question with n in place of n² and another divisor."
+  },
+  {
+   "draft": "The smallest n for which 3ⁿ − 1 is divisible by 70.",
+   "nearest": "The smallest n for which 2ⁿ − 1 is a multiple of 2015.",
+   "criterion": "W1",
+   "reason": "Same setup and question with other numbers."
+  },
+  {
+   "draft": "What 4⁵⁰ + 9⁵⁰ leaves when it is divided by 36.",
+   "nearest": "What 7 to the power 2008 plus 9 to the power 2008 leaves by 64, and 6⁸³ + 8⁸³ by 49.",
+   "criterion": "W1",
+   "reason": "Same setup and question with other numbers; a standard exercise with many versions."
+  },
+  {
+   "draft": "How many different remainders the powers of 2 leave by 100.",
+   "nearest": "The sum of the set of all remainders of 2ⁿ by 1000.",
+   "criterion": "W1",
+   "reason": "Too close to a well-known contest problem: it asks for the size of the same set instead of its sum."
+  },
+  {
+   "draft": "The last two digits of 95 × 96 × 97 × 98 × 99.",
+   "nearest": "Products of consecutive numbers just below the divisor, in many versions.",
+   "criterion": "standard",
+   "reason": "A standard exercise."
+  },
+  {
+   "draft": "What 6 + 6² + … + 6⁵⁰ leaves when it is divided by 16.",
+   "nearest": "Sums of the powers of one number and their remainders by 9, 500 or 1000.",
+   "criterion": "W1",
+   "reason": "Same setup and question with other numbers."
+  },
+  {
+   "draft": "The last digit of 1 + 1 × 3 + 1 × 3 × 5 + … .",
+   "nearest": "The last digit of the same kind of sum with even numbers.",
+   "criterion": "W1",
+   "reason": "Same setup and question with odd in place of even numbers."
+  },
+  {
+   "draft": "The last digit of the product of all numbers up to 50 that share no factor with 10.",
+   "nearest": "The last digit of the product of the odd numbers from 1 to 99 that do not end in 5.",
+   "criterion": "W1",
+   "reason": "The same list of numbers in other words, up to 50 instead of 99."
+  },
+  {
+   "draft": "The sum of the remainders that a list of squares leaves by 9.",
+   "nearest": "The sum of the different remainders of the squares 1² to 10² by 13.",
+   "criterion": "W1",
+   "reason": "Same setup and question with other numbers."
+  },
+  {
+   "draft": "Six given cards put side by side in any order, and what the number leaves by 99.",
+   "nearest": "The three-digit numbers 111 to 999 in any order and divisibility by 37.",
+   "criterion": "standard",
+   "reason": "Replaced to make the question its own: one card is now unknown."
+  },
+  {
+   "draft": "The number made by writing 365 many times, and what it leaves by 77.",
+   "nearest": "The number made by writing 2017 a hundred times, and what it leaves by 8.",
+   "criterion": "W1",
+   "reason": "Same setup and question with other numbers."
+  },
+  {
+   "draft": "A machine turns n into 3ⁿ and its answer is put back in; the last digit of the tenth answer.",
+   "nearest": "The last digit of a tower of five 3s, and a sequence in which each term is 2 to the power of the one before.",
+   "criterion": "W1",
+   "reason": "The same tower told as a machine."
+  },
+  {
+   "draft": "A machine turns n into 2ⁿ − 1; the last digit after many steps.",
+   "nearest": "A sequence in which each term is 2 to the power of the one before, minus a fixed number.",
+   "criterion": "W1",
+   "reason": "Same setup and question with other numbers."
+  },
+  {
+   "draft": "The last digit of 7^(8⁹) + 8^(9⁷) + 9^(7⁸).",
+   "nearest": "What 2^(3⁵) + 3^(5²) + 5^(2³) leaves by 30.",
+   "criterion": "W1",
+   "reason": "Same setup and question with other numbers."
+  },
+  {
+   "draft": "x + 1/x = 4; the smallest whole number above x⁵.",
+   "nearest": "The smallest whole number above (√3 + √2) to the power 6.",
+   "criterion": "W1",
+   "reason": "Same question about a number with a root, in another form."
+  },
+  {
+   "draft": "In how many of the first 20 powers of 2 + √5 the first digit after the decimal point is 0.",
+   "nearest": "The first digits after the decimal point of high powers of such numbers, in many versions.",
+   "criterion": "standard",
+   "reason": "A standard exercise with many versions."
+  },
+  {
+   "draft": "The whole number nearest to the fiftieth power of the golden ratio; its last digit.",
+   "nearest": "The whole part of the 2009th power of the golden ratio, and what it leaves by 7.",
+   "criterion": "W1",
+   "reason": "Same setup and question with other numbers."
+  }
+ ]
+}

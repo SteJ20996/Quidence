@@ -28,7 +28,7 @@ const COURSES={
   'physics-2':['/courses/physics-2/','Physics 2 Foundations','Explore heat, electric fields, circuits, magnetism, optics, waves, and photons after basic mechanics.'],
   algorithms:['/courses/algorithms/','Algorithms','Follow classic algorithms step by step as flowcharts, numbered steps and code in Python, Java and MATLAB, then find counterexamples, bottlenecks and improvements.'],
   accounting:['/courses/accounting/','Financial Accounting','Learn financial accounting from the beginning: assets and liabilities, the income statement, balance sheet and cash flow statement, debits and credits, accrual accounting, closing the month, reading the statements, bank reconciliation and bad debts, then keep one month of a small shop’s books.'],
-  'contest-problems':['/courses/contest-problems/','Contest Problem Solving','Practise multiple-choice contest problems, thinking and geometry, for students preparing for contests such as the AMC 10: worked examples, hints, timed sets, and when to answer or leave a question blank.'],
+  'contest-problems':['/courses/contest-problems/','Contest Problem Solving','Practise multiple-choice contest problems on thinking, geometry and the remainders of very large numbers, for students preparing for contests such as the AMC 10: worked examples, hints, timed sets, and when to answer or leave a question blank.'],
 };
 const PAGES={
   '/checks/':{en:['Test your understanding','Choose an interactive model and explanation activity or continue with the original subject check.']},

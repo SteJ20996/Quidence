@@ -81,6 +81,13 @@ h1{font-size:clamp(27px,2.5vw,36px);letter-spacing:-1.1px;font-weight:600;margin
 .step-card :is(h2,h3):focus:not(:focus-visible){outline:none}
 .step-card :is(h2,h3):focus-visible{outline:3px solid #c58b35;outline-offset:3px}
 .statement{font-size:15px;line-height:1.75;margin-bottom:18px;max-width:760px}
+/* 2^(3^n) drawn as a tower: app.js writes its parts as data, so the page text keeps the written form. */
+.pow{white-space:nowrap}
+.pow-src{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%)}
+.pow i{font-style:normal}
+.pow i::before{content:attr(data-t);content:attr(data-t) / ""}
+.pow sup{font-size:.78em;line-height:0;vertical-align:.5em}
+.pow sup sup{font-size:.84em;vertical-align:.45em}
 .figure{margin:0 0 18px;max-width:330px}
 .figure svg{width:100%;height:auto;display:block;background:#f8fbfa;border:1px solid #e7eeeb;border-radius:10px}
 .figure text{font:13px system-ui,sans-serif;fill:#30485a}
@@ -223,3 +230,5 @@ h1{font-size:29px;letter-spacing:-.8px}
 .modal-top h2{font-size:17px}
 #modal-body{padding:18px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;scroll-behavior:auto!important}}
+/* Three banks side by side leave too little room for their names on a small phone, so each gets a line of its own. */
+@media(max-width:480px){.bank-switch button{flex:1 1 100%;flex-direction:row;align-items:center;justify-content:space-between;gap:10px}}

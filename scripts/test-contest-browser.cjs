@@ -184,15 +184,15 @@ async function main(){
   await corrupt.close();
 
   // The real page: its problems, their sources, a set at contest pace, and layouts with screenshots.
-  const RB=REAL.BANKS.thinking,RO=RB.units.flatMap(u=>u.problems),GB=REAL.BANKS.geometry,GO=GB.units.flatMap(u=>u.problems);
+  const RB=REAL.BANKS.thinking,RO=RB.units.flatMap(u=>u.problems),GB=REAL.BANKS.geometry,GO=GB.units.flatMap(u=>u.problems),MB=REAL.BANKS.remainders,MO=MB.units.flatMap(u=>u.problems);
   const real=await browser.newContext({viewport:{width:1440,height:900},reducedMotion:'reduce'}),rp=await real.newPage();watch(rp);await open(rp);
   const banks=Object.values(REAL.BANKS),count=b=>b.units.flatMap(u=>u.problems).length;
   // A new visit with a link: a change of hash alone does not load the page again, so reload it.
   const visit=async hash=>{await rp.goto(origin+'/courses/contest-problems/'+hash);await rp.reload();await rp.locator('#app').waitFor({state:'visible'});};
   assert.equal(await rp.locator('.route-item').count(),RO.length);
   assert.equal(await rp.locator('.intro-note small').textContent(),`${banks.reduce((s,b)=>s+count(b),0)} problems · ${banks.reduce((s,b)=>s+b.units.length,0)} units · ${banks.reduce((s,b)=>s+b.sets.length,0)} timed sets`);
-  // The two banks, thinking first; the eyebrow over the route names the bank shown.
-  assert.deepEqual(await rp.locator('#banks button').evaluateAll(b=>b.map(x=>[x.dataset.bank,x.getAttribute('aria-pressed')])),[['thinking','true'],['geometry','false']]);
+  // The three banks, thinking first; the eyebrow over the route names the bank shown.
+  assert.deepEqual(await rp.locator('#banks button').evaluateAll(b=>b.map(x=>[x.dataset.bank,x.getAttribute('aria-pressed')])),[['thinking','true'],['geometry','false'],['remainders','false']]);
   assert.equal(await rp.locator('#route-eyebrow').textContent(),'THINKING PROBLEMS');
   // Each worked example is read to the end; each practice problem is answered. Only a problem that borrows a method
   // from a contest problem names it under the solution. Every geometry problem shows its figure.
@@ -206,8 +206,8 @@ async function main(){
     // (review/fraction-survey-20261207.md). There is no exception: t02's “(count/36)²”, with a word over the bar, was
     // rewritten as (c/36)² in contest-thinking-4.
     const left=await rp.locator('#work').evaluate(w=>{const out=[],t=document.createTreeWalker(w,NodeFilter.SHOW_TEXT);let n;
-     while((n=t.nextNode()))if(/[/√]/.test(n.data)&&!n.parentElement.closest('.q-frac-src,svg'))out.push(n.data.trim());return out;});
-    assert.deepEqual(left,[],id+': a fraction or root left as written');
+     while((n=t.nextNode()))if(/[/√^]/.test(n.data)&&!n.parentElement.closest('.q-frac-src,.pow-src,svg'))out.push(n.data.trim());return out;});
+    assert.deepEqual(left,[],id+': a fraction, a root or a power of a power left as written');
     result.drawn=(result.drawn||0)+await rp.locator('#work .q-frac, #work .q-root').count();
     if(p.idea)assert.equal(await rp.locator('#work .source').textContent(),`The method is also used in ${p.idea.source}, a different problem; see “About these problems”.`);
     else assert.equal(await rp.locator('#work .source').count(),0,id+' names no contest problem');}
@@ -226,9 +226,28 @@ async function main(){
   assert.equal(await rp.locator('[data-bank="geometry"]').getAttribute('aria-pressed'),'true');assert.equal(await rp.locator('#route-eyebrow').textContent(),'GEOMETRY PROBLEMS');
   assert.equal(await rp.locator('.route-item').count(),GO.length);assert.equal(await rp.evaluate(()=>location.hash),'#'+GO[0]);
   result.geometryProblems=GO.length;result.geometryExamplesRead=0;await runBank(GB,GO,'geometryExamplesRead');
+
+  // The remainder bank: every problem, under its own route.
+  await rp.locator('[data-bank="remainders"]').click();assert.equal(await rp.locator('#route-eyebrow').textContent(),'REMAINDER PROBLEMS');
+  assert.equal(await rp.locator('.route-item').count(),MO.length);assert.equal(await rp.evaluate(()=>location.hash),'#'+MO[0]);
+  result.remainderProblems=MO.length;result.remainderExamplesRead=0;await runBank(MB,MO,'remainderExamplesRead');
+  // A timed set and its report draw the powers as well.
+  const hard=MB.sets.find(x=>x.id==='tier-c'),undrawn=()=>rp.locator('#work').evaluate(w=>{const t=document.createTreeWalker(w,NodeFilter.SHOW_TEXT),out=[];let n;while((n=t.nextNode()))if(n.data.includes('^')&&!n.parentElement.closest('.pow-src'))out.push(n.data.trim());return out;});
+  await rp.locator('[data-start="tier-c"]').click();await rp.locator('[data-confirm-start="tier-c"]').click();assert.equal(await rp.locator('.set-problem').count(),hard.problems.length);
+  assert.ok(await rp.locator('.set-problem .pow').count()>=2);assert.deepEqual(await undrawn(),[]);
+  await rp.locator('#finish-bottom').click();await rp.locator('#confirm-finish').click();assert.match(await rp.locator('#work .stats').textContent(),new RegExp(`of ${6*hard.problems.length} points`));assert.deepEqual(await undrawn(),[]);
   await rp.locator('#session').click();const sums=await rp.locator('#modal-body .stats').allTextContents();
   assert.deepEqual(sums.map(t=>t.match(/^(\d+)of (\d+) practice/).slice(1)),banks.map(b=>{const n=String(b.units.flatMap(u=>u.problems).filter(id=>b.problems[id].kind==='practice').length);return[n,n];}));
-  assert.deepEqual(await rp.locator('#modal-body h3').allTextContents(),['Thinking problems','Geometry problems']);await rp.locator('#close-modal').click();
+  assert.deepEqual(await rp.locator('#modal-body h3').allTextContents(),['Thinking problems','Geometry problems','Remainder problems']);await rp.locator('#close-modal').click();
+
+  // A power whose exponent is a power is drawn raised twice: the second exponent stands higher and is smaller than the
+  // first. A screen reader gets it in words, and copying it gives the written form.
+  await rp.locator('[data-bank="remainders"]').click();await rp.locator('.route-item[data-problem="r20"]').click();
+  assert.deepEqual(await rp.locator('#work .statement .pow').evaluateAll(list=>list.map(s=>{const box=e=>e.getBoundingClientRect(),[a,b]=s.querySelectorAll('sup'),parts=s.querySelectorAll('i');
+   return[s.getAttribute('role'),s.getAttribute('aria-label'),s.querySelector('.pow-src').textContent,box(parts[1]).top<box(parts[0]).top,box(parts[2]).top<box(parts[1]).top,parseFloat(getComputedStyle(b).fontSize)<parseFloat(getComputedStyle(a).fontSize)];})),
+   [['img','2 to the power of (3 to the power n)','2^(3^n)',true,true,true]]);
+  assert.equal(await rp.evaluate(()=>{const s=document.querySelector('#work .statement');getSelection().selectAllChildren(s);const t=getSelection().toString();getSelection().removeAllRanges();return t;}),MB.problems.r20.text);
+  await rp.locator('[data-bank="geometry"]').click();
 
   // One clock: a geometry set is open, so no thinking set can start, and the banner follows the learner to the other
   // bank and back. A reload returns to the open set, in its own bank.
@@ -249,12 +268,17 @@ async function main(){
   // A link to a geometry problem opens the geometry bank.
   await visit('#g13');
   assert.equal(await rp.locator('#route-eyebrow').textContent(),'GEOMETRY PROBLEMS');assert.equal(await rp.locator('#work .statement').textContent(),GB.problems.g13.text);
-  assert.match(K.markdown(JSON.parse(await stored(rp)),REAL.BANKS),/## Thinking problems[\s\S]*## Geometry problems/);
+  assert.match(K.markdown(JSON.parse(await stored(rp)),REAL.BANKS),/## Thinking problems[\s\S]*## Geometry problems[\s\S]*## Remainder problems/);
+  // A link to a remainder problem opens the remainder bank.
+  await visit('#r08');assert.equal(await rp.locator('#route-eyebrow').textContent(),'REMAINDER PROBLEMS');assert.equal(await rp.locator('#work .statement').textContent(),MB.problems.r08.text);
 
   for(const width of[1440,1024,768,375,320]){
    await rp.setViewportSize({width,height:900});await rp.reload();await rp.locator('#app').waitFor({state:'visible'});const phone=width<=720;
-   for(const[bankId,order]of[['thinking',RO],['geometry',GO]]){
-    await rp.locator(`[data-bank="${bankId}"]`).click();assert.equal(await rp.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false,`real overflow ${bankId} at ${width}`);
+   for(const[bankId,order]of[['thinking',RO],['geometry',GO],['remainders',MO]]){
+    await rp.locator(`[data-bank="${bankId}"]`).click();
+    // No name in the bank switch reaches past its button.
+    assert.deepEqual(await rp.locator('#banks button *').evaluateAll(list=>list.filter(e=>{const r=e.getBoundingClientRect(),b=e.closest('button').getBoundingClientRect();return r.right>b.right-4||e.scrollWidth>e.clientWidth+1&&getComputedStyle(e).display!=='inline';}).map(e=>e.textContent)),[],`bank names at ${width}`);
+    assert.equal(await rp.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false,`real overflow ${bankId} at ${width}`);
     for(const id of order){if(phone)await rp.locator('#problem-select').selectOption(id);else await rp.locator(`.route-item[data-problem="${id}"]`).click();assert.equal(await rp.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false,`real overflow ${id} at ${width}`);
      if(REAL.BANKS[bankId].problems[id].figure)assert.ok(await rp.locator('#work .figure svg').evaluate(s=>{const r=s.getBoundingClientRect();return r.width>100&&r.right<=innerWidth;}),`figure ${id} at ${width}`);
      // The shared accessibility checks (scripts/accessibility-audit.cjs) on each figure, on a wide screen and a phone:
@@ -262,8 +286,8 @@ async function main(){
      if(REAL.BANKS[bankId].problems[id].figure&&[1440,375].includes(width))assert.deepEqual(await pageProblems(rp),[],`accessibility ${id} at ${width}`);}
     await rp.locator('[data-report]').first().click();assert.equal(await rp.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false,`real report overflow ${bankId} at ${width}`);
     if([1440,375].includes(width))assert.deepEqual(await pageProblems(rp),[],`report accessibility ${bankId} at ${width}`);
-    if([1440,375].includes(width)){const shot=bankId==='thinking'?RO[0]:'g13';if(phone)await rp.locator('#problem-select').selectOption(shot);else await rp.locator(`.route-item[data-problem="${shot}"]`).click();
-     await rp.evaluate(()=>scrollTo(0,0));await rp.screenshot({path:path.join(__dirname,`../review/screenshots/contest-${bankId==='thinking'?'problems':'geometry'}-${width}-20261203.webp`),type:'webp',fullPage:true});}
+    if([1440,375].includes(width)){const shot={thinking:RO[0],geometry:'g13',remainders:'r20'}[bankId];if(phone)await rp.locator('#problem-select').selectOption(shot);else await rp.locator(`.route-item[data-problem="${shot}"]`).click();
+     await rp.evaluate(()=>scrollTo(0,0));await rp.screenshot({path:path.join(__dirname,`../review/screenshots/contest-${{thinking:'problems',geometry:'geometry',remainders:'remainders'}[bankId]}-${width}-${bankId==='remainders'?'20270101':'20261203'}.webp`),type:'webp',fullPage:true});}
    }
    result.realLayouts++;
   }
