@@ -4,7 +4,7 @@
 - **Sources:** every problem was compared with a public collection of about 900,000 problems, and 18 drafts were replaced because they were too close to one of them or to a standard exercise. Record: `review/source-decisions/2027-01-01-contest-remainder-problems.json`. This is AI-assisted screening and clears nothing; a reviewer should start with problems 6 and 22.
 - **On the page:** a power whose exponent is a power is drawn raised twice. On a phone the three bank buttons stand one under the other.
 - **Saved answers:** the 48 older problems are unchanged, letter for letter, and so is every saved answer.
-- **Checked:** every answer is worked out again by a program. An AI reader without the key agreed on all 24 and found a few sentences that were not exact; they are corrected. Eight planted mistakes are all found. `npm test` passes. The browser suites' result is not in yet.
+- **Checked:** every answer is worked out again by a program. An AI reader without the key agreed on all 24 and found a few sentences that were not exact; they are corrected. Eight planted mistakes are all found. `npm test` passes. All 28 browser suites pass in both fonts (56 of 56).
 - **Open:** no learner and no contest teacher has seen the problems, and the tiers are an estimate. The sentences changed after the reader had no other reader.
 
 ## 2027-01-01 · Financial Accounting: the eight lessons, read in a beginner's order

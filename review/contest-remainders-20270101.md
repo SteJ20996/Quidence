@@ -55,7 +55,7 @@ None of the three studied contest problems or remainders, and none studied learn
 ## Checks
 
 - Eight mistakes planted one at a time in a copy are all found: a wrong key letter, a changed number, two equal choices, a trap that quotes a choice that is not printed, a power the page cannot draw, a hyphen for a minus sign, a changed solution step, and a worked example inside a timed set.
-- `npm test` passes. The contest browser suite plays all 24 problems, takes a remainder set, checks how the towers are drawn, read aloud and copied, and opens every problem at five widths. Result of all browser suites: see the entry in `CURRENT_STATUS.md`.
+- `npm test` passes. The contest browser suite plays all 24 problems, takes a remainder set, checks how the towers are drawn, read aloud and copied, and opens every problem at five widths. All 28 browser suites pass in both fonts (56 of 56).
 
 ## Gaps
 
