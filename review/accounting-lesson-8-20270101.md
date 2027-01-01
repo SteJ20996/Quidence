@@ -79,7 +79,28 @@ It also asked for a check of the state in which nothing is left in the allowance
 
 Not taken over: in question 3 of the first set, somebody who overlooks the write-off still meets $3,800 in the right choice. The reader saw this too and advised against the change, because then the right choice would share a number with each of the others.
 
-Nobody has read the lesson again since these last changes.
+Nobody has read the lesson again since these last changes, or since the sentence in the next section was added.
+
+## The newer name (added later the same day)
+
+Step 2 now has one more sentence: "In the annual reports of many companies this account has a newer name, “allowance for credit losses”." Without it, somebody who looks for the account of this lesson in a real report may not recognize it. No question, number or other sentence changed.
+
+What the sentence rests on:
+
+| | Filed in 2019 | Filed in 2026 |
+| --- | --- | --- |
+| "accounts receivable" and "allowance for doubtful accounts" | 3,416 | 1,226 |
+| "accounts receivable" and "allowance for credit losses" | 564 | 2,604 |
+| all three phrases | 233 | 470 |
+
+These are results of the SEC's full-text search for annual reports on Form 10-K (<https://www.sec.gov/edgar/search/>), read on 1 January 2027. In the SEC's data the field for this amount is still called `AllowanceForDoubtfulAccountsReceivableCurrent`, but its label reads "Accounts Receivable, Allowance for Credit Loss, Current" (<https://data.sec.gov/api/xbrl/frames/us-gaap/AllowanceForDoubtfulAccountsReceivableCurrent/USD/CY2025Q4I.json>).
+
+Gaps, and why the sentence says "many companies" and no more:
+
+- The search counts phrases, not accounts. A bank uses the newer name for its loans, so some of the 2,604 do not mean money that customers owe for goods or services. How many is not known.
+- The older name is not gone. Many reports still use it, and so does the SEC's own rule for balance sheets (17 CFR 210.5-02, item 4). So the lesson keeps it as the name of the account.
+- Only companies that report to the SEC are in this search. Small shops like the one in the lesson are not, and no count was found for them.
+- The newer name came with a newer rule for the estimate (FASB ASC 326, see above). The lesson does not explain that rule. It says only that the name is newer, and not that nothing else has changed.
 
 ## Saved answers
 
