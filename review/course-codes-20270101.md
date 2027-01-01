@@ -31,13 +31,9 @@ The rule was that a lock must never cost a learner an answer.
 ## What this does not protect
 
 - **The repository is public.** Everyone can read all texts and answers there. The codes only matter once the repository is private, and copies made before then cannot be called back.
-- One code for everyone can be passed on. Nobody can see who did it. The answer is a new code, and then every buyer who has not entered yet needs the new one.
+- One code for everyone can be passed on. Nobody can see who did it. The answer is a new code, and then everyone who has not entered yet needs the new one.
 - Someone with access can copy the text. The drawing code of the lessons (`assets/accounting-models.js`) stays public; it has no lesson text or questions.
 - There is no limit on attempts. With 12 random letters and digits, guessing is hopeless; with a word it is not. Codes under 10 characters never work.
-
-## Where it is sold
-
-The codes are a tool; whether a course may be sold is another question. China's rules on tutoring (Ministry of Education order 53 of 2023, article 18) punish paid, unapproved teaching of school subjects to school pupils, also under another name. They do not say whether a website for self-study counts, and no case about one was found. The owner was advised to sell only Financial Accounting, which is not a school subject, and to keep the school courses free. This is not legal advice.
 
 ## Checks
 
@@ -45,11 +41,10 @@ The codes are a tool; whether a course may be sold is another question. China's 
 - A browser test on the built site (`scripts/test-course-codes-browser.cjs`): a visitor in three appearances at 1280, 390 and 320 px, and a learner whose course is locked after they have worked in lessons, practice, projects of two subjects and two cross-disciplinary projects.
 - The built site was also run once in Cloudflare's own runtime (Wrangler 4.177.0, `wrangler dev`) with ten spellings of the addresses. A dry run of the deployment passed. Nothing was deployed.
 - Seven mistakes were planted in copies. Six were found. The seventh, one signature for all courses, was missed; a test was added that finds it.
-
 - `npm test` passes. All 28 browser suites pass in both fonts (56 of 56).
 
 ## Open
 
-- Whether Cloudflare's preview builds accept the new settings can only be seen on the pull request.
+- Cloudflare's build of this branch succeeded, so it accepts the new settings. The preview page itself has not been opened.
 - Cloudflare's documentation does not say in plain words that a later `wrangler deploy` keeps secrets set in the dashboard. It says so for deployments with a secrets file. After the first release that follows setting the codes, open the course in a private window and see that it is still locked.
 - No learner has tried the code box.
