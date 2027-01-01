@@ -1,6 +1,6 @@
 (function(root){
 'use strict';
-// The seven explorable models of the Financial Accounting course, and the statement tables that its practice shares.
+// The eight explorable models of the Financial Accounting course, and the statement tables that its practice shares.
 // Every number comes from assets/accounting-core.js. Tables are HTML, so they reflow on a phone and can be read aloud.
 const A=typeof module==='object'&&module.exports?require('./accounting-core.js'):root.QuidenceAccountingCore;
 const M=typeof module==='object'&&module.exports?require('./course-models.js'):root.QuidenceCourseModels;
@@ -284,7 +284,44 @@ function bankCheck(s){
  const table=books('July in both records, in dollars',['Line','Shop','Bank'],[{label:'Cash on July 1',cells:[600,600]},...r.lines.map(l=>({label:l.name,note:l.note,cells:[amount(l.shop),amount(l.bank)]})),{label:'Cash on July 31',cells:[shop,bank],total:true}],'three');
  return{graph:picture+figure(table,'“No line” means that this record does not show it by the end of July 31.'),readout:`Shop’s books = ${money(shop)} · Bank statement = ${money(bank)} · Difference = ${money(Math.abs(bank-shop))}`,formula:`${bank<shop?'Books − statement':'Statement − books'}: ${plainAmount(Math.max(bank,shop))} − ${plainAmount(Math.min(bank,shop))} = ${plainAmount(Math.abs(bank-shop))}`,note:shop===bank?'The two balances are equal by chance: the lines that differ cancel each other out. Neither balance is right yet, and both sides still need their corrections.':'A line that appears in both records with the same amount cannot make the two balances different. Look at the other lines.'};
 }
-function model(index,s){return[equation,threeStatements,debitsCredits,rightMonth,closing,reading,bankCheck][index](s);}
-const api={model,books,figure,incomeTable,balanceTable,cashTable,journal,beside,effects,effectText,plainAmount,OPEN,EVENTS,WRONG,entryFor,recorded,monthEntries,monthRows,CASES,aprilEntries,closed,CLOSING,MAY,NORTH,SOUTH,readShop,reconcile};
+// Lesson 8: October and November in a shop that sends bills. Customers still owe $6,000 on October 31, and one of them
+// never pays. The two ways of writing the loss start from the same month of entries and differ only in theirs.
+const OWED=6000,OCTOBER={start:{lines:[A.line('cash','debit',5000),A.line('equipment','debit',3000),A.line('capital','credit',8000)]},
+ entries:[A.entry('cash','revenue',3000,'operating'),A.entry('receivable','revenue',OWED),A.entry('rent','cash',900,'operating'),A.entry('wages','cash',4800,'operating'),A.entry('suppliesUsed','cash',1500,'operating')]};
+function unpaidBills(s){
+ const share=n=>n*s.rate/100,worked=8200,november=[A.entry('receivable','revenue',worked),A.entry('cash','receivable',OWED+worked-s.lost-s.later,'operating'),A.entry('rent','cash',900,'operating'),A.entry('wages','cash',4500,'operating'),A.entry('suppliesUsed','cash',1200,'operating')];
+ const estimate=A.entry('badDebt','allowance',share(OWED)),giveUp=A.entry('allowance','receivable',s.lost),waited=A.entry('badDebt','receivable',s.lost),left=A.balances([estimate,giveUp]).allowance,needed=share(s.later),again=A.entry('badDebt','allowance',needed-left);
+ return{october:OCTOBER.entries,november,estimate,giveUp,waited,left,needed,again,wait:{october:OCTOBER.entries,november:[...november,waited]},plan:{october:[...OCTOBER.entries,estimate],november:[...november,giveUp,again]}};
+}
+function neverPaid(s){
+ const r=unpaidBills(s),net=list=>A.incomeStatement(list).netIncome,row=(name,to,color,extra)=>({name,to,say:money(to),color,...extra}),less=(name,from,by)=>({name,from,to:from-by,say:'−'+money(by),color:TAKES,next:from-by}),allowance=ACCOUNTS.allowance.name;
+ // What customers owe, what the shop expects to lose of it, and what is left.
+ const expected=(title,bills,held)=>({title,max:OWED,rows:[row('Owed',bills,COLOR.assets,{next:bills}),less('Allowance',bills,held),row('Expected',bills-held,COLOR.assets)]});
+ const months=(caption,way)=>{const [a,b]=[way.october,way.november].map(A.incomeStatement),lost=x=>x.expenses.find(e=>e.account==='badDebt')?.amount||0;
+  return books(caption,['Line','Oct.','Nov.'],[{label:'Repairs done',cells:[a.totalRevenue,b.totalRevenue]},{label:'Rent, wages and supplies',cells:[lost(a)-a.totalExpenses,lost(b)-b.totalExpenses]},{label:ACCOUNTS.badDebt.name,cells:[-lost(a),-lost(b)]},{label:'Net income',cells:[a.netIncome,b.netIncome],total:true}],'three');};
+ if(s.look==='estimate'){
+  const plain=net(r.october),now=net(r.plan.october),loss=r.estimate.lines[0].amount,sheet=list=>{const b=A.balances([OCTOBER.start,...list]);return[b.cash,b.receivable,-b.allowance,b.receivable-b.allowance,net(list)];},[x,y]=[sheet(r.october),sheet(r.plan.october)],line=(label,i,extra)=>({label,cells:[x[i],y[i]],...extra});
+  const picture=M.graphic('What the estimate changes on October 31',`Customers owe ${money(OWED)}. Subtract the allowance of ${money(loss)}. The shop expects to receive ${money(OWED-loss)}. October’s net income falls from ${money(plain)} to ${money(now)}.`,flat([expected('What customers owe',OWED,loss),{title:'October’s net income',max:OWED,rows:[row('Before',plain,COLOR.equity,{next:plain}),less('Estimate',plain,loss),row('After',now,COLOR.equity)]}],160),{height:310});
+  const table=books('October 31, in dollars',['Line','Before','After'],[line('Cash',0),line(ACCOUNTS.receivable.name,1),line(allowance,2,{note:'taken away from Accounts Receivable'}),line('Expected from customers',3,{total:true}),line('October’s net income',4,{total:true})],'three');
+  return{graph:picture+figure(journal('Entry on October 31, in dollars',r.estimate)+table,'“Before” and “after” mean before and after this one entry.'),readout:`Expected from customers = ${money(OWED-loss)} · October’s net income = ${money(now)}`,formula:`Expected loss: ${s.rate}% of ${plainAmount(OWED)} = ${plainAmount(loss)}. Expected from customers: ${plainAmount(OWED)} − ${plainAmount(loss)} = ${plainAmount(OWED-loss)}.`,note:`Cash stays at ${money(x[0])}, because nothing is paid. The allowance is not a debt, and it is not money that the shop has put aside. It only shows the part of the ${money(OWED)} that the shop does not expect to receive.`};
+ }
+ if(s.look==='giveup'){
+  const loss=r.estimate.lines[0].amount,bills=OWED-s.lost,right=OWED-loss;
+  const picture=M.graphic('What customers owe before and after one bill is written off',`Before: customers owe ${money(OWED)}, the allowance is ${money(loss)}, and the shop expects ${money(right)}. After: customers owe ${money(bills)}, the allowance is ${money(r.left)}, and the shop expects ${money(bills-r.left)}.`,flat([expected('Before the entry',OWED,loss),expected('After the entry',bills,r.left)],160),{height:310});
+  const table=books('What the entry changes, in dollars',['Line','Before','After'],[{label:ACCOUNTS.receivable.name,cells:[OWED,bills]},{label:allowance,cells:[-loss,-r.left],note:'taken away from Accounts Receivable'},{label:'Expected from customers',cells:[right,bills-r.left],total:true}],'three');
+  return{graph:picture+figure(journal('Entry on November 20, in dollars',r.giveUp)+table,'To show what this one entry does, November’s payments and new bills are left out.'),readout:`Expected from customers: before = ${money(right)} · after = ${money(bills-r.left)}`,formula:`Before: ${plainAmount(OWED)} − ${plainAmount(loss)} = ${plainAmount(right)}. After: ${plainAmount(bills)} − ${plainAmount(r.left)} = ${plainAmount(bills-r.left)}.`,note:`Neither account in this entry is an expense, so this entry does not change November’s net income. Cash is not in it either. ${r.left?`${money(r.left)} is left in the allowance, for other bills that may never be paid.`:'The allowance is used up now.'}`};
+ }
+ if(s.look==='again'){
+  const more=r.again.lines[0].amount;
+  const picture=M.graphic('The allowance on November 30',`The allowance should be ${money(r.needed)}. ${money(r.left)} is still in it. The entry adds ${money(more)}.`,flat([{title:'Allowance on November 30',max:640,rows:[row('Needed',r.needed,COLOR.assets),row('Still in it',r.left,COLOR.assets,{next:r.left}),{name:'Entry',from:r.left,to:r.needed,say:'+'+money(more),color:TAKES}]}],160),{height:158});
+  return{graph:picture+figure(journal('Entry on November 30, in dollars',r.again)+months('Both months with an estimate, in dollars',r.plan),`Each month’s Bad Debt Expense is what the shop added to the allowance at the end of that month. In both months together that is ${money(r.estimate.lines[0].amount+more)}: ${money(s.lost)} was written off, and ${money(r.needed)} is in the allowance for bills that are not paid yet.`),readout:`Allowance: needed = ${money(r.needed)} · still in it = ${money(r.left)} · entry = ${money(more)}`,formula:`${s.rate}% of ${plainAmount(s.later)} = ${plainAmount(r.needed)}. Then ${plainAmount(r.needed)} − ${plainAmount(r.left)} = ${plainAmount(more)}.`,
+   note:`On October 31 the shop expected to lose ${money(r.estimate.lines[0].amount)}, and since then it has written off ${money(s.lost)}. ${r.left?`The ${money(r.left)} that is left makes this entry smaller.`:'Nothing is left that could make this entry smaller.'}${more===s.lost?' The entry is as large as the bill that was written off, but only because customers owe as much as they did on October 31.':''}`};
+ }
+ const early=net(r.wait.october),late=net(r.wait.november);
+ const picture=M.graphic('Net income when the shop waits',`October: net income of ${money(early)}. November: ${money(late+s.lost)} before the write-off. Subtract ${money(s.lost)}. Net income is ${money(late)}.`,flat([{title:'October',max:2000,rows:[row('Net income',early,COLOR.equity)]},{title:'November',max:2000,rows:[row('Before',late+s.lost,COLOR.equity,{next:late+s.lost}),less('Write-off',late+s.lost,s.lost),row('Net income',late,COLOR.equity)]}],160),{height:238});
+ return{graph:picture+figure(months('Both months without an estimate, in dollars',r.wait)+journal('Entry on November 20, in dollars',r.waited),`The repair for this bill is part of October’s ${money(A.incomeStatement(r.october).totalRevenue)}.`),readout:`Net income without an estimate: October = ${money(early)} · November = ${money(late)}`,formula:`November: 8,200 − 6,600 − ${plainAmount(s.lost)} = ${plainAmount(late)}`,note:`October’s statements were finished on November 1. They show that customers owe ${money(OWED)}, as if all of it would come in.`};
+}
+function model(index,s){return[equation,threeStatements,debitsCredits,rightMonth,closing,reading,bankCheck,neverPaid][index](s);}
+const api={model,books,figure,incomeTable,balanceTable,cashTable,journal,beside,effects,effectText,plainAmount,OPEN,EVENTS,WRONG,entryFor,recorded,monthEntries,monthRows,CASES,aprilEntries,closed,CLOSING,MAY,NORTH,SOUTH,readShop,reconcile,OCTOBER,unpaidBills};
 if(typeof module==='object'&&module.exports)module.exports=api;else root.QuidenceAccountingModels=api;
 })(typeof window==='undefined'?globalThis:window);

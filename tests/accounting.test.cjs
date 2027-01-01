@@ -1,5 +1,5 @@
 'use strict';
-// Financial Accounting (courses/accounting/): the bookkeeping behind the page, every state of the seven models, every
+// Financial Accounting (courses/accounting/): the bookkeeping behind the page, every state of the eight models, every
 // question of the lessons and every answer of the practice. The keys below are written out a second time by hand, so a
 // slip in the course and a slip here would have to agree. They check arithmetic and consistency; whether an event is
 // classified as an accounting teacher would do it is a matter for a human review (review/accounting-pilot-20261228.md).
@@ -32,14 +32,14 @@ test('the seventeen entries of each month match a key written by hand, and the b
   assert.equal(!!x.entry.cash,debit==='cash'||credit==='cash',x.id+' names its cash activity when cash moves');}
  const e=ONE.books.map(x=>x.entry),b=A.balances(e);
  // Balances added up by hand from the texts of the events.
- assert.deepEqual(b,{cash:6000+3000-2400-1800+900+800-300+700-600-400,receivable:1200-700,supplies:180,prepaidRent:1200,equipment:2400,accumulated:50,payable:200,wagesPayable:150,interestPayable:15,unearned:800,note:3000,capital:6000,withdrawals:400,revenue:2100,rent:600,suppliesUsed:320,wages:750,depreciation:50,interest:15,bankFees:0});
+ assert.deepEqual(b,{cash:6000+3000-2400-1800+900+800-300+700-600-400,receivable:1200-700,supplies:180,prepaidRent:1200,equipment:2400,accumulated:50,payable:200,wagesPayable:150,interestPayable:15,unearned:800,note:3000,capital:6000,withdrawals:400,revenue:2100,rent:600,suppliesUsed:320,wages:750,depreciation:50,interest:15,bankFees:0,allowance:0,badDebt:0});
  const i=A.incomeStatement(e),s=A.balanceSheet(e),q=A.equityStatement(e),c=A.cashFlow(e),t=A.trialBalance(e);
  assert.deepEqual([i.totalRevenue,i.totalExpenses,i.netIncome],[2100,1735,365]);assert.equal(q.ending,6000+365-400);
  assert.deepEqual([s.totalAssets,s.totalLiabilities,s.equity,s.totalClaims],[10130,4165,5965,10130]);
  assert.deepEqual([c.operating,c.investing,c.financing,c.change],[900-1800+800-300+700-600,-2400,6000+3000-400,b.cash]);assert.equal(t.debit,12315);assert.equal(t.credit,12315);
  // June, added up by hand in the same way. Here everyday work brings in more cash than the shop earns.
  const f=TWO.books.map(x=>x.entry),g=A.balances(f);
- assert.deepEqual(g,{cash:5000+4000-1000+1500+1100-640+450-550,receivable:750-450,supplies:230,prepaidRent:500,equipment:1800,accumulated:30,payable:0,wagesPayable:360,interestPayable:24,unearned:1500-600,note:4000,capital:5000+1800,withdrawals:550,revenue:750+1100+600,rent:500,suppliesUsed:410,wages:360,depreciation:30,interest:24,bankFees:0});
+ assert.deepEqual(g,{cash:5000+4000-1000+1500+1100-640+450-550,receivable:750-450,supplies:230,prepaidRent:500,equipment:1800,accumulated:30,payable:0,wagesPayable:360,interestPayable:24,unearned:1500-600,note:4000,capital:5000+1800,withdrawals:550,revenue:750+1100+600,rent:500,suppliesUsed:410,wages:360,depreciation:30,interest:24,bankFees:0,allowance:0,badDebt:0});
  const j=A.incomeStatement(f),k=A.balanceSheet(f),m=A.cashFlow(f),u=A.trialBalance(f);
  assert.deepEqual([j.totalRevenue,j.totalExpenses,j.netIncome],[2450,1324,1126]);assert.equal(A.equityStatement(f).ending,6800+1126-550);
  assert.deepEqual([k.totalAssets,k.totalLiabilities,k.equity,k.totalClaims],[12660,5284,7376,12660]);
@@ -70,7 +70,7 @@ test('the second set is as long as the first and repeats none of its questions, 
  for(const [set]of KEYS)for(const x of set.books)assert(x.date.startsWith(set.month+' '),x.id);for(const [set]of KEYS)for(const x of set.mistakes)assert(x.date.startsWith(set.next+' '),x.id);
  assert.deepEqual([[],[{set:1}],[{set:1},{set:1}],[{set:1},{set:2}]].map(B.nextSet),[1,2,2,1]);
 });
-test('every state of the seven models draws, balances and shows no broken number',()=>{
+test('every state of the eight models draws, balances and shows no broken number',()=>{
  let states=0;
  L.forEach((l,index)=>{const values=l.controls.map(c=>c.options?c.options.map(o=>Array.isArray(o)?o[0]:o.value):Array.from({length:Math.round((c.max-c.min)/c.step)+1},(_,k)=>c.min+k*c.step));
   const each=(k,s)=>{if(k<values.length){for(const v of values[k])each(k+1,{...s,[l.controls[k].name]:v});return;}
@@ -104,6 +104,21 @@ test('every state of the seven models draws, balances and shows no broken number
     assert.equal(b.revenue,2870+350,where);assert.equal(b.receivable,300-s.transfer,where);assert.equal(b.bankFees,20,where);assert.deepEqual([b.rent,b.suppliesUsed],s.wrong==='account'?[0,900]:[900,0],where);if(off)assert.equal(A.balances([...r.written,...r.missing,r.fix]).cash,right,where);
     if(s.look==='left')assert.equal(/The two sides agree/.test(x.graph)&&/The two sides agree\./.test(x.note),off+gone===0,where);if(s.look==='lines'){assert.equal((x.graph.match(/>no line</g)||[]).length,gone?5:4,where);assert.equal(/equal by chance/.test(x.note),shop===bank,where);if(shop===bank)assert.notEqual(shop,right,where);}assert.equal(/Bank Fees Expense/.test(x.graph),s.look==='books',where);if(s.look==='books'){assert(x.note.includes(`raise Cash by ${A.money(s.transfer-20)}, but they lower July’s net income by $20, the bank fee`),where);}
     const bars=[...x.graph.matchAll(/<rect x="([\d.]+)" y="[\d.]+" width="([\d.]+)"/g)].map(m=>[Number(m[1]),Number(m[1])+Number(m[2])]);assert(bars.length>=2,where);for(const [a,c]of bars)assert(a>=108&&c<=404.1,where+' '+a+' '+c);}
+   if(index===7){const r=M.unpaidBills(s),loss=6000*s.rate/100,left=loss-s.lost,needed=s.later*s.rate/100,all=w=>[M.OCTOBER.start,...w.october,...w.november],net=w=>['october','november'].map(k=>A.incomeStatement(w[k]).netIncome),b=A.balances(all(r.plan)),i=A.balances([M.OCTOBER.start,...r.plan.october]);
+    // Both months by hand: 9,000 − 7,200 and 8,200 − 6,600, less the loss in the month in which each way writes it.
+    assert.deepEqual(net(r.wait),[1800,1600-s.lost],where);assert.deepEqual(net(r.plan),[1800-loss,1600-(needed-left)],where);assert.deepEqual([r.left,r.needed],[left,needed],where);
+    for(const n of[loss,left,needed,needed-left])assert(Number.isInteger(n)&&n>=0,where+' '+n);assert(needed>left,where+': the November entry has to add something');
+    assert.deepEqual([i.cash,i.receivable,i.allowance],[800,6000,loss],where);assert.deepEqual([b.receivable,b.allowance],[s.later,needed],where);assert.equal(b.cash,800+6000+8200-s.lost-s.later-6600,where);assert(b.cash>=0,where);
+    // Without an estimate the cash and the unpaid bills end the same; only the allowance is missing.
+    const z=A.balances(all(r.wait));assert.deepEqual([z.cash,z.receivable,z.allowance],[b.cash,s.later,0],where);for(const w of[r.wait,r.plan]){const t=A.totals(all(w));assert.equal(t.assets,t.liabilities+t.equity,where);assert(all(w).every(A.balanced),where);}
+    const shown={wait:['October = '+A.money(1800)+' · November = '+A.money(1600-s.lost)],estimate:[A.money(6000-loss)+' · October’s net income = '+A.money(1800-loss)],giveup:['before = '+A.money(6000-loss)+' · after = '+A.money(6000-loss)],again:['needed = '+A.money(needed)+' · still in it = '+A.money(left)+' · entry = '+A.money(needed-left)]}[s.look][0];assert(x.readout.endsWith(shown),where+x.readout);
+    assert.equal(/used up now/.test(x.note),s.look==='giveup'&&left===0,where);assert.equal(/Nothing is left that/.test(x.note),s.look==='again'&&left===0,where);assert.equal(/only because customers owe as much/.test(x.note),s.look==='again'&&needed-left===s.lost,where);if(/only because/.test(x.note))assert.equal(s.later,6000,where);
+    const bars=[...x.graph.matchAll(/<rect x="([\d.]+)" y="[\d.]+" width="([\d.]+)"/g)].map(m=>[Number(m[1]),Number(m[1])+Number(m[2])]);assert(bars.length>=2,where);for(const [a,c]of bars)assert(a>=160&&c<=404.1,where+' '+a+' '+c);
+    // The picture: every amount beside a bar, and the length of the bar, which is measured against the longest one.
+    const drawn={wait:[1800,1600,-s.lost,1600-s.lost],estimate:[6000,-loss,6000-loss,1800,-loss,1800-loss],giveup:[6000,-loss,6000-loss,6000-s.lost,-left,6000-loss],again:[needed,left,needed-left]}[s.look],picture=x.graph.match(/<svg[\s\S]*?<\/svg>/)[0];
+    assert.deepEqual([...picture.matchAll(/>([−+]?)\$([\d,]+)</g)].map(m=>Number(m[2].replace(',',''))*(m[1]==='−'?-1:1)),drawn,where);assert.equal(bars.length,drawn.filter(n=>n).length,where);
+    if(s.look==='again'){assert.equal(loss+needed-left,s.lost+needed,where);assert(x.graph.includes(`In both months together that is ${A.money(s.lost+needed)}: ${A.money(s.lost)} was written off, and ${A.money(needed)} is in the allowance`),where);}
+    const size=drawn.filter(n=>n).map(Math.abs),long=size.indexOf(Math.max(...size)),unit=(bars[long][1]-bars[long][0])/size[long];for(const [i,[a,c]]of bars.entries())assert(Math.abs(c-a-size[i]*unit)<.2,where+' bar '+i);}
   };each(0,{});});
  assert(states>4000,states+' states');
  // Lesson 1: each event at its smallest and largest amount leaves the two sides equal and no account below zero.
@@ -139,13 +154,26 @@ test('the numbers that the lessons quote come out of their models',()=>{
  assert.deepEqual(r.missing.map(e=>e.lines.map(l=>[l.account,l.side,l.amount])),[[['cash','debit',120],['receivable','credit',120]],[['bankFees','debit',20],['cash','credit',20]]]);
  const more=rec({check:600});assert.deepEqual([more.shop,more.bank,more.bankRight],[800,1150,900],'step 2: only the statement stays the same');assert.equal(rec({transfer:240}).shopRight,1220);assert.equal(rec({wrong:'account'}).gap,0);
  for(const s of L[6].steps.slice(2))assert(s.activity.test.startsWith('Press “Reset this example”'));for(const [,label]of L[6].controls[0].options)assert(text(6).includes('“'+label+'”'),label);
- // Only this lesson uses the account for bank fees; the practice does not offer it.
- assert.deepEqual(A.IDS.filter(id=>A.ACCOUNTS[id].lessonOnly),['bankFees']);const keeping=P.view({...B.fresh(),books:[{set:1,level:'effects',startedAt:NOW,actions:[]}]},{part:'books'});assert.match(keeping,/Interest Expense/);assert.doesNotMatch(keeping,/Bank Fees/);
+ // Lesson 8: the loss, the estimate, the write-off and the next estimate as it describes them, and what its try-outs lead to.
+ const y=L[7].defaults,bills=x=>M.unpaidBills({...y,...x}),u=bills({}),says=(...xs)=>{for(const x of xs)assert(text(7).includes(x),x);},pairs=e=>e.lines.map(l=>[l.account,l.side,l.amount]),income=(w,x={})=>['october','november'].map(k=>A.incomeStatement(bills(x)[w][k]).netIncome);
+ assert.deepEqual(pairs(u.waited),[['badDebt','debit',240],['receivable','credit',240]]);assert.deepEqual(pairs(u.estimate),[['badDebt','debit',300],['allowance','credit',300]]);assert.deepEqual(pairs(u.giveUp),[['allowance','debit',240],['receivable','credit',240]]);assert.deepEqual(pairs(u.again),[['badDebt','debit',190],['allowance','credit',190]]);
+ says('does $9,000 of repairs in October','still owe $6,000','debit Bad Debt Expense $240, credit Accounts Receivable $240','about $5 of every $100','5% of $6,000, which is $300','for example when the customer is in bankruptcy','debit Bad Debt Expense $300, credit Allowance for Doubtful Accounts $300','6,000 − 300 = $5,700','debit Allowance for Doubtful Accounts $240, credit Accounts Receivable $240','from $6,000 to $5,760, and the allowance goes down from $300 to $60','customers owe $5,000','the allowance should now be $250','$60 from October is still in it','When it finished them on November 1');
+ // What the text says about a wrong estimate: the next entry makes up for the difference, dollar for dollar.
+ for(const lost of[120,160,200])assert.equal(bills({lost}).again.lines[0].amount-u.again.lines[0].amount,lost-240);
+ assert.equal(A.incomeStatement(u.october).totalRevenue,9000);assert.equal(6000-240,5760);assert.deepEqual([u.left,u.needed],[60,250]);assert.doesNotMatch(text(7),/\$190|1,800|1,360|1,500|1,410/,'step 4 and the comparison of the months ask for these');
+ // No way to add, subtract or leave out the amounts of step 4 but the right one leads to the entry, and none of them is as large as it.
+ const wrong=[];for(const a of[-1,0,1])for(const b of[-1,0,1])for(const c of[-1,0,1])for(const e of[-1,0,1])if([250*a+60*b+240*c+300*e].includes(190)&&[a,b,c,e].join()!=='1,-1,0,0')wrong.push([a,b,c,e].join());assert.deepEqual(wrong,['1,0,1,-1'],'this one is the same calculation: 300 − 240 is the 60');
+ assert.deepEqual([income('wait'),income('wait',{lost:120})],[[1800,1360],[1800,1480]],'step 1: only November changes');assert.deepEqual([income('plan'),income('plan',{rate:8})].map(x=>x[0]),[1500,1320]);assert.equal(bills({later:8000}).again.lines[0].amount,340);assert.equal(bills({lost:120}).again.lines[0].amount,70);
+ assert(L[7].steps[3].activity.test.startsWith('Press “Reset this example”'));for(const [,label]of L[7].controls[0].options)assert(text(7).includes('“'+label+'”'),label);
+ // An allowance counts against what is due within a year, and no other lesson has one.
+ const soon=A.currentPart([M.OCTOBER.start,...u.plan.october]);assert.equal(soon.totalAssets,800+6000-300);assert.deepEqual(soon.assets.map(r=>[r.account,r.amount]),[['cash',800],['receivable',6000],['allowance',-300]]);
+ // Only lessons 7 and 8 use these accounts; the practice does not offer them.
+ assert.deepEqual(A.IDS.filter(id=>A.ACCOUNTS[id].lessonOnly),['bankFees','allowance','badDebt']);const keeping=P.view({...B.fresh(),books:[{set:1,level:'effects',startedAt:NOW,actions:[]}]},{part:'books'});assert.match(keeping,/Interest Expense/);assert.doesNotMatch(keeping,/Bank Fees|Bad Debt|Doubtful/);
 });
-test('the twenty-one questions of each lesson set have one right answer each, recomputed where there is a number',()=>{
- const all=L.flatMap(l=>[l.predict,...l.checks]),more=L.flatMap(l=>[l.again.predict,...l.again.checks]);assert.equal(L.length,7);for(const k of['id','prompt'])assert.equal(new Set([...all,...more].map(q=>q[k])).size,42);
- for(const list of[all,more]){assert.equal(list.length,21);const place=[0,0,0];for(const q of list){const right=q.options.filter(o=>q.correct.includes(o.id));assert.equal(q.options.length,3,q.id);assert.equal(right.length,1,q.id);assert(q.explanation.length>40,q.id);place[q.options.indexOf(right[0])]++;}
- for(const n of place)assert(n>=6&&n<=8,'the right answer moves around: '+place);}
+test('the twenty-four questions of each lesson set have one right answer each, recomputed where there is a number',()=>{
+ const all=L.flatMap(l=>[l.predict,...l.checks]),more=L.flatMap(l=>[l.again.predict,...l.again.checks]);assert.equal(L.length,8);for(const k of['id','prompt'])assert.equal(new Set([...all,...more].map(q=>q[k])).size,48);
+ for(const list of[all,more]){assert.equal(list.length,24);const place=[0,0,0];for(const q of list){const right=q.options.filter(o=>q.correct.includes(o.id));assert.equal(q.options.length,3,q.id);assert.equal(right.length,1,q.id);assert(q.explanation.length>40,q.id);place[q.options.indexOf(right[0])]++;}
+ for(const n of place)assert(n>=7&&n<=9,'the right answer moves around: '+place);}
  const said=q=>q.options.find(o=>q.correct.includes(o.id)).label,d=n=>'$'+n.toLocaleString('en-US');
  assert.equal(said(all[1]),d((12000-1000)-(5000-1000)));assert(said(all[3]).includes(d(5000-3000))&&said(all[3]).includes(d(3000-2000)));assert.equal(said(all[5]),d(9000+1200-500));assert(said(all[10]).includes(d(2400-3*200)));
  assert(said(more[0]).startsWith('Assets and liabilities both go up'));assert.equal(said(more[1]),d(10000+500-4000));assert.match(said(more[2]),/student still has to pay/);
@@ -169,6 +197,15 @@ test('the twenty-one questions of each lesson set have one right answer each, re
  const paidBill=(id,n)=>A.balances([A.entry('cash','capital',500,'financing'),...(n?[A.entry(id,'cash',n,'operating')]:[])]).cash;assert.deepEqual([paidBill('rent',60),paidBill('wages',80),paidBill('wages',0)].map(n=>n===paidBill('wages',60)),[true,false,false]);assert.match(said(more[20]),/as \$60 of rent\.$/);assert.match(more[20].prompt,/the bank has already taken the \$60/,'an unpaid check could hide the other two mistakes');
  for(const q of[all[18],more[18]])assert.doesNotMatch(q.prompt+q.options.map(o=>o.label).join(),/reconcil|statement|transit|outstanding|balance|debit|credit|entry/i);
  for(const q of[all[18],all[19],all[20],more[18],more[19],more[20]]){const n=q.options.map(o=>o.label.length);assert(Math.max(...n)<=1.5*Math.min(...n),q.id+': '+n);}
+ // Lesson 8. A wrong amount leaves out the loss, takes it off the wrong number or twice, or forgets what is in the allowance.
+ assert.match(all[21].prompt,/calendars to 40 neighbors, one to each, for \$10.*about 1 neighbor in 20/);assert.deepEqual(labels(all[21]),[[40*10*19/20,'keep all 40 names on the list for now'],[40*10,'cross off a name when somebody does not pay'],[40*10*19/20,'cross two names off the list now']].map(([n,what])=>`Expect ${d(n)}, and ${what}.`));assert.equal(40/20,2);
+ const first=A.entry('badDebt','allowance',8000*4/100),words=e=>`Debit ${A.ACCOUNTS[e.lines[0].account].name} ${d(e.lines[0].amount)}, credit ${A.ACCOUNTS[e.lines[1].account].name} ${d(e.lines[1].amount)}`;assert.deepEqual(labels(all[22]),[first,A.entry('allowance','receivable',320),A.entry('badDebt','receivable',320)].map(words));
+ assert.deepEqual(labels(all[23]),[[4000-150,(4000-150)-(200-150)],[4000-150,4000-200-150],[4000,4000-200-150]].map(([a,b])=>`Customers owe ${d(a)}, and the shop expects to receive ${d(b)}.`));assert.equal(4000-200,(4000-150)-(200-150));
+ assert.deepEqual(labels(more[21]),[3000*9/10-1800,3000-1800,(3000-1800)*9/10].map(d));assert.deepEqual(labels(more[22]),[0,350,500-350].map(d));assert.equal(A.incomeStatement([A.entry('allowance','receivable',350)]).netIncome,0);assert.deepEqual(labels(more[23]),[7000*3/100-80,7000*3/100,7000*3/100+80].map(d));
+ // Two halves in one choice: the two halves that appear most often do not together make the right one.
+ const common=(q,split)=>{const h=q.options.map(o=>o.label.split(split)),top=i=>{const n=h.map(x=>h.filter(y=>y[i]===x[i]).length);return n.every(k=>k===n[0])?null:h[n.indexOf(Math.max(...n))][i];};return[0,1].map(top);};
+ for(const [q,split]of[[all[21],', and '],[all[22],', credit '],[all[23],', and ']]){const c=common(q,split),right=said(q).split(split);assert.notDeepEqual(c,right,q.id);}
+ for(const q of[all[21],more[21]])assert.doesNotMatch(q.prompt+q.options.map(o=>o.label).join(),/allowance|bad debt|write.?off|expense|receivable|revenue|net income|debit|credit|entry|balance/i);
  // The two questions asked before lesson 6 use no word that it is there to explain.
  for(const q of[all[15],more[15]])assert.doesNotMatch(q.prompt+q.options.map(o=>o.label).join(),/margin|ratio|current (?:asset|liabilit)|net income|revenue|expense|asset|liabilit/i);
  // The right answer is never the only choice with, or the only one without, a reason beside it. In the second set and in
@@ -247,26 +284,26 @@ test('answers saved under each earlier version keep the choices they were given 
  const s=E.hydrate(done);E.clearLesson(s,0);assert.equal(E.questions(s,0).predict.id,l.again.predict.id);E.clearLesson(s,0);assert.equal(E.questions(s,0).predict.id,l.predict.id);
  const c=load(s);assert(!has(c,wrong));c.choose('0',l.predict);c.submit();assert.equal(c.saved().records[l.predict.id].submissions[0].support.feedbackSeen,true);assert(E.hydrate(c.saved()));
 });
-test('lessons 5 to 7 are added after the four published lessons, which stay as they were, and a finished record goes on with them',()=>{
+test('lessons 5 to 8 are added after the four published lessons, which stay as they were, and a finished record goes on with them',()=>{
  const asked=l=>[l.predict,...l.checks,l.again.predict,...l.again.checks];
- assert.deepEqual(L.map(l=>frozen(asked(l).map(second)).slice(0,12)),['9a58e26b2cf6','733e93c03ade','3350c0f57a19','d03674c2df23','83797a678d57','7a01d485663f','a5a2852e7bdd'],'a published question is changed only as a new version (REVISED)');assert.deepEqual([0,1].map(i=>frozen(L[i].predict).slice(0,12)),['6851b91fdd5f','23f8b5bca74f']);
+ assert.deepEqual(L.map(l=>frozen(asked(l).map(second)).slice(0,12)),['9a58e26b2cf6','733e93c03ade','3350c0f57a19','d03674c2df23','83797a678d57','7a01d485663f','a5a2852e7bdd','f05a67f736ac'],'a published question is changed only as a new version (REVISED)');assert.deepEqual([0,1].map(i=>frozen(L[i].predict).slice(0,12)),['6851b91fdd5f','23f8b5bca74f']);
  const h=harness('accounting'),{E}=h,s=E.fresh();
  for(const [i,l]of L.slice(0,4).entries()){for(const [k,t]of[l.predict,...l.checks].map(second).entries()){E.update(s,t.id,{choices:[t.correct[0]],explanation:'Reason '+k,otherHelp:false});assert(E.submit(s,t.id,k?'check':'predict'));}s.lessons[i]={seenSteps:[0,1,2,3],reviewed:true};}
  // The record as version 3 saved it: four lessons, all done, on the summary.
  const done=JSON.parse(JSON.stringify(s));Object.assign(done,{contentVersion:'accounting-3',view:'summary',lessonIndex:3,stage:'review',questionIndex:1});done.lessons.length=done.labs.length=4;
  const up=E.hydrate(done);assert(up,'a finished record was rejected');assert.equal(up.contentVersion,C.VERSION);assert.deepEqual(up.records,done.records);assert.deepEqual(up.lessons.slice(0,4),done.lessons);assert.deepEqual(up.labs.slice(0,4),done.labs);assert.deepEqual(up.events.slice(0,-1),done.events);
- assert.deepEqual([up.view,up.lessonIndex,up.stage],['orientation',4,'predict']);assert.deepEqual(L.map((_,i)=>E.lessonDone(up,i)),[true,true,true,true,false,false,false]);assert.deepEqual(E.hydrate(JSON.parse(JSON.stringify(up))),up);
+ assert.deepEqual([up.view,up.lessonIndex,up.stage],['orientation',4,'predict']);assert.deepEqual(L.map((_,i)=>E.lessonDone(up,i)),[true,true,true,true,false,false,false,false]);assert.deepEqual(E.hydrate(JSON.parse(JSON.stringify(up))),up);
  const g=harness('accounting',new Map([[E.SCHEMA,JSON.stringify(done)]]));assert.match(g.app.innerHTML,/Closing the month/);clean(g.app.innerHTML,'finished record');g.click('open',4);assert(g.app.innerHTML.includes(L[4].predict.prompt));
  // One that says it is finished and is not stays refused.
  const bad=JSON.parse(JSON.stringify(done));bad.lessons[2].reviewed=false;assert.equal(E.hydrate(bad),null);
 });
 // The question before lesson 1 changed after version 4, the one before lesson 2 after version 5, and none after version 6.
-for(const [version,at]of[['accounting-4',0],['accounting-5',1]])test('a record of all five lessons from '+version+' opens after a question changed and lessons 6 and 7 were added: finished, half done or only begun, with the wording it was given',()=>{
+for(const [version,at]of[['accounting-4',0],['accounting-5',1]])test('a record of all five lessons from '+version+' opens after a question changed and lessons 6 to 8 were added: finished, half done or only begun, with the wording it was given',()=>{
  const {E}=harness('accounting'),s=E.fresh(),q=L[at].predict,asked=t=>L.findIndex(l=>l.predict===t)<at&&L.some(l=>l.predict===t)?t:second(t),was=second(q),load=r=>harness('accounting',new Map([[E.SCHEMA,JSON.stringify(r)]])),has=(h,x)=>h.app.innerHTML.includes(x),mine=was.options.find(o=>o.id==='1').label,mark=/an earlier wording of this question/;
  for(const [i,l]of L.slice(0,5).entries()){for(const [k,t]of[l.predict,...l.checks].map(asked).entries()){E.update(s,t.id,{choices:[i!==at||k?t.correct[0]:'1'],explanation:'Reason '+i+k,otherHelp:false});assert(E.submit(s,t.id,k?'check':'predict'));}s.lessons[i]={seenSteps:[0,1,2,3],reviewed:true};}
  Object.assign(s,{contentVersion:version,view:'summary',lessonIndex:4,stage:'review',questionIndex:1});s.lessons.length=s.labs.length=5;
  // Finished: every answer as it was, and the start page leads to the new lesson.
- const up=E.hydrate(s);assert(up);assert.equal(up.contentVersion,C.VERSION);assert.deepEqual([up.view,up.lessonIndex,up.stage],['orientation',5,'predict']);assert.deepEqual(up.records,s.records);assert.deepEqual([up.events.at(-1).type,up.events.at(-1).lessons],['lessons_added',[L[5].id,L[6].id]]);assert.deepEqual(L.map((_,i)=>E.lessonDone(up,i)),[true,true,true,true,true,false,false]);const f=load(s);clean(f.app.innerHTML,'finished');f.click('open',at);assert(has(f,mine));assert(!has(f,q.prompt));assert.match(f.app.innerHTML,mark);
+ const up=E.hydrate(s);assert(up);assert.equal(up.contentVersion,C.VERSION);assert.deepEqual([up.view,up.lessonIndex,up.stage],['orientation',5,'predict']);assert.deepEqual(up.records,s.records);assert.deepEqual([up.events.at(-1).type,up.events.at(-1).lessons],['lessons_added',[L[5].id,L[6].id,L[7].id]]);assert.deepEqual(L.map((_,i)=>E.lessonDone(up,i)),[true,true,true,true,true,false,false,false]);const f=load(s);clean(f.app.innerHTML,'finished');f.click('open',at);assert(has(f,mine));assert(!has(f,q.prompt));assert.match(f.app.innerHTML,mark);
  // Only a choice was made, and nothing checked: the old wording waits with it. Only looked at: the new wording.
  const some=(record)=>{const r=E.fresh();r.contentVersion=version;r.lessons.length=r.labs.length=5;Object.assign(r,{view:'lesson',lessonIndex:at});if(record)r.records[was.id]=record;return r;};
  const draft=load(some({draft:{choices:['1'],explanation:'',otherHelp:false},status:'draft',feedbackSeen:false,submissions:[]}));assert(has(draft,mine));assert.match(draft.app.innerHTML,mark);
@@ -286,11 +323,21 @@ test('a record of all six lessons from accounting-7 keeps every answer and goes 
  const {E}=harness('accounting'),s=E.fresh();
  for(const [i,l]of L.slice(0,6).entries()){for(const [k,t]of[l.predict,...l.checks].entries()){E.update(s,t.id,{choices:[t.correct[0]],explanation:'Reason '+i+k,otherHelp:false});assert(E.submit(s,t.id,k?'check':'predict'));}s.lessons[i]={seenSteps:[0,1,2,3],reviewed:true};}
  Object.assign(s,{contentVersion:'accounting-7',view:'summary',lessonIndex:5,stage:'review',questionIndex:1});s.lessons.length=s.labs.length=6;s.labs[5]={...s.labs[5],worth:900};
- const up=E.hydrate(s);assert(up);assert.deepEqual(up.records,s.records);assert.deepEqual(up.lessons.slice(0,6),s.lessons);assert.deepEqual(up.labs.slice(0,6),s.labs);assert.deepEqual(up.labs[6],L[6].defaults);assert.deepEqual([up.view,up.lessonIndex,up.stage],['orientation',6,'predict']);assert.deepEqual(up.events.at(-1).lessons,[L[6].id]);assert.deepEqual(E.hydrate(JSON.parse(JSON.stringify(up))),up);
+ const up=E.hydrate(s);assert(up);assert.deepEqual(up.records,s.records);assert.deepEqual(up.lessons.slice(0,6),s.lessons);assert.deepEqual(up.labs.slice(0,6),s.labs);assert.deepEqual(up.labs[6],L[6].defaults);assert.deepEqual([up.view,up.lessonIndex,up.stage],['orientation',6,'predict']);assert.deepEqual(up.events.at(-1).lessons,[L[6].id,L[7].id]);assert.deepEqual(E.hydrate(JSON.parse(JSON.stringify(up))),up);
  const h=harness('accounting',new Map([[E.SCHEMA,JSON.stringify(s)]]));assert.match(h.app.innerHTML,/Checking cash with the bank/);assert.doesNotMatch(h.app.innerHTML,/an earlier wording/);clean(h.app.innerHTML,'six lessons');h.click('open',6);assert(h.app.innerHTML.includes(L[6].predict.prompt));
  // Half way through lesson 6, the place is kept.
  const half=JSON.parse(JSON.stringify(s));Object.assign(half,{view:'lesson',stage:'check',questionIndex:1});half.lessons[5].reviewed=false;delete half.records[L[5].checks[1].id];const on=E.hydrate(half);assert.deepEqual([on.view,on.lessonIndex,on.stage,on.questionIndex],['lesson',5,'check',1]);assert.deepEqual(on.records,half.records);
  const bad=JSON.parse(JSON.stringify(s));bad.lessons[5].reviewed=false;assert.equal(E.hydrate(bad),null);
+});
+test('a record of all seven lessons from accounting-8 keeps every answer and goes on with lesson 8, and one that claims to be finished and is not stays refused',()=>{
+ const {E}=harness('accounting'),s=E.fresh();
+ for(const [i,l]of L.slice(0,7).entries()){for(const [k,t]of[l.predict,...l.checks].entries()){E.update(s,t.id,{choices:[t.correct[0]],explanation:'Reason '+i+k,otherHelp:false});assert(E.submit(s,t.id,k?'check':'predict'));}s.lessons[i]={seenSteps:[0,1,2,3],reviewed:true};}
+ Object.assign(s,{contentVersion:'accounting-8',view:'summary',lessonIndex:6,stage:'review',questionIndex:1});s.lessons.length=s.labs.length=7;s.labs[6]={...s.labs[6],wrong:'digits'};
+ const up=E.hydrate(s);assert(up);assert.equal(up.contentVersion,C.VERSION);assert.deepEqual(up.records,s.records);assert.deepEqual(up.lessons.slice(0,7),s.lessons);assert.deepEqual(up.labs.slice(0,7),s.labs);assert.deepEqual(up.labs[7],L[7].defaults);assert.deepEqual([up.view,up.lessonIndex,up.stage],['orientation',7,'predict']);assert.deepEqual(up.events.at(-1).lessons,[L[7].id]);assert.deepEqual(E.hydrate(JSON.parse(JSON.stringify(up))),up);
+ const h=harness('accounting',new Map([[E.SCHEMA,JSON.stringify(s)]]));assert.match(h.app.innerHTML,/Customers who never pay/);assert.doesNotMatch(h.app.innerHTML,/an earlier wording/);clean(h.app.innerHTML,'seven lessons');h.click('open',7);assert(h.app.innerHTML.includes(L[7].predict.prompt));
+ // Half way through lesson 7, the place is kept.
+ const half=JSON.parse(JSON.stringify(s));Object.assign(half,{view:'lesson',stage:'check',questionIndex:1});half.lessons[6].reviewed=false;delete half.records[L[6].checks[1].id];const on=E.hydrate(half);assert.deepEqual([on.view,on.lessonIndex,on.stage,on.questionIndex],['lesson',6,'check',1]);assert.deepEqual(on.records,half.records);
+ const bad=JSON.parse(JSON.stringify(s));bad.lessons[6].reviewed=false;assert.equal(E.hydrate(bad),null);
 });
 test('closing the books of either practice month leaves the permanent accounts only, and Owner’s Capital with the owner’s equity of the balance sheet',()=>{
  for(const [set,equity]of[[ONE,5965],[TWO,7376]]){const e=set.books.map(x=>x.entry),c=A.closingEntries(e),after=[...e,...Object.values(c)],b=A.balances(after);
@@ -609,6 +656,6 @@ test('a saved record from another tab, an unreadable one and blocked storage are
 test('the page, the catalogue, the cloud copy and the search settings know the course',()=>{
  const page=fs.readFileSync(path.join(root,'courses/accounting/index.html'),'utf8'),order=['accounting-core.js','accounting-content.js','accounting-models.js','accounting-books.js','books-practice.js'].map(f=>page.indexOf(f));
  assert(order.every(n=>n>0),'every script is on the page');assert(order[0]<order[2]&&order[0]<order[3]&&order[3]<order[4]&&order[2]<order[4],'each script comes after what it needs');assert.match(page,/id="books-practice"/);
- const c=require('../assets/course-catalog.js').COURSES.accounting;assert.equal(c.lessonCount,L.length);assert.match(c.entryNote+c.scope,/^Seven lessons .*Seven introductory lessons/);assert.match(c.scope,/not been reviewed by an accounting teacher/);assert.equal(c.project,'projects/?module=accounting');assert.equal(c.projectCount,3);assert.equal(c.challenge,undefined);assert.match(page,/<a href="\.\.\/\.\.\/projects\/\?module=accounting[^"]*"[^>]*>Field projects/);assert.doesNotMatch(page,/diagnostics\//);
+ const c=require('../assets/course-catalog.js').COURSES.accounting;assert.equal(c.lessonCount,L.length);assert.match(c.entryNote+c.scope,/^Eight lessons .*Eight introductory lessons/);assert.match(c.scope,/not been reviewed by an accounting teacher/);assert.equal(c.project,'projects/?module=accounting');assert.equal(c.projectCount,3);assert.equal(c.challenge,undefined);assert.match(page,/<a href="\.\.\/\.\.\/projects\/\?module=accounting[^"]*"[^>]*>Field projects/);assert.doesNotMatch(page,/diagnostics\//);
  const sync=fs.readFileSync(path.join(root,'assets/sync-policy.js'),'utf8');assert(sync.includes(B.SCHEMA));assert(sync.includes('accounting_beta01_session_v1'));
 });

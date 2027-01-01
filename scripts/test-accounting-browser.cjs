@@ -1,5 +1,5 @@
 'use strict';
-// Plays the Financial Accounting page in a real browser: every step of the seven lessons with its model, and the whole
+// Plays the Financial Accounting page in a real browser: every step of the eight lessons with its model, and the whole
 // practice, answered, checked, saved, reloaded and carried on, and the three field projects from the course page to the report, at desktop and phone widths, with no page errors.
 const assert=require('node:assert/strict');
 const {chromium}=require('playwright'),{createServer}=require('../backend/server.cjs'),{pageProblems}=require('./accessibility-audit.cjs');
@@ -136,8 +136,8 @@ const [ONE,TWO]=B.SETS;
   assert.deepEqual((await lesson.locator('.answer-option span').allInnerTexts()).sort(),[...l.predict.options.map(o=>o.label),'I’m not sure yet'].sort());assert.equal(await lesson.locator('input:checked').count(),0);await tidy(page,where+' new','#app');
   await context.close();
  }
- // Someone who finished the four lessons before lessons 5 to 7 came: the page says that there is a new lesson, every answer
- // is still there, and the new ones can be worked through, with right answers, up to the summary of all seven.
+ // Someone who finished the four lessons before lessons 5 to 8 came: the page says that there is a new lesson, every answer
+ // is still there, and the new ones can be worked through, with right answers, up to the summary of all eight.
  async function laterLessons(theme,width){
   const {context,page}=await open(theme,width),where=`${theme} ${width} later lessons`,then=t=>t.replaces?.length>1?C.RETIRED.find(r=>r.id===t.replaces[0]):t,E=require('../assets/course-engine.js').create(C),state=E.fresh(),form=page.locator('#answer-form'),saved=()=>page.evaluate(k=>JSON.parse(localStorage.getItem(k)),E.SCHEMA);
   for(const [i,x]of C.LESSONS.slice(0,4).entries()){for(const [k,t]of[x.predict,...x.checks].map(then).entries()){E.update(state,t.id,{choices:[t.correct[0]],explanation:`Reason ${i} ${k}`,otherHelp:false});assert(E.submit(state,t.id,k?'check':'predict'));}state.lessons[i]={seenSteps:[0,1,2,3],reviewed:true};}
@@ -154,16 +154,18 @@ const [ONE,TWO]=B.SETS;
    5:async step=>{const [look,name,value,before,after]=[['share','revenue',4000,'North 10%, South 25%','North 10%, South −12.5%'],['soon','collected',0,'$5,000 of it is cash','$500 of it is cash'],['cash','collected',50,'The result is $1,000.','The result is −$500.'],['work','worth',900,'With $0 counted for the work of South’s owner: North 10%, South 25%','North 10%, South 10%']][step];
     await page.locator('[data-action="reset-lab"]').click();await pick('look',look);assert((await said()).includes(before),look+' before');await slide(name,value);assert((await said()).includes(after),look+' after');if(look==='soon')assert.match(await said(),/7,000[\s\S]*Current ratio\s+0\.8\s+3\.5/);await tidy(page,`${where} ${look}`,'#app');},
    6:async step=>{const [look,name,value,before,after]=[['lines','check',100,'Shop’s books = $1,000 · Bank statement = $1,150','Shop’s books = $1,300 · Bank statement = $1,150'],['bank','check',600,'The corrected balance is $1,100. The shop’s books say $1,000.','The corrected balance is $900. The shop’s books say $800.'],['books','transfer',240,'before = $1,000 · after = $1,100','before = $1,000 · after = $1,220'],['left','wrong','digits','The two sides agree.','A gap of $90 is left.']][step],read=async()=>await page.locator('#app').innerText();
-    await page.locator('[data-action="reset-lab"]').click();await pick('look',look);assert((await read()).includes(before),look+' before');await(name==='wrong'?pick:slide)(name,value);assert((await read()).includes(after),look+' after');if(look==='lines')assert.equal(await page.locator('#lab-graphs td').getByText('no line',{exact:true}).count(),4);if(look==='books')assert.match(await said(),/Accounts Receivable\s+240\s/);if(look==='left'){for(const [wrong,words]of[['unknown','First the shop asks the bank what the $75 is.'],['account','Cash is right, so this comparison does not find the mistake.']]){await pick('wrong',wrong);assert((await said()).includes(words),wrong);}}await tidy(page,`${where} ${look}`,'#app');}};
-  for(const at of[4,5,6]){const l=C.LESSONS[at];
+    await page.locator('[data-action="reset-lab"]').click();await pick('look',look);assert((await read()).includes(before),look+' before');await(name==='wrong'?pick:slide)(name,value);assert((await read()).includes(after),look+' after');if(look==='lines')assert.equal(await page.locator('#lab-graphs td').getByText('no line',{exact:true}).count(),4);if(look==='books')assert.match(await said(),/Accounts Receivable\s+240\s/);if(look==='left'){for(const [wrong,words]of[['unknown','First the shop asks the bank what the $75 is.'],['account','Cash is right, so this comparison does not find the mistake.']]){await pick('wrong',wrong);assert((await said()).includes(words),wrong);}}await tidy(page,`${where} ${look}`,'#app');},
+   7:async step=>{const [look,name,value,before,after]=[['wait','lost',120,'October = $1,800 · November = $1,360','October = $1,800 · November = $1,480'],['estimate','rate',8,'Expected from customers = $5,700 · October’s net income = $1,500','Expected from customers = $5,520 · October’s net income = $1,320'],['giveup','lost',120,'before = $5,700 · after = $5,700','before = $5,700 · after = $5,700'],['again','later',8000,'entry = $190','entry = $340']][step],read=async()=>await page.locator('#app').innerText();
+    await page.locator('[data-action="reset-lab"]').click();await pick('look',look);assert((await read()).includes(before),look+' before');await slide(name,value);assert((await read()).includes(after),look+' after');if(look==='giveup'){assert.match(await said(),/Accounts Receivable\s+6,000\s+5,880/);assert((await read()).includes('$180 is left in the allowance'));}if(look==='again'){await slide('lost',120);assert((await read()).includes('entry = $220'));}await tidy(page,`${where} ${look}`,'#app');}};
+  for(const at of[4,5,6,7]){const l=C.LESSONS[at];
    await answer(l.predict);
    for(let step=0;step<4;step++){await page.locator('#step-prediction').fill('My guess');await page.locator('[data-action="save-step-prediction"]').click();await page.locator('#lab-graphs .books-table').first().waitFor();await steps[at](step);await page.locator('[data-action="next-step"]').click();}
    for(const t of l.checks)await answer(t);
    await page.locator('#app .review').waitFor();await tidy(page,`${where} review ${at+1}`,'#app');
    const now=await saved();assert(E.hydrate(now));assert.equal(now.contentVersion,C.VERSION);for(const [id,r]of Object.entries(state.records))assert.deepEqual(now.records[id],r,id);assert.equal([l.predict,...l.checks].every(t=>now.records[t.id].submissions[0].result==='correct'),true);
-   await page.locator('[data-action="continue"]').click();assert.equal((await saved()).view,at<6?'lesson':'summary');
+   await page.locator('[data-action="continue"]').click();assert.equal((await saved()).view,at<7?'lesson':'summary');
   }
-  for(const title of[/Closing the month/,/Reading the statements/,/Checking cash with the bank/])assert.match(await page.locator('#app').innerText(),title);await tidy(page,where+' summary','#app');
+  for(const title of[/Closing the month/,/Reading the statements/,/Checking cash with the bank/,/Customers who never pay/])assert.match(await page.locator('#app').innerText(),title);await tidy(page,where+' summary','#app');
   await context.close();
  }
  // Starting over changes to the second set, in a lesson and in every part of the practice, and says so first; the round

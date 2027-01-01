@@ -33238,14 +33238,14 @@
       "module": "accounting",
       "taskId": "accounting-l1-q1-r3",
       "title": "A shop borrows $2,000 from a bank. It gets the money today and will pay it back next year. What does the loan change today?",
-      "bankVersion": "accounting-8",
+      "bankVersion": "accounting-9",
       "availability": "active",
       "fingerprint": "04395a1212569aac3e6304ac56e98ce1c7408f34d026c8b93cb0baf14814e1a2",
       "fingerprintScope": "task definition excluding provenance label",
       "sourceFiles": [
         {
           "path": "assets/accounting-content.js",
-          "sha256": "8a06c19d1fc7ac7463b76da58b4fbbbab5e408bed89c4ef3234171c59dee9887"
+          "sha256": "4837f3be308ef2badc3749da4eb9ff379d5e4cd9b06530f777b9a6fc255c3573"
         }
       ],
       "sourceReview": {
@@ -33267,14 +33267,14 @@
       "module": "accounting",
       "taskId": "accounting-l1-q2-r2",
       "title": "A shop has $12,000 of assets and $5,000 of liabilities. It then pays a supplier $1,000 that it owed. What is owner’s equity now?",
-      "bankVersion": "accounting-8",
+      "bankVersion": "accounting-9",
       "availability": "active",
       "fingerprint": "3543ede8ad39923a7bd9305a9b33004d5fa5a7d26efe148fa665d0cba234e588",
       "fingerprintScope": "task definition excluding provenance label",
       "sourceFiles": [
         {
           "path": "assets/accounting-content.js",
-          "sha256": "8a06c19d1fc7ac7463b76da58b4fbbbab5e408bed89c4ef3234171c59dee9887"
+          "sha256": "4837f3be308ef2badc3749da4eb9ff379d5e4cd9b06530f777b9a6fc255c3573"
         }
       ],
       "sourceReview": {
@@ -33296,14 +33296,14 @@
       "module": "accounting",
       "taskId": "accounting-l1-q3-r2",
       "title": "Which one is a liability of the shop?",
-      "bankVersion": "accounting-8",
+      "bankVersion": "accounting-9",
       "availability": "active",
       "fingerprint": "f73e0f02654dc85899b602d09a9eb48be7b8c5918acfe209d31611d920e66c23",
       "fingerprintScope": "task definition excluding provenance label",
       "sourceFiles": [
         {
           "path": "assets/accounting-content.js",
-          "sha256": "8a06c19d1fc7ac7463b76da58b4fbbbab5e408bed89c4ef3234171c59dee9887"
+          "sha256": "4837f3be308ef2badc3749da4eb9ff379d5e4cd9b06530f777b9a6fc255c3573"
         }
       ],
       "sourceReview": {
@@ -33332,7 +33332,7 @@
       "sourceFiles": [
         {
           "path": "assets/accounting-content.js",
-          "sha256": "8a06c19d1fc7ac7463b76da58b4fbbbab5e408bed89c4ef3234171c59dee9887"
+          "sha256": "4837f3be308ef2badc3749da4eb9ff379d5e4cd9b06530f777b9a6fc255c3573"
         }
       ],
       "sourceReview": {
@@ -33361,7 +33361,7 @@
       "sourceFiles": [
         {
           "path": "assets/accounting-content.js",
-          "sha256": "8a06c19d1fc7ac7463b76da58b4fbbbab5e408bed89c4ef3234171c59dee9887"
+          "sha256": "4837f3be308ef2badc3749da4eb9ff379d5e4cd9b06530f777b9a6fc255c3573"
         }
       ],
       "sourceReview": {
@@ -33390,7 +33390,7 @@
       "sourceFiles": [
         {
           "path": "assets/accounting-content.js",
-          "sha256": "8a06c19d1fc7ac7463b76da58b4fbbbab5e408bed89c4ef3234171c59dee9887"
+          "sha256": "4837f3be308ef2badc3749da4eb9ff379d5e4cd9b06530f777b9a6fc255c3573"
         }
       ],
       "sourceReview": {
@@ -33412,14 +33412,14 @@
       "module": "accounting",
       "taskId": "accounting-l2-q1-r3",
       "title": "In one month a shop does $5,000 of repairs. Its customers have paid $2,000 of that, and they will pay the rest next month. The month’s rent, wages and other costs are $3,000, and the shop has paid them all. What did the month’s work change?",
-      "bankVersion": "accounting-8",
+      "bankVersion": "accounting-9",
       "availability": "active",
       "fingerprint": "05b44165a7d55d7214c5473e3d00dd55b09a818201a9936c53a95b620e47e9c2",
       "fingerprintScope": "task definition excluding provenance label",
       "sourceFiles": [
         {
           "path": "assets/accounting-content.js",
-          "sha256": "8a06c19d1fc7ac7463b76da58b4fbbbab5e408bed89c4ef3234171c59dee9887"
+          "sha256": "4837f3be308ef2badc3749da4eb9ff379d5e4cd9b06530f777b9a6fc255c3573"
         }
       ],
       "sourceReview": {
@@ -33441,14 +33441,14 @@
       "module": "accounting",
       "taskId": "accounting-l2-q2",
       "title": "You want to know how much a business owed on December 31. Which statement do you open?",
-      "bankVersion": "accounting-8",
+      "bankVersion": "accounting-9",
       "availability": "active",
       "fingerprint": "169dd944be038066c71fc6a74a7db69505df22b31678e9e8b74453fd354154a1",
       "fingerprintScope": "task definition excluding provenance label",
       "sourceFiles": [
         {
           "path": "assets/accounting-content.js",
-          "sha256": "8a06c19d1fc7ac7463b76da58b4fbbbab5e408bed89c4ef3234171c59dee9887"
+          "sha256": "4837f3be308ef2badc3749da4eb9ff379d5e4cd9b06530f777b9a6fc255c3573"
         }
       ],
       "sourceReview": {
@@ -33470,14 +33470,14 @@
       "module": "accounting",
       "taskId": "accounting-l2-q3-r2",
       "title": "On April 30, owner’s equity is $9,000. During May the owner puts in nothing and takes out $500 for personal use. Net income for May is $1,200. What is owner’s equity on May 31?",
-      "bankVersion": "accounting-8",
+      "bankVersion": "accounting-9",
       "availability": "active",
       "fingerprint": "8c3141327723cc892c007abac7af482ed0b79de1774b2f61149b3ef4528c1384",
       "fingerprintScope": "task definition excluding provenance label",
       "sourceFiles": [
         {
           "path": "assets/accounting-content.js",
-          "sha256": "8a06c19d1fc7ac7463b76da58b4fbbbab5e408bed89c4ef3234171c59dee9887"
+          "sha256": "4837f3be308ef2badc3749da4eb9ff379d5e4cd9b06530f777b9a6fc255c3573"
         }
       ],
       "sourceReview": {
@@ -33506,7 +33506,7 @@
       "sourceFiles": [
         {
           "path": "assets/accounting-content.js",
-          "sha256": "8a06c19d1fc7ac7463b76da58b4fbbbab5e408bed89c4ef3234171c59dee9887"
+          "sha256": "4837f3be308ef2badc3749da4eb9ff379d5e4cd9b06530f777b9a6fc255c3573"
         }
       ],
       "sourceReview": {
@@ -33535,7 +33535,7 @@
       "sourceFiles": [
         {
           "path": "assets/accounting-content.js",
-          "sha256": "8a06c19d1fc7ac7463b76da58b4fbbbab5e408bed89c4ef3234171c59dee9887"
+          "sha256": "4837f3be308ef2badc3749da4eb9ff379d5e4cd9b06530f777b9a6fc255c3573"
         }
       ],
       "sourceReview": {
@@ -33564,7 +33564,7 @@
       "sourceFiles": [
         {
           "path": "assets/accounting-content.js",
-          "sha256": "8a06c19d1fc7ac7463b76da58b4fbbbab5e408bed89c4ef3234171c59dee9887"
+          "sha256": "4837f3be308ef2badc3749da4eb9ff379d5e4cd9b06530f777b9a6fc255c3573"
         }
       ],
       "sourceReview": {
@@ -33586,14 +33586,14 @@
       "module": "accounting",
       "taskId": "accounting-l3-q1",
       "title": "In bookkeeping, what does “debit” mean?",
-      "bankVersion": "accounting-8",
+      "bankVersion": "accounting-9",
       "availability": "active",
       "fingerprint": "436529511eb4623b797c9050162cd755c47847201fd59003d0e1bb6c39d914de",
       "fingerprintScope": "task definition excluding provenance label",
       "sourceFiles": [
         {
           "path": "assets/accounting-content.js",
-          "sha256": "8a06c19d1fc7ac7463b76da58b4fbbbab5e408bed89c4ef3234171c59dee9887"
+          "sha256": "4837f3be308ef2badc3749da4eb9ff379d5e4cd9b06530f777b9a6fc255c3573"
         }
       ],
       "sourceReview": {
@@ -33615,14 +33615,14 @@
       "module": "accounting",
       "taskId": "accounting-l3-q2",
       "title": "A shop does $700 of repairs and sends the customer a bill. Which entry records this?",
-      "bankVersion": "accounting-8",
+      "bankVersion": "accounting-9",
       "availability": "active",
       "fingerprint": "8a30c97bdc7f7ab80e43d7e413887783c4a89c1f52023e1dfc3f39171fce32d7",
       "fingerprintScope": "task definition excluding provenance label",
       "sourceFiles": [
         {
           "path": "assets/accounting-content.js",
-          "sha256": "8a06c19d1fc7ac7463b76da58b4fbbbab5e408bed89c4ef3234171c59dee9887"
+          "sha256": "4837f3be308ef2badc3749da4eb9ff379d5e4cd9b06530f777b9a6fc255c3573"
         }
       ],
       "sourceReview": {
@@ -33644,14 +33644,14 @@
       "module": "accounting",
       "taskId": "accounting-l3-q3-r2",
       "title": "A shop recorded a $250 supplies bill last month, when the supplies arrived. Now it pays the bill and writes: debit Supplies Expense $250, credit Cash $250. What is the result?",
-      "bankVersion": "accounting-8",
+      "bankVersion": "accounting-9",
       "availability": "active",
       "fingerprint": "55a2b2c56c6bc6d369f6bbd44754000a79e3241e0e7365792b5addee00c96667",
       "fingerprintScope": "task definition excluding provenance label",
       "sourceFiles": [
         {
           "path": "assets/accounting-content.js",
-          "sha256": "8a06c19d1fc7ac7463b76da58b4fbbbab5e408bed89c4ef3234171c59dee9887"
+          "sha256": "4837f3be308ef2badc3749da4eb9ff379d5e4cd9b06530f777b9a6fc255c3573"
         }
       ],
       "sourceReview": {
@@ -33680,7 +33680,7 @@
       "sourceFiles": [
         {
           "path": "assets/accounting-content.js",
-          "sha256": "8a06c19d1fc7ac7463b76da58b4fbbbab5e408bed89c4ef3234171c59dee9887"
+          "sha256": "4837f3be308ef2badc3749da4eb9ff379d5e4cd9b06530f777b9a6fc255c3573"
         }
       ],
       "sourceReview": {
@@ -33709,7 +33709,7 @@
       "sourceFiles": [
         {
           "path": "assets/accounting-content.js",
-          "sha256": "8a06c19d1fc7ac7463b76da58b4fbbbab5e408bed89c4ef3234171c59dee9887"
+          "sha256": "4837f3be308ef2badc3749da4eb9ff379d5e4cd9b06530f777b9a6fc255c3573"
         }
       ],
       "sourceReview": {
@@ -33738,7 +33738,7 @@
       "sourceFiles": [
         {
           "path": "assets/accounting-content.js",
-          "sha256": "8a06c19d1fc7ac7463b76da58b4fbbbab5e408bed89c4ef3234171c59dee9887"
+          "sha256": "4837f3be308ef2badc3749da4eb9ff379d5e4cd9b06530f777b9a6fc255c3573"
         }
       ],
       "sourceReview": {
@@ -33760,14 +33760,14 @@
       "module": "accounting",
       "taskId": "accounting-l4-q1-r2",
       "title": "In December a band is paid $1,000 to play at a wedding the next June. When does the $1,000 count as revenue?",
-      "bankVersion": "accounting-8",
+      "bankVersion": "accounting-9",
       "availability": "active",
       "fingerprint": "76471ccd433a54d56ceb19f8ef4765ff64c3c1183fa119b5e45d88343ff7cdf1",
       "fingerprintScope": "task definition excluding provenance label",
       "sourceFiles": [
         {
           "path": "assets/accounting-content.js",
-          "sha256": "8a06c19d1fc7ac7463b76da58b4fbbbab5e408bed89c4ef3234171c59dee9887"
+          "sha256": "4837f3be308ef2badc3749da4eb9ff379d5e4cd9b06530f777b9a6fc255c3573"
         }
       ],
       "sourceReview": {
@@ -33789,14 +33789,14 @@
       "module": "accounting",
       "taskId": "accounting-l4-q2-r2",
       "title": "On October 1 a shop pays $2,400 for twelve months of insurance that starts that day. What does its balance sheet show for this on December 31?",
-      "bankVersion": "accounting-8",
+      "bankVersion": "accounting-9",
       "availability": "active",
       "fingerprint": "33f023d5e11d575d9ca16d2fde9e4531c36b877b8cefbce708a01c3e475b188a",
       "fingerprintScope": "task definition excluding provenance label",
       "sourceFiles": [
         {
           "path": "assets/accounting-content.js",
-          "sha256": "8a06c19d1fc7ac7463b76da58b4fbbbab5e408bed89c4ef3234171c59dee9887"
+          "sha256": "4837f3be308ef2badc3749da4eb9ff379d5e4cd9b06530f777b9a6fc255c3573"
         }
       ],
       "sourceReview": {
@@ -33818,14 +33818,14 @@
       "module": "accounting",
       "taskId": "accounting-l4-q3-r2",
       "title": "At the end of a month a shop forgets to record $200 of wages that its helper has earned but has not been paid yet. What is wrong with its statements?",
-      "bankVersion": "accounting-8",
+      "bankVersion": "accounting-9",
       "availability": "active",
       "fingerprint": "3b3eb5487ee909028b4da5d8f87644c92c38ab76be6e6ba6fe78e07fefa29caf",
       "fingerprintScope": "task definition excluding provenance label",
       "sourceFiles": [
         {
           "path": "assets/accounting-content.js",
-          "sha256": "8a06c19d1fc7ac7463b76da58b4fbbbab5e408bed89c4ef3234171c59dee9887"
+          "sha256": "4837f3be308ef2badc3749da4eb9ff379d5e4cd9b06530f777b9a6fc255c3573"
         }
       ],
       "sourceReview": {
@@ -33847,14 +33847,14 @@
       "module": "accounting",
       "taskId": "accounting-l4-set2-q1-r2",
       "title": "A gardener mows a lawn on August 28 and is paid $120 for it on September 10. In accrual accounting, when does the $120 count as revenue?",
-      "bankVersion": "accounting-8-set2",
+      "bankVersion": "accounting-9-set2",
       "availability": "active",
       "fingerprint": "1967eb757192cd2bec3e5ca77ab4e8a8fb6aa306f352fd442ff4b08dc3e1a641",
       "fingerprintScope": "task definition excluding provenance label",
       "sourceFiles": [
         {
           "path": "assets/accounting-content.js",
-          "sha256": "8a06c19d1fc7ac7463b76da58b4fbbbab5e408bed89c4ef3234171c59dee9887"
+          "sha256": "4837f3be308ef2badc3749da4eb9ff379d5e4cd9b06530f777b9a6fc255c3573"
         }
       ],
       "sourceReview": {
@@ -33883,7 +33883,7 @@
       "sourceFiles": [
         {
           "path": "assets/accounting-content.js",
-          "sha256": "8a06c19d1fc7ac7463b76da58b4fbbbab5e408bed89c4ef3234171c59dee9887"
+          "sha256": "4837f3be308ef2badc3749da4eb9ff379d5e4cd9b06530f777b9a6fc255c3573"
         }
       ],
       "sourceReview": {
@@ -33912,7 +33912,7 @@
       "sourceFiles": [
         {
           "path": "assets/accounting-content.js",
-          "sha256": "8a06c19d1fc7ac7463b76da58b4fbbbab5e408bed89c4ef3234171c59dee9887"
+          "sha256": "4837f3be308ef2badc3749da4eb9ff379d5e4cd9b06530f777b9a6fc255c3573"
         }
       ],
       "sourceReview": {
@@ -33934,14 +33934,14 @@
       "module": "accounting",
       "taskId": "accounting-l5-q1",
       "title": "A repair shop closes its books every month. On April 30 its Cash account shows $3,200. Its Repair Revenue account, which collects what the shop earns during one month, shows $4,100. What should the two accounts show when May begins?",
-      "bankVersion": "accounting-8",
+      "bankVersion": "accounting-9",
       "availability": "active",
       "fingerprint": "5d9a98e572a0e5badd211c6fe84dd8c54cb469a8ae31ce61d9cc94d99fc8d30e",
       "fingerprintScope": "task definition excluding provenance label",
       "sourceFiles": [
         {
           "path": "assets/accounting-content.js",
-          "sha256": "8a06c19d1fc7ac7463b76da58b4fbbbab5e408bed89c4ef3234171c59dee9887"
+          "sha256": "4837f3be308ef2badc3749da4eb9ff379d5e4cd9b06530f777b9a6fc255c3573"
         }
       ],
       "sourceReview": {
@@ -33963,14 +33963,14 @@
       "module": "accounting",
       "taskId": "accounting-l5-q2",
       "title": "On June 30, before the closing entries, a shop’s Owner’s Capital account shows $7,000. In June the shop had $6,000 of revenue and $4,500 of expenses, and the owner took out $800 for personal use. What does Owner’s Capital show after the closing entries?",
-      "bankVersion": "accounting-8",
+      "bankVersion": "accounting-9",
       "availability": "active",
       "fingerprint": "7b6bdbbc8642cd8c1eeaf8fccc98037dfd5e3717c1191300d06bfc28b04a40b7",
       "fingerprintScope": "task definition excluding provenance label",
       "sourceFiles": [
         {
           "path": "assets/accounting-content.js",
-          "sha256": "8a06c19d1fc7ac7463b76da58b4fbbbab5e408bed89c4ef3234171c59dee9887"
+          "sha256": "4837f3be308ef2badc3749da4eb9ff379d5e4cd9b06530f777b9a6fc255c3573"
         }
       ],
       "sourceReview": {
@@ -33992,14 +33992,14 @@
       "module": "accounting",
       "taskId": "accounting-l5-q3",
       "title": "At the end of a month, Rent Expense shows $900. Which closing entry brings it to zero?",
-      "bankVersion": "accounting-8",
+      "bankVersion": "accounting-9",
       "availability": "active",
       "fingerprint": "71b64affe21e792463de5b3f702ee87faf5691dac93d1e2a3c7b57b0899bf0ef",
       "fingerprintScope": "task definition excluding provenance label",
       "sourceFiles": [
         {
           "path": "assets/accounting-content.js",
-          "sha256": "8a06c19d1fc7ac7463b76da58b4fbbbab5e408bed89c4ef3234171c59dee9887"
+          "sha256": "4837f3be308ef2badc3749da4eb9ff379d5e4cd9b06530f777b9a6fc255c3573"
         }
       ],
       "sourceReview": {
@@ -34021,14 +34021,14 @@
       "module": "accounting",
       "taskId": "accounting-l5-set2-q1",
       "title": "A café closes its books at the end of each month and sets some accounts back to zero. Which of these accounts has to carry on into the next month?",
-      "bankVersion": "accounting-8-set2",
+      "bankVersion": "accounting-9-set2",
       "availability": "active",
       "fingerprint": "7b5ac3beb4220046b8555b2a988619c04433c504160db56adace19324b99d0cd",
       "fingerprintScope": "task definition excluding provenance label",
       "sourceFiles": [
         {
           "path": "assets/accounting-content.js",
-          "sha256": "8a06c19d1fc7ac7463b76da58b4fbbbab5e408bed89c4ef3234171c59dee9887"
+          "sha256": "4837f3be308ef2badc3749da4eb9ff379d5e4cd9b06530f777b9a6fc255c3573"
         }
       ],
       "sourceReview": {
@@ -34050,14 +34050,14 @@
       "module": "accounting",
       "taskId": "accounting-l5-set2-q2",
       "title": "A dog-walking business opens on March 1, when its owner puts in $4,000. In March it has $1,500 of revenue and $1,900 of expenses, and the owner takes nothing out. What does Owner’s Capital show after the closing entries for March?",
-      "bankVersion": "accounting-8-set2",
+      "bankVersion": "accounting-9-set2",
       "availability": "active",
       "fingerprint": "4a40ade05f79ad86dd8644328932dbaddfd9718f94c63f359713e35fc93522d2",
       "fingerprintScope": "task definition excluding provenance label",
       "sourceFiles": [
         {
           "path": "assets/accounting-content.js",
-          "sha256": "8a06c19d1fc7ac7463b76da58b4fbbbab5e408bed89c4ef3234171c59dee9887"
+          "sha256": "4837f3be308ef2badc3749da4eb9ff379d5e4cd9b06530f777b9a6fc255c3573"
         }
       ],
       "sourceReview": {
@@ -34079,14 +34079,14 @@
       "module": "accounting",
       "taskId": "accounting-l5-set2-q3",
       "title": "A shop does $3,000 of repairs in April and $2,500 in May. It forgets the closing entries for April and makes no other mistake. What does its Repair Revenue account show on May 31, before the closing entries for May?",
-      "bankVersion": "accounting-8-set2",
+      "bankVersion": "accounting-9-set2",
       "availability": "active",
       "fingerprint": "c32128b7fd1c1c57c6d220591d8d6422acf70372a8d7f0d15a5caaddb7c60b16",
       "fingerprintScope": "task definition excluding provenance label",
       "sourceFiles": [
         {
           "path": "assets/accounting-content.js",
-          "sha256": "8a06c19d1fc7ac7463b76da58b4fbbbab5e408bed89c4ef3234171c59dee9887"
+          "sha256": "4837f3be308ef2badc3749da4eb9ff379d5e4cd9b06530f777b9a6fc255c3573"
         }
       ],
       "sourceReview": {
@@ -34108,14 +34108,14 @@
       "module": "accounting",
       "taskId": "accounting-l6-q1",
       "title": "Two food trucks work for one week. Truck A takes in $5,000 and has $500 left after paying for everything it used that week. Truck B takes in $1,200 and has $300 left. Which truck keeps more of each $100 that it takes in?",
-      "bankVersion": "accounting-8",
+      "bankVersion": "accounting-9",
       "availability": "active",
       "fingerprint": "d68b317c258f75892b7f996593f68a4b881cf885637acd90876956bc529dec4e",
       "fingerprintScope": "task definition excluding provenance label",
       "sourceFiles": [
         {
           "path": "assets/accounting-content.js",
-          "sha256": "8a06c19d1fc7ac7463b76da58b4fbbbab5e408bed89c4ef3234171c59dee9887"
+          "sha256": "4837f3be308ef2badc3749da4eb9ff379d5e4cd9b06530f777b9a6fc255c3573"
         }
       ],
       "sourceReview": {
@@ -34137,14 +34137,14 @@
       "module": "accounting",
       "taskId": "accounting-l6-q2",
       "title": "On June 30 a shop has $2,000 of cash, $4,000 that customers will pay in July, and a new machine that cost $6,000. It must pay its supplier $3,000 in July and its bank $5,000 in three years. What is its current ratio?",
-      "bankVersion": "accounting-8",
+      "bankVersion": "accounting-9",
       "availability": "active",
       "fingerprint": "b4cec882c35116afc0c60a2b796733200e0fb04f90766779c5a3990e5b85680a",
       "fingerprintScope": "task definition excluding provenance label",
       "sourceFiles": [
         {
           "path": "assets/accounting-content.js",
-          "sha256": "8a06c19d1fc7ac7463b76da58b4fbbbab5e408bed89c4ef3234171c59dee9887"
+          "sha256": "4837f3be308ef2badc3749da4eb9ff379d5e4cd9b06530f777b9a6fc255c3573"
         }
       ],
       "sourceReview": {
@@ -34166,14 +34166,14 @@
       "module": "accounting",
       "taskId": "accounting-l6-q3",
       "title": "A shop has $2,000 of net income in May. Its customers have not paid for $900 of May’s repairs yet, and $300 of May’s expenses is depreciation. Everything else was received or paid in cash during May. How much cash did its operating activities bring in?",
-      "bankVersion": "accounting-8",
+      "bankVersion": "accounting-9",
       "availability": "active",
       "fingerprint": "d6f2402ebdda11838a82e015e695f0c05cea7f476ebbc848093d84813ff8ca4d",
       "fingerprintScope": "task definition excluding provenance label",
       "sourceFiles": [
         {
           "path": "assets/accounting-content.js",
-          "sha256": "8a06c19d1fc7ac7463b76da58b4fbbbab5e408bed89c4ef3234171c59dee9887"
+          "sha256": "4837f3be308ef2badc3749da4eb9ff379d5e4cd9b06530f777b9a6fc255c3573"
         }
       ],
       "sourceReview": {
@@ -34195,14 +34195,14 @@
       "module": "accounting",
       "taskId": "accounting-l6-set2-q1",
       "title": "A café must pay $4,000 at the end of next month. Today it has $1,500 in the bank, and before then its customers will pay the $1,000 that they owe it. It also has an oven that cost $6,000 and that it uses every day. Suppose that no other money comes in or goes out. Can the café pay the $4,000?",
-      "bankVersion": "accounting-8-set2",
+      "bankVersion": "accounting-9-set2",
       "availability": "active",
       "fingerprint": "b05eb9f1ecf8f2b8d8a5a04576744ee5f1d84a29ff13bef81aa61a3db3ad367b",
       "fingerprintScope": "task definition excluding provenance label",
       "sourceFiles": [
         {
           "path": "assets/accounting-content.js",
-          "sha256": "8a06c19d1fc7ac7463b76da58b4fbbbab5e408bed89c4ef3234171c59dee9887"
+          "sha256": "4837f3be308ef2badc3749da4eb9ff379d5e4cd9b06530f777b9a6fc255c3573"
         }
       ],
       "sourceReview": {
@@ -34224,14 +34224,14 @@
       "module": "accounting",
       "taskId": "accounting-l6-set2-q2",
       "title": "Last year a shop had $50,000 of revenue and $10,000 of net income. This year it has $80,000 of revenue and $12,000 of net income. What happened to its net profit margin?",
-      "bankVersion": "accounting-8-set2",
+      "bankVersion": "accounting-9-set2",
       "availability": "active",
       "fingerprint": "3f0a8d43f0b1cd4a6ab57d16395bc52906aaa6a0013aabcecd9dc78949fcba45",
       "fingerprintScope": "task definition excluding provenance label",
       "sourceFiles": [
         {
           "path": "assets/accounting-content.js",
-          "sha256": "8a06c19d1fc7ac7463b76da58b4fbbbab5e408bed89c4ef3234171c59dee9887"
+          "sha256": "4837f3be308ef2badc3749da4eb9ff379d5e4cd9b06530f777b9a6fc255c3573"
         }
       ],
       "sourceReview": {
@@ -34253,14 +34253,14 @@
       "module": "accounting",
       "taskId": "accounting-l6-set2-q3",
       "title": "Two shops have the same revenue and the same net income in June. Each has one owner, and neither is a corporation. In shop A the owner does the repairs and takes out $2,000 to live on. In shop B a helper does them for $2,000 of wages. Suppose that shop A had paid a helper $2,000 of wages for the repairs instead. How would shop A’s net income compare with shop B’s?",
-      "bankVersion": "accounting-8-set2",
+      "bankVersion": "accounting-9-set2",
       "availability": "active",
       "fingerprint": "67716b3ad0f9ee57c7156383b3262c3b3da4b63494592e0d5af5285e2c2c9289",
       "fingerprintScope": "task definition excluding provenance label",
       "sourceFiles": [
         {
           "path": "assets/accounting-content.js",
-          "sha256": "8a06c19d1fc7ac7463b76da58b4fbbbab5e408bed89c4ef3234171c59dee9887"
+          "sha256": "4837f3be308ef2badc3749da4eb9ff379d5e4cd9b06530f777b9a6fc255c3573"
         }
       ],
       "sourceReview": {
@@ -34282,14 +34282,14 @@
       "module": "accounting",
       "taskId": "accounting-l7-q1",
       "title": "You write down everything that you receive and pay. Your list says that you have $500 in the bank. The bank’s website says $560. Yesterday you mailed a check for $60 to a friend, who has not taken it to a bank yet. (A check is a written order that tells your bank to pay somebody.) How much can you spend and still have enough for the check?",
-      "bankVersion": "accounting-8",
+      "bankVersion": "accounting-9",
       "availability": "active",
       "fingerprint": "4f1ba6255d99e899d59572f8b47d26c1bf2cdade7ce16c3c409d475f8cb168f6",
       "fingerprintScope": "task definition excluding provenance label",
       "sourceFiles": [
         {
           "path": "assets/accounting-content.js",
-          "sha256": "8a06c19d1fc7ac7463b76da58b4fbbbab5e408bed89c4ef3234171c59dee9887"
+          "sha256": "4837f3be308ef2badc3749da4eb9ff379d5e4cd9b06530f777b9a6fc255c3573"
         }
       ],
       "sourceReview": {
@@ -34311,14 +34311,14 @@
       "module": "accounting",
       "taskId": "accounting-l7-q2",
       "title": "A bank statement says that a shop has $3,400 on May 31. A deposit of $500 is not on it yet, and checks for $700 that the shop wrote have not reached the bank. The statement also shows a bank fee of $15 that the shop has not written down yet. What is the bank’s corrected balance?",
-      "bankVersion": "accounting-8",
+      "bankVersion": "accounting-9",
       "availability": "active",
       "fingerprint": "65fa3f91b30dc2d4e2484d831569a82bdfaf1b9e3842304ce47f7ebc161820f3",
       "fingerprintScope": "task definition excluding provenance label",
       "sourceFiles": [
         {
           "path": "assets/accounting-content.js",
-          "sha256": "8a06c19d1fc7ac7463b76da58b4fbbbab5e408bed89c4ef3234171c59dee9887"
+          "sha256": "4837f3be308ef2badc3749da4eb9ff379d5e4cd9b06530f777b9a6fc255c3573"
         }
       ],
       "sourceReview": {
@@ -34340,14 +34340,14 @@
       "module": "accounting",
       "taskId": "accounting-l7-q3",
       "title": "A shop writes every deposit and every check into its books on the same day. Now it compares its books with its bank statement. Which line still needs an entry in its books?",
-      "bankVersion": "accounting-8",
+      "bankVersion": "accounting-9",
       "availability": "active",
       "fingerprint": "06183773c15b60af21381165b2376e048c4ee24e13c6a4a583779f5381a1ae6a",
       "fingerprintScope": "task definition excluding provenance label",
       "sourceFiles": [
         {
           "path": "assets/accounting-content.js",
-          "sha256": "8a06c19d1fc7ac7463b76da58b4fbbbab5e408bed89c4ef3234171c59dee9887"
+          "sha256": "4837f3be308ef2badc3749da4eb9ff379d5e4cd9b06530f777b9a6fc255c3573"
         }
       ],
       "sourceReview": {
@@ -34369,14 +34369,14 @@
       "module": "accounting",
       "taskId": "accounting-l7-set2-q1",
       "title": "A café writes down all the money that it receives and pays. Its own list says that it has $2,000 in the bank. The bank says $2,170. Two things are missing from the café’s list: a customer who owed $200 sent it straight to the café’s bank account, and the bank kept $30 for its services. What should the café do?",
-      "bankVersion": "accounting-8-set2",
+      "bankVersion": "accounting-9-set2",
       "availability": "active",
       "fingerprint": "ca9f3769d2d73c1939c0619cacb2d72c6f0d8da5181974159db7add16b6f1f11",
       "fingerprintScope": "task definition excluding provenance label",
       "sourceFiles": [
         {
           "path": "assets/accounting-content.js",
-          "sha256": "8a06c19d1fc7ac7463b76da58b4fbbbab5e408bed89c4ef3234171c59dee9887"
+          "sha256": "4837f3be308ef2badc3749da4eb9ff379d5e4cd9b06530f777b9a6fc255c3573"
         }
       ],
       "sourceReview": {
@@ -34398,14 +34398,14 @@
       "module": "accounting",
       "taskId": "accounting-l7-set2-q2",
       "title": "On June 30 a shop’s Cash account says $4,200, and its bank statement says $5,220. The statement shows a customer’s payment of $400 and a bank fee of $30, and the shop has not written them down yet. A check for $650 that the shop mailed has not reached the bank. What should the Cash account say after the missing entries?",
-      "bankVersion": "accounting-8-set2",
+      "bankVersion": "accounting-9-set2",
       "availability": "active",
       "fingerprint": "abe7937dc671a7b29bd0dc065068aa5acef96d35b3b243ecd8431372f9eb20c5",
       "fingerprintScope": "task definition excluding provenance label",
       "sourceFiles": [
         {
           "path": "assets/accounting-content.js",
-          "sha256": "8a06c19d1fc7ac7463b76da58b4fbbbab5e408bed89c4ef3234171c59dee9887"
+          "sha256": "4837f3be308ef2badc3749da4eb9ff379d5e4cd9b06530f777b9a6fc255c3573"
         }
       ],
       "sourceReview": {
@@ -34427,14 +34427,14 @@
       "module": "accounting",
       "taskId": "accounting-l7-set2-q3",
       "title": "A café had an electricity bill of $60, and the bank has already taken the $60 out of the café’s account. Later the café corrects both sides, and its Cash account agrees with the bank. Which of these mistakes can still be in its books?",
-      "bankVersion": "accounting-8-set2",
+      "bankVersion": "accounting-9-set2",
       "availability": "active",
       "fingerprint": "37f7274b0c24839a8ae0b53c5d2f3a72b9abf463c69411fc66458b939643b4e1",
       "fingerprintScope": "task definition excluding provenance label",
       "sourceFiles": [
         {
           "path": "assets/accounting-content.js",
-          "sha256": "8a06c19d1fc7ac7463b76da58b4fbbbab5e408bed89c4ef3234171c59dee9887"
+          "sha256": "4837f3be308ef2badc3749da4eb9ff379d5e4cd9b06530f777b9a6fc255c3573"
         }
       ],
       "sourceReview": {
@@ -34449,6 +34449,180 @@
       },
       "automatedReference": "tests/accounting.test.cjs",
       "sourceConcern": "Written with an AI tool, with an invented shop and numbers chosen for Quidence. Not compared with accounting textbooks or problem collections, and not checked by an accounting teacher (review/accounting-pilot-20261228.md, review/accounting-lesson-7-20261230.md)."
+    },
+    {
+      "id": "lesson:accounting:accounting-l8-q1",
+      "family": "lesson",
+      "module": "accounting",
+      "taskId": "accounting-l8-q1",
+      "title": "A school club sells calendars to 40 neighbors, one to each, for $10. The neighbors will pay next month. In most years about 1 neighbor in 20 never pays, and nobody knows beforehand who it will be. Which plan fits best with what the club knows today?",
+      "bankVersion": "accounting-9",
+      "availability": "active",
+      "fingerprint": "8ef241a914531d23742fdc247c9f83cf03a7d0cc5843f6986e29642837b85a1c",
+      "fingerprintScope": "task definition excluding provenance label",
+      "sourceFiles": [
+        {
+          "path": "assets/accounting-content.js",
+          "sha256": "4837f3be308ef2badc3749da4eb9ff379d5e4cd9b06530f777b9a6fc255c3573"
+        }
+      ],
+      "sourceReview": {
+        "status": "not-cleared",
+        "reviewer": null,
+        "evidence": [],
+        "next": "Compare wording, scene, data, solution and every diagram against known inspirations; document human edits and permissions where needed."
+      },
+      "mathematicsReview": {
+        "status": "not-human-certified",
+        "automatedReference": "tests/accounting.test.cjs"
+      },
+      "automatedReference": "tests/accounting.test.cjs",
+      "sourceConcern": "Written with an AI tool, with an invented shop and numbers chosen for Quidence. Not compared with accounting textbooks or problem collections, and not checked by an accounting teacher (review/accounting-pilot-20261228.md, review/accounting-lesson-8-20270101.md)."
+    },
+    {
+      "id": "lesson:accounting:accounting-l8-q2",
+      "family": "lesson",
+      "module": "accounting",
+      "taskId": "accounting-l8-q2",
+      "title": "On December 31 customers owe a shop $8,000. The shop expects that 4% of this will never be paid, but it does not know whose bills these will be. There is nothing in its Allowance for Doubtful Accounts yet. Which entry records this estimate?",
+      "bankVersion": "accounting-9",
+      "availability": "active",
+      "fingerprint": "6fd652e0de8b9f0c651a84b1ca0bd0fbb0fd7d3563031e9329318fdf147a5010",
+      "fingerprintScope": "task definition excluding provenance label",
+      "sourceFiles": [
+        {
+          "path": "assets/accounting-content.js",
+          "sha256": "4837f3be308ef2badc3749da4eb9ff379d5e4cd9b06530f777b9a6fc255c3573"
+        }
+      ],
+      "sourceReview": {
+        "status": "not-cleared",
+        "reviewer": null,
+        "evidence": [],
+        "next": "Compare wording, scene, data, solution and every diagram against known inspirations; document human edits and permissions where needed."
+      },
+      "mathematicsReview": {
+        "status": "not-human-certified",
+        "automatedReference": "tests/accounting.test.cjs"
+      },
+      "automatedReference": "tests/accounting.test.cjs",
+      "sourceConcern": "Written with an AI tool, with an invented shop and numbers chosen for Quidence. Not compared with accounting textbooks or problem collections, and not checked by an accounting teacher (review/accounting-pilot-20261228.md, review/accounting-lesson-8-20270101.md)."
+    },
+    {
+      "id": "lesson:accounting:accounting-l8-q3",
+      "family": "lesson",
+      "module": "accounting",
+      "taskId": "accounting-l8-q3",
+      "title": "Customers owe a shop $4,000, and its Allowance for Doubtful Accounts is $200. Then the shop writes off a bill of $150. What do its books show after that?",
+      "bankVersion": "accounting-9",
+      "availability": "active",
+      "fingerprint": "4908629712843538e9c1951ea1ed627ca0c9c927408701b2034ebda13faf43df",
+      "fingerprintScope": "task definition excluding provenance label",
+      "sourceFiles": [
+        {
+          "path": "assets/accounting-content.js",
+          "sha256": "4837f3be308ef2badc3749da4eb9ff379d5e4cd9b06530f777b9a6fc255c3573"
+        }
+      ],
+      "sourceReview": {
+        "status": "not-cleared",
+        "reviewer": null,
+        "evidence": [],
+        "next": "Compare wording, scene, data, solution and every diagram against known inspirations; document human edits and permissions where needed."
+      },
+      "mathematicsReview": {
+        "status": "not-human-certified",
+        "automatedReference": "tests/accounting.test.cjs"
+      },
+      "automatedReference": "tests/accounting.test.cjs",
+      "sourceConcern": "Written with an AI tool, with an invented shop and numbers chosen for Quidence. Not compared with accounting textbooks or problem collections, and not checked by an accounting teacher (review/accounting-pilot-20261228.md, review/accounting-lesson-8-20270101.md)."
+    },
+    {
+      "id": "lesson:accounting:accounting-l8-set2-q1",
+      "family": "lesson",
+      "module": "accounting",
+      "taskId": "accounting-l8-set2-q1",
+      "title": "In May a painter does $3,000 of work, and the customers will pay in June. In earlier years about 1 dollar in 10 was never paid. The work also cost $1,800 in May, and that is paid. What is the best estimate of how much richer May’s work makes the painter?",
+      "bankVersion": "accounting-9-set2",
+      "availability": "active",
+      "fingerprint": "0aa7c140f94c4dc4224bbb26b73ca2a237382ba8116cc9608f9adbe3ba5c826d",
+      "fingerprintScope": "task definition excluding provenance label",
+      "sourceFiles": [
+        {
+          "path": "assets/accounting-content.js",
+          "sha256": "4837f3be308ef2badc3749da4eb9ff379d5e4cd9b06530f777b9a6fc255c3573"
+        }
+      ],
+      "sourceReview": {
+        "status": "not-cleared",
+        "reviewer": null,
+        "evidence": [],
+        "next": "Compare wording, scene, data, solution and every diagram against known inspirations; document human edits and permissions where needed."
+      },
+      "mathematicsReview": {
+        "status": "not-human-certified",
+        "automatedReference": "tests/accounting.test.cjs"
+      },
+      "automatedReference": "tests/accounting.test.cjs",
+      "sourceConcern": "Written with an AI tool, with an invented shop and numbers chosen for Quidence. Not compared with accounting textbooks or problem collections, and not checked by an accounting teacher (review/accounting-pilot-20261228.md, review/accounting-lesson-8-20270101.md)."
+    },
+    {
+      "id": "lesson:accounting:accounting-l8-set2-q2",
+      "family": "lesson",
+      "module": "accounting",
+      "taskId": "accounting-l8-set2-q2",
+      "title": "At the end of April a shop recorded its estimate, and its Allowance for Doubtful Accounts is $500. In May a customer with a bill of $350 from April goes out of business, and the shop writes off the bill. By how much does this entry alone lower May’s net income?",
+      "bankVersion": "accounting-9-set2",
+      "availability": "active",
+      "fingerprint": "1c15ada90860aad96a971cca84ec68e047dcc8b8b58238e4166a8a1013e18ae0",
+      "fingerprintScope": "task definition excluding provenance label",
+      "sourceFiles": [
+        {
+          "path": "assets/accounting-content.js",
+          "sha256": "4837f3be308ef2badc3749da4eb9ff379d5e4cd9b06530f777b9a6fc255c3573"
+        }
+      ],
+      "sourceReview": {
+        "status": "not-cleared",
+        "reviewer": null,
+        "evidence": [],
+        "next": "Compare wording, scene, data, solution and every diagram against known inspirations; document human edits and permissions where needed."
+      },
+      "mathematicsReview": {
+        "status": "not-human-certified",
+        "automatedReference": "tests/accounting.test.cjs"
+      },
+      "automatedReference": "tests/accounting.test.cjs",
+      "sourceConcern": "Written with an AI tool, with an invented shop and numbers chosen for Quidence. Not compared with accounting textbooks or problem collections, and not checked by an accounting teacher (review/accounting-pilot-20261228.md, review/accounting-lesson-8-20270101.md)."
+    },
+    {
+      "id": "lesson:accounting:accounting-l8-set2-q3",
+      "family": "lesson",
+      "module": "accounting",
+      "taskId": "accounting-l8-set2-q3",
+      "title": "On June 30 customers owe a shop $7,000, and the shop expects that 3% of this will never be paid. There is still $80 in its Allowance for Doubtful Accounts from the month before. How much Bad Debt Expense does the shop record on June 30?",
+      "bankVersion": "accounting-9-set2",
+      "availability": "active",
+      "fingerprint": "0fec02c022a5417468f0c75f8ca66560bc344388ee50d5cedcd16fe9a3e33b1a",
+      "fingerprintScope": "task definition excluding provenance label",
+      "sourceFiles": [
+        {
+          "path": "assets/accounting-content.js",
+          "sha256": "4837f3be308ef2badc3749da4eb9ff379d5e4cd9b06530f777b9a6fc255c3573"
+        }
+      ],
+      "sourceReview": {
+        "status": "not-cleared",
+        "reviewer": null,
+        "evidence": [],
+        "next": "Compare wording, scene, data, solution and every diagram against known inspirations; document human edits and permissions where needed."
+      },
+      "mathematicsReview": {
+        "status": "not-human-certified",
+        "automatedReference": "tests/accounting.test.cjs"
+      },
+      "automatedReference": "tests/accounting.test.cjs",
+      "sourceConcern": "Written with an AI tool, with an invented shop and numbers chosen for Quidence. Not compared with accounting textbooks or problem collections, and not checked by an accounting teacher (review/accounting-pilot-20261228.md, review/accounting-lesson-8-20270101.md)."
     },
     {
       "id": "lesson:ad01:c1",
