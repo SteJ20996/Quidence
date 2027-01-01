@@ -4,6 +4,7 @@
 - **Saved answers:** the 32 predictions and the 48 questions are unchanged, letter for letter. A saved prediction now stands next to the question it answers.
 - **Checked:** a new test follows the learner's order and fails when a prediction uses a term that nothing has explained yet. Two AI readers read the whole course, one the old version and one the new. Seven planted mistakes are all found. The 50 accounting tests and `npm test` pass. The 28 browser suites are still running; their result follows.
 - **Open:** no accounting teacher and no learner has read this version, and the last twenty or so sentences had no other reader. In about ten steps only the model, not the text, shows the answer to the prediction. Integrated Science asks first in the same way and has not been checked like this.
+- **Noted for later, not built:** a contest bank on remainders of very large numbers. What exists already and a suggestion: `review/contest-remainders-idea-20270101.md`.
 
 ## 2027-01-01 · Financial Accounting: lesson 8 names the newer name of the allowance
 
