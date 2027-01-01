@@ -256,6 +256,6 @@ function mount(host,storage=root.QuidenceStorage||root.localStorage,now=()=>Date
  render();
  return{get record(){return record;},get ui(){return ui;},render};
 }
-const api={view,mount};
+const api={view,mount,PARTS};
 if(node)module.exports=api;else{root.QuidenceBooksPractice=api;const start=()=>{const host=document.getElementById('books-practice');if(host)mount(host);};if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();}
 })(typeof window==='undefined'?globalThis:window);

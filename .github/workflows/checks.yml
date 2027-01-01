@@ -125,3 +125,5 @@ jobs:
         run: npm run test:handouts:browser
       - name: Play the four accounting lessons and the whole bookkeeping practice
         run: npm run test:accounting:browser
+      - name: Open a locked course and the cross-disciplinary projects with a course code
+        run: npm run test:course-codes:browser

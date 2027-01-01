@@ -3,6 +3,7 @@ node_modules/
 .DS_Store
 *.log
 /static-release/
+/worker-release/
 /review/atlas-screenshots/
 /review/paper-screenshots/
 /review/studio-screenshots/

@@ -52,20 +52,27 @@ function headers() {
     '\n/handouts/*.pdf\n  ! Content-Security-Policy\n' +
     ['account', 'records', 'reports'].map(route => '\n/' + route + '/*\n  X-Robots-Tag: noindex, follow\n').join('');
 }
-function build(output = path.join(root, 'static-release')) {
+// Courses that can be locked with a code are published as samples; their full text goes into the Worker's script only.
+const codes = require('./build-course-samples.cjs');
+function build(output = path.join(root, 'static-release'), worker = path.join(root, 'worker-release')) {
   // Refuse to mix a fresh public bundle with files left by an earlier build.
   if (fs.existsSync(output)) throw Error('Use an empty output directory for the static release.');
   require('./build-math-voice.cjs').build(true);
   require('./build-seo.cjs').buildSEO(true);
   const list = files();
   validateLinks(list);
+  const samples = codes.samples();
+  for (const file of Object.keys(samples)) if (!list.includes(file)) throw Error('A locked file is not published: ' + file);
   for (const file of list) {
     const target = path.join(output, file);
     fs.mkdirSync(path.dirname(target), {recursive: true});
-    fs.copyFileSync(path.join(root, file), target);
+    if (Object.hasOwn(samples, file)) fs.writeFileSync(target, samples[file]);
+    else fs.copyFileSync(path.join(root, file), target);
   }
   fs.writeFileSync(path.join(output, '_headers'), headers());
+  fs.mkdirSync(worker, {recursive: true});
+  fs.writeFileSync(path.join(worker, 'index.js'), codes.workerSource(path.relative(worker, path.join(root, 'worker/course-codes.mjs')).replaceAll('\\', '/')));
   return {files: list.length, output};
 }
 module.exports = {files, validateLinks, headers, build};
-if (require.main === module) console.log(JSON.stringify(build(process.argv[2])));
+if (require.main === module) console.log(JSON.stringify(build(process.argv[2], process.argv[3])));

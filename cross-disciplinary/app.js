@@ -1,6 +1,8 @@
 'use strict';
 const C=NTCore,F=QuidenceCheckFlow,X=CrossCore,storage={getItem:k=>(window.QuidenceStorage||window.localStorage).getItem(k),setItem:(k,v)=>(window.QuidenceStorage||window.localStorage).setItem(k,v),removeItem:k=>(window.QuidenceStorage||window.localStorage).removeItem(k)},KEY='quidence:cross-disciplinary:v1';
 const $=id=>document.getElementById(id),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const keptWork=new Set();
+const KEPT_NOTE='Work saved for projects that need the course code is kept in this browser. It is not in these notes until you enter the code.';
 let projects=[],state={version:1,project:'cross-p01',steps:{},answers:{},checks:{},attempts:[]},saveTimer,toastTimer,storeAvailable=true,blockedOriginal=null,lastStored=null,saveBlocked=false,blockedReason='unreadable',unsavedWork=false;
 function current(){return projects.find(p=>p.id===state.project)||projects[0];}
 function stepIndex(){return Math.min(current().steps.length-1,Math.max(0,Number(state.steps[current().id])||0));}
@@ -23,7 +25,10 @@ function queueSave(){unsavedWork=true;clearTimeout(saveTimer);saveTimer=setTimeo
 function restore(){
   try{const raw=storage.getItem(KEY);lastStored=raw;if(raw===null)return;blockedOriginal=raw;saveBlocked=true;const d=JSON.parse(raw);if(!d||d.version!==1||!d.answers||!d.steps||!d.checks||!Array.isArray(d.attempts))throw Error('Unreadable record');
     const p=projects.find(p=>p.id===d.project);if(p)state.project=p.id;
-    for(const p of projects){const i=d.steps?.[p.id];if(Number.isInteger(i)&&i>=0&&i<p.steps.length)state.steps[p.id]=i;
+    for(const p of projects){const i=d.steps?.[p.id];
+      // Without the course code a project arrives with no steps. What was saved for it is carried along as it is.
+      if(p.locked){if(i!==undefined)state.steps[p.id]=i;for(const part of ['answers','checks'])for(const[k,v]of Object.entries(d[part]))if(k.startsWith(p.id+':')){state[part][k]=v;keptWork.add(p.id);}continue;}
+      if(Number.isInteger(i)&&i>=0&&i<p.steps.length)state.steps[p.id]=i;
       p.steps.forEach((s,i)=>s.fields.forEach(f=>{const k=key(p,i,f),a=d.answers?.[k];if(typeof a==='string')state.answers[k]=a.slice(0,f.type==='reason'?24000:80);
         const ck=d.checks?.[k];if(ck&&typeof ck.status==='string'&&typeof ck.text==='string'&&['empty','pending','correct','retry','format'].includes(ck.status))state.checks[k]=ck;
       }));
@@ -31,20 +36,22 @@ function restore(){
     state.attempts=d.attempts.filter(a=>a&&typeof a.project==='string'&&Number.isInteger(a.step)&&typeof a.time==='string'&&Array.isArray(a.results));blockedOriginal=null;saveBlocked=false;
   }catch{$('save-status').textContent=blockedMessage();}
 }
-function progressText(p){return `${answered(p)}/${p.steps.length} steps with responses`;}
+function progressText(p){return p.locked?'Opens with the course code':`${answered(p)}/${p.steps.length} steps with responses`;}
 function renderRoute(){
   $('route').innerHTML=projects.map((p,i)=>`<button class="x-project" data-project="${p.id}" aria-current="${p.id===current().id}"><span class="route-number">${String(i+1).padStart(2,'0')}</span><span class="x-project-copy"><span class="route-name">${esc(p.name)}</span><span class="x-project-subjects">${p.subjects.map(id=>`<span>${esc(course(id)?.title||id)}</span>`).join('')}</span><span class="route-sub" data-progress="${p.id}">${esc(progressText(p))}</span></span></button>`).join('');
 }
 function updateProgress(){
   for(const p of projects){const el=document.querySelector(`[data-progress="${p.id}"]`);if(el)el.textContent=progressText(p);}
-  const p=current(),n=answered(p);if($('progress-copy'))$('progress-copy').textContent=`${n} of ${p.steps.length} steps have responses`;
+  const p=current(),n=answered(p);if(p.locked)return;if($('progress-copy'))$('progress-copy').textContent=`${n} of ${p.steps.length} steps have responses`;
   if($('progress-fill'))$('progress-fill').style.width=`${100*n/p.steps.length}%`;
   p.steps.forEach((s,i)=>{const b=document.querySelector(`[data-step="${i}"]`);if(b)b.classList.toggle('done',s.fields.every(f=>C.filled(f,valueOf(p,i,f))));});
 }
 function renderProject(){
-  const p=current(),idx=stepIndex();
+  const p=current(),idx=stepIndex();document.querySelector('.x-layout').classList.toggle('x-locked',!!p.locked);
   document.querySelectorAll('[data-project]').forEach(b=>b.setAttribute('aria-current',String(b.dataset.project===p.id)));
-  $('project-head').innerHTML=`<div class="project-meta"><span class="badge">${esc(p.level)}</span><span class="badge gray">${p.steps.length} steps</span><span class="badge gray">${esc(p.difficulty)}</span></div><h2>${esc(p.title)}</h2><p class="x-topic">${esc(p.topic)}</p><p>${esc(p.prompt)}</p>${chips(p.subjects,'Subjects in this project')}<div class="project-progress"><span class="track"><i id="progress-fill" style="width:${100*answered(p)/p.steps.length}%"></i></span><span id="progress-copy">${answered(p)} of ${p.steps.length} steps have responses</span></div>`;
+  $('project-head').innerHTML=`<div class="project-meta"><span class="badge">${esc(p.level)}</span><span class="badge gray">${p.stepCount||p.steps.length} steps</span><span class="badge gray">${esc(p.difficulty)}</span></div><h2>${esc(p.title)}</h2><p class="x-topic">${esc(p.topic)}</p><p>${esc(p.prompt)}</p>${chips(p.subjects,'Subjects in this project')}${p.locked?'':`<div class="project-progress"><span class="track"><i id="progress-fill" style="width:${100*answered(p)/p.steps.length}%"></i></span><span id="progress-copy">${answered(p)} of ${p.steps.length} steps have responses</span></div>`}`;
+  // The lab card may sit inside the step; take it out before the step's place is used for the code.
+  if(p.locked){stop();if($('work').contains($('lab-card')))$('side').prepend($('lab-card'));$('step-nav').innerHTML='';$('work').innerHTML=QuidenceCourseCode.card({id:'course-code',open:'Open the projects',title:'Open all '+projects.length+' projects',text:'The first project is open to everyone. The others open with one course code.'+(keptWork.has(p.id)?' What you saved for this project is still here, unchanged, and opens again with the code.':'')+' No code yet? Ask the person who told you about these projects.'});return;}
   $('step-nav').innerHTML=p.steps.map((s,i)=>`<button class="step-tab ${s.fields.every(f=>C.filled(f,valueOf(p,i,f)))?'done':''}" data-step="${i}" aria-current="${idx===i?'step':'false'}" aria-label="Step ${i+1}">${idx===i?'<small>Step</small> ':''}${i+1}</button>`).join('');
   $('approach-copy').innerHTML=paragraphs(p.approach);$('uses').textContent=p.uses;$('approach').open=false;
   renderWork();renderLab();
@@ -123,7 +130,7 @@ function totals(){let objective=0,correct=0,pending=0,responses=0;for(const p of
 function showSession(projectOnly=false){
   const t=totals(),ps=projectOnly?[current()]:projects;let entries='';
   for(const p of ps)p.steps.forEach((s,i)=>{const rows=s.fields.filter(f=>C.filled(f,valueOf(p,i,f))).map(f=>{const k=key(p,i,f),v=valueOf(p,i,f),g=state.checks[k];const st=f.type==='reason'?'Pending proof review':g?.status==='correct'?'Checked calculation / choice':g?.status==='retry'||g?.status==='format'?'Revisit this response':'Draft response';return `<div class="session-item"><span class="session-state ${f.type==='reason'?'pending':g?.status==='retry'?'retry':''}">${st}</span><h3>${esc(f.label)}</h3><p ${['reason','number'].includes(f.type)?'data-no-translate class="student-work"':'class="session-choice"'}>${esc(displayAnswer(f,v))}</p></div>`;});if(rows.length)entries+=`<h3 style="margin-top:23px;font-weight:550">${esc(p.name)} · Step ${i+1}</h3>${rows.join('')}`;});
-  showModal(projectOnly?'Your project notes':'Your cross-disciplinary session',`<p>This is a record of your actual responses. Matching a calculation does not establish mastery, and explanations remain pending review.</p><div class="summary-stats"><div><span>${t.responses}</span>Responses written</div><div><span>${t.correct}</span>Calculations / choices matched</div><div><span>${t.pending}</span>Explanations to review</div></div>${entries||'<p>No responses yet. Try a step, then return here to see your work.</p>'}<div class="modal-actions"><button class="primary" id="export">Export session notes</button>${blockedOriginal!==null?'<button id="export-original">Export saved original separately</button>':''}<button id="reset-open">Reset cross-disciplinary projects</button></div>`);
+  showModal(projectOnly?'Your project notes':'Your cross-disciplinary session',`<p>This is a record of your actual responses. Matching a calculation does not establish mastery, and explanations remain pending review.</p><div class="summary-stats"><div><span>${t.responses}</span>Responses written</div><div><span>${t.correct}</span>Calculations / choices matched</div><div><span>${t.pending}</span>Explanations to review</div></div>${keptWork.size?`<p>${KEPT_NOTE}</p>`:''}${entries||'<p>No responses yet. Try a step, then return here to see your work.</p>'}<div class="modal-actions"><button class="primary" id="export">Export session notes</button>${blockedOriginal!==null?'<button id="export-original">Export saved original separately</button>':''}<button id="reset-open">Reset cross-disciplinary projects</button></div>`);
 }
 function sessionMarkdown(){
   const t=s=>window.QuidenceI18n?.text(s)||s;
@@ -131,6 +138,7 @@ function sessionMarkdown(){
   const response=(f,v)=>f.type==='choice'?t(displayAnswer(f,v)):v;
   let text='# Quidence · '+t('Cross-disciplinary Projects')+'\n\n'+t('Responses and reasoning from this browser. Proofs are pending review; numerical matches are not mastery judgments.')+'\n';
   if(saveBlocked||!storeAvailable)text+='\n'+t('These notes include current work that could not be saved in this browser. The previously saved record is kept separately.')+'\n';
+  if(keptWork.size)text+='\n'+t(KEPT_NOTE)+'\n';
   for(const p of projects){let body='';p.steps.forEach((s,i)=>{for(const f of s.fields){const v=valueOf(p,i,f);if(C.filled(f,v)){const g=state.checks[key(p,i,f)];body+=`\n### ${t('Step')} ${i+1} · ${t(s.title)}\n\n${t(f.label)}\n\n${response(f,v)}\n\n${t('Response status')}: ${status(f.type==='reason'?'pending':g?.status||'Draft')}\n`;}}});if(body)text+=`\n## ${t(p.title)}\n${body}`;}
   if(state.attempts.length){text+='\n## '+t('Check history')+'\n\n'+t('Each check preserves the responses supplied at that time.')+'\n';for(const a of state.attempts){const p=projects.find(p=>p.id===a.project);if(!p||!p.steps[a.step])continue;text+=`\n### ${a.time} · ${t(p.title)} · ${t('Step')} ${a.step+1}\n`;if(a.answerShown)text+='\n'+t('The answer and the proof were opened.')+'\n';for(const r of a.results){const f=p.steps[a.step].fields.find(f=>f.id===r.field);if(f&&C.filled(f,r.value))text+=`\n${t(f.label)}\n\n${response(f,r.value)}\n\n${t('Response status')}: ${status(r.status)}\n`;}}}
   return text;
@@ -1092,8 +1100,8 @@ document.addEventListener('click',e=>{
   else if(b.id==='check')pressCheck();else if(b.dataset.qAnswer!==undefined)openAnswer();else if(b.dataset.qOver!==undefined)startOver();else if(b.id==='prev')moveStep(stepIndex()-1);
   else if(['session','review-session','review-top'].includes(b.id))showSession();
   else if(b.id==='close-modal')$('modal').close();else if(b.id==='export')exportSession();else if(b.id==='export-original')exportOriginal();
-  else if(b.id==='reset-open')showModal('Reset cross-disciplinary projects?',`<p>This clears only your cross-disciplinary project responses. You can export your current notes and the previously saved original first.</p><div class="modal-actions"><button id="export">Export current notes</button>${blockedOriginal!==null?'<button id="export-original">Export saved original separately</button>':''}<button class="primary" id="reset-confirm">Clear cross-disciplinary responses</button><button id="reset-cancel">Keep my work</button></div>`);
-  else if(b.id==='reset-cancel')showSession();else if(b.id==='reset-confirm'){if(saveBlocked){try{if(storage.getItem(KEY)!==lastStored){toast('The saved original changed. Reload before resetting.');return;}storage.removeItem(KEY);blockedOriginal=null;lastStored=null;saveBlocked=false;}catch{toast('The original could not be cleared. Your work is kept.');return;}}state={version:1,project:current().id,steps:{},answers:{},checks:{},attempts:[]};persist();renderRoute();renderProject();$('modal').close();toast('Your cross-disciplinary responses have been cleared.');}
+  else if(b.id==='reset-open')showModal('Reset cross-disciplinary projects?',`<p>This clears only your cross-disciplinary project responses. You can export your current notes and the previously saved original first.</p>${keptWork.size?'<p>It also clears the work saved for projects that need the course code.</p>':''}<div class="modal-actions"><button id="export">Export current notes</button>${blockedOriginal!==null?'<button id="export-original">Export saved original separately</button>':''}<button class="primary" id="reset-confirm">Clear cross-disciplinary responses</button><button id="reset-cancel">Keep my work</button></div>`);
+  else if(b.id==='reset-cancel')showSession();else if(b.id==='reset-confirm'){if(saveBlocked){try{if(storage.getItem(KEY)!==lastStored){toast('The saved original changed. Reload before resetting.');return;}storage.removeItem(KEY);blockedOriginal=null;lastStored=null;saveBlocked=false;}catch{toast('The original could not be cleared. Your work is kept.');return;}}state={version:1,project:current().id,steps:{},answers:{},checks:{},attempts:[]};keptWork.clear();persist();renderRoute();renderProject();$('modal').close();toast('Your cross-disciplinary responses have been cleared.');}
 });
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&projects.length&&unsavedWork)persist();});
 // Leaving or hiding the page saves pending edits only; an untouched tab never rewrites the record.
