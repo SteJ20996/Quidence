@@ -70,7 +70,7 @@ The 72 older problems, the method rounds and every saved answer are unchanged. T
 
 - Fourteen mistakes planted one at a time in a copy are all found: among them a wrong key for a problem that is kept back, such a problem listed in a unit or practiced, a report that counts the last try or answers given after the set, and a changed sentence without a new screening entry.
 - The contest browser suite reads every example and answers every practice problem of the bank, looks for the eight problems everywhere on the page before their set is open, plays the set and checks its report on a wide screen and at 320 pixels. The units are checked at five page widths. Two faults were found by eye on a phone, results broken in two ("wro-ng") and a lone bullet, and corrected.
-- `npm test` passes. The full browser run in both fonts is not finished yet.
+- `npm test` passes. All 28 browser suites pass in both fonts (56 of 56).
 
 ## Gaps
 

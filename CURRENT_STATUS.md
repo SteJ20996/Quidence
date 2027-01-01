@@ -4,7 +4,7 @@
 - **Sources:** every problem was searched for among 896,215 problems of a public collection, and 16 drafts were replaced. The record is `review/source-decisions/2027-01-01-contest-algebra-problems.json`, preliminary and not cleared. A human reviewer should start with problems 30 and 10.
 - **Also corrected:** in the report of a timed set the words "points with the ¼ rule" were far too large, and the last line of the homepage still counted 72 contest problems. That line is now worked out from the banks.
 - **Saved answers:** the 72 older problems, the 70 questions about methods and every saved answer are unchanged.
-- **Checked:** all 32 answers are recomputed from the statements, and a second AI reader without the key agreed on all of them. Fourteen planted mistakes are all found. `npm test` passes. The full browser run in both fonts is not finished yet.
+- **Checked:** all 32 answers are recomputed from the statements, and a second AI reader without the key agreed on all of them. Fourteen planted mistakes are all found. `npm test` passes. All 28 browser suites pass in both fonts (56 of 56).
 - **Open:** no learner and no contest teacher has seen the problems. Whether the kept-back problems are as hard as the others is unknown, and one problem for each method is only a hint. No study found asks whether a method that was named in practice is recognized later without its name.
 
 ## 2027-01-01 · Contest Problem Solving: choose the method first
