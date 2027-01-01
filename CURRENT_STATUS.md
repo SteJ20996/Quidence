@@ -1,3 +1,10 @@
+## 2027-01-01 · Financial Accounting: lesson 8, customers who never pay
+
+- **What:** an eighth lesson on bad debts: why waiting puts the loss in the wrong month, how a shop estimates it in the month of the work, why writing off a bill is no expense then, and how the next estimate makes up for a wrong one. It has a model of one invented shop that records the same lost bill in both ways, and two sets of three questions. Rules, sources and their gaps, and limits: `review/accounting-lesson-8-20270101.md`.
+- **Saved answers:** lessons 1 to 7 are unchanged, letter for letter. Records from all earlier versions open with every answer and an empty lesson 8.
+- **Checked:** both months are worked out twice in every state of the model, by the bookkeeping code and by formulas written by hand, and so are the pictures. Eleven mistakes planted in a copy were all found by the tests. Two AI readers without the key answered all six questions as the key does. The first one found a missing explanation in step 4 and four weak questions; they were corrected before the second one read the lesson. The second one found two sentences that were not exact. The last changes had no other reader. `npm test` passes. All 27 browser suites pass in both fonts (54 of 54).
+- **Open:** no accounting teacher and no learner has read the lesson. The practice has no part on bad debts yet. No experiment was found on how beginners learn this.
+
 ## 2026-12-31 · Financial Accounting: practice part 6, close the month
 
 - **What:** the learner closes the books that they kept in part 2, nine questions for each of two shops (18 in all): mark the temporary accounts, write the three closing entries, work out the new Owner's Capital, say what the closing changed, find a helper's mistake in the trial balance, and close the next month. Details, studies and their gaps, limits, and what the readers found: `review/accounting-practice-closing-20261231.md`.

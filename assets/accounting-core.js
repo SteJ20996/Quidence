@@ -34,8 +34,10 @@ const ACCOUNTS={
  wages:{name:'Wages Expense',type:'expense',plain:'the cost of the helper’s work'},
  depreciation:{name:'Depreciation Expense',type:'expense',plain:'the part of the equipment’s cost that belongs to this month'},
  interest:{name:'Interest Expense',type:'expense',plain:'the cost of borrowing for the time that has passed'},
- // Only lesson 7 uses this account, so the practice does not offer it.
- bankFees:{name:'Bank Fees Expense',type:'expense',plain:'what the bank charges for keeping the account',lessonOnly:true}
+ // Only lessons 7 and 8 use these accounts, so the practice does not offer them.
+ bankFees:{name:'Bank Fees Expense',type:'expense',plain:'what the bank charges for keeping the account',lessonOnly:true},
+ allowance:{name:'Allowance for Doubtful Accounts',type:'contraAsset',plain:'the part of what customers owe that the shop expects never to receive',lessonOnly:true},
+ badDebt:{name:'Bad Debt Expense',type:'expense',plain:'the cost of bills that customers will never pay',lessonOnly:true}
 };
 // plain says what an account holds, in everyday words.
 const IDS=Object.keys(ACCOUNTS);
@@ -107,9 +109,9 @@ function closingEntries(entries){
 
 // What a reader looks at for the next twelve months. The note of this course is a loan that runs for years, so neither it
 // nor the equipment belongs here.
-const CURRENT={assets:['cash','receivable','supplies','prepaidRent'],liabilities:['payable','wagesPayable','interestPayable','unearned']};
+const CURRENT={assets:['cash','receivable','allowance','supplies','prepaidRent'],liabilities:['payable','wagesPayable','interestPayable','unearned']};
 function currentPart(entries){
- const b=balances(entries),part=ids=>ids.filter(id=>b[id]!==0).map(id=>({account:id,amount:b[id]})),assets=part(CURRENT.assets),liabilities=part(CURRENT.liabilities);
+ const b=balances(entries),part=ids=>ids.filter(id=>b[id]!==0).map(id=>({account:id,amount:typeOf(id).sign*b[id]})),assets=part(CURRENT.assets),liabilities=part(CURRENT.liabilities);
  return{assets,liabilities,totalAssets:add(assets),totalLiabilities:add(liabilities)};
 }
 
