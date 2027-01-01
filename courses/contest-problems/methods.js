@@ -1,7 +1,7 @@
 (function(root){
 'use strict';
 // "Choose the method first": one question for each of 70 problems. The learner reads a problem and chooses the method
-// to start with; nothing has to be worked out. The problems come from the three banks, mixed, so that a problem never
+// to start with; nothing has to be worked out. The problems come from the three older banks, mixed, so that a problem never
 // needs the method of the one before it.
 // The method that fits is the unit of the problem. The other three were chosen by hand: each would not help to start,
 // and its reason says what is missing. Where a second method was found to work, it is not among the four choices

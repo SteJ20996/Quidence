@@ -5,7 +5,7 @@
 <style>
 /* VOICE work: an examiner's moderation sheet, one problem per entry, decided in a few minutes
    IDEA the moderation sheet a setter hands a reviewer: the item, what it was checked against, a box to sign
-   PICTURE the tally board of all 72 problems by bank and method, each cell coloured by its decision
+   PICTURE the tally board of all 104 problems by bank and method, each cell coloured by its decision
    COLOUR white, ink #14161a, deep teal #0b5d63; green, amber and red only for keep, revise, withdraw
    TYPE Libre Caslon Text for titles, Inter for everything read and filled in
    LAYOUT title and counts across the top, the board full width beneath; each entry is problem left, screening and decision right; one column on phones */
@@ -126,16 +126,16 @@ textarea{min-height:76px;resize:vertical}
   <div class="head">
    <div>
     <h1>Contest Problem Review</h1>
-    <p class="lead">The 72 problems written for Quidence's Contest Problem Solving, each beside the screening that kept it. Read one, compare it with what the screening found, and record keep, revise or withdraw. The nine marked with a dot come first.</p>
+    <p class="lead">The 104 problems written for Quidence's Contest Problem Solving, each beside the screening that kept it. Read one, compare it with what the screening found, and record keep, revise or withdraw. The eleven marked with a dot come first.</p>
    </div>
    <dl class="counts" aria-live="polite">
-    <div><dt>Decided</dt><dd id="n-done">0 of 72</dd></div>
+    <div><dt>Decided</dt><dd id="n-done">0 of 104</dd></div>
     <div><dt><span class="sw keep"></span>Keep</dt><dd id="n-keep">0</dd></div>
     <div><dt><span class="sw revise"></span>Revise</dt><dd id="n-revise">0</dd></div>
     <div><dt><span class="sw withdraw"></span>Withdraw</dt><dd id="n-withdraw">0</dd></div>
    </dl>
   </div>
-  <div class="board" id="board" role="group" aria-label="All 72 problems by bank and method"></div>
+  <div class="board" id="board" role="group" aria-label="All 104 problems by bank and method"></div>
   <p class="key"><span><span class="dot"></span>Read first</span><span><span class="sw"></span>Not decided</span><span><span class="sw stale-sw" style="background:repeating-linear-gradient(135deg,var(--rule) 0 3px,transparent 3px 6px)"></span>Decided on an earlier version</span><span>Select a cell to go to its problem.</span></p>
  </div>
 </header>
@@ -179,7 +179,7 @@ textarea{min-height:76px;resize:vertical}
 </nav>
 
 <main class="band">
- <div class="wrap" id="cards"><p class="loading" id="loading">Loading the 72 problems…</p></div>
+ <div class="wrap" id="cards"><p class="loading" id="loading">Loading the 104 problems…</p></div>
  <p class="wrap end">Prepared from the screening records of 3 December 2026 and 1 January 2027 in <code>review/source-decisions/</code>. Problem texts are Quidence's own; the originals they were compared with are linked, not copied.</p>
 </main>
 
@@ -201,7 +201,7 @@ function el(tag,attrs,...kids){
  return n;
 }
 const short=t=>t.split(':')[0];
-const BANK_NAMES={geometry:'Geometry',remainders:'Remainders',thinking:'Thinking'},bankName=p=>BANK_NAMES[p.bank];
+const BANK_NAMES={geometry:'Geometry',algebra:'Algebra',remainders:'Remainders',thinking:'Thinking'},bankName=p=>BANK_NAMES[p.bank];
 const localDay=d=>{const z=n=>String(n).padStart(2,'0');return d.getFullYear()+'-'+z(d.getMonth()+1)+'-'+z(d.getDate());};
 const when=iso=>{const d=new Date(iso);return isNaN(d)?'':d.toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'});};
 

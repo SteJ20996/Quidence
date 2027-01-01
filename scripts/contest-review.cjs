@@ -11,7 +11,8 @@ const SCREENINGS={
  credited:'review/source-decisions/2026-12-03-contest-problems.json',
  thinking:'review/source-decisions/2026-12-03-contest-new-problems.json',
  geometry:'review/source-decisions/2026-12-03-contest-geometry-problems.json',
- remainders:'review/source-decisions/2027-01-01-contest-remainder-problems.json'
+ remainders:'review/source-decisions/2027-01-01-contest-remainder-problems.json',
+ algebra:'review/source-decisions/2027-01-01-contest-algebra-problems.json'
 };
 const DECISIONS=['keep','revise','withdraw'];
 const DIFFICULTY=['as-labelled','easier','harder','not-judged'];
@@ -28,18 +29,20 @@ const LOOK_FIRST=[
  ['thinking','t06','Counting the numbers free of 2, 3 and 5 is a standard exercise with many versions; none with this range and question was found.'],
  ['thinking','t18','The chance of landing exactly on a number with steps of 1 or 2 is a known result in several forms; no version with this setup was found.'],
  ['remainders','r06','The set of all remainders that the powers of 2 leave by one fixed number is the setting of a well-known contest problem, which asks for their sum. This one asks how many of them never come back; the screening asks a reviewer to look.'],
- ['remainders','r22','Digits just before the decimal point of a high power of a number with a root are a standard use of the method. The screening found no version with the same setup and question and asks a reviewer to look.']
+ ['remainders','r22','Digits just before the decimal point of a high power of a number with a root are a standard use of the method. The screening found no version with the same setup and question and asks a reviewer to look.'],
+ ['algebra','a30','Two different numbers for which x + k/x has the same value are the setting of well-known contest problems, which ask for their product. This one gives one of the two speeds and asks for the other; the screening asks a reviewer to look.'],
+ ['algebra','a10','A sum of a product and two numbers, completed to a product, is a standard use of the method. The screening found no version with crossings and name signs and asks a reviewer to look.']
 ];
 
 const read=file=>JSON.parse(fs.readFileSync(path.join(root,file),'utf8'));
 
 // Geometry first after the problems to read first: the search compared words and could not compare figures, so its
-// screening is the weaker one. Then the remainder problems, the newest, and the thinking problems. Within each bank,
-// problems go by number.
+// screening is the weaker one. Then the algebra problems, the newest, the remainder problems and the thinking problems.
+// Within each bank, problems go by number; problems that stand in no unit come last.
 function order(BANKS){
  const first=LOOK_FIRST.map(([bank,id,why])=>({bank,id,lookFirst:why})),seen=new Set(first.map(x=>x.id));
- const rest=bank=>BANKS[bank].units.flatMap(u=>u.problems).filter(id=>!seen.has(id)).sort((a,b)=>BANKS[bank].problems[a].n-BANKS[bank].problems[b].n).map(id=>({bank,id,lookFirst:null}));
- return[...first,...rest('geometry'),...rest('remainders'),...rest('thinking')];
+ const rest=bank=>Object.keys(BANKS[bank].problems).filter(id=>!seen.has(id)).sort((a,b)=>BANKS[bank].problems[a].n-BANKS[bank].problems[b].n).map(id=>({bank,id,lookFirst:null}));
+ return[...first,...rest('geometry'),...rest('algebra'),...rest('remainders'),...rest('thinking')];
 }
 
 // The screening entry of each problem, matched by fingerprint as tests/contest-problems.test.cjs requires.
@@ -60,7 +63,7 @@ function packet(){
  const {BANKS}=require('../courses/contest-problems/bank.js'),ledger=read('review/source-ledger.json');
  const fp=new Map(ledger.items.filter(i=>i.family==='contest-problem').map(i=>[i.taskId,i]));
  return order(BANKS).map(({bank,id,lookFirst})=>{
-  const b=BANKS[bank],p=b.problems[id],u=b.units.find(x=>x.problems.includes(id)),entry=fp.get(id);
+  const b=BANKS[bank],p=b.problems[id],u=b.units.find(x=>x.id===p.unit),entry=fp.get(id);
   if(!entry)throw new Error('No ledger entry for '+id+'; rebuild the source ledger.');
   return{id,bank,bankTitle:b.title,bankVersion:b.version,ledgerId:entry.id,fingerprint:entry.fingerprint,n:p.n,kind:p.kind,unit:{id:u.id,tier:u.tier,title:u.title},title:p.title,text:p.text,choices:p.choices||[],answer:p.answer||null,hint:p.hint||null,steps:p.steps||[],trap:p.trap||null,takeaway:p.takeaway||null,figure:p.figure||null,lookFirst,screening:screening(bank,p,entry.fingerprint)};
  });
@@ -75,7 +78,7 @@ function load(){
 function problems(d){
  const out=[];
  if(!d||typeof d!=='object')return['not an object'];
- if(typeof d.taskId!=='string'||!/^[tgr]\d\d$/.test(d.taskId))out.push('taskId');
+ if(typeof d.taskId!=='string'||!/^[tgra]\d\d$/.test(d.taskId))out.push('taskId');
  if(typeof d.fingerprint!=='string'||!/^[0-9a-f]{64}$/.test(d.fingerprint))out.push('fingerprint');
  if(!DECISIONS.includes(d.decision))out.push('decision');
  if(d.difficulty!=null&&!DIFFICULTY.includes(d.difficulty))out.push('difficulty');

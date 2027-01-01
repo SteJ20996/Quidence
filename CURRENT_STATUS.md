@@ -1,3 +1,12 @@
+## 2027-01-01 · Contest Problem Solving: an algebra bank, with eight problems kept back
+
+- **What:** a fourth bank with eight methods, three problems each, the first one a worked example. Eight more problems, one for each method, stand in no unit. They appear only in the last timed set, "New problems, method not named", without titles or methods. Its report names each method afterwards, next to the first tries on the same method in practice. The page now has 104 problems, 32 units and 13 timed sets. The homepage and both knowledge maps name the new bank. Design, studies and their gaps: `review/contest-algebra-20270101.md`.
+- **Sources:** every problem was searched for among 896,215 problems of a public collection, and 16 drafts were replaced. The record is `review/source-decisions/2027-01-01-contest-algebra-problems.json`, preliminary and not cleared. A human reviewer should start with problems 30 and 10.
+- **Also corrected:** in the report of a timed set the words "points with the ¼ rule" were far too large, and the last line of the homepage still counted 72 contest problems. That line is now worked out from the banks.
+- **Saved answers:** the 72 older problems, the 70 questions about methods and every saved answer are unchanged.
+- **Checked:** all 32 answers are recomputed from the statements, and a second AI reader without the key agreed on all of them. Fourteen planted mistakes are all found. `npm test` passes. The full browser run in both fonts is not finished yet.
+- **Open:** no learner and no contest teacher has seen the problems. Whether the kept-back problems are as hard as the others is unknown, and one problem for each method is only a hint. No study found asks whether a method that was named in practice is recognized later without its name.
+
 ## 2027-01-01 · Contest Problem Solving: choose the method first
 
 - **What:** six rounds, 70 problems from all three banks, mixed. The learner reads a problem and chooses, from four methods, the one to start with; nothing is worked out. A wrong choice gets its reason at once. A link opens the method that fits, the clue that points to it, and why the others do not help. The summary compares finding the method with working it out. Design, studies and their gaps: `review/contest-method-drill-20270101.md`.

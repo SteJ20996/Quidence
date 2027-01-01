@@ -1,0 +1,758 @@
+{
+ "schema": "quidence-source-preliminary-1",
+ "date": "2027-01-01",
+ "status": "preliminary-not-cleared",
+ "scope": "The 32 algebra problems written for Contest Problem Solving on 2027-01-01 (bank contest-algebra-1), 24 in units and 8 that stand only in one timed set, and the drafts replaced before any of them was added.",
+ "request": "The owner asked for a bank of algebra problems, built like the other three: eight units by method, three problems each, screened the same way, and a few problems kept back for one mixed timed set. A draft open to an objection is not used.",
+ "preparedBy": "AI-assisted screening (Claude Code). Not legal advice, and not a human reviewer's decision.",
+ "humanReviewer": null,
+ "criteria": {
+  "principle": "The same standard as review/source-decisions/2026-12-03-contest-new-problems.json: methods are free to use, and a problem is not used if it keeps a published problem's setup and question (W1), shares 3 or more of its answer choices or uses its answer as a choice (W2), or shares distinctive wording (W3). W1 applies to any problem found, from a contest or a textbook.",
+  "standard": "A draft that is a standard exercise with many close versions was also replaced, even when no single version was found."
+ },
+ "sourcesUsed": {
+  "collection": "project-numina/NuminaMath-1.5 on Hugging Face, 896,215 problems from contests, olympiads, textbooks and synthetic sets, downloaded and read by a program on 2027-01-01. For this bank every search ran over all of them.",
+  "checks": "For each problem one search by shared words, in which rare words count more, and one to three text patterns, listed in words with each problem. The nearest results of each were read. Statements are described here in our own words; no text from the collection is copied into the site."
+ },
+ "limits": [
+  "A search by shared words or by a text pattern finds problems that are told in similar words or with similar formulas; a problem told in very different words can be missed.",
+  "Algebra is the most common subject of school problems. 16 drafts were replaced, so near matches that the search missed are likely too.",
+  "The collection is large but not complete, so finding no match does not prove that none exists.",
+  "The searches ran on the last drafts. After them a second AI reader suggested clearer sentences; settings, questions, numbers and choices stayed the same, and the searches were not repeated.",
+  "Problem 30 uses the equation of a known contest problem and asks another question. Problem 10 is a standard use of its method in a new setting. A human reviewer should look at these two first.",
+  "The same AI wrote the problems and screened them. W1 is a judgement made by reading."
+ ],
+ "interpretation": "The 32 problems remain not-cleared in review/source-ledger.json until a human reviewer records a decision. Any change to a problem changes its fingerprint and needs a new entry here; tests/contest-problems.test.cjs checks this.",
+ "items": [
+  {
+   "taskId": "a01",
+   "title": "Ten large parcels and a small one",
+   "unit": "build",
+   "bankVersion": "contest-algebra-1",
+   "fingerprint": "982f5e83b99bca6e7ae36ff4b1e1745daf129bd1d8e1fce76e1e0e3f47f495d2",
+   "queries": [
+    "the whole statement, by the words it shares with every problem of the collection",
+    "two weighings with large and small parcels or other large and small things"
+   ],
+   "nearest": {
+    "found": "Two purchases or two weighings that give the price or weight of one of each, or of each kind.",
+    "differs": "Ours asks for ten of one kind and one of the other, which is the next step of the same swap. No problem found asks this."
+   },
+   "outcome": "kept",
+   "reasons": [
+    "None of W1–W3 applies: no problem found keeps its setup and question, and it shares no answer choices or distinctive wording with the problems found."
+   ]
+  },
+  {
+   "taskId": "a02",
+   "title": "One hour of each",
+   "unit": "build",
+   "bankVersion": "contest-algebra-1",
+   "fingerprint": "f2c450a9a5f782773281f458626a9068a1620ffaa08469d1034e0bbcf9c2eb5c",
+   "queries": [
+    "the whole statement, by the words it shares with every problem of the collection",
+    "one trip with some minutes of running and some of cycling, then a second trip with other minutes"
+   ],
+   "nearest": {
+    "found": "Somebody walks and then cycles at speeds that are given, and the total distance is asked.",
+    "differs": "In ours the speeds are not given, and the two trips are mirror images. No problem found asks this."
+   },
+   "outcome": "kept",
+   "reasons": [
+    "None of W1–W3 applies: no problem found keeps its setup and question, and it shares no answer choices or distinctive wording with the problems found."
+   ]
+  },
+  {
+   "taskId": "a03",
+   "title": "One centimeter more, one centimeter less",
+   "unit": "build",
+   "bankVersion": "contest-algebra-1",
+   "fingerprint": "d819c3e23eed1b10f2f600f3e5d3eb9de2ced91f0c1e529fa993fc88bc3dfd4b",
+   "queries": [
+    "the whole statement, by the words it shares with every problem of the collection",
+    "every edge of a box grows or shrinks, and the surface area is asked",
+    "a product of edges, each one larger, next to a surface area"
+   ],
+   "nearest": {
+    "found": "A box of volume 8 whose edges all grow by 1 twice, and the volume at the end is asked.",
+    "differs": "Ours gives the change for one longer and for one shorter, and asks for the surface area. The numbers differ."
+   },
+   "outcome": "kept",
+   "reasons": [
+    "None of W1–W3 applies: no problem found keeps its setup and question, and it shares no answer choices or distinctive wording with the problems found."
+   ]
+  },
+  {
+   "taskId": "a04",
+   "title": "A faster reader with longer books",
+   "unit": "scale",
+   "bankVersion": "contest-algebra-1",
+   "fingerprint": "8443a658969cad86a88617b12341bfdcc8eba3db869288642310056c320e1c83",
+   "queries": [
+    "the whole statement, by the words it shares with every problem of the collection",
+    "one person is some percent faster and has some percent more to do"
+   ],
+   "nearest": {
+    "found": "Two readers with different numbers of pages in an hour, where the speeds or the pages are given as numbers.",
+    "differs": "In ours both comparisons are percents, and the question is how many books."
+   },
+   "outcome": "kept",
+   "reasons": [
+    "None of W1–W3 applies: no problem found keeps its setup and question, and it shares no answer choices or distinctive wording with the problems found."
+   ]
+  },
+  {
+   "taskId": "a05",
+   "title": "Equally crowded",
+   "unit": "scale",
+   "bankVersion": "contest-algebra-1",
+   "fingerprint": "f7792a556927e2c27a45a7577fede686179507ef910e3743f2f90f7c6bb5d34c",
+   "queries": [
+    "the whole statement, by the words it shares with every problem of the collection",
+    "people and land of two towns, a number of people per area, and people who move"
+   ],
+   "nearest": {
+    "found": "Nothing near was found; the results only share words such as population, land and percent.",
+    "differs": "No problem found makes two places equally crowded by people who move."
+   },
+   "outcome": "kept",
+   "reasons": [
+    "None of W1–W3 applies: no problem found keeps its setup and question, and it shares no answer choices or distinctive wording with the problems found."
+   ]
+  },
+  {
+   "taskId": "a06",
+   "title": "More almonds in the muesli",
+   "unit": "scale",
+   "bankVersion": "contest-algebra-1",
+   "fingerprint": "8ee6679c313c2a543c0d6d7c3f474224cbe2b42ffbb45fce01b2da10528a94f9",
+   "queries": [
+    "the whole statement, by the words it shares with every problem of the collection",
+    "a percent of the weight next to a percent of the cost",
+    "nuts, raisins, almonds or peanuts and a percent of the cost"
+   ],
+   "nearest": {
+    "found": "Mixtures of nuts and raisins whose prices are in a given ratio, where the part of the cost is asked.",
+    "differs": "Ours gives the part of the weight and the part of the cost of one mixture, and asks about a second mixture."
+   },
+   "outcome": "kept",
+   "reasons": [
+    "None of W1–W3 applies: no problem found keeps its setup and question, and it shares no answer choices or distinctive wording with the problems found."
+   ]
+  },
+  {
+   "taskId": "a07",
+   "title": "Two copiers and two breaks",
+   "unit": "rates",
+   "bankVersion": "contest-algebra-1",
+   "fingerprint": "a9ac0c78723b1684742809f20d1b264315384eb12db468e134ccf0ebd12cf449",
+   "queries": [
+    "the whole statement, by the words it shares with every problem of the collection",
+    "two that work together, and breaks of some minutes"
+   ],
+   "nearest": {
+    "found": "A job shared by two, where one of them takes six breaks.",
+    "differs": "In ours both stop once, and their breaks may be at any time. The numbers differ."
+   },
+   "outcome": "kept",
+   "reasons": [
+    "None of W1–W3 applies: no problem found keeps its setup and question, and it shares no answer choices or distinctive wording with the problems found."
+   ]
+  },
+  {
+   "taskId": "a08",
+   "title": "A hole halfway up",
+   "unit": "rates",
+   "bankVersion": "contest-algebra-1",
+   "fingerprint": "845b40787741c0db136959d11304f67bc7b0e2771a0a6b04a5297f45b4709424",
+   "queries": [
+    "the whole statement, by the words it shares with every problem of the collection",
+    "a hole or a drain halfway up, and filling a tank"
+   ],
+   "nearest": {
+    "found": "A tap that fills a tank with a leak at the bottom, and a tank where more taps are opened when it is half full.",
+    "differs": "In ours the water runs out only above half the height, so the rate changes on the way."
+   },
+   "outcome": "kept",
+   "reasons": [
+    "None of W1–W3 applies: no problem found keeps its setup and question, and it shares no answer choices or distinctive wording with the problems found."
+   ]
+  },
+  {
+   "taskId": "a09",
+   "title": "Watching while it charges",
+   "unit": "rates",
+   "bankVersion": "contest-algebra-1",
+   "fingerprint": "2e06fa056213b7ef51ce20bdd8321c6245dba617ab336d07f0a02595993d70ac",
+   "queries": [
+    "the whole statement, by the words it shares with every problem of the collection",
+    "a battery, charging, and hours or minutes"
+   ],
+   "nearest": {
+    "found": "Talk time and standby time of a telephone battery, and a tank that leaks while it is filled.",
+    "differs": "In ours the use stops after an hour while the charging goes on, and the time until the battery is full is asked."
+   },
+   "outcome": "kept",
+   "reasons": [
+    "None of W1–W3 applies: no problem found keeps its setup and question, and it shares no answer choices or distinctive wording with the problems found."
+   ]
+  },
+  {
+   "taskId": "a10",
+   "title": "Lamps and name signs",
+   "unit": "product",
+   "bankVersion": "contest-algebra-1",
+   "fingerprint": "26a71be553225d15bec6b6d78bfaab3acfa579cf0d1f11e20c57a345a574dc14",
+   "queries": [
+    "the whole statement, by the words it shares with every problem of the collection",
+    "streets and avenues with lamps, signs or lights at the crossings",
+    "avenues, streets and how many there are"
+   ],
+   "nearest": {
+    "found": "Greeting cards that everybody in one group writes to everybody else, and lamps along a road.",
+    "differs": "Ours has two kinds of roads, and the equation is completed to a product. No problem found has this setup."
+   },
+   "outcome": "kept",
+   "reasons": [
+    "None of W1–W3 applies: no problem found keeps its setup and question, and it shares no answer choices or distinctive wording with the problems found.",
+    "Completing a sum of a product and two numbers to a product is a standard use of the method. No version with crossings and name signs was found."
+   ]
+  },
+  {
+   "taskId": "a11",
+   "title": "A cross of points",
+   "unit": "product",
+   "bankVersion": "contest-algebra-1",
+   "fingerprint": "c813863e077cb62e9d1cd661a4183d0466a15038d907df2b67af03f5e09032e0",
+   "queries": [
+    "the whole statement, by the words it shares with every problem of the collection",
+    "xy plus a number equals a multiple of x plus a multiple of y",
+    "the same equation with everything on one side"
+   ],
+   "nearest": {
+    "found": "Equations such as xy − 2x − 2y + 7 = 0 with few whole solutions, and a smallest value under xy + 9 = 6x + 2y.",
+    "differs": "In ours the product is 0, so there are very many solutions, and they are counted in a square."
+   },
+   "outcome": "kept",
+   "reasons": [
+    "None of W1–W3 applies: no problem found keeps its setup and question, and it shares no answer choices or distinctive wording with the problems found."
+   ]
+  },
+  {
+   "taskId": "a12",
+   "title": "One row and one column",
+   "unit": "product",
+   "bankVersion": "contest-algebra-1",
+   "fingerprint": "8f6f527b4a5f36578fdb9f7ece22ee81fd6cda768200ec00133f45496b44000b",
+   "queries": [
+    "the whole statement, by the words it shares with every problem of the collection",
+    "a row and a column of a bar, a grid or a board, and a fraction of it"
+   ],
+   "nearest": {
+    "found": "Games in which a chocolate bar is broken, and the number of breaks that are needed.",
+    "differs": "Ours asks for the largest bar of which a row and then a column are one third."
+   },
+   "outcome": "kept",
+   "reasons": [
+    "None of W1–W3 applies: no problem found keeps its setup and question, and it shares no answer choices or distinctive wording with the problems found."
+   ]
+  },
+  {
+   "taskId": "a13",
+   "title": "A little less every day",
+   "unit": "cancel",
+   "bankVersion": "contest-algebra-1",
+   "fingerprint": "25e380e8864e4a2c4ec52eff1b9fcda63f5338bcd7521fe581637003b7979dc5",
+   "queries": [
+    "the whole statement, by the words it shares with every problem of the collection",
+    "after n days a fraction with n over n + 1",
+    "the first n for which 1 over n(n + 1) is less than a number"
+   ],
+   "nearest": {
+    "found": "Hikers who walk a given number of kilometers each day.",
+    "differs": "Ours gives the part walked after n days and asks about a single day."
+   },
+   "outcome": "kept",
+   "reasons": [
+    "None of W1–W3 applies: no problem found keeps its setup and question, and it shares no answer choices or distinctive wording with the problems found."
+   ]
+  },
+  {
+   "taskId": "a14",
+   "title": "Just above 1.9",
+   "unit": "cancel",
+   "bankVersion": "contest-algebra-1",
+   "fingerprint": "e667a90aabbc5e8b921ba3c2f9f57c5f4535d279b89b79ee2c9c66f24ef2e0c4",
+   "queries": [
+    "the whole statement, by the words it shares with every problem of the collection",
+    "the product of 2 × 2 over 1 × 3, 3 × 3 over 2 × 4 and so on",
+    "the product of 1 − 1/4, 1 − 1/9 and so on, with a smallest n"
+   ],
+   "nearest": {
+    "found": "The product of the factors 1 − 1/k², which is the reciprocal of this one and is well known.",
+    "differs": "No version found asks for the smallest n for which the product passes a number."
+   },
+   "outcome": "kept",
+   "reasons": [
+    "None of W1–W3 applies: no problem found keeps its setup and question, and it shares no answer choices or distinctive wording with the problems found."
+   ]
+  },
+  {
+   "taskId": "a15",
+   "title": "Digit sums, one step at a time",
+   "unit": "cancel",
+   "bankVersion": "contest-algebra-1",
+   "fingerprint": "bdb7634127777f36b665081548e5b594c991fba8e6176be61f496560ea90a41a",
+   "queries": [
+    "the whole statement, by the words it shares with every problem of the collection",
+    "the digit sums of n and of n + 1",
+    "the difference of two digit sums next to each other"
+   ],
+   "nearest": {
+    "found": "A number n for which the digit sums of n and n + 1 are both divisible by 11.",
+    "differs": "Ours adds the changes of the digit sum over a long list."
+   },
+   "outcome": "kept",
+   "reasons": [
+    "None of W1–W3 applies: no problem found keeps its setup and question, and it shares no answer choices or distinctive wording with the problems found."
+   ]
+  },
+  {
+   "taskId": "a16",
+   "title": "Two prices, the same money",
+   "unit": "roots",
+   "bankVersion": "contest-algebra-1",
+   "fingerprint": "7d1efdf1d817cacaf231bcc2e438397adeb0aa79c97a93c951cebcd5681d9252",
+   "queries": [
+    "the whole statement, by the words it shares with every problem of the collection",
+    "a price p and a number of people that falls with p, and the same amount of money",
+    "the other price"
+   ],
+   "nearest": {
+    "found": "Saving the same amount each week, and the price that brings the most profit.",
+    "differs": "Ours gives one price and asks for the other one with the same income."
+   },
+   "outcome": "kept",
+   "reasons": [
+    "None of W1–W3 applies: no problem found keeps its setup and question, and it shares no answer choices or distinctive wording with the problems found."
+   ]
+  },
+  {
+   "taskId": "a17",
+   "title": "Two parallel lines",
+   "unit": "roots",
+   "bankVersion": "contest-algebra-1",
+   "fingerprint": "4171dcef5547cd9b0d56b25c03faaf7264fd65a39acee5cce41a5400253a905a",
+   "queries": [
+    "the whole statement, by the words it shares with every problem of the collection",
+    "two parallel lines or chords and a parabola",
+    "a parabola, parallel lines and where they meet an axis"
+   ],
+   "nearest": {
+    "found": "A proof that two parallel lines meet y = ax² in points whose x-coordinates have equal sums.",
+    "differs": "Ours asks for a number, the height at which the second line crosses the y-axis."
+   },
+   "outcome": "kept",
+   "reasons": [
+    "None of W1–W3 applies: no problem found keeps its setup and question, and it shares no answer choices or distinctive wording with the problems found."
+   ]
+  },
+  {
+   "taskId": "a18",
+   "title": "From crossing to crossing",
+   "unit": "roots",
+   "bankVersion": "contest-algebra-1",
+   "fingerprint": "a6ec582399e6084ec857b026f18431df02eabccf5f9486900eab271e070c9f24",
+   "queries": [
+    "the whole statement, by the words it shares with every problem of the collection",
+    "a line x + y = a number, a curve xy = a number, and a distance",
+    "y = a number over x, a line, and the length between them"
+   ],
+   "nearest": {
+    "found": "Chords and tangents of xy = k with other questions, such as areas and midpoints.",
+    "differs": "No problem found asks for the distance between these two points."
+   },
+   "outcome": "kept",
+   "reasons": [
+    "None of W1–W3 applies: no problem found keeps its setup and question, and it shares no answer choices or distinctive wording with the problems found."
+   ]
+  },
+  {
+   "taskId": "a19",
+   "title": "The same value twice",
+   "unit": "squares",
+   "bankVersion": "contest-algebra-1",
+   "fingerprint": "a00b7197ed25147768609829f1e69c0264655e0c4e2cdc2300345ea04f6e0d03",
+   "queries": [
+    "the whole statement, by the words it shares with every problem of the collection",
+    "an expression with the same value at two places, and its smallest value",
+    "f at one number equals f at another number, and a minimum"
+   ],
+   "nearest": {
+    "found": "A quadratic function with f(−10) = f(12), with a question about something else.",
+    "differs": "Ours asks for the smallest value, from one more value."
+   },
+   "outcome": "kept",
+   "reasons": [
+    "None of W1–W3 applies: no problem found keeps its setup and question, and it shares no answer choices or distinctive wording with the problems found."
+   ]
+  },
+  {
+   "taskId": "a20",
+   "title": "Grid points in a circle",
+   "unit": "squares",
+   "bankVersion": "contest-algebra-1",
+   "fingerprint": "d2fc3432f51a737d690d658ad374a9ba2465ab82bdd9db0b4b0964ed01f01c7f",
+   "queries": [
+    "the whole statement, by the words it shares with every problem of the collection",
+    "how many pairs or points satisfy x² + y² less than a multiple of x plus a multiple of y"
+   ],
+   "nearest": {
+    "found": "The smallest values or the whole solutions of other expressions with x² and y².",
+    "differs": "No problem found counts the points for this circle."
+   },
+   "outcome": "kept",
+   "reasons": [
+    "None of W1–W3 applies: no problem found keeps its setup and question, and it shares no answer choices or distinctive wording with the problems found."
+   ]
+  },
+  {
+   "taskId": "a21",
+   "title": "One sign makes the difference",
+   "unit": "squares",
+   "bankVersion": "contest-algebra-1",
+   "fingerprint": "633c1aa824ec877b1176d99c593f93ae8d462812738140368455e4c6445d3b1b",
+   "queries": [
+    "the whole statement, by the words it shares with every problem of the collection",
+    "the smallest value of an expression with x⁴ and x²"
+   ],
+   "nearest": {
+    "found": "The smallest value of one expression with x⁴ and x².",
+    "differs": "Ours puts two expressions side by side that differ in one sign, where only one square can become 0."
+   },
+   "outcome": "kept",
+   "reasons": [
+    "None of W1–W3 applies: no problem found keeps its setup and question, and it shares no answer choices or distinctive wording with the problems found."
+   ]
+  },
+  {
+   "taskId": "a22",
+   "title": "The same on both sides",
+   "unit": "value",
+   "bankVersion": "contest-algebra-1",
+   "fingerprint": "8f95519bf4be7610c1a8d4a6c1184d3bc29ee16ae0ddc66bfad89b913a5765d8",
+   "queries": [
+    "the whole statement, by the words it shares with every problem of the collection",
+    "f of a multiple of x plus a number equals a multiple of f(x)",
+    "rules that begin with f(3x"
+   ],
+   "nearest": {
+    "found": "Rules such as f(3x) = 3f(x), with other questions.",
+    "differs": "Ours is solved by the one x for which both sides contain the same value."
+   },
+   "outcome": "kept",
+   "reasons": [
+    "None of W1–W3 applies: no problem found keeps its setup and question, and it shares no answer choices or distinctive wording with the problems found."
+   ]
+  },
+  {
+   "taskId": "a23",
+   "title": "An operation nobody explains",
+   "unit": "value",
+   "bankVersion": "contest-algebra-1",
+   "fingerprint": "56758773bae54138e2a4061a10749863fbd175e9c40f3b264ec4722a13bb0dad",
+   "queries": [
+    "the whole statement, by the words it shares with every problem of the collection",
+    "(a # b) + (b # c) for any sign",
+    "f(x, y) + f(y, z)",
+    "an operation for all a, b and c, and a value"
+   ],
+   "nearest": {
+    "found": "Other operations on two numbers that are given by a formula or another rule.",
+    "differs": "No problem found has this rule with two known values."
+   },
+   "outcome": "kept",
+   "reasons": [
+    "None of W1–W3 applies: no problem found keeps its setup and question, and it shares no answer choices or distinctive wording with the problems found."
+   ]
+  },
+  {
+   "taskId": "a24",
+   "title": "Follow the numbers",
+   "unit": "value",
+   "bankVersion": "contest-algebra-1",
+   "fingerprint": "9366863bd9aba7e989eca602cf1b955767f9e48b4f4da39d17de8973a1ff9b93",
+   "queries": [
+    "the whole statement, by the words it shares with every problem of the collection",
+    "f of a number minus f(x)"
+   ],
+   "nearest": {
+    "found": "Rules such as f(f(x)) = 4x + 1, where a formula for f is asked.",
+    "differs": "Ours has 12 − f(x) inside, and a value is found by following the rule three times."
+   },
+   "outcome": "kept",
+   "reasons": [
+    "None of W1–W3 applies: no problem found keeps its setup and question, and it shares no answer choices or distinctive wording with the problems found."
+   ]
+  },
+  {
+   "taskId": "a25",
+   "title": "The average stays the same",
+   "unit": "build",
+   "bankVersion": "contest-algebra-1",
+   "fingerprint": "e8e60ea83fd9fea16033b8cfadb918ee7d63f3fc519479825f8a3a5a5fed6c8f",
+   "queries": [
+    "the whole statement, by the words it shares with every problem of the collection",
+    "an average age, somebody who leaves or joins, and an average that stays the same",
+    "leaving, joining, and an unchanged average"
+   ],
+   "nearest": {
+    "found": "Averages of a class or a club after a member is replaced, or after five members leave or join.",
+    "differs": "In ours the number of members changes by one and the average does not, so the number of members is not needed."
+   },
+   "outcome": "kept",
+   "reasons": [
+    "None of W1–W3 applies: no problem found keeps its setup and question, and it shares no answer choices or distinctive wording with the problems found."
+   ]
+  },
+  {
+   "taskId": "a26",
+   "title": "A sharper screen",
+   "unit": "scale",
+   "bankVersion": "contest-algebra-1",
+   "fingerprint": "dc0b9cb659a1c53ed69778d2d811686a3f151ef2e8c1ba9f35906a7d72865c71",
+   "queries": [
+    "the whole statement, by the words it shares with every problem of the collection",
+    "the word pixel in any problem",
+    "a screen or monitor that is some percent wider or taller"
+   ],
+   "nearest": {
+    "found": "Lamps and other things whose heights are compared in percent.",
+    "differs": "No problem found counts pixels after both the screen and the pixels have changed."
+   },
+   "outcome": "kept",
+   "reasons": [
+    "None of W1–W3 applies: no problem found keeps its setup and question, and it shares no answer choices or distinctive wording with the problems found."
+   ]
+  },
+  {
+   "taskId": "a27",
+   "title": "There and back on one battery",
+   "unit": "rates",
+   "bankVersion": "contest-algebra-1",
+   "fingerprint": "6196af498547deae009a4a53e44ca54f27ebb28d7a4d35624a33929d2ca30606",
+   "queries": [
+    "the whole statement, by the words it shares with every problem of the collection",
+    "uphill and downhill, or against and with the wind, and the greatest distance",
+    "a battery or a tank, a way there and back, and a distance"
+   ],
+   "nearest": {
+    "found": "The average speed of a car that goes uphill and downhill.",
+    "differs": "Ours asks how far one battery is enough for both ways."
+   },
+   "outcome": "kept",
+   "reasons": [
+    "None of W1–W3 applies: no problem found keeps its setup and question, and it shares no answer choices or distinctive wording with the problems found."
+   ]
+  },
+  {
+   "taskId": "a28",
+   "title": "Pairs from 1 to 20",
+   "unit": "product",
+   "bankVersion": "contest-algebra-1",
+   "fingerprint": "f3708b51ba57e062422fee1e5c078896dcb9653c74bb708fa03db56b83d14522",
+   "queries": [
+    "the whole statement, by the words it shares with every problem of the collection",
+    "x² plus a multiple of y equals y² plus a multiple of x",
+    "x² − y² equals a multiple of x and y"
+   ],
+   "nearest": {
+    "found": "The equation x² + y = y² + x as one part of a system.",
+    "differs": "Ours counts all pairs up to 20, in both cases."
+   },
+   "outcome": "kept",
+   "reasons": [
+    "None of W1–W3 applies: no problem found keeps its setup and question, and it shares no answer choices or distinctive wording with the problems found."
+   ]
+  },
+  {
+   "taskId": "a29",
+   "title": "Up and down for 19 weeks",
+   "unit": "cancel",
+   "bankVersion": "contest-algebra-1",
+   "fingerprint": "d5715e02853c72455ff91d6dcb4d39f02c5f5221290579ce2b0840e61f77410a",
+   "queries": [
+    "the whole statement, by the words it shares with every problem of the collection",
+    "a price, a share or a length that changes by 1/2, 1/3, 1/4 and 1/5 in turn"
+   ],
+   "nearest": {
+    "found": "Nothing near was found; the results only share words about prices and fractions.",
+    "differs": "No problem found has a value that rises and falls by these fractions in turn."
+   },
+   "outcome": "kept",
+   "reasons": [
+    "None of W1–W3 applies: no problem found keeps its setup and question, and it shares no answer choices or distinctive wording with the problems found."
+   ]
+  },
+  {
+   "taskId": "a30",
+   "title": "The same cost at two speeds",
+   "unit": "roots",
+   "bankVersion": "contest-algebra-1",
+   "fingerprint": "b5609db0fdd8587c66b1998ffb0d6d3668beccc361bb8e75d93c659ec53e593c",
+   "queries": [
+    "the whole statement, by the words it shares with every problem of the collection",
+    "a cost with v and a number over v",
+    "x + k/x = y + k/y for two different numbers",
+    "the other speed"
+   ],
+   "nearest": {
+    "found": "Two different numbers with x + 2/x = y + 2/y, where xy is asked, and the same with 66 in natural numbers.",
+    "differs": "Ours gives one of the two numbers as a speed and asks for the other. The method is the same, so a human reviewer should look at this one first."
+   },
+   "outcome": "kept",
+   "reasons": [
+    "None of W1–W3 applies: no problem found keeps its setup and question, and it shares no answer choices or distinctive wording with the problems found.",
+    "This is the closest case of the 32: the equation is the one of a known contest problem. The question differs, because one of the two numbers is given."
+   ]
+  },
+  {
+   "taskId": "a31",
+   "title": "Which whole numbers come out?",
+   "unit": "squares",
+   "bankVersion": "contest-algebra-1",
+   "fingerprint": "7fab3a7b9e0e56d27929f9b91175ca26da39aa7a9e81633a4a534195549996fe",
+   "queries": [
+    "the whole statement, by the words it shares with every problem of the collection",
+    "how many whole values a fraction with a quadratic expression below can take",
+    "the largest value of such a fraction"
+   ],
+   "nearest": {
+    "found": "The largest value of a fraction with a quadratic expression below.",
+    "differs": "Ours counts the whole numbers among the values."
+   },
+   "outcome": "kept",
+   "reasons": [
+    "None of W1–W3 applies: no problem found keeps its setup and question, and it shares no answer choices or distinctive wording with the problems found."
+   ]
+  },
+  {
+   "taskId": "a32",
+   "title": "From 2 to 7",
+   "unit": "value",
+   "bankVersion": "contest-algebra-1",
+   "fingerprint": "d6a82d99074aec722c4221722e41f0fb3325b499d128a715fc2b81a7c3b12d1a",
+   "queries": [
+    "the whole statement, by the words it shares with every problem of the collection",
+    "f(x + a multiple of y) = f(x) + a multiple of y",
+    "f(x + y) = f(x) + a multiple of y"
+   ],
+   "nearest": {
+    "found": "Rules such as f(x + y) = f(x) + f(y), with other questions.",
+    "differs": "In ours the step has to be a fraction, which no problem found needs."
+   },
+   "outcome": "kept",
+   "reasons": [
+    "None of W1–W3 applies: no problem found keeps its setup and question, and it shares no answer choices or distinctive wording with the problems found."
+   ]
+  }
+ ],
+ "replaced": [
+  {
+   "draft": "Two gift boxes with 4 notebooks and 7 pens, and with 7 notebooks and 4 pens; the price of 10 notebooks and 1 pen.",
+   "nearest": "Two purchases of pens and notebooks with their totals, asking for the price of one of each.",
+   "criterion": "W1",
+   "reason": "Same setup with other numbers. The problem was told again with parcels, so that only the relation between the numbers is left."
+  },
+  {
+   "draft": "Two café orders of teas, buns and soup with known totals; which third order can be priced.",
+   "nearest": "Receipts with three unknown prices and two totals, asking for a combination that is still fixed.",
+   "criterion": "standard",
+   "reason": "A standard exercise on three items and two receipts, with many versions."
+  },
+  {
+   "draft": "A parking lot with 40 bicycles, tricycles and cars and 131 wheels; how many more cars than bicycles.",
+   "nearest": "Counting vehicles or animals from their number and from their wheels or legs.",
+   "criterion": "standard",
+   "reason": "The wheels-and-heads exercise, with very many versions."
+  },
+  {
+   "draft": "A way to school whose first quarter is ridden at half speed; how much faster the rest must be.",
+   "nearest": "Trips in which lost time is made up on the rest of the way.",
+   "criterion": "standard",
+   "reason": "Several close versions with another part or another speed."
+  },
+  {
+   "draft": "Children who give a card to each teacher and to the principal, 76 cards in all.",
+   "nearest": "Members of a school club who write New Year cards to one another, 342 cards in all.",
+   "criterion": "W1",
+   "reason": "The same setting and question, with two groups in place of one."
+  },
+  {
+   "draft": "A sequence in which each term is the sum of the two before it; the sum of the first ten terms.",
+   "nearest": "Sums of sequences with the same rule, where the sum follows from two later terms.",
+   "criterion": "standard",
+   "reason": "The sum rule for such sequences is well known, and versions differ only in their numbers."
+  },
+  {
+   "draft": "A ball that passes a window at 0.6 and at 3 seconds; the height of the window.",
+   "nearest": "A thrown ball that is at one height at two times.",
+   "criterion": "standard",
+   "reason": "A standard exercise in physics books."
+  },
+  {
+   "draft": "Equations whose solutions are the squares of the solutions of the one before; the sum for the third equation.",
+   "nearest": "A quadratic equation whose solutions are the squares of the solutions of a given one.",
+   "criterion": "standard",
+   "reason": "Many close versions; doing it twice does not change the exercise."
+  },
+  {
+   "draft": "How many lines through (0, 12) meet y = x² in two points with whole coordinates.",
+   "nearest": "The same question for another point on the axis.",
+   "criterion": "W1",
+   "reason": "Same setup and question with another number."
+  },
+  {
+   "draft": "The equations (x − 3)(x − 8) = k for 17 values of k; the sum of all solutions.",
+   "nearest": "Families of quadratic equations whose sum of solutions does not depend on a parameter.",
+   "criterion": "standard",
+   "reason": "Only the number of equations is new; the single step is the textbook rule."
+  },
+  {
+   "draft": "Three houses on a road; where a station gives the least sum of squared distances.",
+   "nearest": "Points with the least sum of squared distances to given points.",
+   "criterion": "standard",
+   "reason": "The answer is always the average of the places, and the exercise has many versions."
+  },
+  {
+   "draft": "Three number cards; the least sum of the squares of the differences to one number.",
+   "nearest": "The least value of a sum of squares such as (x − 1)² + … + (x − 5)².",
+   "criterion": "W1",
+   "reason": "Same question with other numbers, told as a game."
+  },
+  {
+   "draft": "The coefficients of x, x³ and x⁵ in (x + 1)(x + 2)(x + 3)(x + 4)(x + 5).",
+   "nearest": "Sums of the odd or even coefficients of a product or a power.",
+   "criterion": "standard",
+   "reason": "A textbook use of putting in 1 and −1, with many versions."
+  },
+  {
+   "draft": "A function with f(f(x)) = 4x + 9; the value at −3.",
+   "nearest": "Functions with f(f(x)) = 4x + 1 or 4x + 6, where f is asked.",
+   "criterion": "W1",
+   "reason": "The same rule with another number."
+  },
+  {
+   "draft": "A photo whose sides are the solutions of a quadratic equation; the area of its frame.",
+   "nearest": "Rhombuses and rectangles whose lengths are the solutions of a quadratic equation, with an area to find.",
+   "criterion": "standard",
+   "reason": "Many close versions; the frame adds one step."
+  },
+  {
+   "draft": "Two numbers with the sum 15; the smallest value of the first square plus twice the second.",
+   "nearest": "The smallest value of a² + 2b² when a + b is given.",
+   "criterion": "W1",
+   "reason": "Same expression and question with another sum."
+  }
+ ]
+}
