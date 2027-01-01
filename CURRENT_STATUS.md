@@ -2,7 +2,7 @@
 
 - **What:** the learner closes the books that they kept in part 2, nine questions for each of two shops (18 in all): mark the temporary accounts, write the three closing entries, work out the new Owner's Capital, say what the closing changed, find a helper's mistake in the trial balance, and close the next month. Details, studies and their gaps, limits, and what the readers found: `review/accounting-practice-closing-20261231.md`.
 - **Saved answers:** parts 1 to 5 are unchanged, letter for letter. A record from before this part opens with every answer.
-- **Checked:** all numbers are worked out again from the events of part 2. Two AI readers without the key answered all 18 as the key does; a third one checked the accounting with the key. Their findings led to new questions and corrected explanations. Ten mistakes planted in a copy were all found by the tests. `npm test` passes. The browser suites are still running; their result follows in the next commit.
+- **Checked:** all numbers are worked out again from the events of part 2. Two AI readers without the key answered all 18 as the key does; a third one checked the accounting with the key. Their findings led to new questions and corrected explanations. Ten mistakes planted in a copy were all found by the tests. `npm test` passes. All 27 browser suites pass in both fonts (54 of 54). The last wording changes had no other reader.
 - **Open:** no accounting teacher and no learner has seen the questions. No study was found on how beginners learn closing entries. Lesson 5 could say that Unearned Revenue is permanent, and that the capital of earlier months grew by net income, not by all that was earned.
 
 ## 2026-12-31 · Financial Accounting: practice part 5, check cash with the bank
