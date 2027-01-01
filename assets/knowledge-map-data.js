@@ -280,7 +280,7 @@ const data={
       "node": "contest",
       "en": "Contest Problem Solving",
       "scope": {
-        "en": "72 problems in three banks: thinking, geometry and remainders · Nine timed sets"
+        "en": "72 problems in three banks: thinking, geometry and remainders · Six rounds on choosing the method · Nine timed sets"
       },
       "module": "contest-problems"
     },
@@ -2243,7 +2243,7 @@ const data={
       "relatedModule": "discrete-math"
     },
     "contest": {
-      "en": "An available course: 72 multiple-choice problems in three banks, thinking, geometry and remainders, with a worked example and two practice problems for each method, and timed sets.",
+      "en": "An available course: 72 multiple-choice problems in three banks, thinking, geometry and remainders, with a worked example and two practice problems for each method, rounds on choosing the method, and timed sets.",
       "relatedModule": "contest-problems"
     },
     "contestshapes": {

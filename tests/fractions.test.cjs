@@ -99,7 +99,7 @@ test('across the authored text of every subject, each root covers its own text a
  const walk=v=>{if(typeof v==='string')texts.add(v);else if(Array.isArray(v))v.forEach(walk);else if(v&&typeof v==='object')Object.values(v).forEach(walk);};
  global.window=globalThis;
  for(const f of fs.readdirSync(path.join(rootDir,'assets')).filter(f=>/(bank|foundation|content|catalog|models)[^/]*\.js$/.test(f)&&!/-v\d+\.js$/.test(f)&&f!=='foundation-start.js'))walk(require(path.join(rootDir,'assets',f)));
- for(const f of ['intuition/data.js','courses/contest-problems/geometry.js','courses/contest-problems/remainders.js','courses/algorithms/core.js','content/probability/projects.cjs','content/discrete-math/projects.cjs','content/cross-disciplinary/projects.cjs','modules/ac01/dist/projects/content.js'])walk(require(path.join(rootDir,f)));
+ for(const f of ['intuition/data.js','courses/contest-problems/geometry.js','courses/contest-problems/remainders.js','courses/contest-problems/methods.js','courses/algorithms/core.js','content/probability/projects.cjs','content/discrete-math/projects.cjs','content/cross-disciplinary/projects.cjs','modules/ac01/dist/projects/content.js'])walk(require(path.join(rootDir,f)));
  for(const f of ['courses/number-theory/data.json','courses/discrete-math/data.json','courses/probability/data.json','cross-disciplinary/data.json'])walk(JSON.parse(fs.readFileSync(path.join(rootDir,f),'utf8')));
  let found=0,signs=0;
  // Roots under a root are drawn inside it, so they are counted there.

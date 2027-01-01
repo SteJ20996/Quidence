@@ -89,14 +89,16 @@ function remaining(run,now=Date.now()){return run.limit===null?Infinity:Math.max
 
 // The problems a learner had already met before a moment: a practice attempt shows the answer, and a finished set
 // shows its report with the solutions. Sets reuse practice problems, so points on these are not a fresh test.
+// "Choose the method first" shows the statement and then the method, so a problem met there is not new either.
 // Only the same statement and choices count: a problem rewritten in a later bank version is new. Returns
-// {id: 'practice' | 'set'} for the problems met, practice first when both apply.
+// {id: 'practice' | 'set' | 'method'} for the problems met, in that order when more than one applies.
+function sameProblem(bank,v,w,id){const p=problem(bank,v,id),q=problem(bank,w,id);return!!p&&!!q&&p.text===q.text&&JSON.stringify(p.choices)===JSON.stringify(q.choices);}
 function metBefore(rec,bank,ids,version,before){
- const b=rec.banks[bank.id],met={};if(!b)return met;
- const same=(v,id)=>{const p=problem(bank,v,id),q=problem(bank,version,id);return!!p&&!!q&&p.text===q.text&&JSON.stringify(p.choices)===JSON.stringify(q.choices);};
+ const b=rec.banks[bank.id]||{practice:{},sets:[]},m=rec.methods||{answers:{}},met={},same=(v,id)=>sameProblem(bank,v,version,id);
  for(const id of ids){
   if([...(b.practice[id]||[]),...(b.met?.[id]||[])].some(a=>Date.parse(a.at)<before&&same(a.version,id)))met[id]='practice';
   else if(b.sets.some(r=>r.finishedAt&&Date.parse(r.finishedAt)<=before&&r.problems.includes(id)&&same(r.version,id)))met[id]='set';
+  else if([...(m.answers[id]||[]),...(m.met?.[id]||[])].some(a=>Date.parse(a.at)<before&&same(a.bank,id)))met[id]='method';
  }
  return met;
 }
@@ -131,9 +133,52 @@ function overall(rec,bank){
  return calibration(list);
 }
 
+// ---- Choose the method first ----
+// The learner reads a problem from any bank and chooses, from four methods, the one to start with (methods.js). The
+// method that fits is the problem's own unit. The choices are kept apart from the answers to the problems, so that
+// finding a method and carrying it out can be told apart. Every choice is kept; the first one is the one that counts.
+// In the record: methods.answers[id] = [{choice, right, version (of methods.js), bank (the problem's bank version), at}].
+function bankWith(banks,id){return Object.values(banks).find(b=>Object.hasOwn(b.problems,id))||null;}
+function methodPart(drill,version){return version===drill.version?drill:drill.history?.[version]||null;}
+function methodItem(drill,version,id){const items=methodPart(drill,version)?.items;return items&&Object.hasOwn(items,id)?items[id]:null;}
+function methodUnit(banks,unitId){for(const b of Object.values(banks)){const u=b.units.find(x=>x.id===unitId);if(u)return u;}return null;}
+function chooseMethod(rec,banks,drill,id,choice,now=stamp()){
+ const bank=bankWith(banks,id),item=methodItem(drill,drill.version,id);if(!bank||!item||!item.options.includes(choice))return null;
+ const a={choice,right:choice===bank.problems[id].unit,version:drill.version,bank:bank.version,at:now},m=rec.methods||(rec.methods={answers:{}});
+ (m.answers[id]||(m.answers[id]=[])).push(a);return a;
+}
+// Starting a round over: its choices go. Which problems were met, and when, stays, as in clearPractice.
+function clearMethods(rec,ids){
+ const m=rec.methods;if(!m)return false;let any=false;
+ for(const id of ids)if(m.answers[id]){any=true;for(const a of m.answers[id]){const list=((m.met||(m.met={}))[id]||(m.met[id]=[])),old=list.find(x=>x.bank===a.bank);if(!old)list.push({bank:a.bank,at:a.at});else if(Date.parse(a.at)<Date.parse(old.at))old.at=a.at;}delete m.answers[id];}
+ return any;
+}
+// First choices over a list of problems. `seen` says whether the learner had met the problem before the first choice: in
+// a practice problem or a set as above, in its worked example, or in this round before it was started over. There the
+// method is named, so finding it again is easier.
+function methodSummary(rec,banks,ids){
+ const rows=ids.map(id=>{
+  const bank=bankWith(banks,id),a=rec.methods?.answers[id]?.[0]||null,p=problem(bank,a?a.bank:bank.version,id),row={id,bank:bank.id,n:p.n,title:p.title,fits:p.unit,choice:a?a.choice:null,right:a?a.right:null,seen:null};if(!a)return row;
+  const before=Date.parse(a.at),e=rec.banks[bank.id]?.examples[id],met=metBefore({banks:rec.banks,methods:{answers:{},met:rec.methods.met}},bank,[id],a.bank,before)[id];
+  row.seen=met||(e&&e.shown>0&&Date.parse(e.at)<before?'example':null);return row;});
+ const done=rows.filter(r=>r.choice!==null),fresh=done.filter(r=>!r.seen);
+ return{rows,total:rows.length,done:done.length,right:done.filter(r=>r.right).length,fresh:{count:fresh.length,right:fresh.filter(r=>r.right).length}};
+}
+// Practice problems with both a first choice of method and a first answer, in four groups. In its own bank a problem
+// stands under the name of its method, so the answer shows whether the learner can carry the method out; here the name is
+// hidden, so the choice shows whether the learner can find it. A blank is not a right answer.
+function methodCompare(rec,banks){
+ const out={count:0,both:[],method:[],answer:[],neither:[]};
+ for(const bank of Object.values(banks))for(const id of bank.units.flatMap(u=>u.problems)){
+  const m=rec.methods?.answers[id]?.[0],a=rec.banks[bank.id]?.practice[id]?.[0];if(!m||!a)continue;
+  const p=bank.problems[id],ok=a.verdict==='right';out.count++;out[m.right?ok?'both':'method':ok?'answer':'neither'].push({id,bank:bank.id,n:p.n,title:p.title,unit:p.unit});}
+ return out;
+}
+const COMPARE=[['both','Method right, answer right','You find the way in, and you get there.'],['method','Method right, answer wrong or blank','You see the way in. Practice working it out.'],['answer','Method not found, answer right','You can use the method once it is named. Practice finding it.'],['neither','Neither','Start with the worked example of the unit.']];
+
 // A saved record is used only if every part of it is well formed and agrees with the bank version it names.
 // Anything else is refused as a whole, so the app can keep the original text and offer it for download.
-function hydrate(data,banks){
+function hydrate(data,banks,drill=null){
  try{
   if(!object(data)||data.schema!==SCHEMA||!validDate(data.createdAt)||!object(data.banks))return null;
   for(const[bankId,b]of Object.entries(data.banks)){
@@ -161,6 +206,14 @@ function hydrate(data,banks){
    }
    if(open>1)return null;
   }
+  if(data.methods!==undefined){
+   const m=data.methods;if(!drill||!object(m)||!object(m.answers)||!(m.met===undefined||object(m.met)))return null;
+   for(const[id,list]of Object.entries(m.answers)){
+    const bank=bankWith(banks,id);if(!bank||!Array.isArray(list)||!list.length)return null;
+    for(const a of list){if(!object(a))return null;const item=methodItem(drill,a.version,id),p=problem(bank,a.bank,id);if(!item||!p||!item.options.includes(a.choice)||a.right!==(a.choice===p.unit)||!validDate(a.at))return null;}
+   }
+   for(const[id,list]of Object.entries(m.met||{})){const bank=bankWith(banks,id);if(!bank||!Array.isArray(list)||!list.length||list.some(x=>!object(x)||!problem(bank,x.bank,id)||!validDate(x.at)))return null;}
+  }
   return data;
  }catch{return null;}
 }
@@ -174,15 +227,16 @@ function timeText(r){
  return`Taken with ${TIME_WORDS[r.time]}: ${minutesText(r.minutes)} minutes instead of ${minutesText(r.standardMinutes)}.`;
 }
 function restartText(r){return r.restarts?`You started this set over ${r.restarts===1?'once':r.restarts+' times'}, so you had read its problems before the clock started.`:'';}
+const SEEN={practice:'in practice',set:'in an earlier set',method:'in the method rounds',example:'in its worked example'};
+const joined=list=>list.length>1?list.slice(0,-1).join(', ')+' and '+list.at(-1):list.join('');
 function metText(r){
- const met=r.rows.length-r.fresh.count,practice=r.rows.filter(x=>x.seen==='practice').length,earlier=met-practice;
- const where=[practice?`${practice} in practice`:'',earlier?`${earlier} in an earlier set`:''].filter(Boolean).join(' and ');
+ const met=r.rows.length-r.fresh.count,where=joined(['practice','set','method'].map(k=>[r.rows.filter(x=>x.seen===k).length,SEEN[k]]).filter(([n])=>n).map(x=>x.join(' ')));
  if(!met)return'';if(!r.fresh.count)return`You had met all ${met} problems before this set (${where}), so these points are practice, not a fresh test.`;
  return`You had met ${met} of these ${r.rows.length} problems before this set (${where}). On the other ${r.fresh.count}: ${r.fresh.points} of ${r.fresh.max} points.`;
 }
 
 // A plain-text copy of the record, for a teacher or the learner's own files. The learner's answers are quoted as given.
-function markdown(rec,banks){
+function markdown(rec,banks,drill=null){
  const sureText=v=>v===null?'':` (“${sureOf(v)?.label||v+'%'}”)`;
  let out='# Contest Problem Solving: saved work\n\nScoring used: 6 points for a right answer, 1.5 for a blank, 0 for a wrong answer.\n';
  for(const[bankId,b]of Object.entries(rec.banks)){
@@ -195,13 +249,23 @@ function markdown(rec,banks){
    if(timeText(r))out+=`\n${timeText(r)}\n`;
    if(restartText(r))out+=`\n${restartText(r)}\n`;
    if(r.fresh.count<r.rows.length)out+=`\n${metText(r)}\n`;
-   for(const row of r.rows)out+=`- Problem ${row.n}: `+(row.choice===null?'blank':row.blank?`blank, private guess (${row.choice})`+sureText(row.sure):`(${row.choice})`+sureText(row.sure))+`; ${row.verdict}, ${row.points} points. Answer: (${row.answer}).`+(row.seen?` Met before ${row.seen==='practice'?'in practice':'in an earlier set'}.`:'')+'\n';
+   for(const row of r.rows)out+=`- Problem ${row.n}: `+(row.choice===null?'blank':row.blank?`blank, private guess (${row.choice})`+sureText(row.sure):`(${row.choice})`+sureText(row.sure))+`; ${row.verdict}, ${row.points} points. Answer: (${row.answer}).`+(row.seen?` Met before ${SEEN[row.seen]}.`:'')+'\n';
   }
   const c=overall(rec,bank);if(c.count)out+=`\n### How sure, and how often right\n\n`+c.levels.map(l=>`- ${l.label}: ${l.right} of ${l.count} right`).join('\n')+`\n\nBrier score ${c.brier} over ${c.count} answers (0 is perfect).\n`;
+ }
+ if(drill&&Object.keys(rec.methods?.answers||{}).length){
+  out+='\n## Choose the method first\n\nFour methods for each problem, and the first choice counts. Nothing had to be worked out.\n';
+  const title=id=>methodUnit(banks,id)?.title||id;
+  for(const round of drill.rounds){
+   const s=methodSummary(rec,banks,round.problems);if(!s.done)continue;
+   out+=`\n### ${round.title}: ${s.right} of ${s.done} right on the first choice\n\n`;
+   for(const row of s.rows.filter(x=>x.choice!==null))out+=`- ${banks[row.bank].title}, problem ${row.n}, ${row.title}: chose “${title(row.choice)}”; `+(row.right?'right':`not right, “${title(row.fits)}” fits`)+`.`+(row.seen?` Met before ${SEEN[row.seen]}.`:'')+'\n';
+  }
+  const c=methodCompare(rec,banks);if(c.count)out+=`\n### Finding the method, and working it out\n\n${c.count} practice problem${c.count===1?' has':'s have'} both a first choice of method and a first answer.\n\n`+COMPARE.map(([k,label])=>`- ${label}: ${c[k].length}`).join('\n')+'\n';
  }
  return out;
 }
 
-const api={SCHEMA,LETTERS,POINTS,SURE,sureOf,expected,decision,verdict,pointsFor,versions,problem,problemsOf,setsOf,response,validResponse,fresh,bankRecord,practise,example,TIMES,TIME_WORDS,timeOf,minutesText,timeText,startSet,openSet,answerSet,clearAnswer,restartSet,clearPractice,finishSet,elapsed,remaining,metBefore,seenBefore,setReport,restartText,metText,calibration,overall,hydrate,markdown};
+const api={SCHEMA,LETTERS,POINTS,SURE,sureOf,expected,decision,verdict,pointsFor,versions,problem,problemsOf,setsOf,response,validResponse,fresh,bankRecord,practise,example,TIMES,TIME_WORDS,timeOf,minutesText,timeText,startSet,openSet,answerSet,clearAnswer,restartSet,clearPractice,finishSet,elapsed,remaining,metBefore,seenBefore,setReport,restartText,metText,SEEN,calibration,overall,bankWith,methodItem,methodUnit,chooseMethod,clearMethods,methodSummary,methodCompare,COMPARE,hydrate,markdown};
 root.QuidenceContest=api;if(typeof module==='object'&&module.exports)module.exports=api;
 })(typeof window==='undefined'?globalThis:window);

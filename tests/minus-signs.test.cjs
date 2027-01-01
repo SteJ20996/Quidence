@@ -127,7 +127,7 @@ test('lessons, questions and page text write a true minus, not a hyphen-minus',a
   sentences++;codeFiles.add(file);check(file+' (a sentence in its code)',s);
  }
  assert.ok(pages>=39,'pages read: '+pages);
- for(const f of ['assets/challenge-bank.js','assets/foundation-bank.js','assets/project-bank.js','courses/contest-problems/bank.js','courses/contest-problems/remainders.js','courses/pre-algebra/content.js','courses/number-theory/data.json','courses/coordinate-geometry/lessons.mjs','intuition/data.js','modules/ad01/dist/content.js'])assert.ok(dataFiles.has(f),f+' is read as data');
+ for(const f of ['assets/challenge-bank.js','assets/foundation-bank.js','assets/project-bank.js','courses/contest-problems/bank.js','courses/contest-problems/remainders.js','courses/contest-problems/methods.js','courses/pre-algebra/content.js','courses/number-theory/data.json','courses/coordinate-geometry/lessons.mjs','intuition/data.js','modules/ad01/dist/content.js'])assert.ok(dataFiles.has(f),f+' is read as data');
  for(const f of ['modules/aa01/dist/app.js','modules/ad01/dist/think/app.js','explain/core.js'])assert.ok(codeFiles.has(f),'the sentences in '+f+' are read');
  assert.ok(strings>100000&&sentences>4000,`strings read as data: ${strings}; sentences in code: ${sentences}`);
  assert.deepEqual([...found].slice(0,40),[],found.size+' places');

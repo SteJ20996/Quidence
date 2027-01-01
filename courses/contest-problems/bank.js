@@ -322,6 +322,7 @@ const load=(name,file)=>root[name]||(typeof require==='function'?require(file):n
 const BANKS={thinking:THINKING};
 for(const B of[load('QuidenceContestGeometry','./geometry.js'),load('QuidenceContestRemainders','./remainders.js')])if(B){BANKS[B.BANK.id]=B.BANK;Object.assign(FIGURES,B.FIGURES);}
 for(const bank of Object.values(BANKS))for(const problems of[bank.problems,...Object.values(bank.history||{}).map(v=>v.problems)])for(const[id,p]of Object.entries(problems))p.id=id;
-const api={BANKS,FIGURES};
+// "Choose the method first" asks one question about each of these problems (methods.js, loaded before this file).
+const api={BANKS,FIGURES,METHODS:load('QuidenceContestMethods','./methods.js')};
 root.QuidenceContestBank=api;if(typeof module==='object'&&module.exports)module.exports=api;
 })(typeof window==='undefined'?globalThis:window);

@@ -7,7 +7,12 @@
   "realLayouts": 5,
   "errors": [],
   "failedRequests": [],
+  "drawn": 453,
   "geometryProblems": 24,
   "geometryExamplesRead": 8,
+  "remainderProblems": 24,
+  "remainderExamplesRead": 8,
+  "methodQuestions": 70,
+  "methodLayouts": 5,
   "result": "passed"
 }
