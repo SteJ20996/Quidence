@@ -16,7 +16,7 @@ Lessons 1 to 4 and the practice stop on the last day of a month. Nothing said wh
 
 Closing itself is not practiced yet. The practice still ends with the statements.
 
-Added on 31 December 2026: it is practiced now, in part 6 of the practice. See `accounting-practice-closing-20261231.md`.
+Added on 31 December 2026: it is practiced now, in part 6 of the practice. See `accounting-practice-closing-20261231.md`. Writing that part showed two faults in step 1 of this lesson, and both are corrected: Owner's Capital grows by the net income of earlier months, not by all that the shop earned; and Unearned Revenue is permanent, in spite of its name. The questions and the model did not change.
 
 ## The rules, and where they come from
 

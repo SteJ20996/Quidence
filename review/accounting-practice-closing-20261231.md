@@ -39,7 +39,6 @@ No study was found that compares ways to teach closing, or that says which step 
 - The five expense accounts are one choice in the list, and the learner types only their total. In real books each of them gets its own line. The question says so.
 - The temporary accounts are always the last ones in the list. Somebody who notices this can mark them without thinking. The order is the usual one of a trial balance, and the lesson uses it too.
 - The amounts of June come from part 2, which is published. Some expenses there have the same amount as the account beside them, such as wages of $360 and wages payable of $360, so the amount alone does not show that somebody took the wrong account.
-- Lesson 5 does not say that Unearned Revenue is permanent. Question 1 says it, but only after the answer.
 - In question 7 for March, the list below shows that the revenue is zero. That is the point of the question, but it can also be read off.
 - The statement of owner's equity is not named, here or in the lesson. Many courses in the U.S. use it between the income statement and the balance sheet.
 - Whether the reason that a learner writes is a good one is not judged. It is saved for a teacher or tutor.
@@ -57,6 +56,7 @@ Three AI readers took part. None of them is an accounting teacher.
   - Nothing asked for the order of the work. Question 7 for June does now.
 - **Third reader, without the key, after these changes:** again all 18 as in the key. The list of jobs in question 7 for June was printed in the right order. Question 8 for March did not say that five short entries are allowed, after question 3 had asked for one. Question 6 had to be read twice, and nothing said why Unearned Revenue is not a temporary account. All four were changed.
 - The third reader read the seven changed questions once more and answered them as the key does. It named three unclear phrases in questions 6 and 8, which were changed as well. Nobody has read those last changes since.
+- **Two sentences of lesson 5** came up in these readings and were corrected afterwards. The lesson said that Owner's Capital holds what the shop "earned" in earlier months. Everywhere else that word means revenue, so it now says net income. And it did not say what the third reader asked, whether Unearned Revenue is temporary. It now says that it is permanent, and why. The third reader read the new passage, sorted five accounts correctly and worked out one amount; after that, one sentence was split and "revenue minus expenses" was added.
 
 Not taken over:
 
