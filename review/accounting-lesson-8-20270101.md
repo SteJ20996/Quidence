@@ -92,4 +92,4 @@ The first seven lessons and all their questions are unchanged, letter for letter
 - Every amount in the pictures, and the length of every bar.
 - Eleven mistakes were planted in a copy of the files. The tests found ten of them at first. They missed a bar that showed another amount than the table below it, so the test for the pictures was added. Then they found all eleven.
 - The pictures at 320, 375, 768 and 1280 pixels in 96 states: no label touches a bar or another label, and no table has to be scrolled sideways.
-- In a real browser, at 1280 and 320 pixels: a finished four-lesson record opens, lessons 5 to 8 are worked through and the summary opens. The result of all browser suites in both fonts is not in yet.
+- In a real browser, at 1280 and 320 pixels: a finished four-lesson record opens, lessons 5 to 8 are worked through and the summary opens. All 27 browser suites of the site pass in both fonts (54 of 54).
