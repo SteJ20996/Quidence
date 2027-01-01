@@ -1,3 +1,11 @@
+## 2027-01-01 · Financial Accounting: the eight lessons, read in a beginner's order
+
+- **What:** each step asks for a prediction before its text opens, and 13 of the 32 predictions used a word or a number that only the closed text explained. Fifteen steps now give the facts that the question needs, without the answer. Eight step titles and two lesson goals no longer give an answer away, long texts are split into paragraphs, and about forty sentences are easier to follow. Reasons, studies and their gaps, and what was left on purpose: `review/accounting-readability-20270101.md`.
+- **Saved answers:** the 32 predictions and the 48 questions are unchanged, letter for letter. A saved prediction now stands next to the question it answers.
+- **Checked:** a new test follows the learner's order and fails when a prediction uses a term that nothing has explained yet. Two AI readers read the whole course, one the old version and one the new. Seven planted mistakes are all found. The 50 accounting tests and `npm test` pass. All 28 browser suites pass in both fonts (56 of 56).
+- **Open:** no accounting teacher and no learner has read this version, and the last twenty or so sentences had no other reader. In about ten steps only the model, not the text, shows the answer to the prediction. Integrated Science asks first in the same way and has not been checked like this.
+- **Noted for later, not built:** a contest bank on remainders of very large numbers. What exists already and a suggestion: `review/contest-remainders-idea-20270101.md`.
+
 ## 2027-01-01 · Financial Accounting: lesson 8 names the newer name of the allowance
 
 - **What:** one sentence in step 2: many companies now call the Allowance for Doubtful Accounts "allowance for credit losses" in their annual reports. What it rests on, and its gaps: `review/accounting-lesson-8-20270101.md`, "The newer name".
