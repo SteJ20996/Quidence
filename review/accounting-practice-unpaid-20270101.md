@@ -45,7 +45,7 @@ What follows from them, and what does not:
 - Repair Revenue is never right, and Cash is right only once. Somebody who always takes the allowance gets one of the two accounts right in six of the seven entries. Both accounts, the sides and the amount have to be right, so this alone does not pass any question.
 - Some answers can be read from a later screen, for example an entry in the table of the next question. The questions open one after the other, so a learner meets them in the right order. In the second round the first entry is the same one as in the first round.
 - Two choice questions of the instrument shop (the sixth and the seventh) can be answered in part by ruling out the others.
-- In recent statements the account is often called "allowance for credit losses". Neither the lesson nor this part says so yet.
+- In recent statements the account is often called "allowance for credit losses". Since later the same day step 2 of lesson 8 says so (`accounting-lesson-8-20270101.md`, "The newer name"). This part uses only the older name.
 - On a screen of 320 pixels the closed list cuts off the end of "Allowance for Doubtful Accounts". The open list shows the whole name.
 - Whether the reason that a learner writes is a good one is not judged. It is saved for a teacher or tutor.
 - No accounting teacher has checked the questions, and no learner has been watched using them.

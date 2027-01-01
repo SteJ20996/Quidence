@@ -1,3 +1,10 @@
+## 2027-01-01 · Financial Accounting: lesson 8 names the newer name of the allowance
+
+- **What:** one sentence in step 2: many companies now call the Allowance for Doubtful Accounts "allowance for credit losses" in their annual reports. What it rests on, and its gaps: `review/accounting-lesson-8-20270101.md`, "The newer name".
+- **Saved answers:** no question changed, so every saved answer stays as it is.
+- **Checked:** the accounting tests (48 of 48) and `npm test` pass. Step 2 was looked at on 1280 and 320 pixels. All 28 browser suites pass in both fonts (56 of 56).
+- **Open:** no accounting teacher has read the lesson, and the sentence had no other reader.
+
 ## 2027-01-01 · Financial Accounting: practice part 7, plan for unpaid bills
 
 - **What:** nine questions for each of two shops (18 in all) that follow one list of unpaid bills: estimate the loss, write its entry, see what it does to the statements, write off a bill, estimate again, and record a customer who pays after the write-off. The learner writes the entries. Two questions show what a helper's wrong entry does. Studies and their gaps, limits, and what the readers found: `review/accounting-practice-unpaid-20270101.md`.
