@@ -34,7 +34,7 @@ const ACCOUNTS={
  wages:{name:'Wages Expense',type:'expense',plain:'the cost of the helper’s work'},
  depreciation:{name:'Depreciation Expense',type:'expense',plain:'the part of the equipment’s cost that belongs to this month'},
  interest:{name:'Interest Expense',type:'expense',plain:'the cost of borrowing for the time that has passed'},
- // Only lessons 7 and 8 use these accounts, so the practice does not offer them.
+ // Lessons 7 and 8 bring these accounts in, so part 2 of the practice does not offer them. Part 7 names the two it needs.
  bankFees:{name:'Bank Fees Expense',type:'expense',plain:'what the bank charges for keeping the account',lessonOnly:true},
  allowance:{name:'Allowance for Doubtful Accounts',type:'contraAsset',plain:'the part of what customers owe that the shop expects never to receive',lessonOnly:true},
  badDebt:{name:'Bad Debt Expense',type:'expense',plain:'the cost of bills that customers will never pay',lessonOnly:true}

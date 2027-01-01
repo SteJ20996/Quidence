@@ -11,7 +11,7 @@ Lesson 4 counts revenue in the month of the work, even if the customer pays late
 - Four steps: the loss comes late when the shop waits; estimate it in the month of the work; write off one bill; estimate again every month. The order starts with the problem, so that the two new accounts answer a question that is already there.
 - A model of one invented shop in October and November. It records the same lost bill in two ways, with and without an estimate, and shows both months side by side. The learner can change the expected loss, the bill that is written off, and what customers owe at the end of November.
 - Two sets of three questions. The two asked before the lesson use no term that the lesson explains.
-- The accounts Bad Debt Expense and Allowance for Doubtful Accounts. Only this lesson uses them, and the practice does not offer them.
+- The accounts Bad Debt Expense and Allowance for Doubtful Accounts. Only this lesson used them at first. Part 7 of the practice, added later the same day, offers them too (`accounting-practice-unpaid-20270101.md`).
 - One correction in the core that nobody could see yet: what a shop has for the next twelve months (`currentPart`) now takes an allowance away. No page used it with an allowance before.
 
 The ranges of the controls are chosen so that the allowance never falls below zero and the second estimate always adds something. Both can happen in a real shop; see Limits.
@@ -51,7 +51,7 @@ What is known about learners is thin:
 - The text says that a wrong estimate is made up for in the next one. The cases in which the allowance is too small for a write-off, or already larger than it should be, are not shown. The model cannot reach them.
 - Tax rules are different. For U.S. income tax most businesses may not deduct an estimate (IRS Publication 334, "you must use the specific charge-off method", <https://www.irs.gov/publications/p334>). Taxes are outside this course, and the lesson only says that income tax has its own rules for bad debts.
 - What happens when a customer pays after the write-off is told in two sentences. The model does not show it.
-- The rest of the course, its practice and its projects still take for granted that customers pay.
+- The other lessons, parts 1 to 6 of the practice and the projects still take for granted that customers pay. Part 7 of the practice does not.
 - No accounting teacher has read the lesson, and no learner has been watched using it.
 
 ## Reading by a second AI
