@@ -45,7 +45,7 @@ So research does not prove that the added facts help. They are there for a simpl
 - **Browser.** Before the prediction only the facts and the question are there. Afterwards the whole text is there, paragraph by paragraph, next to what was asked.
 - **Readers.** Two AI readers read the whole course in the learner's order, each without knowing what had been found before. The first read the old version. Its list of questions that cannot be understood held all 13 that had been found by reading the page, and added the titles. The second read the new version, answered every prediction before reading on, had what it needed for all 32, and found no wrong sum. It also listed 16 places that could still mislead, and seven statements that were too wide or too narrow. Most of these are corrected: for example, the hint in lesson 1 called every payment to come a liability, also one for work that has not been done yet.
 - **Planted mistakes.** Seven in a copy: two wrong amounts in the added facts, an answer among the facts, the facts of one step removed, all paragraphs joined, a wrong amount in the new sentence of lesson 7, and a page that does not show the facts. The tests find all seven.
-- **Suites.** The 50 accounting tests and `npm test` pass. The browser suites are still running; their result follows.
+- **Suites.** The 50 accounting tests and `npm test` pass. All 28 browser suites pass in both fonts (56 of 56).
 
 ## What was left as it is, on purpose
 
