@@ -1,8 +1,10 @@
 name: Coordinate Geometry projects
+# A merge does not run the same checks again: what lands on main is what the pull request tested.
+# After a direct push to main, or when main moved after the last run, start them by hand
+# (Actions, this workflow, Run workflow).
 on:
-  push:
-    branches: [main]
   pull_request:
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:

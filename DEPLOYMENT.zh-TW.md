@@ -40,6 +40,8 @@ Worker 名稱必須與設定的 `name` 完全一致。不要把 Project name 改
 
 修改通過 PR 審核並合併到 `main` 後，Cloudflare 自動發布。Cloudflare 的建置指令獨立執行 Node 檢查；GitHub Actions 另外執行完整 Chromium 迴歸。Cloudflare 不會自動等待所有 GitHub Actions 檢查，所以應先等 PR 檢查通過再合併。
 
+GitHub Actions 只在 PR 上檢查，合併後不再重跑一次，因為合併進 `main` 的內容就是 PR 測過的內容。如果直接推到 `main`，或 PR 最後一次檢查之後 `main` 又變了，請到 GitHub 的 **Actions → 選擇檢查 → Run workflow** 手動執行。
+
 Qidolab 可以直接發布儲存庫根目錄；Quidence 的儲存庫還含開發、審閱和後端檔案，因此始終只發布建置腳本生成的 `static-release/`。不要將 `assets.directory` 改為 `.` 或 `./dist`，也不要將 `npm start` 用作部署指令。
 
 建置腳本要求目標輸出目錄不存在。Cloudflare 應使用乾淨 checkout；若重新執行時提示輸出目錄已存在，先清除該次建置工作區中的生成目錄或重新開始乾淨建置，不要向舊目錄追加檔案。
