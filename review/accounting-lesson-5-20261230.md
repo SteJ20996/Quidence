@@ -16,6 +16,8 @@ Lessons 1 to 4 and the practice stop on the last day of a month. Nothing said wh
 
 Closing itself is not practiced yet. The practice still ends with the statements.
 
+Added on 31 December 2026: it is practiced now, in part 6 of the practice. See `accounting-practice-closing-20261231.md`.
+
 ## The rules, and where they come from
 
 No accounting textbook was opened for the text. The rules were known beforehand and compared with short search excerpts from the pages below. None of the pages was opened in full.

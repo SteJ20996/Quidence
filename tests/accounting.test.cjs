@@ -296,7 +296,7 @@ test('closing the books of either practice month leaves the permanent accounts o
  for(const [set,equity]of[[ONE,5965],[TWO,7376]]){const e=set.books.map(x=>x.entry),c=A.closingEntries(e),after=[...e,...Object.values(c)],b=A.balances(after);
   assert.deepEqual(Object.keys(c),['revenue','expenses','withdrawals']);assert.equal(b.capital,equity);assert.equal(A.balanceSheet(e).equity,equity);assert.equal(A.balanceSheet(after).equity,equity);assert.deepEqual(A.cashFlow(after),A.cashFlow(e));
   for(const id of A.IDS)if(A.countsOnePeriod(id))assert.equal(b[id],0,id);else if(id!=='capital')assert.equal(b[id],A.balances(e)[id],id);assert.deepEqual(A.closingEntries(after),{});}
- assert.match(P.view(full(),{part:'books'}),/Lesson 5 shows how these books are closed, so that April can begin\./);
+ assert.match(P.view(full(),{part:'books'}),/In part 6 you close these books, so that April can begin\. Lesson 5 explains how\./);
 });
 test('the lessons run from the prediction to the report through the shared course page',()=>{
  const h=harness('accounting');
@@ -346,10 +346,10 @@ test('amounts are read as a learner writes them',()=>{
  for(const [s,n]of[['600',600],['$600',600],['1,200',1200],[' 15.00 ',15],['0.5',.5]])assert.equal(B.parseAmount(s),n,s);for(const s of['','abc','-5','6e2','1/2','600 dollars',null])assert.equal(B.parseAmount(s),null,String(s));
 });
 
-const run=(answers,items,make)=>({set:B.SETS.find(s=>[s.sort,s.mistakes,s.read,s.cash].includes(items)).set,startedAt:NOW,answers:items.slice(0,answers).map((x,i)=>({item:x.id,reason:'The shop has it.',unsure:false,at:NOW,...make(x,i)}))});
+const run=(answers,items,make)=>({set:B.SETS.find(s=>[s.sort,s.mistakes,s.read,s.cash,s.close].includes(items)).set,startedAt:NOW,answers:items.slice(0,answers).map((x,i)=>({item:x.id,reason:'The shop has it.',unsure:false,at:NOW,...make(x,i)}))});
 // The right answer to a question about the statements, as a learner would type or choose it.
-const solved=x=>({answer:x.marks?B.alone(x.marks).join(' '):x.options?x.answer:x.id[1]==='2'?String(Math.round(x.value)):x.id[1]==='5'?x.value.toFixed(1):A.money(x.value)});
-function full(level='sides',set=ONE){const r=B.fresh();r.sort.push(run(12,set.sort,s=>({choice:s.answer})));r.mistakes.push(run(10,set.mistakes,m=>({what:m.what,income:B.incomeAnswer(m)})));r.read.push(run(9,set.read,solved));r.cash.push(run(9,set.cash,solved));
+const solved=x=>({answer:x.starts?B.closing(x.of).starts.join(' '):x.close?{...B.closeKey(x),amount:A.money(B.closeKey(x).amount)}:x.marks?B.alone(x.marks).join(' '):x.options?x.answer:x.id[1]==='2'?String(Math.round(x.value)):x.id[1]==='5'?x.value.toFixed(1):A.money(x.value)});
+function full(level='sides',set=ONE){const r=B.fresh();r.sort.push(run(12,set.sort,s=>({choice:s.answer})));r.mistakes.push(run(10,set.mistakes,m=>({what:m.what,income:B.incomeAnswer(m)})));r.read.push(run(9,set.read,solved));r.cash.push(run(9,set.cash,solved));r.close.push(run(9,set.close,solved));
  r.books.push({set:set.set,level,startedAt:NOW,actions:set.books.map(x=>({type:'try',entry:x.id,at:NOW,...answer(x,level)}))});return r;}
 test('a record keeps the answers only, and results are worked out from it',()=>{
  for(const set of B.SETS){const r=full('sides',set),again=B.hydrate(JSON.stringify(r));assert.deepEqual(again,r);assert.doesNotMatch(JSON.stringify(r),/correct|score/);
@@ -360,12 +360,12 @@ test('a record keeps the answers only, and results are worked out from it',()=>{
  const w=B.summary(B.hydrate(wrong).books[0]);assert.deepEqual([w.posted,w.first,w.shown,w.kinds.account],[3,2,1,1]);
 });
 test('a record that does not fit is refused as a whole',()=>{
- const broken=[r=>{r.schema='other';},r=>{r.version=2;},r=>{r.sort='';},r=>{r.sort[0].set=2;},r=>{r.books[0].set=2;},r=>{r.mistakes[0].set=3;},r=>{delete r.sort[0].set;},r=>{r.sort[0].answers[0].choice='both';},r=>{r.sort[0].answers[0].item='s2';},r=>{r.sort[0].answers[0].reason=null;},r=>{delete r.sort[0].answers[0].reason;},r=>{r.sort[0].answers[0].shownAt='soon';},r=>{r.sort[0].answers[0].reason='x'.repeat(B.TEXT_LIMIT+1);},r=>{r.sort[0].answers.push(r.sort[0].answers[0]);},r=>{r.mistakes[0].answers[0].income='up';},r=>{r.books[0].level='hard';},r=>{r.books[0].actions[0].entry='b2';},r=>{r.books[0].actions[0].lines.pop();},r=>{r.books[0].actions[0].equity='';},r=>{r.books[0].actions[0].at='soon';},r=>{r.books[0].actions[0].lines[0].account='constructor';},r=>{r.books[0].actions[0].type='edit';},r=>{r.read='';},r=>{r.read=null;},r=>{r.cash='';},r=>{r.cash=null;},r=>{r.cash[0].set=2;},r=>{r.cash[0].answers[1].answer='s5';},r=>{r.cash[0].answers[2].answer='much';},r=>{r.read[0].set=2;},r=>{r.read[0].answers[0].answer='up';},r=>{r.read[0].answers[1].answer='many';},r=>{r.read[0].answers[1].answer=17;},r=>{r.read[0].answers[1].answer='1'.repeat(41);},r=>{r.read[0].answers.push(r.read[0].answers[0]);}];
+ const broken=[r=>{r.schema='other';},r=>{r.version=2;},r=>{r.sort='';},r=>{r.sort[0].set=2;},r=>{r.books[0].set=2;},r=>{r.mistakes[0].set=3;},r=>{delete r.sort[0].set;},r=>{r.sort[0].answers[0].choice='both';},r=>{r.sort[0].answers[0].item='s2';},r=>{r.sort[0].answers[0].reason=null;},r=>{delete r.sort[0].answers[0].reason;},r=>{r.sort[0].answers[0].shownAt='soon';},r=>{r.sort[0].answers[0].reason='x'.repeat(B.TEXT_LIMIT+1);},r=>{r.sort[0].answers.push(r.sort[0].answers[0]);},r=>{r.mistakes[0].answers[0].income='up';},r=>{r.books[0].level='hard';},r=>{r.books[0].actions[0].entry='b2';},r=>{r.books[0].actions[0].lines.pop();},r=>{r.books[0].actions[0].equity='';},r=>{r.books[0].actions[0].at='soon';},r=>{r.books[0].actions[0].lines[0].account='constructor';},r=>{r.books[0].actions[0].type='edit';},r=>{r.read='';},r=>{r.read=null;},r=>{r.cash='';},r=>{r.cash=null;},r=>{r.cash[0].set=2;},r=>{r.cash[0].answers[1].answer='s5';},r=>{r.cash[0].answers[2].answer='much';},r=>{r.close='';},r=>{r.close=null;},r=>{r.close[0].set=2;},r=>{r.close[0].answers[0].answer='revenue cash';},r=>{r.close[0].answers[1].answer='2100';},r=>{r.close[0].answers[1].answer.credit='revenue';},r=>{r.close[0].answers[1].answer.debit='note';},r=>{r.close[0].answers[1].answer.amount=2100;},r=>{r.close[0].answers[1].answer.amount='all';},r=>{r.close[0].answers[4].answer='much';},r=>{r.read[0].set=2;},r=>{r.read[0].answers[0].answer='up';},r=>{r.read[0].answers[1].answer='many';},r=>{r.read[0].answers[1].answer=17;},r=>{r.read[0].answers[1].answer='1'.repeat(41);},r=>{r.read[0].answers.push(r.read[0].answers[0]);}];
  for(const [i,change]of broken.entries()){const r=full();change(r);assert.equal(B.hydrate(r),null,'change '+i);}
  for(const x of['{broken','null','[]',null,undefined,5])assert.equal(B.hydrate(x),null);
 });
 test('the panel shows each question, check and result, and writes nothing a learner typed as markup',()=>{
- const empty=B.fresh();for(const part of['sort','books','mistakes','read','cash'])clean(P.view(empty,{part}),part);
+ const empty=B.fresh();for(const part of['sort','books','mistakes','read','cash','close'])clean(P.view(empty,{part}),part);
  for(const set of B.SETS)for(const n of[0,1,5,12]){const r=B.fresh();r.sort.push(run(n,set.sort,(s,i)=>({choice:i!==2?s.answer:s.answer==='asset'?'neither':'asset'})));const html=P.view(r,{part:'sort'});clean(html,'sort '+n);assert.match(html,n===12?/11 of 12 right/:new RegExp(`${n+1} of 12`));if(n&&n<12){const asked=P.view(r,{part:'sort',at:n-1}),open=P.view(r,{part:'sort',at:n-1,shown:true});clean(asked,'sort answered');clean(open,'sort answer opened');assert.match(asked,/Want to see the answer\?/);assert.doesNotMatch(asked,/id="q-answer"/,'The answer waits until the learner asks');assert.match(open,/id="q-answer"/);}}
  for(const set of B.SETS)set.mistakes.forEach((m,i)=>{const r=B.fresh();r.mistakes.push(run(i+1,set.mistakes,x=>({what:x.what,income:B.incomeAnswer(x)})));const html=P.view(r,{part:'mistakes',at:i,shown:true});clean(html,m.id);assert.match(html,/Right\./);assert.equal(/What should have been written/.test(html),!!m.right,m.id);
   // The effect named under the right entry agrees with the answer about net income.
@@ -374,7 +374,7 @@ test('the panel shows each question, check and result, and writes nothing a lear
  const done=P.view(full(),{part:'books'});for(const s of['made $365 in March, but its everyday work used up $300 of cash','10,130','5,965','Balance sheet, March 31'])assert(done.includes(s),s);
  const june=P.view(full('sides',TWO),{part:'books'});for(const s of['made $1,126 in June, and its everyday work brought in $1,410 of cash','12,660','7,376','Balance sheet, June 30'])assert(june.includes(s),s);
  // Where the next round goes: to new questions the first time, and back to the earlier ones after that.
- for(const part of['sort','books','mistakes','read','cash']){const once=full(),twice=full();twice[part].push(full('sides',TWO)[part][0]);assert.match(P.view(once,{part}),/(?:new questions, about another shop|another shop, with new events): Cedar Row/,part);const back=P.view(twice,{part});assert.match(back,/(?:goes back to the questions about|the books of) Pebble Lane/,part);for(const s of B.SETS)assert(back.includes(`<small>${s.shop.name}`),'the list of rounds says which questions they had');}
+ for(const part of['sort','books','mistakes','read','cash','close']){const once=full(),twice=full();twice[part].push(full('sides',TWO)[part][0]);assert.match(P.view(once,{part}),/(?:new questions, about another shop|another shop, with new events): Cedar Row/,part);const back=P.view(twice,{part});assert.match(back,/(?:goes back to the questions about|the books of) Pebble Lane/,part);for(const s of B.SETS)assert(back.includes(`<small>${s.shop.name}`),'the list of rounds says which questions they had');}
  assert.match(P.view(full('sides',TWO),{part:'mistakes',at:0}),/July’s net income is…/);
  const evil=B.fresh();evil.sort.push(run(1,ONE.sort,()=>({choice:'asset',reason:'<img src=x onerror=alert(1)>'})));for(const shown of[false,true])assert.doesNotMatch(P.view(evil,{part:'sort',at:0,shown}),/<img/);
  // A reason is asked for after an answer without one, and an answer never waits for it.
@@ -429,11 +429,11 @@ test('part 4 shows the statements that part 2 ends with, takes the month that wa
  const told=/If you want to work them out yourself first/;assert.match(P.view(B.fresh(),{part:'read'}),told);assert.match(P.view({...B.fresh(),books:[half]},{part:'read'}),told);assert.doesNotMatch(P.view({...B.fresh(),books:books(TWO)},{part:'read'}),told);assert.match(P.view({...B.fresh(),books:books(TWO)},{part:'read'}),/Cedar Row/);
  assert.match(P.view(full(),{part:'books'}),/data-bp="go-read"/);
  // A record that was saved before part 4: every answer stays, and nothing is written until the learner does something.
- const old=full();delete old.read;delete old.cash;const text=JSON.stringify(old),map=new Map([[B.SCHEMA,text]]),host={innerHTML:'',events:{},addEventListener(k,f){this.events[k]=f;},querySelector:()=>null,querySelectorAll:()=>[]},up=B.hydrate(text);assert.deepEqual(up,{...old,read:[],cash:[]});
+ const old=full();delete old.read;delete old.cash;delete old.close;const text=JSON.stringify(old),map=new Map([[B.SCHEMA,text]]),host={innerHTML:'',events:{},addEventListener(k,f){this.events[k]=f;},querySelector:()=>null,querySelectorAll:()=>[]},up=B.hydrate(text);assert.deepEqual(up,{...old,read:[],cash:[],close:[]});
  const panel=P.mount(host,{getItem:k=>map.get(k)??null,setItem:(k,v)=>map.set(k,v)});assert.equal(panel.ui.saving,undefined);assert.equal(map.get(B.SCHEMA),text);assert.match(host.innerHTML,/12 of 12 right/);
  const press=(k,v)=>host.events.click({target:{closest:s=>s==='[data-'+k+']'?{dataset:{[k==='bp'?'bp':'bpPart']:v}}:null},preventDefault(){}});press('bp-part','read');press('bp','start-read');const now=JSON.parse(map.get(B.SCHEMA));assert.deepEqual([now.sort,now.books,now.mistakes],[old.sort,old.books,old.mistakes]);assert.deepEqual(now.read.map(r=>[r.set,r.answers.length]),[[1,0]]);
  // What was published in the other parts has not changed.
- const {createHash}=require('crypto'),print=x=>createHash('sha256').update(JSON.stringify(x)).digest('hex').slice(0,12);assert.deepEqual(B.SETS.map(s=>[s.sort,s.books,s.mistakes,s.read].map(print)),[["aae30fe27b37","df197017e33e","49ee244303b3","d27bc4cbffde"],["1287f898ceac","1ca0f8569238","33b5a9c78f4e","355668c92757"]]);
+ const {createHash}=require('crypto'),print=x=>createHash('sha256').update(JSON.stringify(x)).digest('hex').slice(0,12);assert.deepEqual(B.SETS.map(s=>[s.sort,s.books,s.mistakes,s.read,s.cash].map(print)),[["aae30fe27b37","df197017e33e","49ee244303b3","d27bc4cbffde","63c37c424984"],["1287f898ceac","1ca0f8569238","33b5a9c78f4e","355668c92757","97b2152fed01"]]);
 });
 // Part 5. The key is written by hand here: the lines that are in one record only, and what each question comes to.
 const CASH_KEY=[['s5 s6 b5 b6','add',6255,'receivable',6075,'may12','rest',855,'account'],['s5 s6 b2 b5 b7 b8','nothing',9870,'fee',9955,'out','ask','bank','owed']];
@@ -487,13 +487,83 @@ test('part 5 shows the two records with every question, never an answer before i
  // The fee of the bank is named in part 5, and is still not an account of part 2.
  assert.doesNotMatch(P.view({...B.fresh(),books:[{set:1,level:'effects',startedAt:NOW,actions:[]}]},{part:'books'}),/Bank Fees/);
  // A record that was saved before part 5: nothing is written until the learner does something, and every answer stays.
- const old=full();delete old.cash;const text=JSON.stringify(old),map=new Map([[B.SCHEMA,text]]),host={innerHTML:'',events:{},addEventListener(k,f){this.events[k]=f;},querySelector:()=>null,querySelectorAll:()=>[]};assert.deepEqual(B.hydrate(text),{...old,cash:[]});
+ const old=full();delete old.cash;delete old.close;const text=JSON.stringify(old),map=new Map([[B.SCHEMA,text]]),host={innerHTML:'',events:{},addEventListener(k,f){this.events[k]=f;},querySelector:()=>null,querySelectorAll:()=>[]};assert.deepEqual(B.hydrate(text),{...old,cash:[],close:[]});
  P.mount(host,{getItem:k=>map.get(k)??null,setItem:(k,v)=>map.set(k,v)});assert.equal(map.get(B.SCHEMA),text);
  const press=(k,v)=>host.events.click({target:{closest:s=>s==='[data-'+k+']'?{dataset:{[k==='bp'?'bp':'bpPart']:v}}:null},preventDefault(){}});press('bp-part','cash');assert.equal(map.get(B.SCHEMA),text);press('bp','start-cash');const now=JSON.parse(map.get(B.SCHEMA));for(const part of['sort','books','mistakes','read'])assert.deepEqual(now[part],old[part],part);assert.deepEqual(now.cash.map(r=>[r.set,r.answers.length]),[[1,0]]);
 });
+// Part 6. The key is written by hand here: which accounts start again, the three entries, and what each question comes to.
+const STARTS='withdrawals revenue rent suppliesUsed wages depreciation interest';
+const CLOSE_KEY=[[STARTS,['revenue','capital',2100],['capital','expenses',1735],['capital','withdrawals',400],5965,'capital',0,'turned',6165],[STARTS,['revenue','capital',2450],['capital','expenses',1324],['capital','withdrawals',550],7376,'equity','adjusting','left',6576]];
+const entryOf=([debit,credit,amount])=>({debit,credit,amount:String(amount)});
+test('the nine questions of part 6 match a key written by hand, and every number comes out of the books of part 2',()=>{
+ B.SETS.forEach((set,k)=>{const q=set.close,e=set.books.map(x=>x.entry),b=A.balances(e),i=A.incomeStatement(e),r=i.totalRevenue,x=i.totalExpenses,w=b.withdrawals,a=b.capital,net=r-x,end=a+net-w,c=B.closing(set.set);
+  assert.deepEqual(q.map(y=>y.id),CLOSE_KEY[k].map((_,n)=>'hj'[k]+(n+1)));assert(q.every(y=>y.of===set.set));
+  assert.deepEqual(c.starts,c.accounts.filter(id=>['revenue','expense','contraEquity'].includes(A.ACCOUNTS[id].type)));assert.equal(c.accounts.length,k?18:19);
+  q.forEach((y,n)=>{const key=CLOSE_KEY[k][n],given=Array.isArray(key)?entryOf(key):String(key);assert(B.readable(y,given),y.id);assert.equal(B.readRight(y,given),true,y.id);assert.equal(B.readSlip(y,given),'',y.id);assert(y.text.length<330&&y.why.length>40,y.id);
+   if(y.options){assert.equal(y.answer,key);const ids=y.options.map(o=>o[0]);assert.equal(new Set(ids).size,4);assert.deepEqual(y.slips.map(v=>v[0]).sort(),ids.filter(v=>v!==y.answer).sort(),y.id+': every other choice has its message');}
+   else if(y.close){assert.deepEqual(B.closeKey(y),{debit:key[0],credit:key[1],amount:key[2]});for(const [v,say]of y.slips){assert.notEqual(v,key[2]);assert.equal(B.readSlip(y,entryOf([key[0],key[1],v])),say,y.id+v);}}
+   else if(!y.starts){assert.equal(new Set(y.slips.map(v=>v[0])).size,y.slips.length,y.id);for(const [v,say]of y.slips){assert.notEqual(v,y.value,y.id);assert.equal(B.readSlip(y,String(v)),say);}assert.equal(y.shown,A.money(y.value));}});
+  const has=(y,list)=>assert.deepEqual([...new Set(list)].sort(),y.slips.map(v=>v[0]).sort(),y.id),late=b.depreciation+b.interest;
+  has(q[1],[net,a,r+b.unearned]);has(q[2],[x+w,x-late,x-b.depreciation,x-b.interest,net,r,...(k?[b.rent+b.suppliesUsed]:[])]);has(q[3],[net]);
+  assert.equal(q[4].value,end);has(q[4],[a,end+w,end+x,end-r,end+2*w,end+2*x,a+r+x+w,a-r+x+w,a-r-x-w,net,a+r,...(k?[net-w]:[net-w,w-net])]);
+  // What the closing changes, and what it leaves alone: the same four amounts, before and after.
+  const all=[...e,...c.steps],after=A.balances(all),same={cash:after.cash===b.cash,debts:A.totals(all).liabilities===A.totals(e).liabilities,equity:A.balanceSheet(all).equity===A.balanceSheet(e).equity,capital:after.capital===a,drawn:after.withdrawals===w,revenue:after.revenue===r};
+  assert.deepEqual(q[5].options.filter(([id])=>same[id]===!!k).map(o=>o[0]),[q[5].answer]);
+  assert.deepEqual([A.incomeStatement(all).netIncome,A.incomeStatement(all).totalRevenue],[0,0]);if(!k){assert.equal(q[6].value,0);has(q[6],[net,end,r,b.unearned]);}
+  // The helper's list: what each choice would leave in the account, and the one that fits what the list shows.
+  const [id,held]=k?['withdrawals',w]:['wages',b.wages],left=n=>A.balances([...e,...(n?[{lines:[A.line('capital',n>0?'debit':'credit',Math.abs(n)*held),A.line(id,n>0?'credit':'debit',Math.abs(n)*held)]}]:[])])[id],shown=A.balances(B.helped(q[7])),ways=k?{fine:0,turned:left(-1),expenses:left(1),left:left(0)}:{left:left(0),turned:left(-1),twice:left(2),fine:0};
+  assert.deepEqual(Object.keys(ways),q[7].options.map(o=>o[0]));assert.deepEqual(Object.keys(ways).filter(v=>ways[v]===shown[id]),[q[7].answer]);assert.equal(shown.capital-end,k?w:2*held);assert(A.balanced({lines:A.trialBalance(B.helped(q[7])).rows}));
+  for(const v of A.IDS)if(v!==id&&v!=='capital')assert.equal(shown[v],after[v],v);if(k)assert(q[7].slips.some(([v,s])=>v==='turned'&&s.includes(A.money(ways.turned))));else assert.deepEqual([ways.twice,ways.turned],[-held,2*held]);
+  // The next month, closed in the same way.
+  const [earned,spent,took]=k?[1000,1500,300]:[1900,1200,500],month=[A.entry('cash','revenue',earned,'operating'),A.entry('wages','cash',spent,'operating'),A.entry('withdrawals','cash',took,'financing')],last=[...all,...month],net2=earned-spent,closed=A.balances([...last,...Object.values(A.closingEntries(last))]).capital;
+  assert.equal(A.balances(last).capital,end);assert.equal(closed,q[8].value);
+  has(q[8],[end,closed+took,closed+spent,closed-earned,closed+2*took,a+net2-took,net2-took,net2,...(k?[end-net2-took]:[])]);
+  // Every dollar amount that is written anywhere in these questions is one of the numbers of the month, and every sum is right.
+  const known=new Set([...Object.values(b),r,x,net,end,2*held,-net2,earned,spent,took,closed]),said=JSON.stringify(q.map(y=>[y.text,y.why,y.shown||'',y.options||[],y.slips||[]].flat(3).filter(v=>typeof v==='string')));
+  for(const [,v]of said.matchAll(/\$([\d,]+)/g))assert(known.has(Number(v.replace(/,/g,''))),set.shop.name+': $'+v);let sums=0;
+  for(const [,l,v]of said.matchAll(/((?:[\d,]+ [+−] )+[\d,]+) = ([\d,]+)/g)){sums++;assert.equal(l.replace(/,/g,'').replace(/−/g,'-').replace(/ /g,'').match(/[+-]?\d+/g).reduce((n,t)=>n+Number(t),0),Number(v.replace(/,/g,'')),l);}assert.equal(sums,3,set.shop.name);});
+});
+test('a closing entry is checked for its accounts, its sides and its amount, and each mistake is named',()=>{
+ const [,rev,exp,drawn]=ONE.close,say=(y,...e)=>B.readSlip(y,entryOf(e));
+ for(const y of[rev,exp,drawn]){const {debit,credit,amount}=B.closeKey(y);assert.match(say(y,credit,debit,amount),/^These are the right accounts, on the wrong sides\./,y.id);assert.match(say(y,debit,credit,amount+1),/^Both accounts are right, each on its own side\. Look at the amount again\.$/,y.id);
+  for(const t of['$'+amount,amount.toLocaleString('en-US'),amount+'.00'])assert.equal(B.readRight(y,{debit,credit,amount:t}),true,t);
+  // Every pair of accounts but the right one is wrong and brings a message.
+  for(const [p]of B.CLOSERS)for(const [q]of B.CLOSERS){const g=entryOf([p,q,amount]);assert.equal(B.readable(y,g),p!==q,p+q);if(p!==q){const right=p===debit&&q===credit;assert.equal(B.readRight(y,g),right,y.id+p+q);assert.equal(B.readSlip(y,g).length>20,!right,y.id+p+q);}}}
+ assert.match(say(rev,'capital','revenue',2100),/Repair Revenue holds its amount on the credit side/);assert.match(say(exp,'expenses','capital',1735),/The five expense accounts hold their amounts on the debit side/);
+ assert.match(say(exp,'cash','expenses',1735),/No money moves/);assert.match(say(exp,'revenue','expenses',1735),/That account is missing here/);assert.match(say(drawn,'capital','expenses',400),/has to empty Owner’s Withdrawals/);
+ for(const bad of[undefined,null,'2100',{},{debit:'revenue',credit:'capital'},{debit:'revenue',credit:'capital',amount:''},{debit:'revenue',credit:'capital',amount:'-2100'},{debit:'constructor',credit:'capital',amount:'1'},{debit:'revenue',credit:'capital',amount:'1'.repeat(41)}])assert.equal(B.readable(rev,bad),false,JSON.stringify(bad));
+});
+test('accounts are marked in the order of the list, and what was missed or marked too much is named',()=>{
+ const y=ONE.close[0],all=B.closing(1).accounts;for(const bad of['','revenue withdrawals','revenue revenue','bankFees',' revenue',undefined])assert.equal(B.readable(y,bad),false,String(bad));
+ for(const id of B.closing(1).starts){const less=STARTS.split(' ').filter(v=>v!==id).join(' ');assert(B.readable(y,less));assert.equal(B.readRight(y,less),false,id);assert.match(B.readSlip(y,less),/^You found 6 of the 7 accounts\./);assert.equal(/Owner’s Withdrawals is one of them/.test(B.readSlip(y,less)),id==='withdrawals');}
+ for(const id of all.filter(v=>!STARTS.split(' ').includes(v))){const more=all.filter(v=>v===id||STARTS.split(' ').includes(v)).join(' ');assert.equal(B.readRight(y,more),false,id);assert(B.readSlip(y,more).startsWith('One account that you marked carries on: '+A.ACCOUNTS[id].name+' ('),id);}
+ assert.match(B.readSlip(y,all.join(' ')),/^12 accounts that you marked carry on, among them Cash/);
+});
+test('part 6 shows the accounts as they are at each question, never an answer before it is asked for, and leaves older records as they are',()=>{
+ const zero=html=>(html.match(/<small>closed<\/small>/g)||[]).length,tables=html=>(html.match(/<table/g)||[]).length;
+ B.SETS.forEach((set,k)=>{const say=n=>A.money(n).slice(1),[,[,,r],[,,x],[,,w],end]=CLOSE_KEY[k],a=k?6800:6000;for(let n=0;n<=9;n++){const rec=B.fresh();rec.close.push(run(n,set.close,solved));const html=P.view(rec,{part:'close'});clean(html,'close '+n);assert.match(html,n===9?/9 of 9 right/:new RegExp(`${n+1} of 9`));
+   assert.equal((html.match(/type="checkbox" name="bp-answer"/g)||[]).length,n?0:B.closing(set.set).accounts.length);assert.doesNotMatch(html,/starts again/);assert.equal(tables(html),n===9?2:k&&n===6?0:1);assert.equal(zero(html),[0,0,1,6,0,7,k?0:7,0,7,0][n],'emptied accounts at question '+(n+1));
+   const books=html.slice(html.indexOf('<h3 class="books-heading">'));if(n===2)assert(books.includes(`<td>${say(a+r)}</td>`)&&!html.includes(say(x)));if(n===3)assert(books.includes(`<td>${say(end+w)}</td>`));if(n<=4)assert(!html.includes(say(end)),'the new amount is not on the page before it is asked for: '+n);if(n===4)for(const v of[a,r,x,w])assert(books.includes(`<td>${say(v)}</td>`));if(n===7)assert(books.includes(k?'<td>550</td>':'<td>1,500</td>'));if(n===8)assert(books.includes('The accounts after the closing of '+set.month));if(n===9){assert(html.includes('The books when '+set.next+' begins'));assert.equal((html.match(/Withdrawals|Expense<|Repair Revenue</g)||[]).length,0,'only permanent accounts are left');}
+   if(n){const y=set.close[n-1],asked=P.view(rec,{part:'close',at:n-1}),open=P.view(rec,{part:'close',at:n-1,shown:true});clean(asked,y.id);clean(open,y.id);assert.match(asked,/Want to see the answer\?/);assert.doesNotMatch(asked,/id="q-answer"|starts again/);assert.match(open,/Right\./);assert.equal((open.match(/starts again/g)||[]).length,n===1?7:0);assert.equal(tables(open)-tables(asked),y.close?1:0,'the entry is written out');
+    if(y.close)assert.equal((open.match(/<option value="[a-z]+" selected>/g)||[]).length,2);
+    const wrong=y.starts?[['revenue',B.readSlip(y,'revenue')]]:y.close?y.slips.map(([v,s])=>[{...B.closeKey(y),amount:String(v)},s]):y.slips.map(([v,s])=>[String(v),s]);
+    for(const [v,s]of wrong){const m=JSON.parse(JSON.stringify(rec));m.close[0].answers[n-1].answer=v;assert(B.hydrate(m),y.id);const miss=P.view(m,{part:'close',at:n-1,shown:true});clean(miss,y.id);assert.match(miss,/Not yet\./);assert(miss.includes(s.replace(/&/g,'&amp;')),y.id);if(n===9)assert.match(P.view(m,{part:'close'}),/8 of 9 right/);}}}});
+ assert.doesNotMatch(P.view(full(),{part:'close'})+P.view(B.fresh(),{part:'close'}),/optional/i);
+ // Like part 4, it takes the month that was finished last in part 2, then the other one.
+ const books=(...sets)=>sets.map(s=>full('effects',s).books[0]),next=(b,...r)=>B.nextFor({...B.fresh(),books:b,close:r.map(set=>({set}))},'close');
+ assert.deepEqual([next([]),next(books(ONE)),next(books(ONE,TWO)),next(books(ONE,TWO),2),next(books(ONE),1),next([],1)],[1,1,2,1,2,2]);
+ const told=/These are the books that you can keep yourself in part 2/;assert.match(P.view(B.fresh(),{part:'close'}),told);assert.doesNotMatch(P.view({...B.fresh(),books:books(TWO)},{part:'close'}),told);assert.match(P.view({...B.fresh(),books:books(TWO)},{part:'close'}),/June is over at Cedar Row/);
+ for(const part of['books','cash'])assert.match(P.view(full(),{part}),/data-bp="go-close"/,part);
+ // What a learner typed as an amount is never written as markup.
+ const evil=B.fresh();evil.close.push(run(2,ONE.close,y=>y.close?{answer:{debit:'revenue',credit:'capital',amount:'"><img src=x>'}}:solved(y)));assert.equal(B.hydrate(evil),null);assert.doesNotMatch(P.view(evil,{part:'close',at:1}),/<img/);
+ // A record that was saved before part 6: nothing is written until the learner does something, and every answer stays.
+ const old=full();delete old.close;const text=JSON.stringify(old),map=new Map([[B.SCHEMA,text]]),host={innerHTML:'',events:{},addEventListener(k,f){this.events[k]=f;},querySelector:()=>null,querySelectorAll:()=>[]};assert.deepEqual(B.hydrate(text),{...old,close:[]});
+ P.mount(host,{getItem:k=>map.get(k)??null,setItem:(k,v)=>map.set(k,v)});assert.equal(map.get(B.SCHEMA),text);
+ const press=(k,v)=>host.events.click({target:{closest:s=>s==='[data-'+k+']'?{dataset:{[k==='bp'?'bp':'bpPart']:v}}:null},preventDefault(){}});press('bp-part','close');assert.equal(map.get(B.SCHEMA),text);press('bp','start-close');const now=JSON.parse(map.get(B.SCHEMA));for(const part of['sort','books','mistakes','read','cash'])assert.deepEqual(now[part],old[part],part);assert.deepEqual(now.close.map(r=>[r.set,r.answers.length]),[[1,0]]);
+});
 test('every item of the source inventory has an id of its own',()=>{
  const ids=JSON.parse(fs.readFileSync(path.join(root,'review/source-ledger.json'),'utf8')).items.map(x=>x.id);assert.equal(new Set(ids).size,ids.length);
- for(const s of B.SETS)for(const x of s.cash)assert(ids.includes('accounting-practice:accounting:'+x.id),x.id);
+ for(const s of B.SETS)for(const x of[...s.cash,...s.close])assert(ids.includes('accounting-practice:accounting:'+x.id),x.id);
 });
 // The examples before part 2: a key written by hand, and the panel at every stage in both levels.
 const WORKED={w1:['equipment','cash',400,'same',2],w2:['supplies','payable',150,'same',1],w3:['cash','revenue',60,'up',0]};
