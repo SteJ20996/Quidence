@@ -4,10 +4,10 @@
 
 ## 儲存庫設定
 
-- `wrangler.jsonc` 使用現有 Worker 名稱，只上傳 `static-release/` 中的靜態網站。
+- `wrangler.jsonc` 使用現有 Worker 名稱，上傳 `static-release/` 中的靜態網站，以及一段只處理課程碼的程式（`worker-release/`，由 `npm run build:static` 產生，不會變成公開檔案）。
 - `.node-version` 固定 Node.js `24.19.0`，與 `package.json` 和 GitHub Actions 一致。
 - 網域及路由繼續在 Cloudflare 控制台管理；設定不含 `route` 或 `routes`，並設定 `workers_dev: false`。正式網域和根網域重新導向不由這份設定修改。
-- `keep_vars: true` 保留現有控制台變數；本次靜態發布無需新增應用變數、資料庫或後端入口。
+- `keep_vars: true` 保留現有控制台變數。不需要資料庫。課程碼是選用的，見下面「課程碼」。
 
 2026-10-12：GitHub 部署設定已合併到 `main`，Cloudflare 控制台已連接儲存庫 `SteJ20996/AA01`，生產分支為 `main`。首次建置與正式網域發布仍待確認；以 Cloudflare 建置日誌和實際部署結果為準。
 
@@ -44,10 +44,36 @@ Qidolab 可以直接發布儲存庫根目錄；Quidence 的儲存庫還含開發
 
 建置腳本要求目標輸出目錄不存在。Cloudflare 應使用乾淨 checkout；若重新執行時提示輸出目錄已存在，先清除該次建置工作區中的生成目錄或重新開始乾淨建置，不要向舊目錄追加檔案。
 
+## 課程碼
+
+會計課一個碼，四個跨學科專題共用一個碼。**沒有設定碼的課程維持全部開放**，所以先合併、後設定，中間不會影響任何人。
+
+在 Cloudflare 開啟 **Workers & Pages → shy-thunder-f1c9 → Settings → Variables and Secrets**，類型都選 **Secret**：
+
+| 名稱 | 內容 |
+| --- | --- |
+| `COURSE_CODE_KEY` | 一串很長的隨機字（40 個字以上）。用來簽名，不給任何人。**先設這一個** |
+| `CODE_ACCOUNTING` | 會計課的碼。設好的那一刻，會計課就鎖起來 |
+| `CODE_CROSS_DISCIPLINARY` | 跨學科專題的碼 |
+
+- 碼至少要有 10 個英文字母或數字；太短的碼打不開任何東西。大小寫、空格和連字號都不計較。建議用隨機的 12 個字，不要用單字。
+- 一個欄位可以放幾個碼，用逗號或空格隔開，例如給學生一個、給買家一個。碼裡面不能有空格。
+- 輸入過的瀏覽器會記住，以後新增的課文也直接看得到。換一台裝置、換瀏覽器或清除網站資料之後，要再輸入一次。
+- **碼外流時：** 換一個新碼。舊碼立刻不能再用，已經進去的瀏覽器不受影響，還沒進去的買家要拿新碼。
+- **要把所有人都請出去時：** 換掉 `COURSE_CODE_KEY`，每個人都要重新輸入。
+- **要重新開放時：** 刪掉那門課的碼。
+- 預覽網址是公開的，也拿不到正式站的碼，所以 `wrangler.jsonc` 讓預覽網址永遠只給試讀內容。
+- 儲存庫公開的時候，任何人都能在 GitHub 上讀到全部課文和答案，課程碼擋不住。要認真收費，得先把儲存庫改成私有。
+
+哪些檔案受課程碼管，列在 `scripts/build-course-samples.cjs` 的 `FILES`；`wrangler.jsonc` 的 `run_worker_first` 要和它一致，測試會比對。
+
 ## 官方文件
 
 - [Workers Builds：連接現有 Worker 與名稱要求](https://developers.cloudflare.com/workers/ci-cd/builds/)
 - [Workers Builds 建置映像及 Node 版本覆蓋](https://developers.cloudflare.com/workers/ci-cd/builds/build-image/)
 - [靜態檔案目錄設定](https://developers.cloudflare.com/workers/static-assets/binding/)
 - [Wrangler：保留控制台變數及路由管理](https://developers.cloudflare.com/workers/wrangler/configuration/)
+- [Worker 先處理哪些網址（run_worker_first）](https://developers.cloudflare.com/workers/static-assets/binding/)
+- [Secrets](https://developers.cloudflare.com/workers/configuration/secrets/)
+- [預覽網址的設定與正式站分開](https://developers.cloudflare.com/workers/previews/configuration/)
 - [靜態回應的 _headers 支援](https://developers.cloudflare.com/workers/static-assets/headers/)

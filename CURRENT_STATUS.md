@@ -1,3 +1,10 @@
+## 2027-01-01 · Course codes, a pilot for Financial Accounting and the cross-disciplinary projects
+
+- **What:** the owner can lock Financial Accounting with one code, and the cross-disciplinary projects with one shared code, in Cloudflare's settings. Without a code in Cloudflare everything stays open, so this release locks nothing. When a course is locked, lesson 1 and project 1 stay open to everyone. A browser that has entered the code also gets what is added later. Design and limits: `review/course-codes-20270101.md`; the owner's steps: `DEPLOYMENT.zh-TW.md`.
+- **Saved answers:** never changed or hidden for good by a lock. Work in a locked part stays in the browser as it is and opens again with the code.
+- **Checked:** twelve unit tests, a browser test of a visitor and of a returning learner, and one run in Cloudflare's own runtime. `npm test` passes. All 28 browser suites pass in both fonts (56 of 56).
+- **Open:** the repository is public, so the codes protect nothing until the owner makes it private. One code for everyone can be passed on.
+
 ## 2027-01-01 · Financial Accounting: lesson 8, customers who never pay
 
 - **What:** an eighth lesson on bad debts: why waiting puts the loss in the wrong month, how a shop estimates it in the month of the work, why writing off a bill is no expense then, and how the next estimate makes up for a wrong one. It has a model of one invented shop that records the same lost bill in both ways, and two sets of three questions. Rules, sources and their gaps, and limits: `review/accounting-lesson-8-20270101.md`.

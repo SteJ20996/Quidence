@@ -5,8 +5,26 @@
   // Keep the existing production domain and routes managed in Cloudflare.
   "workers_dev": false,
   "keep_vars": true,
+  // The Worker answers only for the addresses below: the course-code check and the files that hold a course a code can
+  // open. Every other file is served without it. tests/course-codes.test.cjs compares the list with
+  // scripts/build-course-samples.cjs.
+  "main": "./worker-release/index.js",
   "assets": {
-    "directory": "./static-release"
+    "directory": "./static-release",
+    "binding": "ASSETS",
+    "run_worker_first": [
+      "/api/course-code",
+      "/assets/accounting-content.js",
+      "/assets/accounting-books.js",
+      "/assets/books-practice.js",
+      "/assets/accounting-project-bank.js",
+      "/cross-disciplinary/data.json"
+    ]
   },
-  "previews": {}
+  // Preview addresses are public and do not receive the production codes, so they never open a course in full.
+  "previews": {
+    "vars": {
+      "COURSE_SAMPLES_ONLY": "yes"
+    }
+  }
 }
