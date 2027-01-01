@@ -1,14 +1,8 @@
 name: Math Voice Lab checks
+# A merge does not run the same checks again: what lands on main is what the pull request tested.
+# After a direct push to main, or when main moved after the last run, start them by hand
+# (Actions, this workflow, Run workflow).
 on:
-  push:
-    branches: [main]
-    paths:
-      - 'demos/college-voice-lab/**'
-      - '.github/workflows/math-voice-demo.yml'
-      - 'explain/**'
-      - 'checks/**'
-      - 'scripts/build-math-voice.cjs'
-      - 'tests/math-voice-release.test.cjs'
   pull_request:
     paths:
       - 'demos/college-voice-lab/**'
@@ -17,6 +11,7 @@ on:
       - 'checks/**'
       - 'scripts/build-math-voice.cjs'
       - 'tests/math-voice-release.test.cjs'
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:

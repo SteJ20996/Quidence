@@ -1,3 +1,8 @@
+## 2027-01-01 · GitHub checks run on pull requests only
+
+- **What:** the three check workflows no longer run a second time after a merge. In December all 55 merges left exactly the files that the pull request had tested, and the second run took 1,454 of 3,142 minutes. A run can still be started by hand in GitHub (Actions, Run workflow).
+- **When to start one by hand:** after a direct push to `main`, or when `main` moved after the pull request's last run. Cloudflare still runs `npm test` before every release.
+
 ## 2027-01-01 · Course codes, a pilot for Financial Accounting and the cross-disciplinary projects
 
 - **What:** the owner can lock Financial Accounting with one code, and the cross-disciplinary projects with one shared code, in Cloudflare's settings. Without a code in Cloudflare everything stays open, so this release locks nothing. When a course is locked, lesson 1 and project 1 stay open to everyone. A browser that has entered the code also gets what is added later. Design and limits: `review/course-codes-20270101.md`; the owner's steps: `DEPLOYMENT.zh-TW.md`.
