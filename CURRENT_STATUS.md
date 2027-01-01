@@ -1,3 +1,11 @@
+## 2026-12-31 · Financial Accounting: practice part 6, close the month
+
+- **What:** the learner closes the books that they kept in part 2, nine questions for each of two shops (18 in all): mark the temporary accounts, write the three closing entries, work out the new Owner's Capital, say what the closing changed, find a helper's mistake in the trial balance, and close the next month. Details, studies and their gaps, limits, and what the readers found: `review/accounting-practice-closing-20261231.md`.
+- **Lesson 5:** two sentences of step 1 are corrected. Owner's Capital grows by the net income of earlier months, not by all that was earned, and Unearned Revenue is permanent. No question changed.
+- **Saved answers:** parts 1 to 5 are unchanged, letter for letter. A record from before this part opens with every answer.
+- **Checked:** all numbers are worked out again from the events of part 2. Two AI readers without the key answered all 18 as the key does; a third one checked the accounting with the key. Their findings led to new questions and corrected explanations. Ten mistakes planted in a copy were all found by the tests. `npm test` passes. All 27 browser suites pass in both fonts (54 of 54). The last wording changes had no other reader.
+- **Open:** no accounting teacher and no learner has seen the questions. No study was found on how beginners learn closing entries.
+
 ## 2026-12-31 · Financial Accounting: practice part 5, check cash with the bank
 
 - **What:** a full bank reconciliation for each of two shops, nine questions each (18 in all). The learner first marks the lines that are in only one of the two records. In the first month the shop's books are wrong, in the second one the bank is. Details, studies and their gaps, limits, and what the readers found: `review/accounting-practice-bank-20261231.md`.
