@@ -51,7 +51,7 @@ None of these studies looked at contest problems or at people who learn alone on
 
 - Thirteen mistakes planted one at a time in a copy are all found: among them an option that also works, a reason under the wrong method, the answer given away in a clue, a changed record that is still read, and a blank counted as a right answer.
 - The contest browser suite plays all 70 questions, right and wrong, and checks the summary, the comparison, the exports, the lock during a timed set, starting over, and five page widths, two of them with the shared accessibility checks. One fault was found by eye: on phones the table of a round hid the column with the fitting method. That is corrected, and the suite checks it now.
-- `npm test` passes. All 28 browser suites, in both fonts, are still running; their result will be added here.
+- `npm test` passes. All 28 browser suites pass in both fonts (56 of 56).
 
 ## Gaps
 
