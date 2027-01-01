@@ -20,8 +20,11 @@ const [ONE,TWO]=B.SETS;
   for(const [i,l]of C.LESSONS.entries()){const where=`${theme} ${width} lesson ${i+1}`;
    await page.locator(`[data-action="open"][data-index="${i}"]`).first().click();
    await page.locator('#answer-form input[value="unsure"]').check();await page.locator('#answer-form [name="explanation"]').fill('A first idea.');await page.locator('#answer-form button[type="submit"]').click();await page.locator('[data-q-check]').click();
-   for(let step=0;step<4;step++){
+   for(const [step,{text,activity:{given,predict}}]of l.steps.entries()){
+    // First only the facts that the question needs, then the question. The text opens afterwards, beside what was asked.
+    await page.locator('.step-predict').waitFor();assert.deepEqual(await page.locator('.step-predict-given').allTextContents(),given?[given]:[],where);assert.deepEqual(await page.locator('.step-predict-question').allTextContents(),[predict],where);assert.equal(await page.locator('.lesson-text').count(),0,where);
     await page.locator('#step-prediction').fill('My guess');await page.locator('[data-action="save-step-prediction"]').click();
+    assert.deepEqual(await page.locator('.lesson-text').allTextContents(),text.split('\n'),where);assert.deepEqual(await page.locator('.step-prediction-saved p').allTextContents(),['Your prediction',predict,'My guess'],where);
     await page.locator('#lab-graphs .books-table').first().waitFor();if(step<3)await page.locator('[data-action="next-step"]').click();}
    // The last choice of every control, and back again.
    for(const c of l.controls){const box=page.locator(`[data-lab="${c.name}"]`);if(c.options){for(const o of c.options)await box.selectOption(Array.isArray(o)?o[0]:o.value);}else for(const v of[c.min,c.max])await box.evaluate((e,v)=>{e.value=v;e.dispatchEvent(new Event('input',{bubbles:true}));e.dispatchEvent(new Event('change',{bubbles:true}));},String(v));}
