@@ -2,7 +2,8 @@
 // Contest Problem Solving in a browser. The engine runs on the stand-in bank in tests/fixtures/contest-bank.js, served
 // in place of bank.js: worked examples step by step, practice with sureness and blanks, a timed set and its report,
 // saved work after a reload, exports, a set whose time ran out while the page was closed, records that cannot be read
-// or that another tab changed, and layouts from desktop to a narrow phone. Then the real page and its problems.
+// or that another tab changed, and layouts from desktop to a narrow phone. Then the real page and its problems, and the
+// rounds of "Choose the method first".
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
 const {chromium}=require('playwright'),{createServer}=require('../backend/server.cjs');
 const {pageProblems}=require('./accessibility-audit.cjs');
@@ -14,6 +15,7 @@ async function main(){
  const server=createServer();await new Promise(r=>server.listen(0,'127.0.0.1',r));let browser;
  const origin='http://127.0.0.1:'+server.address().port,errors=[],failed=[];
  const result={fixtureProblems:8,realProblems:Object.keys(REAL.BANKS.thinking.problems).length,examplesRead:0,realExamplesRead:0,layouts:0,realLayouts:0,errors,failedRequests:failed};
+ const shots=(name,width,date)=>path.join(__dirname,`../review/screenshots/${name}-${width}-${date}.webp`);
  const watch=page=>{page.on('pageerror',e=>errors.push(e.message));page.on('response',r=>{if(r.status()>=400)failed.push([r.status(),r.url()]);});};
  const open=async(page,hash='')=>{await page.goto(origin+'/courses/contest-problems/'+hash);await page.locator('#app').waitFor({state:'visible'});};
  const stored=page=>page.evaluate(k=>localStorage.getItem(k),KEY);
@@ -24,6 +26,7 @@ async function main(){
   await open(page);
   assert.equal(await page.locator('.route-item').count(),8);
   assert.equal(await page.locator('#banks').isVisible(),false,'one bank, no bank switch');
+  assert.equal(await page.locator('#method-card').isVisible(),false,'no method rounds without their questions');assert.equal(await page.locator('#problem-select option[value="methods"]').count(),0);
   assert.equal(await page.locator('#quidence-language,#language,[data-language-host]').count(),0,'no language control');
   assert.match(await page.locator('.notice').textContent(),/AMC is a trademark of the Mathematical Association of America \(MAA\)\. Quidence is not affiliated/);
   assert.equal(await stored(page),null,'opening the page writes nothing');
@@ -190,7 +193,7 @@ async function main(){
   // A new visit with a link: a change of hash alone does not load the page again, so reload it.
   const visit=async hash=>{await rp.goto(origin+'/courses/contest-problems/'+hash);await rp.reload();await rp.locator('#app').waitFor({state:'visible'});};
   assert.equal(await rp.locator('.route-item').count(),RO.length);
-  assert.equal(await rp.locator('.intro-note small').textContent(),`${banks.reduce((s,b)=>s+count(b),0)} problems · ${banks.reduce((s,b)=>s+b.units.length,0)} units · ${banks.reduce((s,b)=>s+b.sets.length,0)} timed sets`);
+  assert.equal(await rp.locator('.intro-note small').textContent(),`${banks.reduce((s,b)=>s+count(b),0)} problems · ${banks.reduce((s,b)=>s+b.units.length,0)} units · ${REAL.METHODS.rounds.length} method rounds · ${banks.reduce((s,b)=>s+b.sets.length,0)} timed sets`);
   // The three banks, thinking first; the eyebrow over the route names the bank shown.
   assert.deepEqual(await rp.locator('#banks button').evaluateAll(b=>b.map(x=>[x.dataset.bank,x.getAttribute('aria-pressed')])),[['thinking','true'],['geometry','false'],['remainders','false']]);
   assert.equal(await rp.locator('#route-eyebrow').textContent(),'THINKING PROBLEMS');
@@ -237,8 +240,9 @@ async function main(){
   assert.ok(await rp.locator('.set-problem .pow').count()>=2);assert.deepEqual(await undrawn(),[]);
   await rp.locator('#finish-bottom').click();await rp.locator('#confirm-finish').click();assert.match(await rp.locator('#work .stats').textContent(),new RegExp(`of ${6*hard.problems.length} points`));assert.deepEqual(await undrawn(),[]);
   await rp.locator('#session').click();const sums=await rp.locator('#modal-body .stats').allTextContents();
+  assert.match(sums.pop(),/^0of 70 problems done/,'the method rounds come last');
   assert.deepEqual(sums.map(t=>t.match(/^(\d+)of (\d+) practice/).slice(1)),banks.map(b=>{const n=String(b.units.flatMap(u=>u.problems).filter(id=>b.problems[id].kind==='practice').length);return[n,n];}));
-  assert.deepEqual(await rp.locator('#modal-body h3').allTextContents(),['Thinking problems','Geometry problems','Remainder problems']);await rp.locator('#close-modal').click();
+  assert.deepEqual(await rp.locator('#modal-body h3').allTextContents(),['Thinking problems','Geometry problems','Remainder problems','Choose the method first']);await rp.locator('#close-modal').click();
 
   // A power whose exponent is a power is drawn raised twice: the second exponent stands higher and is smaller than the
   // first. A screen reader gets it in words, and copying it gives the written form.
@@ -292,6 +296,88 @@ async function main(){
    result.realLayouts++;
   }
   await real.close();
+  await methodRounds();
+  // Choose the method first: every question of every round on the real page, right and wrong choices, what is saved and
+  // reported, the lock during a timed set, starting over, and the layouts.
+  async function methodRounds(){
+   const M=REAL.METHODS,P=Object.assign({},...Object.values(REAL.BANKS).map(b=>b.problems)),title=id=>K.methodUnit(REAL.BANKS,id).title,short=id=>title(id).split(':')[0];
+   const ids=M.rounds.flatMap(r=>r.problems),right=id=>P[id].unit,wrong=id=>M.items[id].options.find(o=>o!==right(id));
+   const ctx=await browser.newContext({viewport:{width:1440,height:900},reducedMotion:'reduce',acceptDownloads:true}),p=await ctx.newPage();watch(p);await open(p);
+   const load=async hash=>{await p.goto(origin+'/courses/contest-problems/'+hash);await p.reload();await p.locator('#app').waitFor({state:'visible'});},record=async()=>JSON.parse(await stored(p)),active=()=>p.evaluate(()=>{const e=document.activeElement;return e.id||e.textContent.trim();});
+   const choose=async o=>{await p.locator(`input[name="method"][value="${o}"]`).check();await p.locator('[data-method-check]').click();};
+   assert.match(await p.locator('#method-card').textContent(),/Choose the method first.*70 problems in 6 rounds/);
+   await p.locator('#method-card [data-go="methods"]').click();assert.equal(new URL(p.url()).hash,'#methods');assert.equal(await active(),'Problem 1: which method would you start with?','focus on the question');
+   assert.equal(await stored(p),null,'opening a round writes nothing');assert.equal(await p.locator('#sets').isVisible(),false);assert.deepEqual(await p.locator('.round-row button').allTextContents(),M.rounds.map(r=>r.title+'not started'));
+   // The first question, by keyboard: a wrong choice says at once why it does not help; the link gives the method that fits.
+   const [first,second]=ids,bad=M.items[first].options.filter(o=>o!==right(first));
+   assert.equal(await p.locator('#work .statement').textContent(),P[first].text);assert.equal(await p.locator('[data-method-check]').isDisabled(),true);assert.deepEqual(await p.locator('#work .choice').allTextContents(),M.items[first].options.map(title));
+   assert.ok(!(await p.locator('#work').textContent()).includes(P[first].title),'the title, which can hint at the method, waits for the summary');
+   await p.locator('input[name="method"]').first().focus();await p.keyboard.press('Space');assert.equal(await p.evaluate(()=>document.activeElement.name),'method','the choice keeps the focus');
+   await choose(bad[0]);assert.equal(await active(),'result');assert.match(await p.locator('#result').textContent(),/^This method does not help here\./);assert.ok((await p.locator('#result').textContent()).includes(M.items[first].why[bad[0]]));
+   assert.ok(!(await p.locator('#work').textContent()).includes(M.items[first].clue),'the clue waits for the link');assert.equal(await p.locator('#work .choice.answer').count(),0);
+   await p.locator('[data-q-answer]').click();let answer=await p.locator('.q-answer').textContent();assert.ok(answer.includes('The method: '+short(right(first))+'.')&&answer.includes(M.items[first].clue));
+   assert.match(answer,/Why the other two do not help here/);for(const o of bad.slice(1))assert.ok(answer.includes(M.items[first].why[o]));assert.equal(await p.locator('#work .choice.answer').textContent(),title(right(first)));
+   // A second choice is kept, and the first one counts.
+   await p.locator('[data-method-again]').click();assert.equal(await p.locator('input[name="method"]:checked').count(),0);await p.locator('[data-method-keep]').click();assert.equal(await active(),'result');
+   await p.locator('[data-method-again]').click();await choose(right(first));assert.match(await p.locator('#result').textContent(),/^Yes, start with this method\.Your first choice counts: “.*”, not right\.$/);assert.match(await p.locator('.q-answer').textContent(),/Why the other three do not help here/);
+   assert.deepEqual((await record()).methods.answers[first].map(a=>[a.choice,a.right]),[[bad[0],false],[right(first),true]]);
+   assert.match(await p.locator('#method-card').textContent(),/1 of 70 done · 0 right on the first choice/);
+   // Next, back, and after a reload the first question without a choice.
+   await p.locator('[data-method-next]').click();assert.equal(await active(),'Problem 2: which method would you start with?');await p.locator('[data-q-back]').click();assert.match(await p.locator('#result').textContent(),/Yes/);
+   await p.locator('[data-q-go="1"]').click();await load('#methods');assert.equal(await p.locator('#work .statement').textContent(),P[second].text);
+   // Every other question: wrong at every fourth, right at the rest. Nothing is left as written that should be drawn.
+   let n=0;const firstRight={};firstRight[first]=false;
+   for(const[r,round]of M.rounds.entries()){
+    if(r){await p.locator(`.round-row [data-round="${r}"]`).click();}
+    for(const[i,id]of round.problems.entries()){if(id===first)continue;
+     assert.equal(await p.locator('#work .statement').textContent(),P[id].text,id);assert.match(await p.locator('#work h3').first().textContent(),new RegExp(`^Problem ${i+1}:`));if(P[id].figure)assert.equal(await p.locator('#work .figure svg').count(),1,id);
+     const ok=++n%4!==0;firstRight[id]=ok;await choose(ok?right(id):M.items[id].options.filter(o=>o!==right(id))[n%3]);assert.equal(await p.locator('#result.'+(ok?'right':'wrong')).count(),1,id);
+     if(!ok)await p.locator('[data-q-answer]').click();
+     assert.deepEqual(await p.locator('#work').evaluate(w=>{const out=[],t=document.createTreeWalker(w,NodeFilter.SHOW_TEXT);let x;while((x=t.nextNode()))if(/[/√^]/.test(x.data)&&!x.parentElement.closest('.q-frac-src,.pow-src,svg'))out.push(x.data.trim());return out;}),[],id+': a fraction, a root or a power of a power left as written');
+     await p.locator('[data-method-next]').click();}
+    const good=round.problems.filter(id=>firstRight[id]).length,rows=p.locator('.method-table tbody tr');
+    assert.match(await p.locator('#work .stats').textContent(),new RegExp(`^${good} of ${round.problems.length}right on the first choice${good} of ${round.problems.length}right on problems you had not met before0still to do$`));
+    assert.deepEqual(await rows.evaluateAll(t=>t.map(x=>x.cells[2].textContent)),round.problems.map(id=>firstRight[id]?'the same':short(right(id))));assert.ok((await rows.first().textContent()).includes(P[round.problems[0]].title));
+    assert.equal(await p.locator('.round-row [aria-pressed="true"]').textContent(),`${round.title}${good} of ${round.problems.length} right`);
+   }
+   result.methodQuestions=n+1;const all=await record();assert.ok(K.hydrate(structuredClone(all),REAL.BANKS,M));assert.deepEqual(all.banks,{},'no answers to the problems are written');assert.equal(Object.keys(all.methods.answers).length,ids.length);
+   assert.match(await p.locator('#method-card .method-go').textContent(),/70 of 70 done/);
+   // Finding the method against working it out: one practice problem of each kind, done in its bank. The link opens it there.
+   assert.match(await p.locator('#work').textContent(),/To compare the two, do the same problem in both places/);
+   const practised=ids.filter(id=>P[id].kind==='practice'),found=practised.find(id=>firstRight[id]),missed=practised.find(id=>!firstRight[id]);
+   for(const[id,good]of[[found,false],[missed,true]]){await load('#'+id);await p.locator(`input[name="choice"][value="${good?P[id].answer:K.LETTERS.find(x=>x!==P[id].answer)}"]`).check();await p.locator('input[name="sure"][value="95"]').check();await p.locator('#submit').click();}
+   await p.locator('#session').click();assert.match(await p.locator('#modal-body').textContent(),/2 practice problems have both.*Method right, answer wrong or blank: 1\..*Method not found, answer right: 1\./);
+   const [md]=await Promise.all([p.waitForEvent('download'),p.locator('#export').click()]),notes=fs.readFileSync(await md.path(),'utf8');assert.match(notes,/## Choose the method first[\s\S]*### Round 6: [\s\S]*- Method not found, answer right: 1/);
+   await p.locator(`#modal-body [data-open="${missed}"]`).click();assert.equal(await p.locator('#modal').evaluate(d=>d.open),false);assert.equal(new URL(p.url()).hash,'#'+missed);assert.equal(await p.locator('#work .statement').textContent(),P[missed].text);
+   // A timed set says which problems were met here, and closes its problems in the rounds until it is finished.
+   const bank=REAL.BANKS.remainders,set=bank.sets.find(s=>s.id==='tier-a'),inSet=set.problems.find(id=>id!==found&&id!==missed&&!M.rounds.some(r=>r.problems.at(-1)===id)),round=M.rounds.findIndex(r=>r.problems.includes(inSet)),place=M.rounds[round].problems.indexOf(inSet);
+   await p.locator('[data-bank="remainders"]').click();await p.locator('#sets [data-start="tier-a"]').click();assert.match(await p.locator('#modal-body .met-note').textContent(),new RegExp(`You have already met all ${set.problems.length} problems in practice, in the method rounds or an earlier set`));
+   await p.locator('[data-confirm-start="tier-a"]').click();await p.locator('#method-card [data-go="methods"]').click();await p.locator(`.round-row [data-round="${round}"]`).click();await p.locator(`[data-q-go="${place}"]`).click();assert.equal(await p.locator('#result').count(),1,'a choice made earlier can be read');
+   await p.locator('[data-q-over]').click();assert.match(await p.locator('dialog.q-over').textContent(),new RegExp(`Clear round ${round+1} and start over\\?.*your choices for ${M.rounds[round].problems.length} problems`));await p.locator('[data-q-clear]').click();
+   assert.equal(Object.keys((await record()).methods.answers).length,ids.length-M.rounds[round].problems.length);await p.locator(`[data-q-go="${place}"]`).click();
+   assert.match(await p.locator('#work').textContent(),/This problem is in your timed set/);assert.equal(await p.locator('input[name="method"]').count(),0);await p.locator('#work [data-go="set"]').click();
+   await p.locator('#finish-bottom').click();await p.locator('#confirm-finish').click();assert.match(await p.locator('#met-note').textContent(),/in the method rounds/);assert.ok((await p.locator('.report-table .met-tag').allTextContents()).includes('met in the method rounds'));
+   await p.locator('#method-card [data-go="methods"]').click();await p.locator(`.round-row [data-round="${round}"]`).click();await p.locator(`[data-q-go="${place}"]`).click();await choose(right(inSet));
+   await p.locator(`[data-q-go="${M.rounds[round].problems.length-1}"]`).click();await choose(right(M.rounds[round].problems.at(-1)));await p.locator('[data-method-next]').click();
+   assert.match(await p.locator('#work .met-note').textContent(),/You had met 2 of these problems before you chose/);assert.match(await p.locator('#work .stats').textContent(),/0 of 0right on problems you had not met before\d+still to do/);await p.locator('[data-method-rest]').click();assert.equal(await p.locator('input[name="method"]').count(),4);
+   // Back to the problems, and the bank switch, leave the rounds.
+   await p.locator('#method-card [data-go="problems"]').click();assert.equal(await p.locator('#sets').isVisible(),true);await p.locator('#method-card [data-go="methods"]').click();await p.locator('[data-bank="geometry"]').click();assert.equal(await p.locator('#route-eyebrow').textContent(),'GEOMETRY PROBLEMS');assert.equal(await p.locator('#unit-head h2').textContent(),REAL.BANKS.geometry.units[0].title);
+   // Layouts: a question with a figure before and after the check, and the summary.
+   await ctx.close();
+   const lay=await browser.newContext({reducedMotion:'reduce'}),q=await lay.newPage();watch(q);await q.setViewportSize({width:1440,height:900});await open(q);
+   const figured=M.rounds[0].problems.findIndex(id=>P[id].figure);
+   for(const width of[1440,1024,768,375,320]){
+    await q.setViewportSize({width,height:900});await q.evaluate(k=>localStorage.removeItem(k),KEY);await q.goto(origin+'/courses/contest-problems/#methods');await q.reload();await q.locator('#app').waitFor({state:'visible'});
+    if(width<=720){assert.equal(await q.locator('#problem-select').inputValue(),'methods');await q.locator('#problem-select').selectOption('t01');assert.equal(await q.locator('#work .statement').textContent(),P.t01.text);await q.locator('#problem-select').focus();await q.locator('#problem-select').selectOption('methods');assert.equal(await q.evaluate(()=>document.activeElement.id),'problem-select');}
+    const fits=async what=>{assert.equal(await q.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false,`method rounds overflow, ${what} at ${width}`);if([1440,375].includes(width))assert.deepEqual(await pageProblems(q),[],`method rounds accessibility, ${what} at ${width}`);};
+    await q.locator(`[data-q-go="${figured}"]`).click();const id=M.rounds[0].problems[figured];await q.locator('#work details summary').click();await fits('question');
+    await q.locator(`input[name="method"][value="${wrong(id)}"]`).check();await q.locator('[data-method-check]').click();await q.locator('[data-q-answer]').click();await fits('answer');
+    if([1440,375].includes(width)){await q.evaluate(()=>scrollTo(0,0));await q.screenshot({path:shots('contest-methods',width,'20270101'),type:'webp',fullPage:true});}
+    await q.locator(`[data-q-go="${M.rounds[0].problems.length-1}"]`).click();await q.locator(`input[name="method"][value="${right(M.rounds[0].problems.at(-1))}"]`).check();await q.locator('[data-method-check]').click();await q.locator('[data-method-next]').click();await fits('summary');assert.ok(await q.locator('.method-table td:nth-child(3)').first().isVisible(),'the fitting method is shown at '+width);
+    result.methodLayouts=(result.methodLayouts||0)+1;
+   }
+   await lay.close();
+  }
   assert.deepEqual(errors,[]);assert.deepEqual(failed,[]);result.result='passed';
   fs.writeFileSync(path.join(__dirname,'../review/contest-problems-browser-20261203.json'),JSON.stringify(result,null,2)+'\n');console.log(JSON.stringify(result));
  }finally{await browser?.close();await new Promise(r=>server.close(r));}

@@ -38,5 +38,5 @@ const coordinate=spawnSync(process.execPath,['--test',path.join(__dirname,'../te
 const discrete=spawnSync(process.execPath,['--test',path.join(__dirname,'../tests/discrete-math.test.cjs')],{stdio:'inherit'});if(discrete.status!==0)process.exit(discrete.status??1);
 const probability=spawnSync(process.execPath,['--test',path.join(__dirname,'../tests/probability.test.cjs')],{stdio:'inherit'});if(probability.status!==0)process.exit(probability.status??1);
 const goingBack=spawnSync(process.execPath,['--test',path.join(__dirname,'../tests/go-back.test.cjs')],{stdio:'inherit'});if(goingBack.status!==0)process.exit(goingBack.status??1);
-const contest=spawnSync(process.execPath,['--test',path.join(__dirname,'../tests/contest-problems.test.cjs'),path.join(__dirname,'../tests/contest-review.test.cjs')],{stdio:'inherit'});if(contest.status!==0)process.exit(contest.status??1);
+const contest=spawnSync(process.execPath,['--test',path.join(__dirname,'../tests/contest-problems.test.cjs'),path.join(__dirname,'../tests/contest-methods.test.cjs'),path.join(__dirname,'../tests/contest-review.test.cjs')],{stdio:'inherit'});if(contest.status!==0)process.exit(contest.status??1);
 const cross=spawnSync(process.execPath,['--test',path.join(__dirname,'../tests/cross-disciplinary.test.cjs')],{stdio:'inherit'});if(cross.status!==0)process.exit(cross.status??1);

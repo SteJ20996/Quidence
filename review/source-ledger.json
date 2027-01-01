@@ -5001,6 +5001,2036 @@
       }
     },
     {
+      "id": "contest-method:contest-problems:g01",
+      "family": "contest-method",
+      "module": "contest-problems",
+      "taskId": "g01",
+      "title": "Choose the method: Sixty degrees either way",
+      "bankVersion": "contest-methods-1",
+      "availability": "active",
+      "fingerprint": "98c0f57dfa43b9aa17b45f1ff0a84ceba1c9503af82e24a7c96e2b864424d7ca",
+      "fingerprintScope": "task definition excluding provenance label",
+      "sourceFiles": [
+        {
+          "path": "courses/contest-problems/methods.js",
+          "sha256": "146f8c885c377c0e8772469ce13d76b213b883a0a60b3b238d32aefb16e7db63"
+        }
+      ],
+      "sourceReview": {
+        "status": "not-cleared",
+        "reviewer": null,
+        "evidence": [],
+        "next": "Compare wording, scene, data, solution and every diagram against known inspirations; document human edits and permissions where needed."
+      },
+      "mathematicsReview": {
+        "status": "not-human-certified",
+        "automatedReference": "tests/contest-methods.test.cjs"
+      },
+      "automatedReference": "tests/contest-methods.test.cjs",
+      "sourceConcern": "Written for Quidence with an AI tool: which methods do not help, the clue and the reasons are our own text about our own problem. Two AI readers checked it, one without the key (review/contest-method-drill-20270101.md); no person has."
+    },
+    {
+      "id": "contest-method:contest-problems:g02",
+      "family": "contest-method",
+      "module": "contest-problems",
+      "taskId": "g02",
+      "title": "Choose the method: Left 50, right 20",
+      "bankVersion": "contest-methods-1",
+      "availability": "active",
+      "fingerprint": "00bc7d93f47c2150d66f5a0787b92117db94b6a6aebe206b4bdeff7b33dbdbf4",
+      "fingerprintScope": "task definition excluding provenance label",
+      "sourceFiles": [
+        {
+          "path": "courses/contest-problems/methods.js",
+          "sha256": "146f8c885c377c0e8772469ce13d76b213b883a0a60b3b238d32aefb16e7db63"
+        }
+      ],
+      "sourceReview": {
+        "status": "not-cleared",
+        "reviewer": null,
+        "evidence": [],
+        "next": "Compare wording, scene, data, solution and every diagram against known inspirations; document human edits and permissions where needed."
+      },
+      "mathematicsReview": {
+        "status": "not-human-certified",
+        "automatedReference": "tests/contest-methods.test.cjs"
+      },
+      "automatedReference": "tests/contest-methods.test.cjs",
+      "sourceConcern": "Written for Quidence with an AI tool: which methods do not help, the clue and the reasons are our own text about our own problem. Two AI readers checked it, one without the key (review/contest-method-drill-20270101.md); no person has."
+    },
+    {
+      "id": "contest-method:contest-problems:g03",
+      "family": "contest-method",
+      "module": "contest-problems",
+      "taskId": "g03",
+      "title": "Choose the method: Five sticks, one bend",
+      "bankVersion": "contest-methods-1",
+      "availability": "active",
+      "fingerprint": "ca509b34bb4093829abf8eec77eb4bf9990bb6568e21ff614deaf31bed21fe71",
+      "fingerprintScope": "task definition excluding provenance label",
+      "sourceFiles": [
+        {
+          "path": "courses/contest-problems/methods.js",
+          "sha256": "146f8c885c377c0e8772469ce13d76b213b883a0a60b3b238d32aefb16e7db63"
+        }
+      ],
+      "sourceReview": {
+        "status": "not-cleared",
+        "reviewer": null,
+        "evidence": [],
+        "next": "Compare wording, scene, data, solution and every diagram against known inspirations; document human edits and permissions where needed."
+      },
+      "mathematicsReview": {
+        "status": "not-human-certified",
+        "automatedReference": "tests/contest-methods.test.cjs"
+      },
+      "automatedReference": "tests/contest-methods.test.cjs",
+      "sourceConcern": "Written for Quidence with an AI tool: which methods do not help, the clue and the reasons are our own text about our own problem. Two AI readers checked it, one without the key (review/contest-method-drill-20270101.md); no person has."
+    },
+    {
+      "id": "contest-method:contest-problems:g04",
+      "family": "contest-method",
+      "module": "contest-problems",
+      "taskId": "g04",
+      "title": "Choose the method: A point on a segment from a corner",
+      "bankVersion": "contest-methods-1",
+      "availability": "active",
+      "fingerprint": "c373f1188896b03dd2ab00472f1a1cb8f34cbf6460df344e6717b3d488f00d2b",
+      "fingerprintScope": "task definition excluding provenance label",
+      "sourceFiles": [
+        {
+          "path": "courses/contest-problems/methods.js",
+          "sha256": "146f8c885c377c0e8772469ce13d76b213b883a0a60b3b238d32aefb16e7db63"
+        }
+      ],
+      "sourceReview": {
+        "status": "not-cleared",
+        "reviewer": null,
+        "evidence": [],
+        "next": "Compare wording, scene, data, solution and every diagram against known inspirations; document human edits and permissions where needed."
+      },
+      "mathematicsReview": {
+        "status": "not-human-certified",
+        "automatedReference": "tests/contest-methods.test.cjs"
+      },
+      "automatedReference": "tests/contest-methods.test.cjs",
+      "sourceConcern": "Written for Quidence with an AI tool: which methods do not help, the clue and the reasons are our own text about our own problem. Two AI readers checked it, one without the key (review/contest-method-drill-20270101.md); no person has."
+    },
+    {
+      "id": "contest-method:contest-problems:g05",
+      "family": "contest-method",
+      "module": "contest-problems",
+      "taskId": "g05",
+      "title": "Choose the method: Four points on a line",
+      "bankVersion": "contest-methods-1",
+      "availability": "active",
+      "fingerprint": "6b9972d3e6f1e5d2d9011c5efc8e3f7c71615fc7907c7a1a7d3bc1b79874f390",
+      "fingerprintScope": "task definition excluding provenance label",
+      "sourceFiles": [
+        {
+          "path": "courses/contest-problems/methods.js",
+          "sha256": "146f8c885c377c0e8772469ce13d76b213b883a0a60b3b238d32aefb16e7db63"
+        }
+      ],
+      "sourceReview": {
+        "status": "not-cleared",
+        "reviewer": null,
+        "evidence": [],
+        "next": "Compare wording, scene, data, solution and every diagram against known inspirations; document human edits and permissions where needed."
+      },
+      "mathematicsReview": {
+        "status": "not-human-certified",
+        "automatedReference": "tests/contest-methods.test.cjs"
+      },
+      "automatedReference": "tests/contest-methods.test.cjs",
+      "sourceConcern": "Written for Quidence with an AI tool: which methods do not help, the clue and the reasons are our own text about our own problem. Two AI readers checked it, one without the key (review/contest-method-drill-20270101.md); no person has."
+    },
+    {
+      "id": "contest-method:contest-problems:g06",
+      "family": "contest-method",
+      "module": "contest-problems",
+      "taskId": "g06",
+      "title": "Choose the method: A point on a side of a hexagon",
+      "bankVersion": "contest-methods-1",
+      "availability": "active",
+      "fingerprint": "bbb25634bbff468297da5aeaea00ee2e9abfb7e3d398da2710ed6fab7d1fc2cf",
+      "fingerprintScope": "task definition excluding provenance label",
+      "sourceFiles": [
+        {
+          "path": "courses/contest-problems/methods.js",
+          "sha256": "146f8c885c377c0e8772469ce13d76b213b883a0a60b3b238d32aefb16e7db63"
+        }
+      ],
+      "sourceReview": {
+        "status": "not-cleared",
+        "reviewer": null,
+        "evidence": [],
+        "next": "Compare wording, scene, data, solution and every diagram against known inspirations; document human edits and permissions where needed."
+      },
+      "mathematicsReview": {
+        "status": "not-human-certified",
+        "automatedReference": "tests/contest-methods.test.cjs"
+      },
+      "automatedReference": "tests/contest-methods.test.cjs",
+      "sourceConcern": "Written for Quidence with an AI tool: which methods do not help, the clue and the reasons are our own text about our own problem. Two AI readers checked it, one without the key (review/contest-method-drill-20270101.md); no person has."
+    },
+    {
+      "id": "contest-method:contest-problems:g07",
+      "family": "contest-method",
+      "module": "contest-problems",
+      "taskId": "g07",
+      "title": "Choose the method: Distances to three sides",
+      "bankVersion": "contest-methods-1",
+      "availability": "active",
+      "fingerprint": "51bdc6a712a9f4d25dc186f97c1aa3d9c4693ebc02cb05e5c5055a6205381c76",
+      "fingerprintScope": "task definition excluding provenance label",
+      "sourceFiles": [
+        {
+          "path": "courses/contest-problems/methods.js",
+          "sha256": "146f8c885c377c0e8772469ce13d76b213b883a0a60b3b238d32aefb16e7db63"
+        }
+      ],
+      "sourceReview": {
+        "status": "not-cleared",
+        "reviewer": null,
+        "evidence": [],
+        "next": "Compare wording, scene, data, solution and every diagram against known inspirations; document human edits and permissions where needed."
+      },
+      "mathematicsReview": {
+        "status": "not-human-certified",
+        "automatedReference": "tests/contest-methods.test.cjs"
+      },
+      "automatedReference": "tests/contest-methods.test.cjs",
+      "sourceConcern": "Written for Quidence with an AI tool: which methods do not help, the clue and the reasons are our own text about our own problem. Two AI readers checked it, one without the key (review/contest-method-drill-20270101.md); no person has."
+    },
+    {
+      "id": "contest-method:contest-problems:g09",
+      "family": "contest-method",
+      "module": "contest-problems",
+      "taskId": "g09",
+      "title": "Choose the method: Inside a parallelogram",
+      "bankVersion": "contest-methods-1",
+      "availability": "active",
+      "fingerprint": "eb248dc3a8481e21d1b9c07a38f1faedbdec18adb843e66851b74ba023095df4",
+      "fingerprintScope": "task definition excluding provenance label",
+      "sourceFiles": [
+        {
+          "path": "courses/contest-problems/methods.js",
+          "sha256": "146f8c885c377c0e8772469ce13d76b213b883a0a60b3b238d32aefb16e7db63"
+        }
+      ],
+      "sourceReview": {
+        "status": "not-cleared",
+        "reviewer": null,
+        "evidence": [],
+        "next": "Compare wording, scene, data, solution and every diagram against known inspirations; document human edits and permissions where needed."
+      },
+      "mathematicsReview": {
+        "status": "not-human-certified",
+        "automatedReference": "tests/contest-methods.test.cjs"
+      },
+      "automatedReference": "tests/contest-methods.test.cjs",
+      "sourceConcern": "Written for Quidence with an AI tool: which methods do not help, the clue and the reasons are our own text about our own problem. Two AI readers checked it, one without the key (review/contest-method-drill-20270101.md); no person has."
+    },
+    {
+      "id": "contest-method:contest-problems:g10",
+      "family": "contest-method",
+      "module": "contest-problems",
+      "taskId": "g10",
+      "title": "Choose the method: A diagonal and a slant",
+      "bankVersion": "contest-methods-1",
+      "availability": "active",
+      "fingerprint": "3ee06efdc11dfc9eea912fce6899547f0d0fac98aaa30bf00e192ff7662c6083",
+      "fingerprintScope": "task definition excluding provenance label",
+      "sourceFiles": [
+        {
+          "path": "courses/contest-problems/methods.js",
+          "sha256": "146f8c885c377c0e8772469ce13d76b213b883a0a60b3b238d32aefb16e7db63"
+        }
+      ],
+      "sourceReview": {
+        "status": "not-cleared",
+        "reviewer": null,
+        "evidence": [],
+        "next": "Compare wording, scene, data, solution and every diagram against known inspirations; document human edits and permissions where needed."
+      },
+      "mathematicsReview": {
+        "status": "not-human-certified",
+        "automatedReference": "tests/contest-methods.test.cjs"
+      },
+      "automatedReference": "tests/contest-methods.test.cjs",
+      "sourceConcern": "Written for Quidence with an AI tool: which methods do not help, the clue and the reasons are our own text about our own problem. Two AI readers checked it, one without the key (review/contest-method-drill-20270101.md); no person has."
+    },
+    {
+      "id": "contest-method:contest-problems:g11",
+      "family": "contest-method",
+      "module": "contest-problems",
+      "taskId": "g11",
+      "title": "Choose the method: A board over two crates",
+      "bankVersion": "contest-methods-1",
+      "availability": "active",
+      "fingerprint": "182dfcb4f611c5f1d0ccf72f9f5f2638f587ce7f32cae5e7849c784217700221",
+      "fingerprintScope": "task definition excluding provenance label",
+      "sourceFiles": [
+        {
+          "path": "courses/contest-problems/methods.js",
+          "sha256": "146f8c885c377c0e8772469ce13d76b213b883a0a60b3b238d32aefb16e7db63"
+        }
+      ],
+      "sourceReview": {
+        "status": "not-cleared",
+        "reviewer": null,
+        "evidence": [],
+        "next": "Compare wording, scene, data, solution and every diagram against known inspirations; document human edits and permissions where needed."
+      },
+      "mathematicsReview": {
+        "status": "not-human-certified",
+        "automatedReference": "tests/contest-methods.test.cjs"
+      },
+      "automatedReference": "tests/contest-methods.test.cjs",
+      "sourceConcern": "Written for Quidence with an AI tool: which methods do not help, the clue and the reasons are our own text about our own problem. Two AI readers checked it, one without the key (review/contest-method-drill-20270101.md); no person has."
+    },
+    {
+      "id": "contest-method:contest-problems:g12",
+      "family": "contest-method",
+      "module": "contest-problems",
+      "taskId": "g12",
+      "title": "Choose the method: Two lamps, two shadows",
+      "bankVersion": "contest-methods-1",
+      "availability": "active",
+      "fingerprint": "4ab7b83e16d8dea707eb25df287d94a04d67df9b4cd2e7e82f1a49d3591e8652",
+      "fingerprintScope": "task definition excluding provenance label",
+      "sourceFiles": [
+        {
+          "path": "courses/contest-problems/methods.js",
+          "sha256": "146f8c885c377c0e8772469ce13d76b213b883a0a60b3b238d32aefb16e7db63"
+        }
+      ],
+      "sourceReview": {
+        "status": "not-cleared",
+        "reviewer": null,
+        "evidence": [],
+        "next": "Compare wording, scene, data, solution and every diagram against known inspirations; document human edits and permissions where needed."
+      },
+      "mathematicsReview": {
+        "status": "not-human-certified",
+        "automatedReference": "tests/contest-methods.test.cjs"
+      },
+      "automatedReference": "tests/contest-methods.test.cjs",
+      "sourceConcern": "Written for Quidence with an AI tool: which methods do not help, the clue and the reasons are our own text about our own problem. Two AI readers checked it, one without the key (review/contest-method-drill-20270101.md); no person has."
+    },
+    {
+      "id": "contest-method:contest-problems:g13",
+      "family": "contest-method",
+      "module": "contest-problems",
+      "taskId": "g13",
+      "title": "Choose the method: A line across a hexagon",
+      "bankVersion": "contest-methods-1",
+      "availability": "active",
+      "fingerprint": "423c9c6268662a0fdff725d4cb2448298c4372b9332cfa4294a90d14e4776452",
+      "fingerprintScope": "task definition excluding provenance label",
+      "sourceFiles": [
+        {
+          "path": "courses/contest-problems/methods.js",
+          "sha256": "146f8c885c377c0e8772469ce13d76b213b883a0a60b3b238d32aefb16e7db63"
+        }
+      ],
+      "sourceReview": {
+        "status": "not-cleared",
+        "reviewer": null,
+        "evidence": [],
+        "next": "Compare wording, scene, data, solution and every diagram against known inspirations; document human edits and permissions where needed."
+      },
+      "mathematicsReview": {
+        "status": "not-human-certified",
+        "automatedReference": "tests/contest-methods.test.cjs"
+      },
+      "automatedReference": "tests/contest-methods.test.cjs",
+      "sourceConcern": "Written for Quidence with an AI tool: which methods do not help, the clue and the reasons are our own text about our own problem. Two AI readers checked it, one without the key (review/contest-method-drill-20270101.md); no person has."
+    },
+    {
+      "id": "contest-method:contest-problems:g14",
+      "family": "contest-method",
+      "module": "contest-problems",
+      "taskId": "g14",
+      "title": "Choose the method: A strip across a square",
+      "bankVersion": "contest-methods-1",
+      "availability": "active",
+      "fingerprint": "3a0001948803c802fc4a11e920d55223143bed7d8482670b4a75cedb2aaa1851",
+      "fingerprintScope": "task definition excluding provenance label",
+      "sourceFiles": [
+        {
+          "path": "courses/contest-problems/methods.js",
+          "sha256": "146f8c885c377c0e8772469ce13d76b213b883a0a60b3b238d32aefb16e7db63"
+        }
+      ],
+      "sourceReview": {
+        "status": "not-cleared",
+        "reviewer": null,
+        "evidence": [],
+        "next": "Compare wording, scene, data, solution and every diagram against known inspirations; document human edits and permissions where needed."
+      },
+      "mathematicsReview": {
+        "status": "not-human-certified",
+        "automatedReference": "tests/contest-methods.test.cjs"
+      },
+      "automatedReference": "tests/contest-methods.test.cjs",
+      "sourceConcern": "Written for Quidence with an AI tool: which methods do not help, the clue and the reasons are our own text about our own problem. Two AI readers checked it, one without the key (review/contest-method-drill-20270101.md); no person has."
+    },
+    {
+      "id": "contest-method:contest-problems:g15",
+      "family": "contest-method",
+      "module": "contest-problems",
+      "taskId": "g15",
+      "title": "Choose the method: How many points?",
+      "bankVersion": "contest-methods-1",
+      "availability": "active",
+      "fingerprint": "5f7308edb40ec986a1743bb7e32e459a55d3d1654b753e3ec97b1c06f07dfcd1",
+      "fingerprintScope": "task definition excluding provenance label",
+      "sourceFiles": [
+        {
+          "path": "courses/contest-problems/methods.js",
+          "sha256": "146f8c885c377c0e8772469ce13d76b213b883a0a60b3b238d32aefb16e7db63"
+        }
+      ],
+      "sourceReview": {
+        "status": "not-cleared",
+        "reviewer": null,
+        "evidence": [],
+        "next": "Compare wording, scene, data, solution and every diagram against known inspirations; document human edits and permissions where needed."
+      },
+      "mathematicsReview": {
+        "status": "not-human-certified",
+        "automatedReference": "tests/contest-methods.test.cjs"
+      },
+      "automatedReference": "tests/contest-methods.test.cjs",
+      "sourceConcern": "Written for Quidence with an AI tool: which methods do not help, the clue and the reasons are our own text about our own problem. Two AI readers checked it, one without the key (review/contest-method-drill-20270101.md); no person has."
+    },
+    {
+      "id": "contest-method:contest-problems:g16",
+      "family": "contest-method",
+      "module": "contest-problems",
+      "taskId": "g16",
+      "title": "Choose the method: A kite with two right angles",
+      "bankVersion": "contest-methods-1",
+      "availability": "active",
+      "fingerprint": "2408e803d1caa93a977762a49f93e2bff33a63ef5123eaa8c07b825c3e21dc6c",
+      "fingerprintScope": "task definition excluding provenance label",
+      "sourceFiles": [
+        {
+          "path": "courses/contest-problems/methods.js",
+          "sha256": "146f8c885c377c0e8772469ce13d76b213b883a0a60b3b238d32aefb16e7db63"
+        }
+      ],
+      "sourceReview": {
+        "status": "not-cleared",
+        "reviewer": null,
+        "evidence": [],
+        "next": "Compare wording, scene, data, solution and every diagram against known inspirations; document human edits and permissions where needed."
+      },
+      "mathematicsReview": {
+        "status": "not-human-certified",
+        "automatedReference": "tests/contest-methods.test.cjs"
+      },
+      "automatedReference": "tests/contest-methods.test.cjs",
+      "sourceConcern": "Written for Quidence with an AI tool: which methods do not help, the clue and the reasons are our own text about our own problem. Two AI readers checked it, one without the key (review/contest-method-drill-20270101.md); no person has."
+    },
+    {
+      "id": "contest-method:contest-problems:g17",
+      "family": "contest-method",
+      "module": "contest-problems",
+      "taskId": "g17",
+      "title": "Choose the method: A rope with 60 knots",
+      "bankVersion": "contest-methods-1",
+      "availability": "active",
+      "fingerprint": "fe728a85d7e0d97efafa24708b07c783419cd3ae6808f8014c74c1477cd7177d",
+      "fingerprintScope": "task definition excluding provenance label",
+      "sourceFiles": [
+        {
+          "path": "courses/contest-problems/methods.js",
+          "sha256": "146f8c885c377c0e8772469ce13d76b213b883a0a60b3b238d32aefb16e7db63"
+        }
+      ],
+      "sourceReview": {
+        "status": "not-cleared",
+        "reviewer": null,
+        "evidence": [],
+        "next": "Compare wording, scene, data, solution and every diagram against known inspirations; document human edits and permissions where needed."
+      },
+      "mathematicsReview": {
+        "status": "not-human-certified",
+        "automatedReference": "tests/contest-methods.test.cjs"
+      },
+      "automatedReference": "tests/contest-methods.test.cjs",
+      "sourceConcern": "Written for Quidence with an AI tool: which methods do not help, the clue and the reasons are our own text about our own problem. Two AI readers checked it, one without the key (review/contest-method-drill-20270101.md); no person has."
+    },
+    {
+      "id": "contest-method:contest-problems:g18",
+      "family": "contest-method",
+      "module": "contest-problems",
+      "taskId": "g18",
+      "title": "Choose the method: Two right triangles on one side",
+      "bankVersion": "contest-methods-1",
+      "availability": "active",
+      "fingerprint": "230f047443c52f0f28dd978a55bf3b7940e5d94eb386cf21e6680de46a57e7ab",
+      "fingerprintScope": "task definition excluding provenance label",
+      "sourceFiles": [
+        {
+          "path": "courses/contest-problems/methods.js",
+          "sha256": "146f8c885c377c0e8772469ce13d76b213b883a0a60b3b238d32aefb16e7db63"
+        }
+      ],
+      "sourceReview": {
+        "status": "not-cleared",
+        "reviewer": null,
+        "evidence": [],
+        "next": "Compare wording, scene, data, solution and every diagram against known inspirations; document human edits and permissions where needed."
+      },
+      "mathematicsReview": {
+        "status": "not-human-certified",
+        "automatedReference": "tests/contest-methods.test.cjs"
+      },
+      "automatedReference": "tests/contest-methods.test.cjs",
+      "sourceConcern": "Written for Quidence with an AI tool: which methods do not help, the clue and the reasons are our own text about our own problem. Two AI readers checked it, one without the key (review/contest-method-drill-20270101.md); no person has."
+    },
+    {
+      "id": "contest-method:contest-problems:g19",
+      "family": "contest-method",
+      "module": "contest-problems",
+      "taskId": "g19",
+      "title": "Choose the method: Two segments on a clock",
+      "bankVersion": "contest-methods-1",
+      "availability": "active",
+      "fingerprint": "3ea27002b553e2b162d47444553a1ccd64de5f0f17345ad29442fe3d32f6f9cb",
+      "fingerprintScope": "task definition excluding provenance label",
+      "sourceFiles": [
+        {
+          "path": "courses/contest-problems/methods.js",
+          "sha256": "146f8c885c377c0e8772469ce13d76b213b883a0a60b3b238d32aefb16e7db63"
+        }
+      ],
+      "sourceReview": {
+        "status": "not-cleared",
+        "reviewer": null,
+        "evidence": [],
+        "next": "Compare wording, scene, data, solution and every diagram against known inspirations; document human edits and permissions where needed."
+      },
+      "mathematicsReview": {
+        "status": "not-human-certified",
+        "automatedReference": "tests/contest-methods.test.cjs"
+      },
+      "automatedReference": "tests/contest-methods.test.cjs",
+      "sourceConcern": "Written for Quidence with an AI tool: which methods do not help, the clue and the reasons are our own text about our own problem. Two AI readers checked it, one without the key (review/contest-method-drill-20270101.md); no person has."
+    },
+    {
+      "id": "contest-method:contest-problems:g20",
+      "family": "contest-method",
+      "module": "contest-problems",
+      "taskId": "g20",
+      "title": "Choose the method: Tangents from the common line",
+      "bankVersion": "contest-methods-1",
+      "availability": "active",
+      "fingerprint": "681a5be3650136df1427ba8d959e1c8a24c5fd676e6a6bc414e5b7de60d66e19",
+      "fingerprintScope": "task definition excluding provenance label",
+      "sourceFiles": [
+        {
+          "path": "courses/contest-problems/methods.js",
+          "sha256": "146f8c885c377c0e8772469ce13d76b213b883a0a60b3b238d32aefb16e7db63"
+        }
+      ],
+      "sourceReview": {
+        "status": "not-cleared",
+        "reviewer": null,
+        "evidence": [],
+        "next": "Compare wording, scene, data, solution and every diagram against known inspirations; document human edits and permissions where needed."
+      },
+      "mathematicsReview": {
+        "status": "not-human-certified",
+        "automatedReference": "tests/contest-methods.test.cjs"
+      },
+      "automatedReference": "tests/contest-methods.test.cjs",
+      "sourceConcern": "Written for Quidence with an AI tool: which methods do not help, the clue and the reasons are our own text about our own problem. Two AI readers checked it, one without the key (review/contest-method-drill-20270101.md); no person has."
+    },
+    {
+      "id": "contest-method:contest-problems:g21",
+      "family": "contest-method",
+      "module": "contest-problems",
+      "taskId": "g21",
+      "title": "Choose the method: Cut off by a tangent",
+      "bankVersion": "contest-methods-1",
+      "availability": "active",
+      "fingerprint": "19d429a6a4c5c0e0ac7ed255b00808c774644af8934238e77b246094c4ece025",
+      "fingerprintScope": "task definition excluding provenance label",
+      "sourceFiles": [
+        {
+          "path": "courses/contest-problems/methods.js",
+          "sha256": "146f8c885c377c0e8772469ce13d76b213b883a0a60b3b238d32aefb16e7db63"
+        }
+      ],
+      "sourceReview": {
+        "status": "not-cleared",
+        "reviewer": null,
+        "evidence": [],
+        "next": "Compare wording, scene, data, solution and every diagram against known inspirations; document human edits and permissions where needed."
+      },
+      "mathematicsReview": {
+        "status": "not-human-certified",
+        "automatedReference": "tests/contest-methods.test.cjs"
+      },
+      "automatedReference": "tests/contest-methods.test.cjs",
+      "sourceConcern": "Written for Quidence with an AI tool: which methods do not help, the clue and the reasons are our own text about our own problem. Two AI readers checked it, one without the key (review/contest-method-drill-20270101.md); no person has."
+    },
+    {
+      "id": "contest-method:contest-problems:g22",
+      "family": "contest-method",
+      "module": "contest-problems",
+      "taskId": "g22",
+      "title": "Choose the method: Two bounces in a corridor",
+      "bankVersion": "contest-methods-1",
+      "availability": "active",
+      "fingerprint": "cef1f15eabb8917d4a55f8d963e179299113aaf2ca886ec7742331163228cd56",
+      "fingerprintScope": "task definition excluding provenance label",
+      "sourceFiles": [
+        {
+          "path": "courses/contest-problems/methods.js",
+          "sha256": "146f8c885c377c0e8772469ce13d76b213b883a0a60b3b238d32aefb16e7db63"
+        }
+      ],
+      "sourceReview": {
+        "status": "not-cleared",
+        "reviewer": null,
+        "evidence": [],
+        "next": "Compare wording, scene, data, solution and every diagram against known inspirations; document human edits and permissions where needed."
+      },
+      "mathematicsReview": {
+        "status": "not-human-certified",
+        "automatedReference": "tests/contest-methods.test.cjs"
+      },
+      "automatedReference": "tests/contest-methods.test.cjs",
+      "sourceConcern": "Written for Quidence with an AI tool: which methods do not help, the clue and the reasons are our own text about our own problem. Two AI readers checked it, one without the key (review/contest-method-drill-20270101.md); no person has."
+    },
+    {
+      "id": "contest-method:contest-problems:g23",
+      "family": "contest-method",
+      "module": "contest-problems",
+      "taskId": "g23",
+      "title": "Choose the method: A corner of two mirrors",
+      "bankVersion": "contest-methods-1",
+      "availability": "active",
+      "fingerprint": "ee0616dbbeb377b08d0c25f5afa9353a9e426debf32f76b2486d6fd089888ba4",
+      "fingerprintScope": "task definition excluding provenance label",
+      "sourceFiles": [
+        {
+          "path": "courses/contest-problems/methods.js",
+          "sha256": "146f8c885c377c0e8772469ce13d76b213b883a0a60b3b238d32aefb16e7db63"
+        }
+      ],
+      "sourceReview": {
+        "status": "not-cleared",
+        "reviewer": null,
+        "evidence": [],
+        "next": "Compare wording, scene, data, solution and every diagram against known inspirations; document human edits and permissions where needed."
+      },
+      "mathematicsReview": {
+        "status": "not-human-certified",
+        "automatedReference": "tests/contest-methods.test.cjs"
+      },
+      "automatedReference": "tests/contest-methods.test.cjs",
+      "sourceConcern": "Written for Quidence with an AI tool: which methods do not help, the clue and the reasons are our own text about our own problem. Two AI readers checked it, one without the key (review/contest-method-drill-20270101.md); no person has."
+    },
+    {
+      "id": "contest-method:contest-problems:g24",
+      "family": "contest-method",
+      "module": "contest-problems",
+      "taskId": "g24",
+      "title": "Choose the method: Ten bounces to the far corner",
+      "bankVersion": "contest-methods-1",
+      "availability": "active",
+      "fingerprint": "7b6e9fcd8a4e6bd52b80a9561d79a251f24098faeb90b79e2a27c800d8b98a8d",
+      "fingerprintScope": "task definition excluding provenance label",
+      "sourceFiles": [
+        {
+          "path": "courses/contest-problems/methods.js",
+          "sha256": "146f8c885c377c0e8772469ce13d76b213b883a0a60b3b238d32aefb16e7db63"
+        }
+      ],
+      "sourceReview": {
+        "status": "not-cleared",
+        "reviewer": null,
+        "evidence": [],
+        "next": "Compare wording, scene, data, solution and every diagram against known inspirations; document human edits and permissions where needed."
+      },
+      "mathematicsReview": {
+        "status": "not-human-certified",
+        "automatedReference": "tests/contest-methods.test.cjs"
+      },
+      "automatedReference": "tests/contest-methods.test.cjs",
+      "sourceConcern": "Written for Quidence with an AI tool: which methods do not help, the clue and the reasons are our own text about our own problem. Two AI readers checked it, one without the key (review/contest-method-drill-20270101.md); no person has."
+    },
+    {
+      "id": "contest-method:contest-problems:r01",
+      "family": "contest-method",
+      "module": "contest-problems",
+      "taskId": "r01",
+      "title": "Choose the method: A display with one digit",
+      "bankVersion": "contest-methods-1",
+      "availability": "active",
+      "fingerprint": "f6b90a1b0007b56af1199f016c3466d3db7b1c9bd64baf0ee09da40a0b5a866f",
+      "fingerprintScope": "task definition excluding provenance label",
+      "sourceFiles": [
+        {
+          "path": "courses/contest-problems/methods.js",
+          "sha256": "146f8c885c377c0e8772469ce13d76b213b883a0a60b3b238d32aefb16e7db63"
+        }
+      ],
+      "sourceReview": {
+        "status": "not-cleared",
+        "reviewer": null,
+        "evidence": [],
+        "next": "Compare wording, scene, data, solution and every diagram against known inspirations; document human edits and permissions where needed."
+      },
+      "mathematicsReview": {
+        "status": "not-human-certified",
+        "automatedReference": "tests/contest-methods.test.cjs"
+      },
+      "automatedReference": "tests/contest-methods.test.cjs",
+      "sourceConcern": "Written for Quidence with an AI tool: which methods do not help, the clue and the reasons are our own text about our own problem. Two AI readers checked it, one without the key (review/contest-method-drill-20270101.md); no person has."
+    },
+    {
+      "id": "contest-method:contest-problems:r02",
+      "family": "contest-method",
+      "module": "contest-problems",
+      "taskId": "r02",
+      "title": "Choose the method: Thirty steps later",
+      "bankVersion": "contest-methods-1",
+      "availability": "active",
+      "fingerprint": "3b3ff3d16122c56410478717e171efb1a702d5893988f0409d67b41009c0e954",
+      "fingerprintScope": "task definition excluding provenance label",
+      "sourceFiles": [
+        {
+          "path": "courses/contest-problems/methods.js",
+          "sha256": "146f8c885c377c0e8772469ce13d76b213b883a0a60b3b238d32aefb16e7db63"
+        }
+      ],
+      "sourceReview": {
+        "status": "not-cleared",
+        "reviewer": null,
+        "evidence": [],
+        "next": "Compare wording, scene, data, solution and every diagram against known inspirations; document human edits and permissions where needed."
+      },
+      "mathematicsReview": {
+        "status": "not-human-certified",
+        "automatedReference": "tests/contest-methods.test.cjs"
+      },
+      "automatedReference": "tests/contest-methods.test.cjs",
+      "sourceConcern": "Written for Quidence with an AI tool: which methods do not help, the clue and the reasons are our own text about our own problem. Two AI readers checked it, one without the key (review/contest-method-drill-20270101.md); no person has."
+    },
+    {
+      "id": "contest-method:contest-problems:r03",
+      "family": "contest-method",
+      "module": "contest-problems",
+      "taskId": "r03",
+      "title": "Choose the method: The same remainder twice",
+      "bankVersion": "contest-methods-1",
+      "availability": "active",
+      "fingerprint": "44131b6ecb6a4eacd89e239c2bbf6187b26134e085c236849bcaa6ada6aa8170",
+      "fingerprintScope": "task definition excluding provenance label",
+      "sourceFiles": [
+        {
+          "path": "courses/contest-problems/methods.js",
+          "sha256": "146f8c885c377c0e8772469ce13d76b213b883a0a60b3b238d32aefb16e7db63"
+        }
+      ],
+      "sourceReview": {
+        "status": "not-cleared",
+        "reviewer": null,
+        "evidence": [],
+        "next": "Compare wording, scene, data, solution and every diagram against known inspirations; document human edits and permissions where needed."
+      },
+      "mathematicsReview": {
+        "status": "not-human-certified",
+        "automatedReference": "tests/contest-methods.test.cjs"
+      },
+      "automatedReference": "tests/contest-methods.test.cjs",
+      "sourceConcern": "Written for Quidence with an AI tool: which methods do not help, the clue and the reasons are our own text about our own problem. Two AI readers checked it, one without the key (review/contest-method-drill-20270101.md); no person has."
+    },
+    {
+      "id": "contest-method:contest-problems:r04",
+      "family": "contest-method",
+      "module": "contest-problems",
+      "taskId": "r04",
+      "title": "Choose the method: The minute hand",
+      "bankVersion": "contest-methods-1",
+      "availability": "active",
+      "fingerprint": "5de95d631ad70e756c9c272a6def88cea426dc062f740e0ce05a30db3b08fa36",
+      "fingerprintScope": "task definition excluding provenance label",
+      "sourceFiles": [
+        {
+          "path": "courses/contest-problems/methods.js",
+          "sha256": "146f8c885c377c0e8772469ce13d76b213b883a0a60b3b238d32aefb16e7db63"
+        }
+      ],
+      "sourceReview": {
+        "status": "not-cleared",
+        "reviewer": null,
+        "evidence": [],
+        "next": "Compare wording, scene, data, solution and every diagram against known inspirations; document human edits and permissions where needed."
+      },
+      "mathematicsReview": {
+        "status": "not-human-certified",
+        "automatedReference": "tests/contest-methods.test.cjs"
+      },
+      "automatedReference": "tests/contest-methods.test.cjs",
+      "sourceConcern": "Written for Quidence with an AI tool: which methods do not help, the clue and the reasons are our own text about our own problem. Two AI readers checked it, one without the key (review/contest-method-drill-20270101.md); no person has."
+    },
+    {
+      "id": "contest-method:contest-problems:r05",
+      "family": "contest-method",
+      "module": "contest-problems",
+      "taskId": "r05",
+      "title": "Choose the method: Which remainder is possible?",
+      "bankVersion": "contest-methods-1",
+      "availability": "active",
+      "fingerprint": "6b27991bd02625f1cc19aa373098fc75f4698423df7c7005792d1649ddec5c19",
+      "fingerprintScope": "task definition excluding provenance label",
+      "sourceFiles": [
+        {
+          "path": "courses/contest-problems/methods.js",
+          "sha256": "146f8c885c377c0e8772469ce13d76b213b883a0a60b3b238d32aefb16e7db63"
+        }
+      ],
+      "sourceReview": {
+        "status": "not-cleared",
+        "reviewer": null,
+        "evidence": [],
+        "next": "Compare wording, scene, data, solution and every diagram against known inspirations; document human edits and permissions where needed."
+      },
+      "mathematicsReview": {
+        "status": "not-human-certified",
+        "automatedReference": "tests/contest-methods.test.cjs"
+      },
+      "automatedReference": "tests/contest-methods.test.cjs",
+      "sourceConcern": "Written for Quidence with an AI tool: which methods do not help, the clue and the reasons are our own text about our own problem. Two AI readers checked it, one without the key (review/contest-method-drill-20270101.md); no person has."
+    },
+    {
+      "id": "contest-method:contest-problems:r06",
+      "family": "contest-method",
+      "module": "contest-problems",
+      "taskId": "r06",
+      "title": "Choose the method: Remainders that never come back",
+      "bankVersion": "contest-methods-1",
+      "availability": "active",
+      "fingerprint": "ebca4a2d5d0ebb40b8a7ea07ea050b1f7cabd26f6da564b62ca3ec67d9e7a19c",
+      "fingerprintScope": "task definition excluding provenance label",
+      "sourceFiles": [
+        {
+          "path": "courses/contest-problems/methods.js",
+          "sha256": "146f8c885c377c0e8772469ce13d76b213b883a0a60b3b238d32aefb16e7db63"
+        }
+      ],
+      "sourceReview": {
+        "status": "not-cleared",
+        "reviewer": null,
+        "evidence": [],
+        "next": "Compare wording, scene, data, solution and every diagram against known inspirations; document human edits and permissions where needed."
+      },
+      "mathematicsReview": {
+        "status": "not-human-certified",
+        "automatedReference": "tests/contest-methods.test.cjs"
+      },
+      "automatedReference": "tests/contest-methods.test.cjs",
+      "sourceConcern": "Written for Quidence with an AI tool: which methods do not help, the clue and the reasons are our own text about our own problem. Two AI readers checked it, one without the key (review/contest-method-drill-20270101.md); no person has."
+    },
+    {
+      "id": "contest-method:contest-problems:r07",
+      "family": "contest-method",
+      "module": "contest-problems",
+      "taskId": "r07",
+      "title": "Choose the method: A little below 100",
+      "bankVersion": "contest-methods-1",
+      "availability": "active",
+      "fingerprint": "622e35ae9ad1022a2348ebe226ea13ef9cb38fed6b2474c457f548bc36b6eb51",
+      "fingerprintScope": "task definition excluding provenance label",
+      "sourceFiles": [
+        {
+          "path": "courses/contest-problems/methods.js",
+          "sha256": "146f8c885c377c0e8772469ce13d76b213b883a0a60b3b238d32aefb16e7db63"
+        }
+      ],
+      "sourceReview": {
+        "status": "not-cleared",
+        "reviewer": null,
+        "evidence": [],
+        "next": "Compare wording, scene, data, solution and every diagram against known inspirations; document human edits and permissions where needed."
+      },
+      "mathematicsReview": {
+        "status": "not-human-certified",
+        "automatedReference": "tests/contest-methods.test.cjs"
+      },
+      "automatedReference": "tests/contest-methods.test.cjs",
+      "sourceConcern": "Written for Quidence with an AI tool: which methods do not help, the clue and the reasons are our own text about our own problem. Two AI readers checked it, one without the key (review/contest-method-drill-20270101.md); no person has."
+    },
+    {
+      "id": "contest-method:contest-problems:r08",
+      "family": "contest-method",
+      "module": "contest-problems",
+      "taskId": "r08",
+      "title": "Choose the method: Two unknown numbers",
+      "bankVersion": "contest-methods-1",
+      "availability": "active",
+      "fingerprint": "e006920bdbadd76babead84de8e45b20cab1200dc0e790a8885bc3a869750b1c",
+      "fingerprintScope": "task definition excluding provenance label",
+      "sourceFiles": [
+        {
+          "path": "courses/contest-problems/methods.js",
+          "sha256": "146f8c885c377c0e8772469ce13d76b213b883a0a60b3b238d32aefb16e7db63"
+        }
+      ],
+      "sourceReview": {
+        "status": "not-cleared",
+        "reviewer": null,
+        "evidence": [],
+        "next": "Compare wording, scene, data, solution and every diagram against known inspirations; document human edits and permissions where needed."
+      },
+      "mathematicsReview": {
+        "status": "not-human-certified",
+        "automatedReference": "tests/contest-methods.test.cjs"
+      },
+      "automatedReference": "tests/contest-methods.test.cjs",
+      "sourceConcern": "Written for Quidence with an AI tool: which methods do not help, the clue and the reasons are our own text about our own problem. Two AI readers checked it, one without the key (review/contest-method-drill-20270101.md); no person has."
+    },
+    {
+      "id": "contest-method:contest-problems:r09",
+      "family": "contest-method",
+      "module": "contest-problems",
+      "taskId": "r09",
+      "title": "Choose the method: Cubes that leave 1",
+      "bankVersion": "contest-methods-1",
+      "availability": "active",
+      "fingerprint": "1652df0a6998761d27107b606571ffc89ad75ff69a2389a422d4dce9e4d5da1f",
+      "fingerprintScope": "task definition excluding provenance label",
+      "sourceFiles": [
+        {
+          "path": "courses/contest-problems/methods.js",
+          "sha256": "146f8c885c377c0e8772469ce13d76b213b883a0a60b3b238d32aefb16e7db63"
+        }
+      ],
+      "sourceReview": {
+        "status": "not-cleared",
+        "reviewer": null,
+        "evidence": [],
+        "next": "Compare wording, scene, data, solution and every diagram against known inspirations; document human edits and permissions where needed."
+      },
+      "mathematicsReview": {
+        "status": "not-human-certified",
+        "automatedReference": "tests/contest-methods.test.cjs"
+      },
+      "automatedReference": "tests/contest-methods.test.cjs",
+      "sourceConcern": "Written for Quidence with an AI tool: which methods do not help, the clue and the reasons are our own text about our own problem. Two AI readers checked it, one without the key (review/contest-method-drill-20270101.md); no person has."
+    },
+    {
+      "id": "contest-method:contest-problems:r10",
+      "family": "contest-method",
+      "module": "contest-problems",
+      "taskId": "r10",
+      "title": "Choose the method: A zero that is not the end",
+      "bankVersion": "contest-methods-1",
+      "availability": "active",
+      "fingerprint": "8b207eaa8314d945e0dad9bb96df9dac17cb9d409149a6fa95640f99a4a5235c",
+      "fingerprintScope": "task definition excluding provenance label",
+      "sourceFiles": [
+        {
+          "path": "courses/contest-problems/methods.js",
+          "sha256": "146f8c885c377c0e8772469ce13d76b213b883a0a60b3b238d32aefb16e7db63"
+        }
+      ],
+      "sourceReview": {
+        "status": "not-cleared",
+        "reviewer": null,
+        "evidence": [],
+        "next": "Compare wording, scene, data, solution and every diagram against known inspirations; document human edits and permissions where needed."
+      },
+      "mathematicsReview": {
+        "status": "not-human-certified",
+        "automatedReference": "tests/contest-methods.test.cjs"
+      },
+      "automatedReference": "tests/contest-methods.test.cjs",
+      "sourceConcern": "Written for Quidence with an AI tool: which methods do not help, the clue and the reasons are our own text about our own problem. Two AI readers checked it, one without the key (review/contest-method-drill-20270101.md); no person has."
+    },
+    {
+      "id": "contest-method:contest-problems:r12",
+      "family": "contest-method",
+      "module": "contest-problems",
+      "taskId": "r12",
+      "title": "Choose the method: When the remainder settles",
+      "bankVersion": "contest-methods-1",
+      "availability": "active",
+      "fingerprint": "d4861611f4c5414187ac127c96aca140993db9ded2dfe9f41c08e34aa2fbf540",
+      "fingerprintScope": "task definition excluding provenance label",
+      "sourceFiles": [
+        {
+          "path": "courses/contest-problems/methods.js",
+          "sha256": "146f8c885c377c0e8772469ce13d76b213b883a0a60b3b238d32aefb16e7db63"
+        }
+      ],
+      "sourceReview": {
+        "status": "not-cleared",
+        "reviewer": null,
+        "evidence": [],
+        "next": "Compare wording, scene, data, solution and every diagram against known inspirations; document human edits and permissions where needed."
+      },
+      "mathematicsReview": {
+        "status": "not-human-certified",
+        "automatedReference": "tests/contest-methods.test.cjs"
+      },
+      "automatedReference": "tests/contest-methods.test.cjs",
+      "sourceConcern": "Written for Quidence with an AI tool: which methods do not help, the clue and the reasons are our own text about our own problem. Two AI readers checked it, one without the key (review/contest-method-drill-20270101.md); no person has."
+    },
+    {
+      "id": "contest-method:contest-problems:r13",
+      "family": "contest-method",
+      "module": "contest-problems",
+      "taskId": "r13",
+      "title": "Choose the method: Seven pairs",
+      "bankVersion": "contest-methods-1",
+      "availability": "active",
+      "fingerprint": "b476db21f2ae957360c2002d85d257ec8105b0a2b8b074d551e0df0ad7dd2da8",
+      "fingerprintScope": "task definition excluding provenance label",
+      "sourceFiles": [
+        {
+          "path": "courses/contest-problems/methods.js",
+          "sha256": "146f8c885c377c0e8772469ce13d76b213b883a0a60b3b238d32aefb16e7db63"
+        }
+      ],
+      "sourceReview": {
+        "status": "not-cleared",
+        "reviewer": null,
+        "evidence": [],
+        "next": "Compare wording, scene, data, solution and every diagram against known inspirations; document human edits and permissions where needed."
+      },
+      "mathematicsReview": {
+        "status": "not-human-certified",
+        "automatedReference": "tests/contest-methods.test.cjs"
+      },
+      "automatedReference": "tests/contest-methods.test.cjs",
+      "sourceConcern": "Written for Quidence with an AI tool: which methods do not help, the clue and the reasons are our own text about our own problem. Two AI readers checked it, one without the key (review/contest-method-drill-20270101.md); no person has."
+    },
+    {
+      "id": "contest-method:contest-problems:r14",
+      "family": "contest-method",
+      "module": "contest-problems",
+      "taskId": "r14",
+      "title": "Choose the method: The lost card",
+      "bankVersion": "contest-methods-1",
+      "availability": "active",
+      "fingerprint": "fb8383018904fae54e4b4d067ae812018e26e7d1361091495f7b1b2a78b5522a",
+      "fingerprintScope": "task definition excluding provenance label",
+      "sourceFiles": [
+        {
+          "path": "courses/contest-problems/methods.js",
+          "sha256": "146f8c885c377c0e8772469ce13d76b213b883a0a60b3b238d32aefb16e7db63"
+        }
+      ],
+      "sourceReview": {
+        "status": "not-cleared",
+        "reviewer": null,
+        "evidence": [],
+        "next": "Compare wording, scene, data, solution and every diagram against known inspirations; document human edits and permissions where needed."
+      },
+      "mathematicsReview": {
+        "status": "not-human-certified",
+        "automatedReference": "tests/contest-methods.test.cjs"
+      },
+      "automatedReference": "tests/contest-methods.test.cjs",
+      "sourceConcern": "Written for Quidence with an AI tool: which methods do not help, the clue and the reasons are our own text about our own problem. Two AI readers checked it, one without the key (review/contest-method-drill-20270101.md); no person has."
+    },
+    {
+      "id": "contest-method:contest-problems:r15",
+      "family": "contest-method",
+      "module": "contest-problems",
+      "taskId": "r15",
+      "title": "Choose the method: Three cards with powers of 2",
+      "bankVersion": "contest-methods-1",
+      "availability": "active",
+      "fingerprint": "0376f005075bb1aa60ff125de4505fcbe0dcb07da3b65e1176b18a6dbe2e2611",
+      "fingerprintScope": "task definition excluding provenance label",
+      "sourceFiles": [
+        {
+          "path": "courses/contest-problems/methods.js",
+          "sha256": "146f8c885c377c0e8772469ce13d76b213b883a0a60b3b238d32aefb16e7db63"
+        }
+      ],
+      "sourceReview": {
+        "status": "not-cleared",
+        "reviewer": null,
+        "evidence": [],
+        "next": "Compare wording, scene, data, solution and every diagram against known inspirations; document human edits and permissions where needed."
+      },
+      "mathematicsReview": {
+        "status": "not-human-certified",
+        "automatedReference": "tests/contest-methods.test.cjs"
+      },
+      "automatedReference": "tests/contest-methods.test.cjs",
+      "sourceConcern": "Written for Quidence with an AI tool: which methods do not help, the clue and the reasons are our own text about our own problem. Two AI readers checked it, one without the key (review/contest-method-drill-20270101.md); no person has."
+    },
+    {
+      "id": "contest-method:contest-problems:r16",
+      "family": "contest-method",
+      "module": "contest-problems",
+      "taskId": "r16",
+      "title": "Choose the method: 24, again and again",
+      "bankVersion": "contest-methods-1",
+      "availability": "active",
+      "fingerprint": "cc38d4053f334bdb31ccf9753c08661df020fd094d6011a3f06ac3c8870e155b",
+      "fingerprintScope": "task definition excluding provenance label",
+      "sourceFiles": [
+        {
+          "path": "courses/contest-problems/methods.js",
+          "sha256": "146f8c885c377c0e8772469ce13d76b213b883a0a60b3b238d32aefb16e7db63"
+        }
+      ],
+      "sourceReview": {
+        "status": "not-cleared",
+        "reviewer": null,
+        "evidence": [],
+        "next": "Compare wording, scene, data, solution and every diagram against known inspirations; document human edits and permissions where needed."
+      },
+      "mathematicsReview": {
+        "status": "not-human-certified",
+        "automatedReference": "tests/contest-methods.test.cjs"
+      },
+      "automatedReference": "tests/contest-methods.test.cjs",
+      "sourceConcern": "Written for Quidence with an AI tool: which methods do not help, the clue and the reasons are our own text about our own problem. Two AI readers checked it, one without the key (review/contest-method-drill-20270101.md); no person has."
+    },
+    {
+      "id": "contest-method:contest-problems:r17",
+      "family": "contest-method",
+      "module": "contest-problems",
+      "taskId": "r17",
+      "title": "Choose the method: The sixth card",
+      "bankVersion": "contest-methods-1",
+      "availability": "active",
+      "fingerprint": "fff873e68abc87da8779f216f82fb696a3f2d253b254a07c2bb4cf835e3e5d36",
+      "fingerprintScope": "task definition excluding provenance label",
+      "sourceFiles": [
+        {
+          "path": "courses/contest-problems/methods.js",
+          "sha256": "146f8c885c377c0e8772469ce13d76b213b883a0a60b3b238d32aefb16e7db63"
+        }
+      ],
+      "sourceReview": {
+        "status": "not-cleared",
+        "reviewer": null,
+        "evidence": [],
+        "next": "Compare wording, scene, data, solution and every diagram against known inspirations; document human edits and permissions where needed."
+      },
+      "mathematicsReview": {
+        "status": "not-human-certified",
+        "automatedReference": "tests/contest-methods.test.cjs"
+      },
+      "automatedReference": "tests/contest-methods.test.cjs",
+      "sourceConcern": "Written for Quidence with an AI tool: which methods do not help, the clue and the reasons are our own text about our own problem. Two AI readers checked it, one without the key (review/contest-method-drill-20270101.md); no person has."
+    },
+    {
+      "id": "contest-method:contest-problems:r18",
+      "family": "contest-method",
+      "module": "contest-problems",
+      "taskId": "r18",
+      "title": "Choose the method: Three blocks of three digits",
+      "bankVersion": "contest-methods-1",
+      "availability": "active",
+      "fingerprint": "3cfaa39338aa137acf60134a42f2ff00566b7c9b1c53068be76a518a1da212e4",
+      "fingerprintScope": "task definition excluding provenance label",
+      "sourceFiles": [
+        {
+          "path": "courses/contest-problems/methods.js",
+          "sha256": "146f8c885c377c0e8772469ce13d76b213b883a0a60b3b238d32aefb16e7db63"
+        }
+      ],
+      "sourceReview": {
+        "status": "not-cleared",
+        "reviewer": null,
+        "evidence": [],
+        "next": "Compare wording, scene, data, solution and every diagram against known inspirations; document human edits and permissions where needed."
+      },
+      "mathematicsReview": {
+        "status": "not-human-certified",
+        "automatedReference": "tests/contest-methods.test.cjs"
+      },
+      "automatedReference": "tests/contest-methods.test.cjs",
+      "sourceConcern": "Written for Quidence with an AI tool: which methods do not help, the clue and the reasons are our own text about our own problem. Two AI readers checked it, one without the key (review/contest-method-drill-20270101.md); no person has."
+    },
+    {
+      "id": "contest-method:contest-problems:r19",
+      "family": "contest-method",
+      "module": "contest-problems",
+      "taskId": "r19",
+      "title": "Choose the method: Squares as exponents",
+      "bankVersion": "contest-methods-1",
+      "availability": "active",
+      "fingerprint": "ed240732c5519d354333f1541a0de6df42b706ba2fabb92398303353e15625e3",
+      "fingerprintScope": "task definition excluding provenance label",
+      "sourceFiles": [
+        {
+          "path": "courses/contest-problems/methods.js",
+          "sha256": "146f8c885c377c0e8772469ce13d76b213b883a0a60b3b238d32aefb16e7db63"
+        }
+      ],
+      "sourceReview": {
+        "status": "not-cleared",
+        "reviewer": null,
+        "evidence": [],
+        "next": "Compare wording, scene, data, solution and every diagram against known inspirations; document human edits and permissions where needed."
+      },
+      "mathematicsReview": {
+        "status": "not-human-certified",
+        "automatedReference": "tests/contest-methods.test.cjs"
+      },
+      "automatedReference": "tests/contest-methods.test.cjs",
+      "sourceConcern": "Written for Quidence with an AI tool: which methods do not help, the clue and the reasons are our own text about our own problem. Two AI readers checked it, one without the key (review/contest-method-drill-20270101.md); no person has."
+    },
+    {
+      "id": "contest-method:contest-problems:r20",
+      "family": "contest-method",
+      "module": "contest-problems",
+      "taskId": "r20",
+      "title": "Choose the method: How often does it leave 5?",
+      "bankVersion": "contest-methods-1",
+      "availability": "active",
+      "fingerprint": "9c37870d71319a5c6be26ef6fa2f2d8729c867bba6d4038315dd2b05e3ba0879",
+      "fingerprintScope": "task definition excluding provenance label",
+      "sourceFiles": [
+        {
+          "path": "courses/contest-problems/methods.js",
+          "sha256": "146f8c885c377c0e8772469ce13d76b213b883a0a60b3b238d32aefb16e7db63"
+        }
+      ],
+      "sourceReview": {
+        "status": "not-cleared",
+        "reviewer": null,
+        "evidence": [],
+        "next": "Compare wording, scene, data, solution and every diagram against known inspirations; document human edits and permissions where needed."
+      },
+      "mathematicsReview": {
+        "status": "not-human-certified",
+        "automatedReference": "tests/contest-methods.test.cjs"
+      },
+      "automatedReference": "tests/contest-methods.test.cjs",
+      "sourceConcern": "Written for Quidence with an AI tool: which methods do not help, the clue and the reasons are our own text about our own problem. Two AI readers checked it, one without the key (review/contest-method-drill-20270101.md); no person has."
+    },
+    {
+      "id": "contest-method:contest-problems:r21",
+      "family": "contest-method",
+      "module": "contest-problems",
+      "taskId": "r21",
+      "title": "Choose the method: Right by accident",
+      "bankVersion": "contest-methods-1",
+      "availability": "active",
+      "fingerprint": "fc4468be545ab27a0936f4f2666fabee92f6fd8af3d845b9ee5c55725b5a88ba",
+      "fingerprintScope": "task definition excluding provenance label",
+      "sourceFiles": [
+        {
+          "path": "courses/contest-problems/methods.js",
+          "sha256": "146f8c885c377c0e8772469ce13d76b213b883a0a60b3b238d32aefb16e7db63"
+        }
+      ],
+      "sourceReview": {
+        "status": "not-cleared",
+        "reviewer": null,
+        "evidence": [],
+        "next": "Compare wording, scene, data, solution and every diagram against known inspirations; document human edits and permissions where needed."
+      },
+      "mathematicsReview": {
+        "status": "not-human-certified",
+        "automatedReference": "tests/contest-methods.test.cjs"
+      },
+      "automatedReference": "tests/contest-methods.test.cjs",
+      "sourceConcern": "Written for Quidence with an AI tool: which methods do not help, the clue and the reasons are our own text about our own problem. Two AI readers checked it, one without the key (review/contest-method-drill-20270101.md); no person has."
+    },
+    {
+      "id": "contest-method:contest-problems:r22",
+      "family": "contest-method",
+      "module": "contest-problems",
+      "taskId": "r22",
+      "title": "Choose the method: In front of the decimal point",
+      "bankVersion": "contest-methods-1",
+      "availability": "active",
+      "fingerprint": "dcfa625fcba0313381cb421d4f2efa3fcc0ce780eeeae2fb90d8f2dbf432a282",
+      "fingerprintScope": "task definition excluding provenance label",
+      "sourceFiles": [
+        {
+          "path": "courses/contest-problems/methods.js",
+          "sha256": "146f8c885c377c0e8772469ce13d76b213b883a0a60b3b238d32aefb16e7db63"
+        }
+      ],
+      "sourceReview": {
+        "status": "not-cleared",
+        "reviewer": null,
+        "evidence": [],
+        "next": "Compare wording, scene, data, solution and every diagram against known inspirations; document human edits and permissions where needed."
+      },
+      "mathematicsReview": {
+        "status": "not-human-certified",
+        "automatedReference": "tests/contest-methods.test.cjs"
+      },
+      "automatedReference": "tests/contest-methods.test.cjs",
+      "sourceConcern": "Written for Quidence with an AI tool: which methods do not help, the clue and the reasons are our own text about our own problem. Two AI readers checked it, one without the key (review/contest-method-drill-20270101.md); no person has."
+    },
+    {
+      "id": "contest-method:contest-problems:r23",
+      "family": "contest-method",
+      "module": "contest-problems",
+      "taskId": "r23",
+      "title": "Choose the method: Almost a whole number",
+      "bankVersion": "contest-methods-1",
+      "availability": "active",
+      "fingerprint": "c8b192a99754dba7c76f54ca32cbba93cf0dba0a111a1c3864c88e4d33544cea",
+      "fingerprintScope": "task definition excluding provenance label",
+      "sourceFiles": [
+        {
+          "path": "courses/contest-problems/methods.js",
+          "sha256": "146f8c885c377c0e8772469ce13d76b213b883a0a60b3b238d32aefb16e7db63"
+        }
+      ],
+      "sourceReview": {
+        "status": "not-cleared",
+        "reviewer": null,
+        "evidence": [],
+        "next": "Compare wording, scene, data, solution and every diagram against known inspirations; document human edits and permissions where needed."
+      },
+      "mathematicsReview": {
+        "status": "not-human-certified",
+        "automatedReference": "tests/contest-methods.test.cjs"
+      },
+      "automatedReference": "tests/contest-methods.test.cjs",
+      "sourceConcern": "Written for Quidence with an AI tool: which methods do not help, the clue and the reasons are our own text about our own problem. Two AI readers checked it, one without the key (review/contest-method-drill-20270101.md); no person has."
+    },
+    {
+      "id": "contest-method:contest-problems:r24",
+      "family": "contest-method",
+      "module": "contest-problems",
+      "taskId": "r24",
+      "title": "Choose the method: A square minus three squares",
+      "bankVersion": "contest-methods-1",
+      "availability": "active",
+      "fingerprint": "e69c915814bd00e10fa2fc95db01b8746eaec7f2120892235d3f4614b4c02efb",
+      "fingerprintScope": "task definition excluding provenance label",
+      "sourceFiles": [
+        {
+          "path": "courses/contest-problems/methods.js",
+          "sha256": "146f8c885c377c0e8772469ce13d76b213b883a0a60b3b238d32aefb16e7db63"
+        }
+      ],
+      "sourceReview": {
+        "status": "not-cleared",
+        "reviewer": null,
+        "evidence": [],
+        "next": "Compare wording, scene, data, solution and every diagram against known inspirations; document human edits and permissions where needed."
+      },
+      "mathematicsReview": {
+        "status": "not-human-certified",
+        "automatedReference": "tests/contest-methods.test.cjs"
+      },
+      "automatedReference": "tests/contest-methods.test.cjs",
+      "sourceConcern": "Written for Quidence with an AI tool: which methods do not help, the clue and the reasons are our own text about our own problem. Two AI readers checked it, one without the key (review/contest-method-drill-20270101.md); no person has."
+    },
+    {
+      "id": "contest-method:contest-problems:t01",
+      "family": "contest-method",
+      "module": "contest-problems",
+      "taskId": "t01",
+      "title": "Choose the method: Three wheels",
+      "bankVersion": "contest-methods-1",
+      "availability": "active",
+      "fingerprint": "a7a2765bb8b9b05887c03f33cd78f24cc425a168ccab417f16e0339b08c783e7",
+      "fingerprintScope": "task definition excluding provenance label",
+      "sourceFiles": [
+        {
+          "path": "courses/contest-problems/methods.js",
+          "sha256": "146f8c885c377c0e8772469ce13d76b213b883a0a60b3b238d32aefb16e7db63"
+        }
+      ],
+      "sourceReview": {
+        "status": "not-cleared",
+        "reviewer": null,
+        "evidence": [],
+        "next": "Compare wording, scene, data, solution and every diagram against known inspirations; document human edits and permissions where needed."
+      },
+      "mathematicsReview": {
+        "status": "not-human-certified",
+        "automatedReference": "tests/contest-methods.test.cjs"
+      },
+      "automatedReference": "tests/contest-methods.test.cjs",
+      "sourceConcern": "Written for Quidence with an AI tool: which methods do not help, the clue and the reasons are our own text about our own problem. Two AI readers checked it, one without the key (review/contest-method-drill-20270101.md); no person has."
+    },
+    {
+      "id": "contest-method:contest-problems:t02",
+      "family": "contest-method",
+      "module": "contest-problems",
+      "taskId": "t02",
+      "title": "Choose the method: Who rolls higher?",
+      "bankVersion": "contest-methods-1",
+      "availability": "active",
+      "fingerprint": "d3c07a55ad1f1d5a6468cbde9a666a464d56ed452d2aebd9357f09d89cf365d1",
+      "fingerprintScope": "task definition excluding provenance label",
+      "sourceFiles": [
+        {
+          "path": "courses/contest-problems/methods.js",
+          "sha256": "146f8c885c377c0e8772469ce13d76b213b883a0a60b3b238d32aefb16e7db63"
+        }
+      ],
+      "sourceReview": {
+        "status": "not-cleared",
+        "reviewer": null,
+        "evidence": [],
+        "next": "Compare wording, scene, data, solution and every diagram against known inspirations; document human edits and permissions where needed."
+      },
+      "mathematicsReview": {
+        "status": "not-human-certified",
+        "automatedReference": "tests/contest-methods.test.cjs"
+      },
+      "automatedReference": "tests/contest-methods.test.cjs",
+      "sourceConcern": "Written for Quidence with an AI tool: which methods do not help, the clue and the reasons are our own text about our own problem. Two AI readers checked it, one without the key (review/contest-method-drill-20270101.md); no person has."
+    },
+    {
+      "id": "contest-method:contest-problems:t03",
+      "family": "contest-method",
+      "module": "contest-problems",
+      "taskId": "t03",
+      "title": "Choose the method: Subsets above the middle",
+      "bankVersion": "contest-methods-1",
+      "availability": "active",
+      "fingerprint": "d395096904b186ade6e8f9aefd2bd31ff1d1af476e76c51bbed639037bedb0f5",
+      "fingerprintScope": "task definition excluding provenance label",
+      "sourceFiles": [
+        {
+          "path": "courses/contest-problems/methods.js",
+          "sha256": "146f8c885c377c0e8772469ce13d76b213b883a0a60b3b238d32aefb16e7db63"
+        }
+      ],
+      "sourceReview": {
+        "status": "not-cleared",
+        "reviewer": null,
+        "evidence": [],
+        "next": "Compare wording, scene, data, solution and every diagram against known inspirations; document human edits and permissions where needed."
+      },
+      "mathematicsReview": {
+        "status": "not-human-certified",
+        "automatedReference": "tests/contest-methods.test.cjs"
+      },
+      "automatedReference": "tests/contest-methods.test.cjs",
+      "sourceConcern": "Written for Quidence with an AI tool: which methods do not help, the clue and the reasons are our own text about our own problem. Two AI readers checked it, one without the key (review/contest-method-drill-20270101.md); no person has."
+    },
+    {
+      "id": "contest-method:contest-problems:t04",
+      "family": "contest-method",
+      "module": "contest-problems",
+      "taskId": "t04",
+      "title": "Choose the method: Lights in a grid",
+      "bankVersion": "contest-methods-1",
+      "availability": "active",
+      "fingerprint": "ed65bc034709f1cba8748b454c87e551d296d4cc80e2c1e3ced5b280bf5a7631",
+      "fingerprintScope": "task definition excluding provenance label",
+      "sourceFiles": [
+        {
+          "path": "courses/contest-problems/methods.js",
+          "sha256": "146f8c885c377c0e8772469ce13d76b213b883a0a60b3b238d32aefb16e7db63"
+        }
+      ],
+      "sourceReview": {
+        "status": "not-cleared",
+        "reviewer": null,
+        "evidence": [],
+        "next": "Compare wording, scene, data, solution and every diagram against known inspirations; document human edits and permissions where needed."
+      },
+      "mathematicsReview": {
+        "status": "not-human-certified",
+        "automatedReference": "tests/contest-methods.test.cjs"
+      },
+      "automatedReference": "tests/contest-methods.test.cjs",
+      "sourceConcern": "Written for Quidence with an AI tool: which methods do not help, the clue and the reasons are our own text about our own problem. Two AI readers checked it, one without the key (review/contest-method-drill-20270101.md); no person has."
+    },
+    {
+      "id": "contest-method:contest-problems:t05",
+      "family": "contest-method",
+      "module": "contest-problems",
+      "taskId": "t05",
+      "title": "Choose the method: Weak PINs",
+      "bankVersion": "contest-methods-1",
+      "availability": "active",
+      "fingerprint": "3fac361b78daa090a0fbaf918383851fa85679234421b2419852d59f916bea4b",
+      "fingerprintScope": "task definition excluding provenance label",
+      "sourceFiles": [
+        {
+          "path": "courses/contest-problems/methods.js",
+          "sha256": "146f8c885c377c0e8772469ce13d76b213b883a0a60b3b238d32aefb16e7db63"
+        }
+      ],
+      "sourceReview": {
+        "status": "not-cleared",
+        "reviewer": null,
+        "evidence": [],
+        "next": "Compare wording, scene, data, solution and every diagram against known inspirations; document human edits and permissions where needed."
+      },
+      "mathematicsReview": {
+        "status": "not-human-certified",
+        "automatedReference": "tests/contest-methods.test.cjs"
+      },
+      "automatedReference": "tests/contest-methods.test.cjs",
+      "sourceConcern": "Written for Quidence with an AI tool: which methods do not help, the clue and the reasons are our own text about our own problem. Two AI readers checked it, one without the key (review/contest-method-drill-20270101.md); no person has."
+    },
+    {
+      "id": "contest-method:contest-problems:t06",
+      "family": "contest-method",
+      "module": "contest-problems",
+      "taskId": "t06",
+      "title": "Choose the method: Lucky tickets",
+      "bankVersion": "contest-methods-1",
+      "availability": "active",
+      "fingerprint": "91959b4f855f5bab8e5f9d5cc879af89f5a716ab6547afeb8630a679a469846a",
+      "fingerprintScope": "task definition excluding provenance label",
+      "sourceFiles": [
+        {
+          "path": "courses/contest-problems/methods.js",
+          "sha256": "146f8c885c377c0e8772469ce13d76b213b883a0a60b3b238d32aefb16e7db63"
+        }
+      ],
+      "sourceReview": {
+        "status": "not-cleared",
+        "reviewer": null,
+        "evidence": [],
+        "next": "Compare wording, scene, data, solution and every diagram against known inspirations; document human edits and permissions where needed."
+      },
+      "mathematicsReview": {
+        "status": "not-human-certified",
+        "automatedReference": "tests/contest-methods.test.cjs"
+      },
+      "automatedReference": "tests/contest-methods.test.cjs",
+      "sourceConcern": "Written for Quidence with an AI tool: which methods do not help, the clue and the reasons are our own text about our own problem. Two AI readers checked it, one without the key (review/contest-method-drill-20270101.md); no person has."
+    },
+    {
+      "id": "contest-method:contest-problems:t07",
+      "family": "contest-method",
+      "module": "contest-problems",
+      "taskId": "t07",
+      "title": "Choose the method: Rows and columns",
+      "bankVersion": "contest-methods-1",
+      "availability": "active",
+      "fingerprint": "8113eb71f76750fa16834f8e1a8879f5f1ca9ead50da1bce7f13a824cc29e34c",
+      "fingerprintScope": "task definition excluding provenance label",
+      "sourceFiles": [
+        {
+          "path": "courses/contest-problems/methods.js",
+          "sha256": "146f8c885c377c0e8772469ce13d76b213b883a0a60b3b238d32aefb16e7db63"
+        }
+      ],
+      "sourceReview": {
+        "status": "not-cleared",
+        "reviewer": null,
+        "evidence": [],
+        "next": "Compare wording, scene, data, solution and every diagram against known inspirations; document human edits and permissions where needed."
+      },
+      "mathematicsReview": {
+        "status": "not-human-certified",
+        "automatedReference": "tests/contest-methods.test.cjs"
+      },
+      "automatedReference": "tests/contest-methods.test.cjs",
+      "sourceConcern": "Written for Quidence with an AI tool: which methods do not help, the clue and the reasons are our own text about our own problem. Two AI readers checked it, one without the key (review/contest-method-drill-20270101.md); no person has."
+    },
+    {
+      "id": "contest-method:contest-problems:t08",
+      "family": "contest-method",
+      "module": "contest-problems",
+      "taskId": "t08",
+      "title": "Choose the method: Taller classmates",
+      "bankVersion": "contest-methods-1",
+      "availability": "active",
+      "fingerprint": "d2a4eee2efe1469d87b45a8a7f29b5dacb363f2b81c5f284e1b59f1da54057cc",
+      "fingerprintScope": "task definition excluding provenance label",
+      "sourceFiles": [
+        {
+          "path": "courses/contest-problems/methods.js",
+          "sha256": "146f8c885c377c0e8772469ce13d76b213b883a0a60b3b238d32aefb16e7db63"
+        }
+      ],
+      "sourceReview": {
+        "status": "not-cleared",
+        "reviewer": null,
+        "evidence": [],
+        "next": "Compare wording, scene, data, solution and every diagram against known inspirations; document human edits and permissions where needed."
+      },
+      "mathematicsReview": {
+        "status": "not-human-certified",
+        "automatedReference": "tests/contest-methods.test.cjs"
+      },
+      "automatedReference": "tests/contest-methods.test.cjs",
+      "sourceConcern": "Written for Quidence with an AI tool: which methods do not help, the clue and the reasons are our own text about our own problem. Two AI readers checked it, one without the key (review/contest-method-drill-20270101.md); no person has."
+    },
+    {
+      "id": "contest-method:contest-problems:t09",
+      "family": "contest-method",
+      "module": "contest-problems",
+      "taskId": "t09",
+      "title": "Choose the method: What did Ava roll?",
+      "bankVersion": "contest-methods-1",
+      "availability": "active",
+      "fingerprint": "d9e0deb389ad15b11236c331e41ff0478b5b45ba0bfe285eabf9fc01ab8560e1",
+      "fingerprintScope": "task definition excluding provenance label",
+      "sourceFiles": [
+        {
+          "path": "courses/contest-problems/methods.js",
+          "sha256": "146f8c885c377c0e8772469ce13d76b213b883a0a60b3b238d32aefb16e7db63"
+        }
+      ],
+      "sourceReview": {
+        "status": "not-cleared",
+        "reviewer": null,
+        "evidence": [],
+        "next": "Compare wording, scene, data, solution and every diagram against known inspirations; document human edits and permissions where needed."
+      },
+      "mathematicsReview": {
+        "status": "not-human-certified",
+        "automatedReference": "tests/contest-methods.test.cjs"
+      },
+      "automatedReference": "tests/contest-methods.test.cjs",
+      "sourceConcern": "Written for Quidence with an AI tool: which methods do not help, the clue and the reasons are our own text about our own problem. Two AI readers checked it, one without the key (review/contest-method-drill-20270101.md); no person has."
+    },
+    {
+      "id": "contest-method:contest-problems:t10",
+      "family": "contest-method",
+      "module": "contest-problems",
+      "taskId": "t10",
+      "title": "Choose the method: The night guard",
+      "bankVersion": "contest-methods-1",
+      "availability": "active",
+      "fingerprint": "4bf4a066a1e91ee7723bcdabe6a30a3b89aa7f97455ce317a6118b11d455083d",
+      "fingerprintScope": "task definition excluding provenance label",
+      "sourceFiles": [
+        {
+          "path": "courses/contest-problems/methods.js",
+          "sha256": "146f8c885c377c0e8772469ce13d76b213b883a0a60b3b238d32aefb16e7db63"
+        }
+      ],
+      "sourceReview": {
+        "status": "not-cleared",
+        "reviewer": null,
+        "evidence": [],
+        "next": "Compare wording, scene, data, solution and every diagram against known inspirations; document human edits and permissions where needed."
+      },
+      "mathematicsReview": {
+        "status": "not-human-certified",
+        "automatedReference": "tests/contest-methods.test.cjs"
+      },
+      "automatedReference": "tests/contest-methods.test.cjs",
+      "sourceConcern": "Written for Quidence with an AI tool: which methods do not help, the clue and the reasons are our own text about our own problem. Two AI readers checked it, one without the key (review/contest-method-drill-20270101.md); no person has."
+    },
+    {
+      "id": "contest-method:contest-problems:t11",
+      "family": "contest-method",
+      "module": "contest-problems",
+      "taskId": "t11",
+      "title": "Choose the method: Nine swaps",
+      "bankVersion": "contest-methods-1",
+      "availability": "active",
+      "fingerprint": "aebdf0d15f370359cf36a52f9c4ce5337ad910499d92892fd6d0dad437fbbe65",
+      "fingerprintScope": "task definition excluding provenance label",
+      "sourceFiles": [
+        {
+          "path": "courses/contest-problems/methods.js",
+          "sha256": "146f8c885c377c0e8772469ce13d76b213b883a0a60b3b238d32aefb16e7db63"
+        }
+      ],
+      "sourceReview": {
+        "status": "not-cleared",
+        "reviewer": null,
+        "evidence": [],
+        "next": "Compare wording, scene, data, solution and every diagram against known inspirations; document human edits and permissions where needed."
+      },
+      "mathematicsReview": {
+        "status": "not-human-certified",
+        "automatedReference": "tests/contest-methods.test.cjs"
+      },
+      "automatedReference": "tests/contest-methods.test.cjs",
+      "sourceConcern": "Written for Quidence with an AI tool: which methods do not help, the clue and the reasons are our own text about our own problem. Two AI readers checked it, one without the key (review/contest-method-drill-20270101.md); no person has."
+    },
+    {
+      "id": "contest-method:contest-problems:t12",
+      "family": "contest-method",
+      "module": "contest-problems",
+      "taskId": "t12",
+      "title": "Choose the method: Jumping clock hand",
+      "bankVersion": "contest-methods-1",
+      "availability": "active",
+      "fingerprint": "6ee2c80249af3b624a3c365eed4e45e7083f5805e5c3d4c42af16ad2561eb82d",
+      "fingerprintScope": "task definition excluding provenance label",
+      "sourceFiles": [
+        {
+          "path": "courses/contest-problems/methods.js",
+          "sha256": "146f8c885c377c0e8772469ce13d76b213b883a0a60b3b238d32aefb16e7db63"
+        }
+      ],
+      "sourceReview": {
+        "status": "not-cleared",
+        "reviewer": null,
+        "evidence": [],
+        "next": "Compare wording, scene, data, solution and every diagram against known inspirations; document human edits and permissions where needed."
+      },
+      "mathematicsReview": {
+        "status": "not-human-certified",
+        "automatedReference": "tests/contest-methods.test.cjs"
+      },
+      "automatedReference": "tests/contest-methods.test.cjs",
+      "sourceConcern": "Written for Quidence with an AI tool: which methods do not help, the clue and the reasons are our own text about our own problem. Two AI readers checked it, one without the key (review/contest-method-drill-20270101.md); no person has."
+    },
+    {
+      "id": "contest-method:contest-problems:t13",
+      "family": "contest-method",
+      "module": "contest-problems",
+      "taskId": "t13",
+      "title": "Choose the method: Taller than the neighbors",
+      "bankVersion": "contest-methods-1",
+      "availability": "active",
+      "fingerprint": "dc42b13b5149110e4e40acc3489e1b2dbf104f5869da0a7d346e1d535648014c",
+      "fingerprintScope": "task definition excluding provenance label",
+      "sourceFiles": [
+        {
+          "path": "courses/contest-problems/methods.js",
+          "sha256": "146f8c885c377c0e8772469ce13d76b213b883a0a60b3b238d32aefb16e7db63"
+        }
+      ],
+      "sourceReview": {
+        "status": "not-cleared",
+        "reviewer": null,
+        "evidence": [],
+        "next": "Compare wording, scene, data, solution and every diagram against known inspirations; document human edits and permissions where needed."
+      },
+      "mathematicsReview": {
+        "status": "not-human-certified",
+        "automatedReference": "tests/contest-methods.test.cjs"
+      },
+      "automatedReference": "tests/contest-methods.test.cjs",
+      "sourceConcern": "Written for Quidence with an AI tool: which methods do not help, the clue and the reasons are our own text about our own problem. Two AI readers checked it, one without the key (review/contest-method-drill-20270101.md); no person has."
+    },
+    {
+      "id": "contest-method:contest-problems:t14",
+      "family": "contest-method",
+      "module": "contest-problems",
+      "taskId": "t14",
+      "title": "Choose the method: Dishes in common",
+      "bankVersion": "contest-methods-1",
+      "availability": "active",
+      "fingerprint": "32d5f8615a8c64a33c3852baeeea0da0795b1f80a9d041fb01f14d942ffbc21b",
+      "fingerprintScope": "task definition excluding provenance label",
+      "sourceFiles": [
+        {
+          "path": "courses/contest-problems/methods.js",
+          "sha256": "146f8c885c377c0e8772469ce13d76b213b883a0a60b3b238d32aefb16e7db63"
+        }
+      ],
+      "sourceReview": {
+        "status": "not-cleared",
+        "reviewer": null,
+        "evidence": [],
+        "next": "Compare wording, scene, data, solution and every diagram against known inspirations; document human edits and permissions where needed."
+      },
+      "mathematicsReview": {
+        "status": "not-human-certified",
+        "automatedReference": "tests/contest-methods.test.cjs"
+      },
+      "automatedReference": "tests/contest-methods.test.cjs",
+      "sourceConcern": "Written for Quidence with an AI tool: which methods do not help, the clue and the reasons are our own text about our own problem. Two AI readers checked it, one without the key (review/contest-method-drill-20270101.md); no person has."
+    },
+    {
+      "id": "contest-method:contest-problems:t15",
+      "family": "contest-method",
+      "module": "contest-problems",
+      "taskId": "t15",
+      "title": "Choose the method: Hats and prizes",
+      "bankVersion": "contest-methods-1",
+      "availability": "active",
+      "fingerprint": "8f56586bac876d394b227eb596abda57fcfd8a7b0a9cf7524256d1b98454b90a",
+      "fingerprintScope": "task definition excluding provenance label",
+      "sourceFiles": [
+        {
+          "path": "courses/contest-problems/methods.js",
+          "sha256": "146f8c885c377c0e8772469ce13d76b213b883a0a60b3b238d32aefb16e7db63"
+        }
+      ],
+      "sourceReview": {
+        "status": "not-cleared",
+        "reviewer": null,
+        "evidence": [],
+        "next": "Compare wording, scene, data, solution and every diagram against known inspirations; document human edits and permissions where needed."
+      },
+      "mathematicsReview": {
+        "status": "not-human-certified",
+        "automatedReference": "tests/contest-methods.test.cjs"
+      },
+      "automatedReference": "tests/contest-methods.test.cjs",
+      "sourceConcern": "Written for Quidence with an AI tool: which methods do not help, the clue and the reasons are our own text about our own problem. Two AI readers checked it, one without the key (review/contest-method-drill-20270101.md); no person has."
+    },
+    {
+      "id": "contest-method:contest-problems:t16",
+      "family": "contest-method",
+      "module": "contest-problems",
+      "taskId": "t16",
+      "title": "Choose the method: The climber",
+      "bankVersion": "contest-methods-1",
+      "availability": "active",
+      "fingerprint": "377b9f0efd54d9e70e62fc8bc54f547394ea7e42b11d39dab49a4ee57aa058f9",
+      "fingerprintScope": "task definition excluding provenance label",
+      "sourceFiles": [
+        {
+          "path": "courses/contest-problems/methods.js",
+          "sha256": "146f8c885c377c0e8772469ce13d76b213b883a0a60b3b238d32aefb16e7db63"
+        }
+      ],
+      "sourceReview": {
+        "status": "not-cleared",
+        "reviewer": null,
+        "evidence": [],
+        "next": "Compare wording, scene, data, solution and every diagram against known inspirations; document human edits and permissions where needed."
+      },
+      "mathematicsReview": {
+        "status": "not-human-certified",
+        "automatedReference": "tests/contest-methods.test.cjs"
+      },
+      "automatedReference": "tests/contest-methods.test.cjs",
+      "sourceConcern": "Written for Quidence with an AI tool: which methods do not help, the clue and the reasons are our own text about our own problem. Two AI readers checked it, one without the key (review/contest-method-drill-20270101.md); no person has."
+    },
+    {
+      "id": "contest-method:contest-problems:t17",
+      "family": "contest-method",
+      "module": "contest-problems",
+      "taskId": "t17",
+      "title": "Choose the method: All four tokens",
+      "bankVersion": "contest-methods-1",
+      "availability": "active",
+      "fingerprint": "3d2526d2babf33e3e8672aabbd27e9f0cfcc9e25b6cb93d9ece82887d654cd67",
+      "fingerprintScope": "task definition excluding provenance label",
+      "sourceFiles": [
+        {
+          "path": "courses/contest-problems/methods.js",
+          "sha256": "146f8c885c377c0e8772469ce13d76b213b883a0a60b3b238d32aefb16e7db63"
+        }
+      ],
+      "sourceReview": {
+        "status": "not-cleared",
+        "reviewer": null,
+        "evidence": [],
+        "next": "Compare wording, scene, data, solution and every diagram against known inspirations; document human edits and permissions where needed."
+      },
+      "mathematicsReview": {
+        "status": "not-human-certified",
+        "automatedReference": "tests/contest-methods.test.cjs"
+      },
+      "automatedReference": "tests/contest-methods.test.cjs",
+      "sourceConcern": "Written for Quidence with an AI tool: which methods do not help, the clue and the reasons are our own text about our own problem. Two AI readers checked it, one without the key (review/contest-method-drill-20270101.md); no person has."
+    },
+    {
+      "id": "contest-method:contest-problems:t18",
+      "family": "contest-method",
+      "module": "contest-problems",
+      "taskId": "t18",
+      "title": "Choose the method: Landing on 6",
+      "bankVersion": "contest-methods-1",
+      "availability": "active",
+      "fingerprint": "b0be6af605d016e9da6596427a6e862078ea8148eb85bce4f7b79f2bb870cb2e",
+      "fingerprintScope": "task definition excluding provenance label",
+      "sourceFiles": [
+        {
+          "path": "courses/contest-problems/methods.js",
+          "sha256": "146f8c885c377c0e8772469ce13d76b213b883a0a60b3b238d32aefb16e7db63"
+        }
+      ],
+      "sourceReview": {
+        "status": "not-cleared",
+        "reviewer": null,
+        "evidence": [],
+        "next": "Compare wording, scene, data, solution and every diagram against known inspirations; document human edits and permissions where needed."
+      },
+      "mathematicsReview": {
+        "status": "not-human-certified",
+        "automatedReference": "tests/contest-methods.test.cjs"
+      },
+      "automatedReference": "tests/contest-methods.test.cjs",
+      "sourceConcern": "Written for Quidence with an AI tool: which methods do not help, the clue and the reasons are our own text about our own problem. Two AI readers checked it, one without the key (review/contest-method-drill-20270101.md); no person has."
+    },
+    {
+      "id": "contest-method:contest-problems:t19",
+      "family": "contest-method",
+      "module": "contest-problems",
+      "taskId": "t19",
+      "title": "Choose the method: Bring some, read some",
+      "bankVersion": "contest-methods-1",
+      "availability": "active",
+      "fingerprint": "5a511f8ae84b804c2b78a66e6391411821e8f7a885c0eb376f4202bea81bd2a4",
+      "fingerprintScope": "task definition excluding provenance label",
+      "sourceFiles": [
+        {
+          "path": "courses/contest-problems/methods.js",
+          "sha256": "146f8c885c377c0e8772469ce13d76b213b883a0a60b3b238d32aefb16e7db63"
+        }
+      ],
+      "sourceReview": {
+        "status": "not-cleared",
+        "reviewer": null,
+        "evidence": [],
+        "next": "Compare wording, scene, data, solution and every diagram against known inspirations; document human edits and permissions where needed."
+      },
+      "mathematicsReview": {
+        "status": "not-human-certified",
+        "automatedReference": "tests/contest-methods.test.cjs"
+      },
+      "automatedReference": "tests/contest-methods.test.cjs",
+      "sourceConcern": "Written for Quidence with an AI tool: which methods do not help, the clue and the reasons are our own text about our own problem. Two AI readers checked it, one without the key (review/contest-method-drill-20270101.md); no person has."
+    },
+    {
+      "id": "contest-method:contest-problems:t20",
+      "family": "contest-method",
+      "module": "contest-problems",
+      "taskId": "t20",
+      "title": "Choose the method: A frog at +2",
+      "bankVersion": "contest-methods-1",
+      "availability": "active",
+      "fingerprint": "fbb4b09eff146daf0e3abfb10531cf1cd21ae13d1df81dacdf188ff840a66133",
+      "fingerprintScope": "task definition excluding provenance label",
+      "sourceFiles": [
+        {
+          "path": "courses/contest-problems/methods.js",
+          "sha256": "146f8c885c377c0e8772469ce13d76b213b883a0a60b3b238d32aefb16e7db63"
+        }
+      ],
+      "sourceReview": {
+        "status": "not-cleared",
+        "reviewer": null,
+        "evidence": [],
+        "next": "Compare wording, scene, data, solution and every diagram against known inspirations; document human edits and permissions where needed."
+      },
+      "mathematicsReview": {
+        "status": "not-human-certified",
+        "automatedReference": "tests/contest-methods.test.cjs"
+      },
+      "automatedReference": "tests/contest-methods.test.cjs",
+      "sourceConcern": "Written for Quidence with an AI tool: which methods do not help, the clue and the reasons are our own text about our own problem. Two AI readers checked it, one without the key (review/contest-method-drill-20270101.md); no person has."
+    },
+    {
+      "id": "contest-method:contest-problems:t21",
+      "family": "contest-method",
+      "module": "contest-problems",
+      "taskId": "t21",
+      "title": "Choose the method: More than Bo",
+      "bankVersion": "contest-methods-1",
+      "availability": "active",
+      "fingerprint": "206742a05679d8bffbd92e3b33bd7a6dc4b8bd377a425ef0199e469b1eafe28f",
+      "fingerprintScope": "task definition excluding provenance label",
+      "sourceFiles": [
+        {
+          "path": "courses/contest-problems/methods.js",
+          "sha256": "146f8c885c377c0e8772469ce13d76b213b883a0a60b3b238d32aefb16e7db63"
+        }
+      ],
+      "sourceReview": {
+        "status": "not-cleared",
+        "reviewer": null,
+        "evidence": [],
+        "next": "Compare wording, scene, data, solution and every diagram against known inspirations; document human edits and permissions where needed."
+      },
+      "mathematicsReview": {
+        "status": "not-human-certified",
+        "automatedReference": "tests/contest-methods.test.cjs"
+      },
+      "automatedReference": "tests/contest-methods.test.cjs",
+      "sourceConcern": "Written for Quidence with an AI tool: which methods do not help, the clue and the reasons are our own text about our own problem. Two AI readers checked it, one without the key (review/contest-method-drill-20270101.md); no person has."
+    },
+    {
+      "id": "contest-method:contest-problems:t22",
+      "family": "contest-method",
+      "module": "contest-problems",
+      "taskId": "t22",
+      "title": "Choose the method: Two stretches of a bus line",
+      "bankVersion": "contest-methods-1",
+      "availability": "active",
+      "fingerprint": "17d6fb146d3054208845ec246b1a2078e844c124d325cad07be276f062b37c58",
+      "fingerprintScope": "task definition excluding provenance label",
+      "sourceFiles": [
+        {
+          "path": "courses/contest-problems/methods.js",
+          "sha256": "146f8c885c377c0e8772469ce13d76b213b883a0a60b3b238d32aefb16e7db63"
+        }
+      ],
+      "sourceReview": {
+        "status": "not-cleared",
+        "reviewer": null,
+        "evidence": [],
+        "next": "Compare wording, scene, data, solution and every diagram against known inspirations; document human edits and permissions where needed."
+      },
+      "mathematicsReview": {
+        "status": "not-human-certified",
+        "automatedReference": "tests/contest-methods.test.cjs"
+      },
+      "automatedReference": "tests/contest-methods.test.cjs",
+      "sourceConcern": "Written for Quidence with an AI tool: which methods do not help, the clue and the reasons are our own text about our own problem. Two AI readers checked it, one without the key (review/contest-method-drill-20270101.md); no person has."
+    },
+    {
+      "id": "contest-method:contest-problems:t23",
+      "family": "contest-method",
+      "module": "contest-problems",
+      "taskId": "t23",
+      "title": "Choose the method: Opposite corners make 7",
+      "bankVersion": "contest-methods-1",
+      "availability": "active",
+      "fingerprint": "cd6a6329b9dd63a35ad6faa38b7bf313c3f5300fbe91635a941efb0f25fcaa51",
+      "fingerprintScope": "task definition excluding provenance label",
+      "sourceFiles": [
+        {
+          "path": "courses/contest-problems/methods.js",
+          "sha256": "146f8c885c377c0e8772469ce13d76b213b883a0a60b3b238d32aefb16e7db63"
+        }
+      ],
+      "sourceReview": {
+        "status": "not-cleared",
+        "reviewer": null,
+        "evidence": [],
+        "next": "Compare wording, scene, data, solution and every diagram against known inspirations; document human edits and permissions where needed."
+      },
+      "mathematicsReview": {
+        "status": "not-human-certified",
+        "automatedReference": "tests/contest-methods.test.cjs"
+      },
+      "automatedReference": "tests/contest-methods.test.cjs",
+      "sourceConcern": "Written for Quidence with an AI tool: which methods do not help, the clue and the reasons are our own text about our own problem. Two AI readers checked it, one without the key (review/contest-method-drill-20270101.md); no person has."
+    },
+    {
+      "id": "contest-method:contest-problems:t24",
+      "family": "contest-method",
+      "module": "contest-problems",
+      "taskId": "t24",
+      "title": "Choose the method: Odd and even corners",
+      "bankVersion": "contest-methods-1",
+      "availability": "active",
+      "fingerprint": "31ddeddf93247e8c5c7ee84d9aa0aef97110a39e3a1af4344237ad999d4352f3",
+      "fingerprintScope": "task definition excluding provenance label",
+      "sourceFiles": [
+        {
+          "path": "courses/contest-problems/methods.js",
+          "sha256": "146f8c885c377c0e8772469ce13d76b213b883a0a60b3b238d32aefb16e7db63"
+        }
+      ],
+      "sourceReview": {
+        "status": "not-cleared",
+        "reviewer": null,
+        "evidence": [],
+        "next": "Compare wording, scene, data, solution and every diagram against known inspirations; document human edits and permissions where needed."
+      },
+      "mathematicsReview": {
+        "status": "not-human-certified",
+        "automatedReference": "tests/contest-methods.test.cjs"
+      },
+      "automatedReference": "tests/contest-methods.test.cjs",
+      "sourceConcern": "Written for Quidence with an AI tool: which methods do not help, the clue and the reasons are our own text about our own problem. Two AI readers checked it, one without the key (review/contest-method-drill-20270101.md); no person has."
+    },
+    {
       "id": "contest-problem:contest-problems:g01",
       "family": "contest-problem",
       "module": "contest-problems",
@@ -6405,7 +8435,7 @@
       "sourceFiles": [
         {
           "path": "courses/contest-problems/bank.js",
-          "sha256": "71168f4aa4888c5f664485d8ed9c6ac00b791a00ab69ffac5cb661633a48b837"
+          "sha256": "ed6cd932b64d9930628620e442e7a039c8c8232051cf3b07fddbde35d0a6a74a"
         }
       ],
       "sourceReview": {
@@ -6434,7 +8464,7 @@
       "sourceFiles": [
         {
           "path": "courses/contest-problems/bank.js",
-          "sha256": "71168f4aa4888c5f664485d8ed9c6ac00b791a00ab69ffac5cb661633a48b837"
+          "sha256": "ed6cd932b64d9930628620e442e7a039c8c8232051cf3b07fddbde35d0a6a74a"
         }
       ],
       "sourceReview": {
@@ -6463,7 +8493,7 @@
       "sourceFiles": [
         {
           "path": "courses/contest-problems/bank.js",
-          "sha256": "71168f4aa4888c5f664485d8ed9c6ac00b791a00ab69ffac5cb661633a48b837"
+          "sha256": "ed6cd932b64d9930628620e442e7a039c8c8232051cf3b07fddbde35d0a6a74a"
         }
       ],
       "sourceReview": {
@@ -6492,7 +8522,7 @@
       "sourceFiles": [
         {
           "path": "courses/contest-problems/bank.js",
-          "sha256": "71168f4aa4888c5f664485d8ed9c6ac00b791a00ab69ffac5cb661633a48b837"
+          "sha256": "ed6cd932b64d9930628620e442e7a039c8c8232051cf3b07fddbde35d0a6a74a"
         }
       ],
       "sourceReview": {
@@ -6521,7 +8551,7 @@
       "sourceFiles": [
         {
           "path": "courses/contest-problems/bank.js",
-          "sha256": "71168f4aa4888c5f664485d8ed9c6ac00b791a00ab69ffac5cb661633a48b837"
+          "sha256": "ed6cd932b64d9930628620e442e7a039c8c8232051cf3b07fddbde35d0a6a74a"
         }
       ],
       "sourceReview": {
@@ -6550,7 +8580,7 @@
       "sourceFiles": [
         {
           "path": "courses/contest-problems/bank.js",
-          "sha256": "71168f4aa4888c5f664485d8ed9c6ac00b791a00ab69ffac5cb661633a48b837"
+          "sha256": "ed6cd932b64d9930628620e442e7a039c8c8232051cf3b07fddbde35d0a6a74a"
         }
       ],
       "sourceReview": {
@@ -6579,7 +8609,7 @@
       "sourceFiles": [
         {
           "path": "courses/contest-problems/bank.js",
-          "sha256": "71168f4aa4888c5f664485d8ed9c6ac00b791a00ab69ffac5cb661633a48b837"
+          "sha256": "ed6cd932b64d9930628620e442e7a039c8c8232051cf3b07fddbde35d0a6a74a"
         }
       ],
       "sourceReview": {
@@ -6608,7 +8638,7 @@
       "sourceFiles": [
         {
           "path": "courses/contest-problems/bank.js",
-          "sha256": "71168f4aa4888c5f664485d8ed9c6ac00b791a00ab69ffac5cb661633a48b837"
+          "sha256": "ed6cd932b64d9930628620e442e7a039c8c8232051cf3b07fddbde35d0a6a74a"
         }
       ],
       "sourceReview": {
@@ -6637,7 +8667,7 @@
       "sourceFiles": [
         {
           "path": "courses/contest-problems/bank.js",
-          "sha256": "71168f4aa4888c5f664485d8ed9c6ac00b791a00ab69ffac5cb661633a48b837"
+          "sha256": "ed6cd932b64d9930628620e442e7a039c8c8232051cf3b07fddbde35d0a6a74a"
         }
       ],
       "sourceReview": {
@@ -6666,7 +8696,7 @@
       "sourceFiles": [
         {
           "path": "courses/contest-problems/bank.js",
-          "sha256": "71168f4aa4888c5f664485d8ed9c6ac00b791a00ab69ffac5cb661633a48b837"
+          "sha256": "ed6cd932b64d9930628620e442e7a039c8c8232051cf3b07fddbde35d0a6a74a"
         }
       ],
       "sourceReview": {
@@ -6695,7 +8725,7 @@
       "sourceFiles": [
         {
           "path": "courses/contest-problems/bank.js",
-          "sha256": "71168f4aa4888c5f664485d8ed9c6ac00b791a00ab69ffac5cb661633a48b837"
+          "sha256": "ed6cd932b64d9930628620e442e7a039c8c8232051cf3b07fddbde35d0a6a74a"
         }
       ],
       "sourceReview": {
@@ -6724,7 +8754,7 @@
       "sourceFiles": [
         {
           "path": "courses/contest-problems/bank.js",
-          "sha256": "71168f4aa4888c5f664485d8ed9c6ac00b791a00ab69ffac5cb661633a48b837"
+          "sha256": "ed6cd932b64d9930628620e442e7a039c8c8232051cf3b07fddbde35d0a6a74a"
         }
       ],
       "sourceReview": {
@@ -6753,7 +8783,7 @@
       "sourceFiles": [
         {
           "path": "courses/contest-problems/bank.js",
-          "sha256": "71168f4aa4888c5f664485d8ed9c6ac00b791a00ab69ffac5cb661633a48b837"
+          "sha256": "ed6cd932b64d9930628620e442e7a039c8c8232051cf3b07fddbde35d0a6a74a"
         }
       ],
       "sourceReview": {
@@ -6782,7 +8812,7 @@
       "sourceFiles": [
         {
           "path": "courses/contest-problems/bank.js",
-          "sha256": "71168f4aa4888c5f664485d8ed9c6ac00b791a00ab69ffac5cb661633a48b837"
+          "sha256": "ed6cd932b64d9930628620e442e7a039c8c8232051cf3b07fddbde35d0a6a74a"
         }
       ],
       "sourceReview": {
@@ -6811,7 +8841,7 @@
       "sourceFiles": [
         {
           "path": "courses/contest-problems/bank.js",
-          "sha256": "71168f4aa4888c5f664485d8ed9c6ac00b791a00ab69ffac5cb661633a48b837"
+          "sha256": "ed6cd932b64d9930628620e442e7a039c8c8232051cf3b07fddbde35d0a6a74a"
         }
       ],
       "sourceReview": {
@@ -6840,7 +8870,7 @@
       "sourceFiles": [
         {
           "path": "courses/contest-problems/bank.js",
-          "sha256": "71168f4aa4888c5f664485d8ed9c6ac00b791a00ab69ffac5cb661633a48b837"
+          "sha256": "ed6cd932b64d9930628620e442e7a039c8c8232051cf3b07fddbde35d0a6a74a"
         }
       ],
       "sourceReview": {
@@ -6869,7 +8899,7 @@
       "sourceFiles": [
         {
           "path": "courses/contest-problems/bank.js",
-          "sha256": "71168f4aa4888c5f664485d8ed9c6ac00b791a00ab69ffac5cb661633a48b837"
+          "sha256": "ed6cd932b64d9930628620e442e7a039c8c8232051cf3b07fddbde35d0a6a74a"
         }
       ],
       "sourceReview": {
@@ -6898,7 +8928,7 @@
       "sourceFiles": [
         {
           "path": "courses/contest-problems/bank.js",
-          "sha256": "71168f4aa4888c5f664485d8ed9c6ac00b791a00ab69ffac5cb661633a48b837"
+          "sha256": "ed6cd932b64d9930628620e442e7a039c8c8232051cf3b07fddbde35d0a6a74a"
         }
       ],
       "sourceReview": {
@@ -6927,7 +8957,7 @@
       "sourceFiles": [
         {
           "path": "courses/contest-problems/bank.js",
-          "sha256": "71168f4aa4888c5f664485d8ed9c6ac00b791a00ab69ffac5cb661633a48b837"
+          "sha256": "ed6cd932b64d9930628620e442e7a039c8c8232051cf3b07fddbde35d0a6a74a"
         }
       ],
       "sourceReview": {
@@ -6956,7 +8986,7 @@
       "sourceFiles": [
         {
           "path": "courses/contest-problems/bank.js",
-          "sha256": "71168f4aa4888c5f664485d8ed9c6ac00b791a00ab69ffac5cb661633a48b837"
+          "sha256": "ed6cd932b64d9930628620e442e7a039c8c8232051cf3b07fddbde35d0a6a74a"
         }
       ],
       "sourceReview": {
@@ -6985,7 +9015,7 @@
       "sourceFiles": [
         {
           "path": "courses/contest-problems/bank.js",
-          "sha256": "71168f4aa4888c5f664485d8ed9c6ac00b791a00ab69ffac5cb661633a48b837"
+          "sha256": "ed6cd932b64d9930628620e442e7a039c8c8232051cf3b07fddbde35d0a6a74a"
         }
       ],
       "sourceReview": {
@@ -7014,7 +9044,7 @@
       "sourceFiles": [
         {
           "path": "courses/contest-problems/bank.js",
-          "sha256": "71168f4aa4888c5f664485d8ed9c6ac00b791a00ab69ffac5cb661633a48b837"
+          "sha256": "ed6cd932b64d9930628620e442e7a039c8c8232051cf3b07fddbde35d0a6a74a"
         }
       ],
       "sourceReview": {
@@ -7043,7 +9073,7 @@
       "sourceFiles": [
         {
           "path": "courses/contest-problems/bank.js",
-          "sha256": "71168f4aa4888c5f664485d8ed9c6ac00b791a00ab69ffac5cb661633a48b837"
+          "sha256": "ed6cd932b64d9930628620e442e7a039c8c8232051cf3b07fddbde35d0a6a74a"
         }
       ],
       "sourceReview": {
@@ -7072,7 +9102,7 @@
       "sourceFiles": [
         {
           "path": "courses/contest-problems/bank.js",
-          "sha256": "71168f4aa4888c5f664485d8ed9c6ac00b791a00ab69ffac5cb661633a48b837"
+          "sha256": "ed6cd932b64d9930628620e442e7a039c8c8232051cf3b07fddbde35d0a6a74a"
         }
       ],
       "sourceReview": {

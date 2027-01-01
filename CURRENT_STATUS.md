@@ -1,3 +1,11 @@
+## 2027-01-01 · Contest Problem Solving: choose the method first
+
+- **What:** six rounds, 70 problems from all three banks, mixed. The learner reads a problem and chooses, from four methods, the one to start with; nothing is worked out. A wrong choice gets its reason at once. A link opens the method that fits, the clue that points to it, and why the others do not help. The summary compares finding the method with working it out. Design, studies and their gaps: `review/contest-method-drill-20270101.md`.
+- **The wrong methods:** two AI readers tried them on every problem. Several of the first draft turned out to work; they were replaced, and a test keeps them out. Two problems have no method that stands out and are not asked.
+- **Saved answers:** the 72 problems and every saved answer are unchanged. The choices have their own place in the record. A timed set marks the problems met in these rounds.
+- **Checked:** thirteen planted mistakes are all found. `npm test` passes. The 28 browser suites (both fonts) are still running; their result will be added here.
+- **Open:** no learner and no contest teacher has used the rounds. The six methods replaced last and the corrected sentences had no other reader. The studies support giving reasons more than mixing, and none shows that choosing well improves contest results.
+
 ## 2027-01-01 · Contest Problem Solving: a bank of remainder problems
 
 - **What:** a third bank with 24 problems about the remainder of a very large number: eight methods, three problems each, the first one a worked example, and three timed sets. The page now has 72 problems, 24 units and 9 timed sets, and links to Number Theory. The homepage and both knowledge maps name the new bank. Design, studies and their gaps: `review/contest-remainders-20270101.md`.

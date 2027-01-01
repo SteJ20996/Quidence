@@ -78,7 +78,7 @@ const maps=[
  note:tr('Contest problems draw on counting, probability, geometry and number theory, and lead on to olympiad proofs.'),
  selected:'contest',nodes:[
  node('contestbridge',20,283,tr('Counting & shapes'),'bridge','dice',tr('Careful counting and the basic facts about angles and areas are a good start for contest problems.')),
- node('contest',260,283,tr('Contest Problem Solving'),'course','choices',tr('An available course: 72 multiple-choice problems in three banks, thinking, geometry and remainders, with worked examples and timed sets.')),
+ node('contest',260,283,tr('Contest Problem Solving'),'course','choices',tr('An available course: 72 multiple-choice problems in three banks, thinking, geometry and remainders, with worked examples, rounds on choosing the method, and timed sets.')),
  node('contestthink',500,120,tr('Thinking methods'),'concept','venn',tr('Symmetry, counting the opposite, parity, expected value and four more ways into a problem.')),
  node('contestrem',500,283,tr('Remainders'),'concept','dots',tr('Find what a number far too large to write out leaves: cycles, a split divisor, blocks of digits and five more ways.')),
  node('contestgeo',500,446,tr('Geometry methods'),'concept','triangle',tr('Turns, areas, similar triangles, coordinates, circles, reflection and two more ways to read a figure.')),

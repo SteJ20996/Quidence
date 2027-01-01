@@ -6,13 +6,15 @@ const test=require('node:test'),assert=require('node:assert/strict'),crypto=requ
 // review/foundation-versioning-20261203.md) and add its line here; never change a line that is already here. The
 // provenance label is left out, as in the source inventory's fingerprints.
 const BANKS={foundations:'../assets/foundation-bank.js',extension:'../assets/foundation-extension.js',challenges:'../assets/challenge-bank.js',projects:'../assets/project-bank.js'};
-// A contest bank version is its problems and timed sets, the parts saved work is rebuilt from. Its figures are drawn
+// A contest bank version is its problems and timed sets, the parts saved work is rebuilt from; a version of "Choose the
+// method first" is its rounds and its questions. Its figures are drawn
 // by code from their names and are not covered here.
 const CONTEST='../courses/contest-problems/bank.js';
 const stable=v=>Array.isArray(v)?v.map(stable):v&&typeof v==='object'?Object.fromEntries(Object.keys(v).filter(k=>k!=='provenance').sort().map(k=>[k,stable(v[k])])):v;
 const digest=modules=>crypto.createHash('sha256').update(JSON.stringify(stable(JSON.parse(JSON.stringify(modules))))).digest('hex').slice(0,16);
 function published(){const out={};for(const[name,file]of Object.entries(BANKS)){const B=require(file);for(const[version,modules]of Object.entries({...(B.HISTORY||{}),[B.VERSION]:B.MODULES}))out[name+' '+version]=digest(modules);}
  for(const bank of Object.values(require(CONTEST).BANKS))for(const[version,v]of Object.entries({...(bank.history||{}),[bank.version]:bank}))out['contest '+version]=digest({problems:v.problems,sets:v.sets});
+ const drill=require(CONTEST).METHODS;for(const[version,v]of Object.entries({...drill.history,[drill.version]:drill}))out['contest '+version]=digest({rounds:v.rounds,items:v.items});
  return out;}
 const PUBLISHED=require('./fixtures/published-banks.json');
 test('every published version of the foundation, diagnostic, project and contest banks is unchanged',()=>{
