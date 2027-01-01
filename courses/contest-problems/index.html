@@ -1,12 +1,12 @@
 <!doctype html>
 <html lang="en">
-<head><script src="../../assets/seo-config.js?v=d3b94fc1bd77" defer></script><script src="../../assets/seo.js?v=8a21ff77c560" defer></script><script src="../../assets/themes.js?v=90b3780367ba"></script><meta charset="utf-8">
+<head><script src="../../assets/seo-config.js?v=cf75c46e32ee" defer></script><script src="../../assets/seo.js?v=8a21ff77c560" defer></script><script src="../../assets/themes.js?v=90b3780367ba"></script><meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#153f44">
-  <meta name="description" data-no-translate content="Practise multiple-choice contest problems, thinking and geometry, for students preparing for contests such as the AMC 10: worked examples, hints, timed sets, and when to answer or leave a question blank.">
+  <meta name="description" data-no-translate content="Practise multiple-choice contest problems on thinking, geometry and the remainders of very large numbers, for students preparing for contests such as the AMC 10: worked examples, hints, timed sets, and when to answer or leave a question blank.">
   <title data-no-translate>Contest Problem Solving · Quidence</title>
   <link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon-32.png?v=1702287fff8a"><link rel="icon" href="../../assets/favicon.svg?v=165d01ace11e" type="image/svg+xml" sizes="any">
-  <link rel="stylesheet" href="style.css?v=0ef347f0ae2c">
+  <link rel="stylesheet" href="style.css?v=65911e012a02">
   <script src="../../assets/brand.js?v=5e1e8e8106d6" defer></script>
   <link rel="stylesheet" href="../../assets/i18n.css?v=a9ed6b756f62">
   <script src="../../assets/i18n.js?v=b55de58679fd" defer></script><script src="../../assets/fractions.js?v=82914b4f3844" defer></script><script src="../../assets/graph-labels.js?v=b48f74504760" defer></script>
@@ -14,8 +14,9 @@
   <script src="../../assets/check-flow.js?v=e974948bdccf" defer></script><script src="../../assets/local-records.js?v=7b0b5265dda6" defer></script>
   <script src="core.js?v=cf47e8baf861" defer></script>
   <script src="geometry.js?v=8c80297d7559" defer></script>
-  <script src="bank.js?v=3fb85dd27468" defer></script>
-  <script src="app.js?v=0e3bf5c2232a" defer></script>
+  <script src="remainders.js?v=0fd4e89eb722" defer></script>
+  <script src="bank.js?v=71168f4aa488" defer></script>
+  <script src="app.js?v=48a23d4d3a42" defer></script>
 <link rel="stylesheet" href="../../assets/color-review.css?v=32071cbe6e5e">
 <link rel="stylesheet" href="../../assets/themes.css?v=b8716c6a6ba5">
 <link rel="stylesheet" href="../../assets/paper-explorer.css?v=32ee1279bec0">
@@ -33,10 +34,10 @@
   </header>
   <main class="shell">
     <section class="intro">
-      <div><h1><span class="eyebrow">MATHEMATICS <span aria-hidden="true">/</span> CONTEST PROBLEM SOLVING</span> Find the short way in.</h1><p class="intro-copy">Multiple-choice problems for students preparing for contests such as the AMC 10, in two banks: thinking problems and geometry problems. Work through an example one step at a time, try the practice problems, then sit a timed set and decide when an answer is worth the risk.</p></div>
-      <div class="intro-note"><span class="spark" aria-hidden="true" data-no-translate>6 · 1.5 · 0</span><div><span>Pilot: thinking and geometry</span><small>48 problems · 16 units · 6 timed sets</small></div></div>
+      <div><h1><span class="eyebrow">MATHEMATICS <span aria-hidden="true">/</span> CONTEST PROBLEM SOLVING</span> Find the short way in.</h1><p class="intro-copy">Multiple-choice problems for students preparing for contests such as the AMC 10, in three banks: thinking, geometry and remainder problems. Work through an example one step at a time, try the practice problems, then sit a timed set and decide when an answer is worth the risk.</p></div>
+      <div class="intro-note"><span class="spark" aria-hidden="true" data-no-translate>6 · 1.5 · 0</span><div><span>Pilot: thinking, geometry and remainders</span><small>72 problems · 24 units · 9 timed sets</small></div></div>
     </section>
-    <div class="topbar"><span class="topbar-links"><a href="../probability/" class="text-button">Probability projects ↗</a><a href="../discrete-math/" class="text-button">Discrete Mathematics projects ↗</a></span><span>Notice → Plan → Work it out → Check</span><button id="about" class="text-button">About these problems <span aria-hidden="true">↗</span></button></div>
+    <div class="topbar"><span class="topbar-links"><a href="../probability/" class="text-button">Probability projects ↗</a><a href="../discrete-math/" class="text-button">Discrete Mathematics projects ↗</a><a href="../number-theory/" class="text-button">Number Theory projects ↗</a></span><span>Notice → Plan → Work it out → Check</span><button id="about" class="text-button">About these problems <span aria-hidden="true">↗</span></button></div>
     <p class="content-language-note">Quidence is in English. Your answers and saved work stay exactly as you made them.</p>
     <div id="loading" role="status">Loading the problems…</div>
     <div class="layout" id="app" hidden data-no-translate>

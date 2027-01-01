@@ -1,5 +1,7 @@
 # Idea for later: a contest bank on remainders of very large numbers (1 January 2027)
 
+**Built on the same day, after the owner said yes: `contest-remainders-20270101.md`.** The text below is the note as it was before that.
+
 Asked for by the owner: note it now, decide later. Nothing is built. The idea came from a set of twelve such problems on another site. None of its problems is copied here, and none may be used. Only the kinds of problem are compared.
 
 ## What Quidence has already

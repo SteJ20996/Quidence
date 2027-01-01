@@ -1,10 +1,18 @@
+## 2027-01-01 · Contest Problem Solving: a bank of remainder problems
+
+- **What:** a third bank with 24 problems about the remainder of a very large number: eight methods, three problems each, the first one a worked example, and three timed sets. The page now has 72 problems, 24 units and 9 timed sets, and links to Number Theory. The homepage and both knowledge maps name the new bank. Design, studies and their gaps: `review/contest-remainders-20270101.md`.
+- **Sources:** every problem was compared with a public collection of about 900,000 problems, and 18 drafts were replaced because they were too close to one of them or to a standard exercise. Record: `review/source-decisions/2027-01-01-contest-remainder-problems.json`. This is AI-assisted screening and clears nothing; a reviewer should start with problems 6 and 22.
+- **On the page:** a power whose exponent is a power is drawn raised twice. On a phone the three bank buttons stand one under the other.
+- **Saved answers:** the 48 older problems are unchanged, letter for letter, and so is every saved answer.
+- **Checked:** every answer is worked out again by a program. An AI reader without the key agreed on all 24 and found a few sentences that were not exact; they are corrected. Eight planted mistakes are all found. `npm test` passes. All 28 browser suites pass in both fonts (56 of 56).
+- **Open:** no learner and no contest teacher has seen the problems, and the tiers are an estimate. The sentences changed after the reader had no other reader.
+
 ## 2027-01-01 · Financial Accounting: the eight lessons, read in a beginner's order
 
 - **What:** each step asks for a prediction before its text opens, and 13 of the 32 predictions used a word or a number that only the closed text explained. Fifteen steps now give the facts that the question needs, without the answer. Eight step titles and two lesson goals no longer give an answer away, long texts are split into paragraphs, and about forty sentences are easier to follow. Reasons, studies and their gaps, and what was left on purpose: `review/accounting-readability-20270101.md`.
 - **Saved answers:** the 32 predictions and the 48 questions are unchanged, letter for letter. A saved prediction now stands next to the question it answers.
 - **Checked:** a new test follows the learner's order and fails when a prediction uses a term that nothing has explained yet. Two AI readers read the whole course, one the old version and one the new. Seven planted mistakes are all found. The 50 accounting tests and `npm test` pass. All 28 browser suites pass in both fonts (56 of 56).
 - **Open:** no accounting teacher and no learner has read this version, and the last twenty or so sentences had no other reader. In about ten steps only the model, not the text, shows the answer to the prediction. Integrated Science asks first in the same way and has not been checked like this.
-- **Noted for later, not built:** a contest bank on remainders of very large numbers. What exists already and a suggestion: `review/contest-remainders-idea-20270101.md`.
 
 ## 2027-01-01 · Financial Accounting: lesson 8 names the newer name of the allowance
 

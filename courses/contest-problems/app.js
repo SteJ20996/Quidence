@@ -3,11 +3,22 @@
 // sure the learner is, and an answer-or-blank decision; timed sets are scored with the 6 / 1.5 / 0 rule.
 // The saved record follows the course pattern: a record that cannot be read, or that another tab changed, is never
 // overwritten. New work is then kept on screen and can be exported, and the saved original can be exported as it is.
-// There may be several banks (thinking problems, geometry problems). Each keeps its own answers in the record, but
+// There are several banks (thinking, geometry and remainder problems). Each keeps its own answers in the record, but
 // only one timed set runs at a time, so there is a single clock.
 const K=QuidenceContest,B=QuidenceContestBank,F=QuidenceCheckFlow,BANK_IDS=Object.keys(B.BANKS),KEY='quidence_contest_problems_v1';
 const storage={getItem:k=>(window.QuidenceStorage||window.localStorage).getItem(k),setItem:(k,v)=>(window.QuidenceStorage||window.localStorage).setItem(k,v),removeItem:k=>(window.QuidenceStorage||window.localStorage).removeItem(k)};
 const $=id=>document.getElementById(id),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+// Text with a power whose exponent is a power itself, written 2^(3^n) or 2^(3²): Unicode has no raised ⁿ above a raised
+// ³, so the page draws it raised twice. The written form stays in the page as hidden text, for copying, searching and
+// exports, and a screen reader hears it in words. Every other power is written with Unicode superscripts.
+const BARE=/^(\d+|[a-z])$/,sup=(a,b)=>`<i data-t="${a}"></i><sup><i data-t="${b}"></i></sup>`;
+function power(all,base,exp){
+ const square=exp.match(/^(\d+|[a-z])²$/),two=exp.split('^');
+ const inner=square?sup(square[1],'2'):two.length===2&&two.every(x=>BARE.test(x))?sup(...two):null;if(!inner)return all;
+ const words=square?square[1]+' squared':two.join(' to the power ');
+ return`<span class="pow" role="img" aria-label="${base} to the power of (${words})"><span class="pow-src">${all}</span><i data-t="${base}"></i><sup>${inner}</sup></span>`;
+}
+const text=s=>esc(s).replace(/(\d+|\b[a-z])\^\(([^()]*)\)/g,power);
 let BANK,ORDER,PRACTICE;
 function useBank(id){BANK=B.BANKS[id];ORDER=BANK.units.flatMap(u=>u.problems);PRACTICE=ORDER.filter(x=>BANK.problems[x].kind==='practice');}
 useBank(BANK_IDS[0]);
@@ -69,10 +80,10 @@ function renderRoute(){
 
 // ---- Shared pieces ----
 function figure(p){return p.figure&&B.FIGURES[p.figure]?`<div class="figure">${B.FIGURES[p.figure]()}</div>`:'';}
-function statement(p){return`<p class="statement">${esc(p.text)}</p>`+figure(p);}
+function statement(p){return`<p class="statement">${text(p.text)}</p>`+figure(p);}
 function choiceList(p,{name=null,picked=null,mark=false,disabled=false}={}){
  return`<fieldset class="choices"><legend>${name?'Choose an answer':'Answer choices'}</legend>`+p.choices.map((c,i)=>{const L=K.LETTERS[i],cls=mark&&L===p.answer?' answer':mark&&L===picked?' mine-wrong':'';
-  return name?`<label class="choice${cls}"><input type="radio" name="${name}" value="${L}"${picked===L?' checked':''}${disabled?' disabled':''}><b>(${L})</b><span>${esc(c)}</span></label>`:`<div class="choice static${cls}"><b>(${L})</b><span>${esc(c)}</span></div>`;}).join('')+'</fieldset>';
+  return name?`<label class="choice${cls}"><input type="radio" name="${name}" value="${L}"${picked===L?' checked':''}${disabled?' disabled':''}><b>(${L})</b><span>${text(c)}</span></label>`:`<div class="choice static${cls}"><b>(${L})</b><span>${text(c)}</span></div>`;}).join('')+'</fieldset>';
 }
 function sureList(name,picked){
  return`<fieldset class="sure"><legend>How sure are you?</legend>`+K.SURE.map(s=>`<label class="choice"><input type="radio" name="${name}" value="${s.value}"${picked===s.value?' checked':''}><span>${esc(s.label)}</span><small>about ${chance(s)}</small></label>`).join('')+'</fieldset>';
@@ -82,11 +93,11 @@ function ruleText(v){
  return`At this level (about ${chance(s)}), an answer is worth 6 × ${s.n}/${s.d} = ${fmt(K.expected(v))} points on average, and a blank is worth 1.5. `+(d==='answer'?'The 1/4 rule says: answer.':d==='blank'?'The 1/4 rule says: leave it blank.':'Both are worth 1.5 on average, so either choice is fine.');
 }
 function solution(p){
- return`<div class="steps">${p.steps.map(([label,text])=>`<div class="step"><p class="step-label">${esc(label)}</p><p>${esc(text)}</p></div>`).join('')}</div>`+answerLine(p)+tail(p);
+ return`<div class="steps">${p.steps.map(([label,body])=>`<div class="step"><p class="step-label">${esc(label)}</p><p>${text(body)}</p></div>`).join('')}</div>`+answerLine(p)+tail(p);
 }
-function answerLine(p){return`<p class="takeaway"><b>Answer</b>(${p.answer}) ${esc(p.choices[K.LETTERS.indexOf(p.answer)])}</p>`;}
+function answerLine(p){return`<p class="takeaway"><b>Answer</b>(${p.answer}) ${text(p.choices[K.LETTERS.indexOf(p.answer)])}</p>`;}
 function tail(p){
- return`<p class="trap"><b>Trap</b>${esc(p.trap)}</p><p class="takeaway"><b>Takeaway</b>${esc(p.takeaway)}</p>`+(p.idea?`<p class="source">The method is also used in ${esc(p.idea.source)}, a different problem; see “About these problems”.</p>`:'');
+ return`<p class="trap"><b>Trap</b>${text(p.trap)}</p><p class="takeaway"><b>Takeaway</b>${text(p.takeaway)}</p>`+(p.idea?`<p class="source">The method is also used in ${esc(p.idea.source)}, a different problem; see “About these problems”.</p>`:'');
 }
 
 // ---- Unit head ----
@@ -94,7 +105,7 @@ function renderUnitHead(){
  if(view.kind!=='problem'){$('unit-head').hidden=true;return;}
  const u=unitOf(view.id),t=tierOf(u),i=BANK.units.indexOf(u),first=u.problems[0]===view.id;
  $('unit-head').hidden=false;
- $('unit-head').innerHTML=`<div class="unit-meta"><span class="badge">${esc(t.title)}</span><span class="badge gray">${esc(t.like)}</span><span class="badge gray">Unit ${i+1} of ${BANK.units.length}</span></div><h2>${esc(u.title)}</h2><p>${esc(t.lead)}</p><details class="think"${first?' open':''}><summary>Think first: three ideas for this unit</summary><ul>${u.think.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></details>`;
+ $('unit-head').innerHTML=`<div class="unit-meta"><span class="badge">${esc(t.title)}</span><span class="badge gray">${esc(t.like)}</span><span class="badge gray">Unit ${i+1} of ${BANK.units.length}</span></div><h2>${esc(u.title)}</h2><p>${text(t.lead)}</p><details class="think"${first?' open':''}><summary>Think first: three ideas for this unit</summary><ul>${u.think.map(x=>`<li>${text(x)}</li>`).join('')}</ul></details>`;
 }
 
 // ---- Worked example ----
@@ -103,7 +114,7 @@ function renderExample(p){
  const guess=`<div class="actions" role="group" aria-label="Your first guess">${K.LETTERS.map(L=>`<button data-guess="${L}" aria-pressed="${e.guess===L}"${shown?' disabled':''}>(${L})</button>`).join('')}</div>`;
  let html=`<div class="kicker"><span>WORKED EXAMPLE · PROBLEM ${p.n}</span><span>${shown} of ${p.steps.length} steps shown</span></div><h3>${esc(p.title)}</h3>${statement(p)}${choiceList(p,{mark:done})}`;
  html+=`<p class="next-prompt">${shown?'Your first guess, before any step: '+(e.guess?`(${e.guess}).`:'none.'):'Before you read the solution, pick a first guess if you like. It is not scored; it locks when the first step opens.'}</p>${shown?'':guess}`;
- html+=`<div class="steps">${p.steps.slice(0,shown).map(([label,text])=>`<div class="step"><p class="step-label">${esc(label)}</p><p>${esc(text)}</p></div>`).join('')}</div>`;
+ html+=`<div class="steps">${p.steps.slice(0,shown).map(([label,body])=>`<div class="step"><p class="step-label">${esc(label)}</p><p>${text(body)}</p></div>`).join('')}</div>`;
  if(!done)html+=`<p class="next-prompt">${shown?'What would you do next? Think it through, then open the next step.':'How would you start? Think for a minute, then open the first step.'}</p><div class="actions"><button class="primary" id="next-step">Show step ${shown+1} of ${p.steps.length}: ${esc(p.steps[shown][0])}</button>${shown<p.steps.length-1?'<button id="all-steps">Show all the steps</button>':''}</div>`;
  else html+=answerLine(p)+(e.guess?`<p class="next-prompt">Your first guess was (${e.guess}): ${e.guess===p.answer?'right.':'not this one.'}</p>`:'')+tail(p);
  return html;
@@ -120,7 +131,7 @@ function renderPractice(p){
  html+=choiceList(p,{name:'choice',picked:d.choice});
  if(d.choice)html+=sureList('sure',d.sure);
  if(d.sure)html+=`<p class="rule">${esc(ruleText(d.sure))}</p>`;
- if(hintOpen[p.id])html+=`<p class="hint"><b>Ask yourself:</b> ${esc(p.hint)}</p>`;
+ if(hintOpen[p.id])html+=`<p class="hint"><b>Ask yourself:</b> ${text(p.hint)}</p>`;
  html+=`<div class="actions"><button class="primary" id="submit"${d.choice&&d.sure?'':' disabled'}>Check${d.choice?` (${d.choice})`:''}</button><button id="blank">Leave it blank</button>${hintOpen[p.id]?'':'<button id="hint">Show a hint</button>'}${retry[p.id]?'<button id="cancel-retry">Keep my last attempt</button>':''}</div>`;
  html+=`<p class="note">${d.choice&&d.sure?'If you leave it blank, your choice is kept as a private guess, so you can see whether answering would have paid.':'Pick a choice and say how sure you are to check it. You can also leave it blank for 1.5 points.'}${hintOpen[p.id]?'':' Using the hint is noted in your record.'}</p>`;
  return html;
@@ -236,10 +247,10 @@ function showAbout(){
  showModal('About these problems',`<p>These problems are for students preparing for contests such as the AMC 10. AMC is a trademark of the Mathematical Association of America (MAA); Quidence is not affiliated with, sponsored by or endorsed by the MAA.</p>
 <h3>Scoring and the 1/4 rule</h3><p>The AMC 10 has used this scoring since 2007: 6 points for a right answer, 1.5 for a blank and 0 for a wrong answer. If you think your answer is right with chance p, answering is worth 6p points on average and a blank is worth 1.5, so answering pays on average exactly when p is more than 1/4. A blind guess among five choices is worth 6 × 1/5 = 1.2, less than a blank. Rule out one choice and it is worth 1.5, the same as a blank; rule out two and it is worth 2. Rules can change, so check the current contest rules with the MAA.</p>
 <p>The sureness levels treat the choices you have not ruled out as equally likely. That is a model: a choice you merely dislike is not ruled out.</p>
-<h3>Where the problems come from</h3><p>The problems are written for Quidence. Each bank has one unit for each of eight methods: problem-solving methods for the thinking problems, and geometry methods for the geometry problems. Before a problem was added, it was compared with a large public collection of contest and textbook problems, so that it shares only a method with the problems found there. The methods themselves are common to many contest problems. The comparison searched the problems' words; it could not compare figures.</p>
+<h3>Where the problems come from</h3><p>The problems are written for Quidence. Each bank has one unit for each of eight methods: problem-solving methods for the thinking problems, geometry methods for the geometry problems, and ways to find the remainder of a very large number for the remainder problems. Before a problem was added, it was compared with a large public collection of contest and textbook problems, so that it shares only a method with the problems found there. The methods themselves are common to many contest problems. The comparison searched the problems' words; it could not compare figures.</p>
 <p>Two problems borrow their method from a particular contest problem but ask a different question about a different setting. That contest problem is named below, for credit and for more practice with the same method; it is © MAA, and the Art of Problem Solving wiki has its statement and community solutions.</p>
 <ul>${BANK_IDS.flatMap(b=>Object.values(B.BANKS[b].problems).filter(p=>p.idea).map(p=>({p,b}))).map(({p,b})=>`<li>${BANK_IDS.length>1?esc(B.BANKS[b].title)+', ':''}${p.n}. ${esc(p.title)}: the method also appears in <a href="https://artofproblemsolving.com/wiki/index.php/${esc(p.idea.page)}" target="_blank" rel="noopener">${esc(p.idea.source)}</a></li>`).join('')}</ul>
-<h3>How the answers were checked</h3><p>Every answer is recomputed by a program from the problem itself, and each problem is checked to have exactly one correct choice. The thinking problems are checked by trying every case where possible; the geometry problems by placing the figure on coordinates and computing the answer there. The problems have not yet been tried with learners, so the tiers are a first estimate of difficulty.</p>`);
+<h3>How the answers were checked</h3><p>Every answer is recomputed by a program from the problem itself, and each problem is checked to have exactly one correct choice. The thinking problems are checked by trying every case where possible; the geometry problems by placing the figure on coordinates and computing the answer there; the remainder problems by working out the number itself, or by following its remainders one factor at a time. The problems have not yet been tried with learners, so the tiers are a first estimate of difficulty.</p>`);
 }
 function bankSummary(bank){
  const b=rec.banks[bank.id]||{practice:{},examples:{},sets:[]},order=bank.units.flatMap(u=>u.problems),practice=order.filter(id=>bank.problems[id].kind==='practice');
@@ -267,7 +278,7 @@ function reset(){
 function startOver(){
  const run=view.kind==='set'&&openRun(),n=Object.keys(bankRec().practice).length;
  if(run){F.startOver({title:'Clear this set and start over?',clears:'This clears your answers, and the clock starts again from the beginning.',keeps:'The report will say that you started over, because you have read these problems by now.'},()=>{K.restartSet(run);setDrafts={};lastLeft=null;changed();go({kind:'set'});announce('The set has started over.');});return;}
- F.startOver({title:'Clear your practice and start over?',clears:`This clears ${n?`your answers to ${n} practice problem${n>1?'s':''}`:'the steps you opened'} in ${BANK.title}, and closes the worked examples again.`,keeps:`Your timed sets${BANK_IDS.length>1?' and the other bank':''} stay as they are.`},()=>{K.clearPractice(rec,BANK);for(const id of ORDER){delete drafts[id];delete hintOpen[id];delete retry[id];delete answerOpen[id];}changed();go({kind:'problem',id:ORDER[0]});toast('Your practice has been cleared.');});
+ F.startOver({title:'Clear your practice and start over?',clears:`This clears ${n?`your answers to ${n} practice problem${n>1?'s':''}`:'the steps you opened'} in ${BANK.title}, and closes the worked examples again.`,keeps:`Your timed sets${BANK_IDS.length>1?` and the other bank${BANK_IDS.length>2?'s':''}`:''} stay as they are.`},()=>{K.clearPractice(rec,BANK);for(const id of ORDER){delete drafts[id];delete hintOpen[id];delete retry[id];delete answerOpen[id];}changed();go({kind:'problem',id:ORDER[0]});toast('Your practice has been cleared.');});
 }
 
 // ---- Events ----

@@ -5,7 +5,7 @@
 <style>
 /* VOICE work: an examiner's moderation sheet, one problem per entry, decided in a few minutes
    IDEA the moderation sheet a setter hands a reviewer: the item, what it was checked against, a box to sign
-   PICTURE the tally board of all 48 problems by bank and method, each cell coloured by its decision
+   PICTURE the tally board of all 72 problems by bank and method, each cell coloured by its decision
    COLOUR white, ink #14161a, deep teal #0b5d63; green, amber and red only for keep, revise, withdraw
    TYPE Libre Caslon Text for titles, Inter for everything read and filled in
    LAYOUT title and counts across the top, the board full width beneath; each entry is problem left, screening and decision right; one column on phones */
@@ -126,16 +126,16 @@ textarea{min-height:76px;resize:vertical}
   <div class="head">
    <div>
     <h1>Contest Problem Review</h1>
-    <p class="lead">The 48 problems written for Quidence's Contest Problem Solving, each beside the screening that kept it. Read one, compare it with what the screening found, and record keep, revise or withdraw. The seven marked with a dot come first.</p>
+    <p class="lead">The 72 problems written for Quidence's Contest Problem Solving, each beside the screening that kept it. Read one, compare it with what the screening found, and record keep, revise or withdraw. The nine marked with a dot come first.</p>
    </div>
    <dl class="counts" aria-live="polite">
-    <div><dt>Decided</dt><dd id="n-done">0 of 48</dd></div>
+    <div><dt>Decided</dt><dd id="n-done">0 of 72</dd></div>
     <div><dt><span class="sw keep"></span>Keep</dt><dd id="n-keep">0</dd></div>
     <div><dt><span class="sw revise"></span>Revise</dt><dd id="n-revise">0</dd></div>
     <div><dt><span class="sw withdraw"></span>Withdraw</dt><dd id="n-withdraw">0</dd></div>
    </dl>
   </div>
-  <div class="board" id="board" role="group" aria-label="All 48 problems by bank and method"></div>
+  <div class="board" id="board" role="group" aria-label="All 72 problems by bank and method"></div>
   <p class="key"><span><span class="dot"></span>Read first</span><span><span class="sw"></span>Not decided</span><span><span class="sw stale-sw" style="background:repeating-linear-gradient(135deg,var(--rule) 0 3px,transparent 3px 6px)"></span>Decided on an earlier version</span><span>Select a cell to go to its problem.</span></p>
  </div>
 </header>
@@ -155,7 +155,7 @@ textarea{min-height:76px;resize:vertical}
    </div>
    <div>
     <h3>What the screening did</h3>
-    <p>It searched NuminaMath-1.5, a public collection of about 900,000 contest, olympiad and textbook problems, with the keyword searches listed on each problem, and read the top 8 results of each. Thinking problems 2 and 14 were compared directly with the contest problem each names.</p>
+    <p>It searched NuminaMath-1.5, a public collection of about 900,000 contest, olympiad and textbook problems, with the searches listed on each problem, and read the nearest results of each. Thinking problems 2 and 14 were compared directly with the contest problem each names.</p>
    </div>
    <div>
     <h3>What it could not do</h3>
@@ -179,8 +179,8 @@ textarea{min-height:76px;resize:vertical}
 </nav>
 
 <main class="band">
- <div class="wrap" id="cards"><p class="loading" id="loading">Loading the 48 problems…</p></div>
- <p class="wrap end">Prepared from the screening records of 3 December 2026 in <code>review/source-decisions/</code>. Problem texts are Quidence's own; the originals they were compared with are linked, not copied.</p>
+ <div class="wrap" id="cards"><p class="loading" id="loading">Loading the 72 problems…</p></div>
+ <p class="wrap end">Prepared from the screening records of 3 December 2026 and 1 January 2027 in <code>review/source-decisions/</code>. Problem texts are Quidence's own; the originals they were compared with are linked, not copied.</p>
 </main>
 
 <div hidden><!--FIGURES--></div>
@@ -201,7 +201,7 @@ function el(tag,attrs,...kids){
  return n;
 }
 const short=t=>t.split(':')[0];
-const bankName=p=>p.bank==='geometry'?'Geometry':'Thinking';
+const BANK_NAMES={geometry:'Geometry',remainders:'Remainders',thinking:'Thinking'},bankName=p=>BANK_NAMES[p.bank];
 const localDay=d=>{const z=n=>String(n).padStart(2,'0');return d.getFullYear()+'-'+z(d.getMonth()+1)+'-'+z(d.getDate());};
 const when=iso=>{const d=new Date(iso);return isNaN(d)?'':d.toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'});};
 
@@ -211,7 +211,7 @@ function state(id){const d=st.dec[id],p=st.byId.get(id);if(!valid(d))return null
 
 function buildBoard(){
  const board=$('board');
- for(const bank of ['geometry','thinking']){
+ for(const bank of Object.keys(BANK_NAMES)){
   const units=[];
   for(const p of st.items.filter(p=>p.bank===bank))if(!units.find(u=>u.id===p.unit.id))units.push({...p.unit});
   units.sort((a,b)=>Math.min(...st.items.filter(p=>p.unit.id===a.id).map(p=>p.n))-Math.min(...st.items.filter(p=>p.unit.id===b.id).map(p=>p.n)));
@@ -221,7 +221,7 @@ function buildBoard(){
    const cells=el('div',{class:'cells'},ps.map(p=>{const c=el('button',{type:'button',class:'cell'+(p.lookFirst?' first':''),'data-id':p.id},p.n);st.cells[p.id]=c;c.addEventListener('click',()=>go(p.id));return c;}));
    row.append(el('div',{class:'unit'},el('span',{class:'tier'},'Tier '+u.tier),cells,el('span',{class:'name'},short(u.title))));
   }
-  board.append(el('div',{class:'bank'},el('b',null,bank==='geometry'?'Geometry':'Thinking'),row));
+  board.append(el('div',{class:'bank'},el('b',null,BANK_NAMES[bank]),row));
  }
 }
 

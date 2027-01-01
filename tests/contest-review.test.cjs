@@ -10,14 +10,15 @@ const decision=(id,over={})=>({taskId:id,fingerprint:byId.get(id).fingerprint,de
 
 test('the packet holds every problem once, the ones to read first at the front',()=>{
  const all=Object.values(BANKS).flatMap(b=>b.units.flatMap(u=>u.problems));
- assert.equal(PACKET.length,48);assert.deepEqual([...PACKET.map(p=>p.id)].sort(),[...all].sort());
- assert.deepEqual(PACKET.slice(0,7).map(p=>p.id),['g24','t02','t14','t05','t17','t06','t18']);
- assert.ok(PACKET.slice(0,7).every(p=>p.lookFirst&&p.lookFirst.length>40));
- assert.ok(PACKET.slice(7).every(p=>p.lookFirst===null));
- // Then geometry, whose screening could not compare figures, and the thinking problems, each bank by number.
- assert.deepEqual(PACKET.slice(7,30).map(p=>p.id),Array.from({length:23},(_,i)=>'g'+String(i+1).padStart(2,'0')));
- assert.deepEqual(PACKET.slice(30).map(p=>p.bank),Array(18).fill('thinking'));
- const ns=PACKET.slice(30).map(p=>p.n);assert.deepEqual(ns,[...ns].sort((a,b)=>a-b));
+ assert.equal(PACKET.length,72);assert.deepEqual([...PACKET.map(p=>p.id)].sort(),[...all].sort());
+ assert.deepEqual(PACKET.slice(0,9).map(p=>p.id),['g24','t02','t14','t05','t17','t06','t18','r06','r22']);
+ assert.ok(PACKET.slice(0,9).every(p=>p.lookFirst&&p.lookFirst.length>40));
+ assert.ok(PACKET.slice(9).every(p=>p.lookFirst===null));
+ // Then geometry, whose screening could not compare figures, the remainder problems and the thinking problems, each
+ // bank by number.
+ assert.deepEqual(PACKET.slice(9,32).map(p=>p.id),Array.from({length:23},(_,i)=>'g'+String(i+1).padStart(2,'0')));
+ assert.deepEqual(PACKET.slice(32).map(p=>p.bank),[...Array(22).fill('remainders'),...Array(18).fill('thinking')]);
+ for(const part of[PACKET.slice(32,54),PACKET.slice(54)]){const ns=part.map(p=>p.n);assert.deepEqual(ns,[...ns].sort((a,b)=>a-b));}
 });
 
 test('each packet entry carries its ledger fingerprint and the screening that kept it',()=>{

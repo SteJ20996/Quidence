@@ -5697,6 +5697,702 @@
       "sourceConcern": "Written for Quidence from a geometry method, with a figure drawn from its own numbers. Preliminary AI-assisted screening against a public problem collection in review/source-decisions/2026-12-03-contest-geometry-problems.json found no problem with the same setup and question; the search could not compare figures, so a human reviewer must still check the statement and the figure against known sources and record a decision."
     },
     {
+      "id": "contest-problem:contest-problems:r01",
+      "family": "contest-problem",
+      "module": "contest-problems",
+      "taskId": "r01",
+      "title": "A display with one digit",
+      "bankVersion": "contest-remainders-1",
+      "availability": "active",
+      "fingerprint": "4ffe392e6ec80802f47c7cad3701c5c882b94576e0d1c77a200e738ea9af008f",
+      "fingerprintScope": "task definition excluding provenance label",
+      "sourceFiles": [
+        {
+          "path": "courses/contest-problems/remainders.js",
+          "sha256": "0fd4e89eb722e801869c105cc52568198cbeccfeb8b6d2b2d98efc51b55b44b6"
+        }
+      ],
+      "sourceReview": {
+        "status": "not-cleared",
+        "reviewer": null,
+        "evidence": [],
+        "next": "Compare wording, scene, data, solution and every diagram against known inspirations; document human edits and permissions where needed."
+      },
+      "mathematicsReview": {
+        "status": "not-human-certified",
+        "automatedReference": "tests/contest-problems.test.cjs"
+      },
+      "automatedReference": "tests/contest-problems.test.cjs",
+      "sourceConcern": "Written for Quidence from a method for the remainders of large numbers. Preliminary AI-assisted screening against a public problem collection in review/source-decisions/2027-01-01-contest-remainder-problems.json found no problem with the same setup and question; a human reviewer must still check it against known sources and record a decision."
+    },
+    {
+      "id": "contest-problem:contest-problems:r02",
+      "family": "contest-problem",
+      "module": "contest-problems",
+      "taskId": "r02",
+      "title": "Thirty steps later",
+      "bankVersion": "contest-remainders-1",
+      "availability": "active",
+      "fingerprint": "a69df6b9b876a68d0fb43a5827ac234e437585097b565ce609c82098026bb8de",
+      "fingerprintScope": "task definition excluding provenance label",
+      "sourceFiles": [
+        {
+          "path": "courses/contest-problems/remainders.js",
+          "sha256": "0fd4e89eb722e801869c105cc52568198cbeccfeb8b6d2b2d98efc51b55b44b6"
+        }
+      ],
+      "sourceReview": {
+        "status": "not-cleared",
+        "reviewer": null,
+        "evidence": [],
+        "next": "Compare wording, scene, data, solution and every diagram against known inspirations; document human edits and permissions where needed."
+      },
+      "mathematicsReview": {
+        "status": "not-human-certified",
+        "automatedReference": "tests/contest-problems.test.cjs"
+      },
+      "automatedReference": "tests/contest-problems.test.cjs",
+      "sourceConcern": "Written for Quidence from a method for the remainders of large numbers. Preliminary AI-assisted screening against a public problem collection in review/source-decisions/2027-01-01-contest-remainder-problems.json found no problem with the same setup and question; a human reviewer must still check it against known sources and record a decision."
+    },
+    {
+      "id": "contest-problem:contest-problems:r03",
+      "family": "contest-problem",
+      "module": "contest-problems",
+      "taskId": "r03",
+      "title": "The same remainder twice",
+      "bankVersion": "contest-remainders-1",
+      "availability": "active",
+      "fingerprint": "81f1fc7a7b63bf4c9a614b42acff1095683a70c239e450557708dcf0d6613e74",
+      "fingerprintScope": "task definition excluding provenance label",
+      "sourceFiles": [
+        {
+          "path": "courses/contest-problems/remainders.js",
+          "sha256": "0fd4e89eb722e801869c105cc52568198cbeccfeb8b6d2b2d98efc51b55b44b6"
+        }
+      ],
+      "sourceReview": {
+        "status": "not-cleared",
+        "reviewer": null,
+        "evidence": [],
+        "next": "Compare wording, scene, data, solution and every diagram against known inspirations; document human edits and permissions where needed."
+      },
+      "mathematicsReview": {
+        "status": "not-human-certified",
+        "automatedReference": "tests/contest-problems.test.cjs"
+      },
+      "automatedReference": "tests/contest-problems.test.cjs",
+      "sourceConcern": "Written for Quidence from a method for the remainders of large numbers. Preliminary AI-assisted screening against a public problem collection in review/source-decisions/2027-01-01-contest-remainder-problems.json found no problem with the same setup and question; a human reviewer must still check it against known sources and record a decision."
+    },
+    {
+      "id": "contest-problem:contest-problems:r04",
+      "family": "contest-problem",
+      "module": "contest-problems",
+      "taskId": "r04",
+      "title": "The minute hand",
+      "bankVersion": "contest-remainders-1",
+      "availability": "active",
+      "fingerprint": "d99397f1fca16ba2388028fbd5f76ed911ee67e6b7187e28997c76481660952e",
+      "fingerprintScope": "task definition excluding provenance label",
+      "sourceFiles": [
+        {
+          "path": "courses/contest-problems/remainders.js",
+          "sha256": "0fd4e89eb722e801869c105cc52568198cbeccfeb8b6d2b2d98efc51b55b44b6"
+        }
+      ],
+      "sourceReview": {
+        "status": "not-cleared",
+        "reviewer": null,
+        "evidence": [],
+        "next": "Compare wording, scene, data, solution and every diagram against known inspirations; document human edits and permissions where needed."
+      },
+      "mathematicsReview": {
+        "status": "not-human-certified",
+        "automatedReference": "tests/contest-problems.test.cjs"
+      },
+      "automatedReference": "tests/contest-problems.test.cjs",
+      "sourceConcern": "Written for Quidence from a method for the remainders of large numbers. Preliminary AI-assisted screening against a public problem collection in review/source-decisions/2027-01-01-contest-remainder-problems.json found no problem with the same setup and question; a human reviewer must still check it against known sources and record a decision."
+    },
+    {
+      "id": "contest-problem:contest-problems:r05",
+      "family": "contest-problem",
+      "module": "contest-problems",
+      "taskId": "r05",
+      "title": "Which remainder is possible?",
+      "bankVersion": "contest-remainders-1",
+      "availability": "active",
+      "fingerprint": "c5c517073cbb30e7c22d2beccee828fd0c2496fa6c223d98df078cb9b862caf2",
+      "fingerprintScope": "task definition excluding provenance label",
+      "sourceFiles": [
+        {
+          "path": "courses/contest-problems/remainders.js",
+          "sha256": "0fd4e89eb722e801869c105cc52568198cbeccfeb8b6d2b2d98efc51b55b44b6"
+        }
+      ],
+      "sourceReview": {
+        "status": "not-cleared",
+        "reviewer": null,
+        "evidence": [],
+        "next": "Compare wording, scene, data, solution and every diagram against known inspirations; document human edits and permissions where needed."
+      },
+      "mathematicsReview": {
+        "status": "not-human-certified",
+        "automatedReference": "tests/contest-problems.test.cjs"
+      },
+      "automatedReference": "tests/contest-problems.test.cjs",
+      "sourceConcern": "Written for Quidence from a method for the remainders of large numbers. Preliminary AI-assisted screening against a public problem collection in review/source-decisions/2027-01-01-contest-remainder-problems.json found no problem with the same setup and question; a human reviewer must still check it against known sources and record a decision."
+    },
+    {
+      "id": "contest-problem:contest-problems:r06",
+      "family": "contest-problem",
+      "module": "contest-problems",
+      "taskId": "r06",
+      "title": "Remainders that never come back",
+      "bankVersion": "contest-remainders-1",
+      "availability": "active",
+      "fingerprint": "e3789bb492bb8d6283a08c30503d33fa4c0a7ef00e18184aa863f9fbb083e84e",
+      "fingerprintScope": "task definition excluding provenance label",
+      "sourceFiles": [
+        {
+          "path": "courses/contest-problems/remainders.js",
+          "sha256": "0fd4e89eb722e801869c105cc52568198cbeccfeb8b6d2b2d98efc51b55b44b6"
+        }
+      ],
+      "sourceReview": {
+        "status": "not-cleared",
+        "reviewer": null,
+        "evidence": [],
+        "next": "Compare wording, scene, data, solution and every diagram against known inspirations; document human edits and permissions where needed."
+      },
+      "mathematicsReview": {
+        "status": "not-human-certified",
+        "automatedReference": "tests/contest-problems.test.cjs"
+      },
+      "automatedReference": "tests/contest-problems.test.cjs",
+      "sourceConcern": "Written for Quidence from a method for the remainders of large numbers. Preliminary AI-assisted screening against a public problem collection in review/source-decisions/2027-01-01-contest-remainder-problems.json found no problem with the same setup and question; a human reviewer must still check it against known sources and record a decision."
+    },
+    {
+      "id": "contest-problem:contest-problems:r07",
+      "family": "contest-problem",
+      "module": "contest-problems",
+      "taskId": "r07",
+      "title": "A little below 100",
+      "bankVersion": "contest-remainders-1",
+      "availability": "active",
+      "fingerprint": "16b2883b906d1a73932cb16f82b88d2005acfc421fcabcd80b446751a26679f6",
+      "fingerprintScope": "task definition excluding provenance label",
+      "sourceFiles": [
+        {
+          "path": "courses/contest-problems/remainders.js",
+          "sha256": "0fd4e89eb722e801869c105cc52568198cbeccfeb8b6d2b2d98efc51b55b44b6"
+        }
+      ],
+      "sourceReview": {
+        "status": "not-cleared",
+        "reviewer": null,
+        "evidence": [],
+        "next": "Compare wording, scene, data, solution and every diagram against known inspirations; document human edits and permissions where needed."
+      },
+      "mathematicsReview": {
+        "status": "not-human-certified",
+        "automatedReference": "tests/contest-problems.test.cjs"
+      },
+      "automatedReference": "tests/contest-problems.test.cjs",
+      "sourceConcern": "Written for Quidence from a method for the remainders of large numbers. Preliminary AI-assisted screening against a public problem collection in review/source-decisions/2027-01-01-contest-remainder-problems.json found no problem with the same setup and question; a human reviewer must still check it against known sources and record a decision."
+    },
+    {
+      "id": "contest-problem:contest-problems:r08",
+      "family": "contest-problem",
+      "module": "contest-problems",
+      "taskId": "r08",
+      "title": "Two unknown numbers",
+      "bankVersion": "contest-remainders-1",
+      "availability": "active",
+      "fingerprint": "ede82bc0c962da510ee9f59b4a98922cb1dd96f9712491fb31512405bf7664fd",
+      "fingerprintScope": "task definition excluding provenance label",
+      "sourceFiles": [
+        {
+          "path": "courses/contest-problems/remainders.js",
+          "sha256": "0fd4e89eb722e801869c105cc52568198cbeccfeb8b6d2b2d98efc51b55b44b6"
+        }
+      ],
+      "sourceReview": {
+        "status": "not-cleared",
+        "reviewer": null,
+        "evidence": [],
+        "next": "Compare wording, scene, data, solution and every diagram against known inspirations; document human edits and permissions where needed."
+      },
+      "mathematicsReview": {
+        "status": "not-human-certified",
+        "automatedReference": "tests/contest-problems.test.cjs"
+      },
+      "automatedReference": "tests/contest-problems.test.cjs",
+      "sourceConcern": "Written for Quidence from a method for the remainders of large numbers. Preliminary AI-assisted screening against a public problem collection in review/source-decisions/2027-01-01-contest-remainder-problems.json found no problem with the same setup and question; a human reviewer must still check it against known sources and record a decision."
+    },
+    {
+      "id": "contest-problem:contest-problems:r09",
+      "family": "contest-problem",
+      "module": "contest-problems",
+      "taskId": "r09",
+      "title": "Cubes that leave 1",
+      "bankVersion": "contest-remainders-1",
+      "availability": "active",
+      "fingerprint": "e8b8776ab5606a3c9facffd4fe912974126e3691f02b2d19ebca48af95f4908f",
+      "fingerprintScope": "task definition excluding provenance label",
+      "sourceFiles": [
+        {
+          "path": "courses/contest-problems/remainders.js",
+          "sha256": "0fd4e89eb722e801869c105cc52568198cbeccfeb8b6d2b2d98efc51b55b44b6"
+        }
+      ],
+      "sourceReview": {
+        "status": "not-cleared",
+        "reviewer": null,
+        "evidence": [],
+        "next": "Compare wording, scene, data, solution and every diagram against known inspirations; document human edits and permissions where needed."
+      },
+      "mathematicsReview": {
+        "status": "not-human-certified",
+        "automatedReference": "tests/contest-problems.test.cjs"
+      },
+      "automatedReference": "tests/contest-problems.test.cjs",
+      "sourceConcern": "Written for Quidence from a method for the remainders of large numbers. Preliminary AI-assisted screening against a public problem collection in review/source-decisions/2027-01-01-contest-remainder-problems.json found no problem with the same setup and question; a human reviewer must still check it against known sources and record a decision."
+    },
+    {
+      "id": "contest-problem:contest-problems:r10",
+      "family": "contest-problem",
+      "module": "contest-problems",
+      "taskId": "r10",
+      "title": "A zero that is not the end",
+      "bankVersion": "contest-remainders-1",
+      "availability": "active",
+      "fingerprint": "929a44dbd1fcf2eff7881f6913964e9745a7d27bff8fa9c75473a9d040168403",
+      "fingerprintScope": "task definition excluding provenance label",
+      "sourceFiles": [
+        {
+          "path": "courses/contest-problems/remainders.js",
+          "sha256": "0fd4e89eb722e801869c105cc52568198cbeccfeb8b6d2b2d98efc51b55b44b6"
+        }
+      ],
+      "sourceReview": {
+        "status": "not-cleared",
+        "reviewer": null,
+        "evidence": [],
+        "next": "Compare wording, scene, data, solution and every diagram against known inspirations; document human edits and permissions where needed."
+      },
+      "mathematicsReview": {
+        "status": "not-human-certified",
+        "automatedReference": "tests/contest-problems.test.cjs"
+      },
+      "automatedReference": "tests/contest-problems.test.cjs",
+      "sourceConcern": "Written for Quidence from a method for the remainders of large numbers. Preliminary AI-assisted screening against a public problem collection in review/source-decisions/2027-01-01-contest-remainder-problems.json found no problem with the same setup and question; a human reviewer must still check it against known sources and record a decision."
+    },
+    {
+      "id": "contest-problem:contest-problems:r11",
+      "family": "contest-problem",
+      "module": "contest-problems",
+      "taskId": "r11",
+      "title": "Odd numbers to even powers",
+      "bankVersion": "contest-remainders-1",
+      "availability": "active",
+      "fingerprint": "59a8d30e94872bf1d93958580890cc50dde6c96e30308d132c1dc95ed04a973d",
+      "fingerprintScope": "task definition excluding provenance label",
+      "sourceFiles": [
+        {
+          "path": "courses/contest-problems/remainders.js",
+          "sha256": "0fd4e89eb722e801869c105cc52568198cbeccfeb8b6d2b2d98efc51b55b44b6"
+        }
+      ],
+      "sourceReview": {
+        "status": "not-cleared",
+        "reviewer": null,
+        "evidence": [],
+        "next": "Compare wording, scene, data, solution and every diagram against known inspirations; document human edits and permissions where needed."
+      },
+      "mathematicsReview": {
+        "status": "not-human-certified",
+        "automatedReference": "tests/contest-problems.test.cjs"
+      },
+      "automatedReference": "tests/contest-problems.test.cjs",
+      "sourceConcern": "Written for Quidence from a method for the remainders of large numbers. Preliminary AI-assisted screening against a public problem collection in review/source-decisions/2027-01-01-contest-remainder-problems.json found no problem with the same setup and question; a human reviewer must still check it against known sources and record a decision."
+    },
+    {
+      "id": "contest-problem:contest-problems:r12",
+      "family": "contest-problem",
+      "module": "contest-problems",
+      "taskId": "r12",
+      "title": "When the remainder settles",
+      "bankVersion": "contest-remainders-1",
+      "availability": "active",
+      "fingerprint": "63dc9b6c41df168919f96d0a26db1f6cecb02ca327b90e6b745016a29e7795fd",
+      "fingerprintScope": "task definition excluding provenance label",
+      "sourceFiles": [
+        {
+          "path": "courses/contest-problems/remainders.js",
+          "sha256": "0fd4e89eb722e801869c105cc52568198cbeccfeb8b6d2b2d98efc51b55b44b6"
+        }
+      ],
+      "sourceReview": {
+        "status": "not-cleared",
+        "reviewer": null,
+        "evidence": [],
+        "next": "Compare wording, scene, data, solution and every diagram against known inspirations; document human edits and permissions where needed."
+      },
+      "mathematicsReview": {
+        "status": "not-human-certified",
+        "automatedReference": "tests/contest-problems.test.cjs"
+      },
+      "automatedReference": "tests/contest-problems.test.cjs",
+      "sourceConcern": "Written for Quidence from a method for the remainders of large numbers. Preliminary AI-assisted screening against a public problem collection in review/source-decisions/2027-01-01-contest-remainder-problems.json found no problem with the same setup and question; a human reviewer must still check it against known sources and record a decision."
+    },
+    {
+      "id": "contest-problem:contest-problems:r13",
+      "family": "contest-problem",
+      "module": "contest-problems",
+      "taskId": "r13",
+      "title": "Seven pairs",
+      "bankVersion": "contest-remainders-1",
+      "availability": "active",
+      "fingerprint": "074ff52fd2bce3f1e6b0acdb050688da3e5e89f844215053960285a043f85198",
+      "fingerprintScope": "task definition excluding provenance label",
+      "sourceFiles": [
+        {
+          "path": "courses/contest-problems/remainders.js",
+          "sha256": "0fd4e89eb722e801869c105cc52568198cbeccfeb8b6d2b2d98efc51b55b44b6"
+        }
+      ],
+      "sourceReview": {
+        "status": "not-cleared",
+        "reviewer": null,
+        "evidence": [],
+        "next": "Compare wording, scene, data, solution and every diagram against known inspirations; document human edits and permissions where needed."
+      },
+      "mathematicsReview": {
+        "status": "not-human-certified",
+        "automatedReference": "tests/contest-problems.test.cjs"
+      },
+      "automatedReference": "tests/contest-problems.test.cjs",
+      "sourceConcern": "Written for Quidence from a method for the remainders of large numbers. Preliminary AI-assisted screening against a public problem collection in review/source-decisions/2027-01-01-contest-remainder-problems.json found no problem with the same setup and question; a human reviewer must still check it against known sources and record a decision."
+    },
+    {
+      "id": "contest-problem:contest-problems:r14",
+      "family": "contest-problem",
+      "module": "contest-problems",
+      "taskId": "r14",
+      "title": "The lost card",
+      "bankVersion": "contest-remainders-1",
+      "availability": "active",
+      "fingerprint": "4b2f5e98c5806782596452963d5f5a80c2942c1f59f77a2f4d313dc655b6d23c",
+      "fingerprintScope": "task definition excluding provenance label",
+      "sourceFiles": [
+        {
+          "path": "courses/contest-problems/remainders.js",
+          "sha256": "0fd4e89eb722e801869c105cc52568198cbeccfeb8b6d2b2d98efc51b55b44b6"
+        }
+      ],
+      "sourceReview": {
+        "status": "not-cleared",
+        "reviewer": null,
+        "evidence": [],
+        "next": "Compare wording, scene, data, solution and every diagram against known inspirations; document human edits and permissions where needed."
+      },
+      "mathematicsReview": {
+        "status": "not-human-certified",
+        "automatedReference": "tests/contest-problems.test.cjs"
+      },
+      "automatedReference": "tests/contest-problems.test.cjs",
+      "sourceConcern": "Written for Quidence from a method for the remainders of large numbers. Preliminary AI-assisted screening against a public problem collection in review/source-decisions/2027-01-01-contest-remainder-problems.json found no problem with the same setup and question; a human reviewer must still check it against known sources and record a decision."
+    },
+    {
+      "id": "contest-problem:contest-problems:r15",
+      "family": "contest-problem",
+      "module": "contest-problems",
+      "taskId": "r15",
+      "title": "Three cards with powers of 2",
+      "bankVersion": "contest-remainders-1",
+      "availability": "active",
+      "fingerprint": "c01df04f7b3334efac923343e2e0b88f98ce6076984dd8598a651fc1abe1a99a",
+      "fingerprintScope": "task definition excluding provenance label",
+      "sourceFiles": [
+        {
+          "path": "courses/contest-problems/remainders.js",
+          "sha256": "0fd4e89eb722e801869c105cc52568198cbeccfeb8b6d2b2d98efc51b55b44b6"
+        }
+      ],
+      "sourceReview": {
+        "status": "not-cleared",
+        "reviewer": null,
+        "evidence": [],
+        "next": "Compare wording, scene, data, solution and every diagram against known inspirations; document human edits and permissions where needed."
+      },
+      "mathematicsReview": {
+        "status": "not-human-certified",
+        "automatedReference": "tests/contest-problems.test.cjs"
+      },
+      "automatedReference": "tests/contest-problems.test.cjs",
+      "sourceConcern": "Written for Quidence from a method for the remainders of large numbers. Preliminary AI-assisted screening against a public problem collection in review/source-decisions/2027-01-01-contest-remainder-problems.json found no problem with the same setup and question; a human reviewer must still check it against known sources and record a decision."
+    },
+    {
+      "id": "contest-problem:contest-problems:r16",
+      "family": "contest-problem",
+      "module": "contest-problems",
+      "taskId": "r16",
+      "title": "24, again and again",
+      "bankVersion": "contest-remainders-1",
+      "availability": "active",
+      "fingerprint": "276b07fbba0d66253f612b3db00934400f58e5de6da7f24aaf5c52ce31a388d5",
+      "fingerprintScope": "task definition excluding provenance label",
+      "sourceFiles": [
+        {
+          "path": "courses/contest-problems/remainders.js",
+          "sha256": "0fd4e89eb722e801869c105cc52568198cbeccfeb8b6d2b2d98efc51b55b44b6"
+        }
+      ],
+      "sourceReview": {
+        "status": "not-cleared",
+        "reviewer": null,
+        "evidence": [],
+        "next": "Compare wording, scene, data, solution and every diagram against known inspirations; document human edits and permissions where needed."
+      },
+      "mathematicsReview": {
+        "status": "not-human-certified",
+        "automatedReference": "tests/contest-problems.test.cjs"
+      },
+      "automatedReference": "tests/contest-problems.test.cjs",
+      "sourceConcern": "Written for Quidence from a method for the remainders of large numbers. Preliminary AI-assisted screening against a public problem collection in review/source-decisions/2027-01-01-contest-remainder-problems.json found no problem with the same setup and question; a human reviewer must still check it against known sources and record a decision."
+    },
+    {
+      "id": "contest-problem:contest-problems:r17",
+      "family": "contest-problem",
+      "module": "contest-problems",
+      "taskId": "r17",
+      "title": "The sixth card",
+      "bankVersion": "contest-remainders-1",
+      "availability": "active",
+      "fingerprint": "4de6b7ef35debdb9792bbdc2d782170ca545ff4b57d2e3e9c8c1dc3fb3ce9ac7",
+      "fingerprintScope": "task definition excluding provenance label",
+      "sourceFiles": [
+        {
+          "path": "courses/contest-problems/remainders.js",
+          "sha256": "0fd4e89eb722e801869c105cc52568198cbeccfeb8b6d2b2d98efc51b55b44b6"
+        }
+      ],
+      "sourceReview": {
+        "status": "not-cleared",
+        "reviewer": null,
+        "evidence": [],
+        "next": "Compare wording, scene, data, solution and every diagram against known inspirations; document human edits and permissions where needed."
+      },
+      "mathematicsReview": {
+        "status": "not-human-certified",
+        "automatedReference": "tests/contest-problems.test.cjs"
+      },
+      "automatedReference": "tests/contest-problems.test.cjs",
+      "sourceConcern": "Written for Quidence from a method for the remainders of large numbers. Preliminary AI-assisted screening against a public problem collection in review/source-decisions/2027-01-01-contest-remainder-problems.json found no problem with the same setup and question; a human reviewer must still check it against known sources and record a decision."
+    },
+    {
+      "id": "contest-problem:contest-problems:r18",
+      "family": "contest-problem",
+      "module": "contest-problems",
+      "taskId": "r18",
+      "title": "Three blocks of three digits",
+      "bankVersion": "contest-remainders-1",
+      "availability": "active",
+      "fingerprint": "ae699d16687b341a865e39fa62e1097e43343d2c9c5bd2102da88ae12663e808",
+      "fingerprintScope": "task definition excluding provenance label",
+      "sourceFiles": [
+        {
+          "path": "courses/contest-problems/remainders.js",
+          "sha256": "0fd4e89eb722e801869c105cc52568198cbeccfeb8b6d2b2d98efc51b55b44b6"
+        }
+      ],
+      "sourceReview": {
+        "status": "not-cleared",
+        "reviewer": null,
+        "evidence": [],
+        "next": "Compare wording, scene, data, solution and every diagram against known inspirations; document human edits and permissions where needed."
+      },
+      "mathematicsReview": {
+        "status": "not-human-certified",
+        "automatedReference": "tests/contest-problems.test.cjs"
+      },
+      "automatedReference": "tests/contest-problems.test.cjs",
+      "sourceConcern": "Written for Quidence from a method for the remainders of large numbers. Preliminary AI-assisted screening against a public problem collection in review/source-decisions/2027-01-01-contest-remainder-problems.json found no problem with the same setup and question; a human reviewer must still check it against known sources and record a decision."
+    },
+    {
+      "id": "contest-problem:contest-problems:r19",
+      "family": "contest-problem",
+      "module": "contest-problems",
+      "taskId": "r19",
+      "title": "Squares as exponents",
+      "bankVersion": "contest-remainders-1",
+      "availability": "active",
+      "fingerprint": "ef56148b4fd1583cf40b42dff60c9018f6db31e382cbd5500cc0c85466877eb1",
+      "fingerprintScope": "task definition excluding provenance label",
+      "sourceFiles": [
+        {
+          "path": "courses/contest-problems/remainders.js",
+          "sha256": "0fd4e89eb722e801869c105cc52568198cbeccfeb8b6d2b2d98efc51b55b44b6"
+        }
+      ],
+      "sourceReview": {
+        "status": "not-cleared",
+        "reviewer": null,
+        "evidence": [],
+        "next": "Compare wording, scene, data, solution and every diagram against known inspirations; document human edits and permissions where needed."
+      },
+      "mathematicsReview": {
+        "status": "not-human-certified",
+        "automatedReference": "tests/contest-problems.test.cjs"
+      },
+      "automatedReference": "tests/contest-problems.test.cjs",
+      "sourceConcern": "Written for Quidence from a method for the remainders of large numbers. Preliminary AI-assisted screening against a public problem collection in review/source-decisions/2027-01-01-contest-remainder-problems.json found no problem with the same setup and question; a human reviewer must still check it against known sources and record a decision."
+    },
+    {
+      "id": "contest-problem:contest-problems:r20",
+      "family": "contest-problem",
+      "module": "contest-problems",
+      "taskId": "r20",
+      "title": "How often does it leave 5?",
+      "bankVersion": "contest-remainders-1",
+      "availability": "active",
+      "fingerprint": "c764dbd0f4fb3f2f10fa19b77c765489d1a23150e9e969ae72bf30f8112bc5a2",
+      "fingerprintScope": "task definition excluding provenance label",
+      "sourceFiles": [
+        {
+          "path": "courses/contest-problems/remainders.js",
+          "sha256": "0fd4e89eb722e801869c105cc52568198cbeccfeb8b6d2b2d98efc51b55b44b6"
+        }
+      ],
+      "sourceReview": {
+        "status": "not-cleared",
+        "reviewer": null,
+        "evidence": [],
+        "next": "Compare wording, scene, data, solution and every diagram against known inspirations; document human edits and permissions where needed."
+      },
+      "mathematicsReview": {
+        "status": "not-human-certified",
+        "automatedReference": "tests/contest-problems.test.cjs"
+      },
+      "automatedReference": "tests/contest-problems.test.cjs",
+      "sourceConcern": "Written for Quidence from a method for the remainders of large numbers. Preliminary AI-assisted screening against a public problem collection in review/source-decisions/2027-01-01-contest-remainder-problems.json found no problem with the same setup and question; a human reviewer must still check it against known sources and record a decision."
+    },
+    {
+      "id": "contest-problem:contest-problems:r21",
+      "family": "contest-problem",
+      "module": "contest-problems",
+      "taskId": "r21",
+      "title": "Right by accident",
+      "bankVersion": "contest-remainders-1",
+      "availability": "active",
+      "fingerprint": "fb833f4a582164286bfd3b9b4945168217429c304b67f8629ca589bc0e9e3c13",
+      "fingerprintScope": "task definition excluding provenance label",
+      "sourceFiles": [
+        {
+          "path": "courses/contest-problems/remainders.js",
+          "sha256": "0fd4e89eb722e801869c105cc52568198cbeccfeb8b6d2b2d98efc51b55b44b6"
+        }
+      ],
+      "sourceReview": {
+        "status": "not-cleared",
+        "reviewer": null,
+        "evidence": [],
+        "next": "Compare wording, scene, data, solution and every diagram against known inspirations; document human edits and permissions where needed."
+      },
+      "mathematicsReview": {
+        "status": "not-human-certified",
+        "automatedReference": "tests/contest-problems.test.cjs"
+      },
+      "automatedReference": "tests/contest-problems.test.cjs",
+      "sourceConcern": "Written for Quidence from a method for the remainders of large numbers. Preliminary AI-assisted screening against a public problem collection in review/source-decisions/2027-01-01-contest-remainder-problems.json found no problem with the same setup and question; a human reviewer must still check it against known sources and record a decision."
+    },
+    {
+      "id": "contest-problem:contest-problems:r22",
+      "family": "contest-problem",
+      "module": "contest-problems",
+      "taskId": "r22",
+      "title": "In front of the decimal point",
+      "bankVersion": "contest-remainders-1",
+      "availability": "active",
+      "fingerprint": "d5677765e8651603834f06f4f809d89f125d4e599575ec6b2c8c7a97a9fc67b9",
+      "fingerprintScope": "task definition excluding provenance label",
+      "sourceFiles": [
+        {
+          "path": "courses/contest-problems/remainders.js",
+          "sha256": "0fd4e89eb722e801869c105cc52568198cbeccfeb8b6d2b2d98efc51b55b44b6"
+        }
+      ],
+      "sourceReview": {
+        "status": "not-cleared",
+        "reviewer": null,
+        "evidence": [],
+        "next": "Compare wording, scene, data, solution and every diagram against known inspirations; document human edits and permissions where needed."
+      },
+      "mathematicsReview": {
+        "status": "not-human-certified",
+        "automatedReference": "tests/contest-problems.test.cjs"
+      },
+      "automatedReference": "tests/contest-problems.test.cjs",
+      "sourceConcern": "Written for Quidence from a method for the remainders of large numbers. Preliminary AI-assisted screening against a public problem collection in review/source-decisions/2027-01-01-contest-remainder-problems.json found no problem with the same setup and question; a human reviewer must still check it against known sources and record a decision."
+    },
+    {
+      "id": "contest-problem:contest-problems:r23",
+      "family": "contest-problem",
+      "module": "contest-problems",
+      "taskId": "r23",
+      "title": "Almost a whole number",
+      "bankVersion": "contest-remainders-1",
+      "availability": "active",
+      "fingerprint": "a20d76e564d70e5aa1de5b350907b31951937a2fc8ff7751899a083050f9ccee",
+      "fingerprintScope": "task definition excluding provenance label",
+      "sourceFiles": [
+        {
+          "path": "courses/contest-problems/remainders.js",
+          "sha256": "0fd4e89eb722e801869c105cc52568198cbeccfeb8b6d2b2d98efc51b55b44b6"
+        }
+      ],
+      "sourceReview": {
+        "status": "not-cleared",
+        "reviewer": null,
+        "evidence": [],
+        "next": "Compare wording, scene, data, solution and every diagram against known inspirations; document human edits and permissions where needed."
+      },
+      "mathematicsReview": {
+        "status": "not-human-certified",
+        "automatedReference": "tests/contest-problems.test.cjs"
+      },
+      "automatedReference": "tests/contest-problems.test.cjs",
+      "sourceConcern": "Written for Quidence from a method for the remainders of large numbers. Preliminary AI-assisted screening against a public problem collection in review/source-decisions/2027-01-01-contest-remainder-problems.json found no problem with the same setup and question; a human reviewer must still check it against known sources and record a decision."
+    },
+    {
+      "id": "contest-problem:contest-problems:r24",
+      "family": "contest-problem",
+      "module": "contest-problems",
+      "taskId": "r24",
+      "title": "A square minus three squares",
+      "bankVersion": "contest-remainders-1",
+      "availability": "active",
+      "fingerprint": "ba3abd494601f92f349fec52ba512adfb7e4ff09aa4adf4fd51d7e7ab1c0254f",
+      "fingerprintScope": "task definition excluding provenance label",
+      "sourceFiles": [
+        {
+          "path": "courses/contest-problems/remainders.js",
+          "sha256": "0fd4e89eb722e801869c105cc52568198cbeccfeb8b6d2b2d98efc51b55b44b6"
+        }
+      ],
+      "sourceReview": {
+        "status": "not-cleared",
+        "reviewer": null,
+        "evidence": [],
+        "next": "Compare wording, scene, data, solution and every diagram against known inspirations; document human edits and permissions where needed."
+      },
+      "mathematicsReview": {
+        "status": "not-human-certified",
+        "automatedReference": "tests/contest-problems.test.cjs"
+      },
+      "automatedReference": "tests/contest-problems.test.cjs",
+      "sourceConcern": "Written for Quidence from a method for the remainders of large numbers. Preliminary AI-assisted screening against a public problem collection in review/source-decisions/2027-01-01-contest-remainder-problems.json found no problem with the same setup and question; a human reviewer must still check it against known sources and record a decision."
+    },
+    {
       "id": "contest-problem:contest-problems:t01",
       "family": "contest-problem",
       "module": "contest-problems",
@@ -5709,7 +6405,7 @@
       "sourceFiles": [
         {
           "path": "courses/contest-problems/bank.js",
-          "sha256": "3fb85dd27468636b3146f9d0f064e13c65f06bb0c340a90c919ebb386df826d6"
+          "sha256": "71168f4aa4888c5f664485d8ed9c6ac00b791a00ab69ffac5cb661633a48b837"
         }
       ],
       "sourceReview": {
@@ -5738,7 +6434,7 @@
       "sourceFiles": [
         {
           "path": "courses/contest-problems/bank.js",
-          "sha256": "3fb85dd27468636b3146f9d0f064e13c65f06bb0c340a90c919ebb386df826d6"
+          "sha256": "71168f4aa4888c5f664485d8ed9c6ac00b791a00ab69ffac5cb661633a48b837"
         }
       ],
       "sourceReview": {
@@ -5767,7 +6463,7 @@
       "sourceFiles": [
         {
           "path": "courses/contest-problems/bank.js",
-          "sha256": "3fb85dd27468636b3146f9d0f064e13c65f06bb0c340a90c919ebb386df826d6"
+          "sha256": "71168f4aa4888c5f664485d8ed9c6ac00b791a00ab69ffac5cb661633a48b837"
         }
       ],
       "sourceReview": {
@@ -5796,7 +6492,7 @@
       "sourceFiles": [
         {
           "path": "courses/contest-problems/bank.js",
-          "sha256": "3fb85dd27468636b3146f9d0f064e13c65f06bb0c340a90c919ebb386df826d6"
+          "sha256": "71168f4aa4888c5f664485d8ed9c6ac00b791a00ab69ffac5cb661633a48b837"
         }
       ],
       "sourceReview": {
@@ -5825,7 +6521,7 @@
       "sourceFiles": [
         {
           "path": "courses/contest-problems/bank.js",
-          "sha256": "3fb85dd27468636b3146f9d0f064e13c65f06bb0c340a90c919ebb386df826d6"
+          "sha256": "71168f4aa4888c5f664485d8ed9c6ac00b791a00ab69ffac5cb661633a48b837"
         }
       ],
       "sourceReview": {
@@ -5854,7 +6550,7 @@
       "sourceFiles": [
         {
           "path": "courses/contest-problems/bank.js",
-          "sha256": "3fb85dd27468636b3146f9d0f064e13c65f06bb0c340a90c919ebb386df826d6"
+          "sha256": "71168f4aa4888c5f664485d8ed9c6ac00b791a00ab69ffac5cb661633a48b837"
         }
       ],
       "sourceReview": {
@@ -5883,7 +6579,7 @@
       "sourceFiles": [
         {
           "path": "courses/contest-problems/bank.js",
-          "sha256": "3fb85dd27468636b3146f9d0f064e13c65f06bb0c340a90c919ebb386df826d6"
+          "sha256": "71168f4aa4888c5f664485d8ed9c6ac00b791a00ab69ffac5cb661633a48b837"
         }
       ],
       "sourceReview": {
@@ -5912,7 +6608,7 @@
       "sourceFiles": [
         {
           "path": "courses/contest-problems/bank.js",
-          "sha256": "3fb85dd27468636b3146f9d0f064e13c65f06bb0c340a90c919ebb386df826d6"
+          "sha256": "71168f4aa4888c5f664485d8ed9c6ac00b791a00ab69ffac5cb661633a48b837"
         }
       ],
       "sourceReview": {
@@ -5941,7 +6637,7 @@
       "sourceFiles": [
         {
           "path": "courses/contest-problems/bank.js",
-          "sha256": "3fb85dd27468636b3146f9d0f064e13c65f06bb0c340a90c919ebb386df826d6"
+          "sha256": "71168f4aa4888c5f664485d8ed9c6ac00b791a00ab69ffac5cb661633a48b837"
         }
       ],
       "sourceReview": {
@@ -5970,7 +6666,7 @@
       "sourceFiles": [
         {
           "path": "courses/contest-problems/bank.js",
-          "sha256": "3fb85dd27468636b3146f9d0f064e13c65f06bb0c340a90c919ebb386df826d6"
+          "sha256": "71168f4aa4888c5f664485d8ed9c6ac00b791a00ab69ffac5cb661633a48b837"
         }
       ],
       "sourceReview": {
@@ -5999,7 +6695,7 @@
       "sourceFiles": [
         {
           "path": "courses/contest-problems/bank.js",
-          "sha256": "3fb85dd27468636b3146f9d0f064e13c65f06bb0c340a90c919ebb386df826d6"
+          "sha256": "71168f4aa4888c5f664485d8ed9c6ac00b791a00ab69ffac5cb661633a48b837"
         }
       ],
       "sourceReview": {
@@ -6028,7 +6724,7 @@
       "sourceFiles": [
         {
           "path": "courses/contest-problems/bank.js",
-          "sha256": "3fb85dd27468636b3146f9d0f064e13c65f06bb0c340a90c919ebb386df826d6"
+          "sha256": "71168f4aa4888c5f664485d8ed9c6ac00b791a00ab69ffac5cb661633a48b837"
         }
       ],
       "sourceReview": {
@@ -6057,7 +6753,7 @@
       "sourceFiles": [
         {
           "path": "courses/contest-problems/bank.js",
-          "sha256": "3fb85dd27468636b3146f9d0f064e13c65f06bb0c340a90c919ebb386df826d6"
+          "sha256": "71168f4aa4888c5f664485d8ed9c6ac00b791a00ab69ffac5cb661633a48b837"
         }
       ],
       "sourceReview": {
@@ -6086,7 +6782,7 @@
       "sourceFiles": [
         {
           "path": "courses/contest-problems/bank.js",
-          "sha256": "3fb85dd27468636b3146f9d0f064e13c65f06bb0c340a90c919ebb386df826d6"
+          "sha256": "71168f4aa4888c5f664485d8ed9c6ac00b791a00ab69ffac5cb661633a48b837"
         }
       ],
       "sourceReview": {
@@ -6115,7 +6811,7 @@
       "sourceFiles": [
         {
           "path": "courses/contest-problems/bank.js",
-          "sha256": "3fb85dd27468636b3146f9d0f064e13c65f06bb0c340a90c919ebb386df826d6"
+          "sha256": "71168f4aa4888c5f664485d8ed9c6ac00b791a00ab69ffac5cb661633a48b837"
         }
       ],
       "sourceReview": {
@@ -6144,7 +6840,7 @@
       "sourceFiles": [
         {
           "path": "courses/contest-problems/bank.js",
-          "sha256": "3fb85dd27468636b3146f9d0f064e13c65f06bb0c340a90c919ebb386df826d6"
+          "sha256": "71168f4aa4888c5f664485d8ed9c6ac00b791a00ab69ffac5cb661633a48b837"
         }
       ],
       "sourceReview": {
@@ -6173,7 +6869,7 @@
       "sourceFiles": [
         {
           "path": "courses/contest-problems/bank.js",
-          "sha256": "3fb85dd27468636b3146f9d0f064e13c65f06bb0c340a90c919ebb386df826d6"
+          "sha256": "71168f4aa4888c5f664485d8ed9c6ac00b791a00ab69ffac5cb661633a48b837"
         }
       ],
       "sourceReview": {
@@ -6202,7 +6898,7 @@
       "sourceFiles": [
         {
           "path": "courses/contest-problems/bank.js",
-          "sha256": "3fb85dd27468636b3146f9d0f064e13c65f06bb0c340a90c919ebb386df826d6"
+          "sha256": "71168f4aa4888c5f664485d8ed9c6ac00b791a00ab69ffac5cb661633a48b837"
         }
       ],
       "sourceReview": {
@@ -6231,7 +6927,7 @@
       "sourceFiles": [
         {
           "path": "courses/contest-problems/bank.js",
-          "sha256": "3fb85dd27468636b3146f9d0f064e13c65f06bb0c340a90c919ebb386df826d6"
+          "sha256": "71168f4aa4888c5f664485d8ed9c6ac00b791a00ab69ffac5cb661633a48b837"
         }
       ],
       "sourceReview": {
@@ -6260,7 +6956,7 @@
       "sourceFiles": [
         {
           "path": "courses/contest-problems/bank.js",
-          "sha256": "3fb85dd27468636b3146f9d0f064e13c65f06bb0c340a90c919ebb386df826d6"
+          "sha256": "71168f4aa4888c5f664485d8ed9c6ac00b791a00ab69ffac5cb661633a48b837"
         }
       ],
       "sourceReview": {
@@ -6289,7 +6985,7 @@
       "sourceFiles": [
         {
           "path": "courses/contest-problems/bank.js",
-          "sha256": "3fb85dd27468636b3146f9d0f064e13c65f06bb0c340a90c919ebb386df826d6"
+          "sha256": "71168f4aa4888c5f664485d8ed9c6ac00b791a00ab69ffac5cb661633a48b837"
         }
       ],
       "sourceReview": {
@@ -6318,7 +7014,7 @@
       "sourceFiles": [
         {
           "path": "courses/contest-problems/bank.js",
-          "sha256": "3fb85dd27468636b3146f9d0f064e13c65f06bb0c340a90c919ebb386df826d6"
+          "sha256": "71168f4aa4888c5f664485d8ed9c6ac00b791a00ab69ffac5cb661633a48b837"
         }
       ],
       "sourceReview": {
@@ -6347,7 +7043,7 @@
       "sourceFiles": [
         {
           "path": "courses/contest-problems/bank.js",
-          "sha256": "3fb85dd27468636b3146f9d0f064e13c65f06bb0c340a90c919ebb386df826d6"
+          "sha256": "71168f4aa4888c5f664485d8ed9c6ac00b791a00ab69ffac5cb661633a48b837"
         }
       ],
       "sourceReview": {
@@ -6376,7 +7072,7 @@
       "sourceFiles": [
         {
           "path": "courses/contest-problems/bank.js",
-          "sha256": "3fb85dd27468636b3146f9d0f064e13c65f06bb0c340a90c919ebb386df826d6"
+          "sha256": "71168f4aa4888c5f664485d8ed9c6ac00b791a00ab69ffac5cb661633a48b837"
         }
       ],
       "sourceReview": {

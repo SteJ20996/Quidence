@@ -316,10 +316,11 @@ THINKING.history['contest-thinking-3']={problems:{...THINKING.problems,
    trap:'1/2 (C) ignores ties. 721/1296 (D) is P(first ≥ second): it gives all the ties to the first player. 73/648 (A) is the chance of a tie itself.',
    takeaway:'When two sides are in the same position, P(A > B) = (1 − P(tie)) ÷ 2. It works for any game in which both sides play by the same rules.'}},sets:THINKING.sets};
 
-// The geometry bank and its figures live in geometry.js, which the page loads first.
-const G=root.QuidenceContestGeometry||(typeof require==='function'?require('./geometry.js'):null);
-const BANKS=G?{thinking:THINKING,geometry:G.BANK}:{thinking:THINKING};
-if(G)Object.assign(FIGURES,G.FIGURES);
+// The geometry bank and its figures live in geometry.js and the remainder bank in remainders.js; the page loads both
+// first.
+const load=(name,file)=>root[name]||(typeof require==='function'?require(file):null);
+const BANKS={thinking:THINKING};
+for(const B of[load('QuidenceContestGeometry','./geometry.js'),load('QuidenceContestRemainders','./remainders.js')])if(B){BANKS[B.BANK.id]=B.BANK;Object.assign(FIGURES,B.FIGURES);}
 for(const bank of Object.values(BANKS))for(const problems of[bank.problems,...Object.values(bank.history||{}).map(v=>v.problems)])for(const[id,p]of Object.entries(problems))p.id=id;
 const api={BANKS,FIGURES};
 root.QuidenceContestBank=api;if(typeof module==='object'&&module.exports)module.exports=api;

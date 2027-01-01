@@ -280,7 +280,7 @@ const data={
       "node": "contest",
       "en": "Contest Problem Solving",
       "scope": {
-        "en": "48 problems in two banks, thinking and geometry · Six timed sets"
+        "en": "72 problems in three banks: thinking, geometry and remainders · Nine timed sets"
       },
       "module": "contest-problems"
     },
@@ -446,6 +446,9 @@ const data={
       "contest"
     ],
     "reflect": [
+      "contest"
+    ],
+    "remainders": [
       "contest"
     ],
     "businesspercent": [
@@ -1606,6 +1609,9 @@ const data={
           "coordinates",
           "circles",
           "reflect"
+        ],
+        [
+          "remainders"
         ]
       ],
       "nodes": [
@@ -1639,21 +1645,28 @@ const data={
         },
         {
           "id": "counting",
-          "x": 0.31,
+          "x": 0.285,
           "y": 0.63,
           "layer": "methods",
           "en": "Counting shortcuts"
         },
         {
+          "id": "remainders",
+          "x": 0.475,
+          "y": 0.65,
+          "layer": "methods",
+          "en": "Remainders"
+        },
+        {
           "id": "areas",
-          "x": 0.64,
+          "x": 0.665,
           "y": 0.63,
           "layer": "methods",
           "en": "Turns & areas"
         },
         {
           "id": "similar",
-          "x": 0.86,
+          "x": 0.87,
           "y": 0.66,
           "layer": "methods",
           "en": "Similar & right triangles"
@@ -1724,6 +1737,10 @@ const data={
         [
           "contest",
           "counting"
+        ],
+        [
+          "contest",
+          "remainders"
         ],
         [
           "contest",
@@ -2226,7 +2243,7 @@ const data={
       "relatedModule": "discrete-math"
     },
     "contest": {
-      "en": "An available course: 48 multiple-choice problems in two banks, thinking and geometry, with a worked example and two practice problems for each method, and timed sets.",
+      "en": "An available course: 72 multiple-choice problems in three banks, thinking, geometry and remainders, with a worked example and two practice problems for each method, and timed sets.",
       "relatedModule": "contest-problems"
     },
     "contestshapes": {
@@ -2247,6 +2264,10 @@ const data={
     },
     "expected": {
       "en": "Add an expected value up one piece at a time, or give each situation of a process its own unknown and solve the equations.",
+      "relatedModule": "contest-problems"
+    },
+    "remainders": {
+      "en": "Find the remainder of a number far too large to write out: follow a cycle, split the divisor, or swap each part for a smaller number.",
       "relatedModule": "contest-problems"
     },
     "areas": {
@@ -2282,7 +2303,7 @@ const data={
       "relatedModule": "pre-algebra"
     },
     "accounting": {
-      "en": "An available course: four lessons on assets and debts, the three statements, debits and credits, and the right month, then one month of a shop’s books to keep.",
+      "en": "An available course: eight lessons on assets and debts, the three statements, debits and credits, the right month, closing it, reading the results, checking cash with the bank and customers who never pay, then a shop’s books to keep.",
       "relatedModule": "accounting"
     },
     "acctequation": {

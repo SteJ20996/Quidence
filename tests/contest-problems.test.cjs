@@ -4,6 +4,7 @@ const fs=require('node:fs'),path=require('node:path'),{createHash}=require('node
 const K=require('../courses/contest-problems/core.js'),{BANKS,FIGURES}=require('../courses/contest-problems/bank.js'),Policy=require('../assets/sync-policy.js');
 const BANK=BANKS.thinking,ORDER=BANK.units.flatMap(u=>u.problems);
 const GEO=BANKS.geometry,GEO_ORDER=GEO.units.flatMap(u=>u.problems),GS=require('./contest-geometry.solve.cjs');
+const REM=BANKS.remainders,REM_ORDER=REM.units.flatMap(u=>u.problems),RS=require('./contest-remainders.solve.cjs');
 // The engine is tested on a stand-in bank of arithmetic problems, so its tests do not depend on the real problems.
 const FIX=require('./fixtures/contest-bank.js'),FB=FIX.BANKS.thinking;
 
@@ -92,17 +93,30 @@ test('every geometry answer is recomputed with coordinates and exactly one choic
  }
 });
 
+test('every remainder answer is recomputed with exact whole numbers and exactly one choice matches it',()=>{
+ assert.deepEqual(Object.keys(RS.SOLVE).sort(),[...REM_ORDER].sort());
+ for(const id of REM_ORDER){
+  const p=REM.problems[id],v=RS.SOLVE[id](),ok=typeof v==='function'?v:c=>c===String(v);
+  assert.deepEqual(p.choices.map((c,i)=>ok(c)?K.LETTERS[i]:null).filter(Boolean),[p.answer],`${id}: computed ${typeof v==='function'?'a test':v}, choices ${p.choices.join(', ')}`);
+  assert.equal(new Set(p.choices).size,5,id+' has five different choices');
+ }
+ // The towers are the only numbers that are never written out. Where a tower is small enough to write out, the same
+ // function gives the remainder of the number itself, by every divisor up to 120.
+ const full=t=>t.slice(0,-1).reduceRight((e,b)=>BigInt(b)**e,BigInt(t.at(-1)));
+ for(const t of[[2,3,4],[3,2,5],[7,2,5],[2,2,2,2],[6,5,2],[10,2,3],[12,3,3]]){const n=full(t);for(let m=2;m<=120;m++)assert.equal(RS.tower(t,m),Number(n%BigInt(m)),t.join('^')+' by '+m);}
+});
+
 // The rights review of 2026-12-03 (review/source-decisions/2026-12-03-contest-problems.json) kept only problems that
 // borrow a method and ask a different question, and the new problems were screened before they were added
 // (review/source-decisions/2026-12-03-contest-new-problems.json). A problem whose definition changes needs a new entry.
 const stable=v=>Array.isArray(v)?v.map(stable):v&&typeof v==='object'?Object.fromEntries(Object.keys(v).sort().filter(k=>k!=='provenance').map(k=>[k,stable(v[k])])):v;
 const fingerprint=task=>createHash('sha256').update(JSON.stringify(stable(task))).digest('hex');
 const record=name=>JSON.parse(fs.readFileSync(path.join(__dirname,'../review/source-decisions/'+name),'utf8'));
-const REVIEW=record('2026-12-03-contest-problems.json'),SCREEN=record('2026-12-03-contest-new-problems.json'),GEO_SCREEN=record('2026-12-03-contest-geometry-problems.json');
+const REVIEW=record('2026-12-03-contest-problems.json'),SCREEN=record('2026-12-03-contest-new-problems.json'),GEO_SCREEN=record('2026-12-03-contest-geometry-problems.json'),REM_SCREEN=record('2027-01-01-contest-remainder-problems.json');
 // Every entry that lets a current problem into a bank: for the thinking problems, the kept problems of the review and
-// the screened new ones; for the geometry problems, the screened ones.
+// the screened new ones; for the geometry and the remainder problems, the screened ones.
 const CLEARED=[...REVIEW.items.filter(x=>x.outcome==='kept').map(x=>({...x.current,credited:true})),...SCREEN.items.filter(x=>x.outcome==='kept').map(x=>({...x,credited:false}))];
-const GEO_CLEARED=GEO_SCREEN.items.filter(x=>x.outcome==='kept').map(x=>({...x,credited:false}));
+const screened=rec=>rec.items.filter(x=>x.outcome==='kept').map(x=>({...x,credited:false})),GEO_CLEARED=screened(GEO_SCREEN),REM_CLEARED=screened(REM_SCREEN);
 
 // The checks every real bank must pass: numbering, units, the parts of a problem, a trap that names wrong choices
 // as they are printed, the record that let each problem in, letter balance and contest pace.
@@ -143,7 +157,7 @@ function checkBank(bank,cleared,trapAgrees){
 }
 
 test('the bank is complete and consistent',()=>{
- for(const bank of[BANK,GEO,FB])for(const u of bank.units){
+ for(const bank of[BANK,GEO,REM,FB])for(const u of bank.units){
   assert.ok(bank.tiers.some(t=>t.id===u.tier));assert.equal(u.think.length,3);
   // A worked example, if a unit has one, comes first; everything after it is practice.
   const rest=bank.problems[u.problems[0]].kind==='example'?u.problems.slice(1):u.problems;assert.ok(rest.every(id=>bank.problems[id].kind==='practice'),u.id);
@@ -152,10 +166,11 @@ test('the bank is complete and consistent',()=>{
  // In the thinking bank a trap may print a value in another form than its choice (7.5 for 15/2), or name a choice that
  // is not a number as "Choice (C)".
  checkBank(BANK,CLEARED,(p,m)=>{const head=p.trap.slice(0,m.index);if(head.endsWith('Choice '))return true;const before=head.match(/([0-9−./]+) $/);return!!before&&show(parse(before[1]))===key(p.choices[K.LETTERS.indexOf(m[1])]);});
- // In the geometry bank a trap prints its choice exactly as the choice is printed: "2 + √73 (D)", "Infinitely many (E)".
- checkBank(GEO,GEO_CLEARED,(p,m,choice)=>p.trap.slice(0,m.index).endsWith(choice+' '));
+ // In the other banks a trap prints its choice exactly as the choice is printed: "2 + √73 (D)", "Infinitely many (E)".
+ const printed=(p,m,choice)=>p.trap.slice(0,m.index).endsWith(choice+' ');
+ checkBank(GEO,GEO_CLEARED,printed);checkBank(REM,REM_CLEARED,printed);
  // The page finds a problem's bank from its id, so no id is in two banks; every geometry problem has a figure.
- assert.deepEqual(ORDER.filter(id=>GEO.problems[id]),[]);
+ const ids=[...ORDER,...GEO_ORDER,...REM_ORDER];assert.equal(new Set(ids).size,ids.length);
  for(const id of GEO_ORDER)assert.ok(GEO.problems[id].figure,id+' has a figure');
  assert.equal(new Set(GEO_ORDER.map(id=>GEO.problems[id].figure)).size,GEO_ORDER.length,'one figure per geometry problem');
  for(const[name,fn]of Object.entries({...FIGURES,...FIX.FIGURES})){const svg=fn();assert.match(svg,/^<svg [^>]*role="img" aria-label="[^"]+" data-fit-labels>/,name);assert.doesNotMatch(svg,/NaN|undefined/,name);}
@@ -172,11 +187,11 @@ test('the rights review is recorded for every problem it looked at',()=>{
  }
  // A withdrawn problem does not come back under another id: no current problem has a withdrawn fingerprint or title.
  const withdrawn=REVIEW.items.filter(x=>x.outcome==='withdrawn');
- for(const p of[...Object.values(BANK.problems),...Object.values(GEO.problems)])assert.ok(!withdrawn.some(x=>x.reviewed.title===p.title||x.reviewed.fingerprint===fingerprint(p)),p.id);
+ for(const p of[BANK,GEO,REM].flatMap(b=>Object.values(b.problems)))assert.ok(!withdrawn.some(x=>x.reviewed.title===p.title||x.reviewed.fingerprint===fingerprint(p)),p.id);
 });
 
 test('each new problem was screened before it was added, and the replaced drafts are recorded',()=>{
- for(const[screen,bank]of[[SCREEN,BANK],[GEO_SCREEN,GEO]]){
+ for(const[screen,bank]of[[SCREEN,BANK],[GEO_SCREEN,GEO],[REM_SCREEN,REM]]){
   const order=bank.units.flatMap(u=>u.problems);
   assert.equal(screen.status,'preliminary-not-cleared');assert.equal(screen.humanReviewer,null);
   assert.deepEqual(screen.items.map(x=>x.taskId),order.filter(id=>!bank.problems[id].idea));
@@ -193,6 +208,19 @@ test('each new problem was screened before it was added, and the replaced drafts
  assert.ok(GEO_SCREEN.limits.some(x=>/figure/i.test(x)),'the geometry record names the limit on figures');
 });
 
+// A power whose exponent is a power itself has no Unicode form, so it is written 2^(3^n) and the page draws it raised
+// twice (power() in app.js). The page reads only these forms: a whole number or one letter, then ^ and a bracket with a
+// second power or a square in it. Any other power is written with superscripts.
+test('a power with a power in its exponent is written in the one form that the page draws',()=>{
+ const texts=[],walk=v=>{if(typeof v==='string')texts.push(v);else if(v&&typeof v==='object')Object.values(v).forEach(walk);};
+ let drawn=0;
+ for(const bank of Object.values(BANKS)){texts.length=0;walk([bank.tiers,bank.units,bank.problems,bank.sets]);
+  for(const t of texts)assert.ok(!t.replace(/(?<![\w)])(\d+|[a-z])\^\((?:(?:\d+|[a-z])\^(?:\d+|[a-z])|(?:\d+|[a-z])²)\)/g,()=>{drawn++;return'';}).includes('^'),bank.id+': '+t);
+  // A problem's title and the names of units and sets also stand in the problem list and in menus, as plain text.
+  for(const t of[...Object.values(bank.problems),...bank.units,...bank.sets])assert.ok(!t.title.includes('^'),t.title);}
+ assert.ok(drawn>=13,'towers found: '+drawn);
+});
+
 test('scoring and the 1/4 rule',()=>{
  assert.deepEqual(K.SURE.map(s=>K.expected(s.value)),[1.2,1.5,2,3,4.5,5.7]);
  assert.deepEqual(K.SURE.map(s=>K.decision(s.value)),['blank','either','answer','answer','answer','answer']);
@@ -205,7 +233,7 @@ test('scoring and the 1/4 rule',()=>{
 
 test('the real banks work with the engine',()=>{
  const rec=K.fresh(),PRACTICE=ORDER.filter(id=>BANK.problems[id].kind==='practice');
- for(const bank of[BANK,GEO]){const order=bank.units.flatMap(u=>u.problems),practice=order.filter(id=>bank.problems[id].kind==='practice'),examples=order.filter(id=>bank.problems[id].kind==='example');
+ for(const bank of[BANK,GEO,REM]){const order=bank.units.flatMap(u=>u.problems),practice=order.filter(id=>bank.problems[id].kind==='practice'),examples=order.filter(id=>bank.problems[id].kind==='example');
   assert.deepEqual(examples,bank.units.map(u=>u.problems[0]),bank.id+': every unit opens with a worked example');
   for(const id of practice){const p=bank.problems[id];assert.equal(K.practise(rec,bank,id,{choice:p.answer,sure:95}).verdict,'right');}
   for(const id of examples)assert.ok(K.example(rec,bank,id,{shown:bank.problems[id].steps.length}),id);
@@ -213,8 +241,8 @@ test('the real banks work with the engine',()=>{
    K.answerSet(run,s.problems[0],{choice:bank.problems[s.problems[0]].answer,sure:75});K.finishSet(run,'2026-12-03T10:03:00.000Z');
    const r=K.setReport(bank,run);assert.equal(r.max,6*s.problems.length);assert.equal(r.points,6+1.5*(s.problems.length-1));}}
  const saved=JSON.parse(JSON.stringify(rec));assert.deepEqual(K.hydrate(saved,BANKS),saved);
- // Both banks are kept in one record and exported together; a geometry answer filed under the thinking bank is refused.
- const md=K.markdown(rec,BANKS);assert.match(md,/\n## Thinking problems\n/);assert.match(md,/\n## Geometry problems\n/);
+ // All banks are kept in one record and exported together; a geometry answer filed under the thinking bank is refused.
+ const md=K.markdown(rec,BANKS);assert.match(md,/\n## Thinking problems\n/);assert.match(md,/\n## Geometry problems\n/);assert.match(md,/\n## Remainder problems\n/);
  const moved=JSON.parse(JSON.stringify(rec));moved.banks.thinking.practice.g02=moved.banks.geometry.practice.g02;assert.equal(K.hydrate(moved,BANKS),null);
  // A record from a version that was only on a preview is refused (and the page leaves it in storage), not read with
  // other problems.
