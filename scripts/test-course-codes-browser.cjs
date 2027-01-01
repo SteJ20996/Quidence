@@ -25,7 +25,7 @@ const CODE='ACCT-7K2M-9QXW',OTHER='CROSS-5H8N-3RTV',COURSE='accounting_beta01_se
  async function visitor(theme,width){
   const{context,page,go,saved,enter,unlock}=await open(theme,width),where=`${theme} ${width}`;
   await go('/courses/accounting/');const box=page.locator('#course-code');await box.waitFor();await tidy(page,where+' course');
-  assert.equal(await page.locator('.course-lock-text').count(),C.LESSONS.length-1);assert.match(await page.locator('#books-practice').innerText(),/The practice has six parts/);
+  assert.equal(await page.locator('.course-lock-text').count(),C.LESSONS.length-1);assert.match(await page.locator('#books-practice').innerText(),/The practice has seven parts/);
   // A locked lesson leads to the code box; the first lesson works to its end.
   await page.locator('[data-action="open"][data-index="2"]').first().click();assert.equal(await page.evaluate(()=>document.activeElement.id),'course-code-input');
   await lesson(page,0);await tidy(page,where+' lesson 1');await page.locator('[data-action="continue"]').click();await box.waitFor();assert.equal(await page.evaluate(()=>document.activeElement.id),'course-code-input');

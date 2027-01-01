@@ -1,3 +1,10 @@
+## 2027-01-01 · Financial Accounting: practice part 7, plan for unpaid bills
+
+- **What:** nine questions for each of two shops (18 in all) that follow one list of unpaid bills: estimate the loss, write its entry, see what it does to the statements, write off a bill, estimate again, and record a customer who pays after the write-off. The learner writes the entries. Two questions show what a helper's wrong entry does. Studies and their gaps, limits, and what the readers found: `review/accounting-practice-unpaid-20270101.md`.
+- **Saved answers:** parts 1 to 6 are unchanged, letter for letter. A record from before this part opens with every answer.
+- **Checked:** all numbers are worked out again from the bills and the entries. Three AI readers without the key answered all 18 as the key does; a fourth one checked the accounting with the key. They found two questions with a second answer that could be defended, and stories that contradicted themselves; both are corrected. Thirteen mistakes planted in a copy are all found by the tests, one of them only after a check was added. `npm test` passes. All 28 browser suites in both fonts are still running, and their result follows in the next commit.
+- **Open:** no accounting teacher and no learner has seen the questions. No study was found that compares ways to practice this topic. The last changes of wording, in seven questions, had no other reader.
+
 ## 2027-01-01 · GitHub checks run on pull requests only
 
 - **What:** the three check workflows no longer run a second time after a merge. In December all 55 merges left exactly the files that the pull request had tested, and the second run took 1,454 of 3,142 minutes. A run can still be started by hand in GitHub (Actions, Run workflow).
