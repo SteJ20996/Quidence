@@ -43,7 +43,7 @@ As with the first three: no source found here says whether a question that the l
 - **Tests.** The tests for replaced questions now cover all fourteen, in both courses: the earlier wordings are frozen, neither the goal, the opening question, the earlier steps nor the title holds the new answer, and old and new predictions are shown with their own questions. Sums and numbers from the models are worked out again, and the meaning of every answer is compared with a second key.
 - **Planted mistakes.** Twenty-one, one at a time. One was missed at first: nothing compared the 6.5 °C in 18.1 with the model. It is compared now, and all twenty-one are found.
 - **Browser.** All fourteen steps were played at 375 and 1280 pixels with a new prediction and with a record from before the change: no errors, no overflow.
-- **Suites.** `npm test` passes. The 28 browser suites are still running in both fonts.
+- **Suites.** `npm test` passes. All 28 browser suites pass in both fonts (56 of 56).
 
 ## Left as it is
 
