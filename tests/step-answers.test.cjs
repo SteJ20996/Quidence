@@ -19,7 +19,7 @@ test('each of the 128 predictions has a short answer and a reason, written for a
 
 // The key, written out a second time by hand and lesson by lesson, so an answer that is turned around or stands at the wrong step shows.
 const KEY={accounting:[['$200','$5,000','stays the same','No.'],['balance sheet','$500 lower','No.','No.'],['debit side','debit','Accounts Receivable','still agree'],['March','No','$300','Yes.'],['Wages Expense','credit','stays the same','$8,000'],['No.','stays at 3.5','uses up $500','North'],['Only the shop','corrected balance','down by $20','agree'],['No.','owes nobody','Still $5,700','$190']],
- 'integrated-science':[['No.','0.6','to 0.3','flat slab'],['No.','Boiling','twice','warms'],['10 °C','higher','Warmer','western'],['rises','infrared','the same','example'],['Nine','Faster','Oxygen','water'],['air','same number','food','stays the same'],['At the ridge','Wider','8 million','Hot water'],['the same','190','eagles away','piglets'],['Four','Four','SUV','same force'],['away from Earth','15 days','sunset','tilted'],['dark mice','depends','More','No, not until'],['75 m','Shorter','Four','in the water'],['100 units','Eight','less energy','leaves as heat'],['May to September','Down','Alaska','No.'],['Less','6%','more slowly','check one another'],['Yes.','quarter','No.','mutation'],['far above 37','a little above','Yes.','nervous system'],['Up','300 m','shrinks','poles'],['More','352 g','takes energy','Methane'],['50 °C','20 °C','little','warms slowly'],['One','2+','Al₂O₃','Potassium'],['doubles','twice','high','slower in the cold'],['1.2 °C','two to three','Twice','less than the round before'],['26%','falls','decrease','sodium carbonate']]};
+ 'integrated-science':[['No.','0.6','to 0.3','flat slab'],['No.','Boiling','twice','warms'],['10 °C','higher','Warmer','western'],['rises','infrared','the same','example'],['Nine','Faster','Oxygen','water'],['air','same number','food','stays the same'],['mirror image','Wider','8 million','Hot water'],['the same','190','eagles away','piglets'],['Four','Four','SUV','same force'],['away from Earth','15 days','sunset','tilted'],['dark mice','depends','More','No, not until'],['75 m','Shorter','Four','in the water'],['100 units','Eight','less energy','leaves as heat'],['cars, factories and plants','Down','Alaska','No.'],['Less','6%','more slowly','check one another'],['Yes.','quarter','No.','mutation'],['far above 37','a little above','Yes.','nervous system'],['Up','300 m','shrinks','poles'],['More','352 g','takes energy','Methane'],['50 °C','20 °C','little','warms slowly'],['One','2+','Al₂O₃','Potassium'],['doubles','twice','high','slower in the cold'],['1.2 °C','two to three','Twice','less than the round before'],['26%','From water molecules','decrease','sodium carbonate']]};
 test('each short answer is the one a second, hand-written key gives',()=>{
  each(({course,i,j,a,at})=>assert(a.answer.short.includes(KEY[course][i][j]),`${at}: “${a.answer.short}” should say “${KEY[course][i][j]}”`));
 });
@@ -92,6 +92,54 @@ test('clearing a lesson closes the answers that were opened in it, and no others
  const C=COURSES['integrated-science'],E=require('../assets/course-engine.js').create(C),state=E.fresh();for(const n of[0,1])E.log(state,'step_answer_shown',{lesson:C.LESSONS[n].id,step:0});state.lessonIndex=0;
  E.clearLesson(state,0);assert.deepEqual(state.events.filter(e=>e.type==='step_answer_shown').map(e=>e.lesson),[C.LESSONS[1].id]);
 });
+
+// Questions that were replaced (review/step-questions-20270102.md). Whoever answered the earlier one keeps it, with its answer.
+const REPLACED=[[7,1,'If new seafloor forms at the ridge and moves away, where is the youngest rock?','At the ridge'],[14,1,'In which part of the year does the carbon dioxide in northern air fall?','From about May to September'],[24,2,'As carbon dioxide in the air rises, does seawater’s pH rise or fall?','It falls.']];
+const SCIENCE=COURSES['integrated-science'],science=()=>{const map=new Map(),h=harness('integrated-science',map);return{map,h};};
+test('three science questions are new ones, and the earlier wordings are kept unchanged',()=>{
+ const found=[];each(({course,i,j,a})=>{if(a.earlier){assert.equal(course,'integrated-science');found.push([i+1,j+1,a.earlier[0].predict,a.earlier[0].answer.short]);
+  assert.equal(a.version,a.earlier.length+1);a.earlier.forEach((e,k)=>{assert.equal(e.version,k+1);assert(e.predict!==a.predict&&e.answer.why!==a.answer.why);});}else assert(!('version'in a)&&!('earlier'in a));});
+ assert.deepEqual(found,REPLACED);
+ const frozen=REPLACED.map(([i,j])=>SCIENCE.LESSONS[i-1].steps[j-1].activity.earlier);
+ assert.equal(require('node:crypto').createHash('sha256').update(JSON.stringify(frozen)).digest('hex'),'fa3c86b843bfd0779a1461aa19e6be95b5df1196a22a9d50b8dd172ef9b03265','an earlier question or its answer was changed');
+ // The opening question of the lesson, which is always answered first, does not give the new answers.
+ for(const [i,j,no]of[[7,1,/mirror|symmetr|both sides/i],[14,1,/Mauna|cit(y|ies)|cars|factor|station|measure/i],[24,2,/H₂O|from the water|carbonic/i]]){const l=SCIENCE.LESSONS[i-1];assert.doesNotMatch([l.predict.prompt,...l.predict.options.map(o=>o.label),l.predict.explanation,l.goal,...l.steps.slice(0,j-1).map(s=>s.text+s.activity.answer.why)].join(' '),no,`${i}.${j}`);}
+});
+const phase=(h,name)=>{if(h.saved().stage===name)return;const b=h.app.all().find(x=>x.dataset.action==='phase'&&x.dataset.phase===name);assert(b&&!b.disabled,name);h.app.events.click({target:b});};
+// Opens a step of a lesson whose opening question is answered.
+function at(h,i,j){h.click('open',i-1);if(h.app.innerHTML.includes('answer-form')&&h.saved().stage==='predict'){h.choose('unsure');h.input('explanation','First idea');h.submit();h.submit();}for(let k=1;k<j;k++){if(h.app.innerHTML.includes('id="step-prediction"'))h.click('skip-step-prediction');h.click('next-step');}}
+for(const [i,j,question,short]of REPLACED)test(`science ${i}.${j}: a prediction saved before the change stays with the question it answered`,()=>{
+ const {map,h}=science(),l=SCIENCE.LESSONS[i-1],a=l.steps[j-1].activity,old=a.earlier[0],html=()=>h.app.innerHTML;h.click('start');at(h,i,j);
+ assert(html().includes(a.predict)&&!html().includes(question),'a learner who has not answered yet meets the new question');
+ h.input('stepPrediction','My own words');h.click('save-step-prediction');const p=h.saved().lessons[i-1].stepPredictions[j-1];assert.equal(p.version,2);assert.equal(h.saved().events.filter(e=>e.type==='step_prediction_saved').at(-1).version,2);
+ open(h);assert(html().includes(a.predict)&&html().includes(a.answer.why)&&!html().includes(question)&&!html().includes('different question'));
+ // The same record as the page wrote it before the change: no version.
+ const before=h.saved();delete before.lessons[i-1].stepPredictions[j-1].version;const key=[...map].find(([,v])=>{try{return JSON.parse(v).lessons?.length===24;}catch{return false;}})[0];map.set(key,JSON.stringify(before));
+ const again=harness('integrated-science',map),page=()=>again.app.innerHTML;assert(again.E.hydrate(before),'the record still opens');if(again.saved().view!=='lesson')again.click('start');
+ for(let k=0;k<4&&!page().includes(question);k++)again.click('step',j-1);
+ assert(page().includes(question)&&page().includes('My own words')&&page().includes(old.answer.short)&&page().includes(old.answer.why),'the earlier question and its answer');
+ assert(!page().includes(a.predict)&&!page().includes(a.answer.why),'and not the new ones');assert(page().includes('This step asked a different question when you answered.'));
+ assert.deepEqual(again.saved().lessons[i-1].stepPredictions,before.lessons[i-1].stepPredictions,'the record is not rewritten');
+ // Clearing the lesson brings the new question.
+ again.E.clearLesson(before,i-1);assert.equal(before.lessons[i-1].stepPredictions,undefined);
+});
+test('the feedback page and the report show earlier predictions with their own questions',()=>{
+ const {map,h}=science(),all=SCIENCE.LESSONS,isOld=new Map(REPLACED.map(([i,j,question])=>[i+'.'+j,question]));h.click('start');
+ for(const [n,l]of all.entries()){if(n)h.click('continue');h.choose('unsure');h.input('explanation','First idea');h.submit();h.submit();
+  for(let j=0;j<4;j++){h.input('stepPrediction',`My own words ${n} ${j}`);h.click('save-step-prediction');h.click('next-step');}for(const t of l.checks){h.choose(t.correct[0]);h.input('explanation','Because of '+t.id);h.submit();h.submit();}}
+ const record=h.saved(),key=[...map].find(([,v])=>{try{return JSON.parse(v).lessons?.length===24;}catch{return false;}})[0];assert.equal(record.lessons.flatMap(x=>x.stepPredictions).filter(p=>p.version).length,3);
+ for(const x of record.lessons)for(const p of x.stepPredictions)delete p.version;map.set(key,JSON.stringify(record));
+ const again=harness('integrated-science',map);if(again.saved().view!=='lesson')again.click('start');
+ for(const n of[6,13,23]){again.click('open',n);phase(again,'review');const text=again.app.innerHTML;for(const [j,s]of all[n].steps.entries()){const q=isOld.get(`${n+1}.${j+1}`),a=q?s.activity.earlier[0]:s.activity;assert(text.includes(a.predict)&&text.includes(a.answer.why),`${n+1}.${j+1}`);if(q)assert(!text.includes(s.activity.predict)&&!text.includes(s.activity.answer.why),`${n+1}.${j+1}`);}assert.equal(text.split('This step asked a different question').length,2);}
+ again.click('open',23);phase(again,'review');again.click('continue');assert.equal(again.saved().view,'summary');const report=JSON.parse(map.get('cluevera_saved_reports_v1')).items[0].versions.at(-1).payload.reportText;
+ for(const [i,j,question,short]of REPLACED){const a=all[i-1].steps[j-1].activity;assert(report.includes(`- ${question} (earlier question) My own words ${i-1} ${j-1}\n  Answer: ${/\.$/.test(short)?short:short+'.'} ${a.earlier[0].answer.why}\n`),`${i}.${j}`);assert(!report.includes(a.predict),`${i}.${j}`);}
+ assert.equal(report.split('(earlier question)').length,4);
+});
+test('a record may name only a version of the question that exists',()=>{
+ const E=require('../assets/course-engine.js').create(SCIENCE),record=(i,j,version)=>{const s=E.fresh();s.lessons[i-1].stepPredictions=[null,null,null,null];s.lessons[i-1].stepPredictions[j-1]={text:'x',unsure:false,at:new Date().toISOString(),...(version===undefined?{}:{version})};return E.hydrate(s);};
+ for(const [i,j]of REPLACED){assert(record(i,j));assert(record(i,j,2));for(const bad of[0,1,3,-2,1.5,'2',null,true])assert.equal(record(i,j,bad),null,`${i}.${j} ${bad}`);}
+ assert(record(7,2));assert.equal(record(7,2,2),null);
+});
 test('a science prediction can be answered with what the learner has read before it',()=>{
  // As in accounting: a word that only its own step explains has to be in the facts before the question.
  const terms=['dew point','cloud base','carrying capacity','captive','mutation','amplitude','hertz','Hz','ridge','alleles','feedback','elevation','mole ','bond','valence','ion','concentration','pH','carbonate','larvae','hatchery','W/m²','ppm','round of','level 4','position','anatomy','photosynthesi','respir','swing','kJ/mol','potassium','balance','eclipse','condens','octane','advantage'],low=x=>x.toLowerCase(),L=COURSES['integrated-science'].LESSONS,open=[];
@@ -99,10 +147,10 @@ test('a science prediction can be answered with what the learner has read before
  L.forEach((l,i)=>{let read=[l.predict.prompt,...l.predict.options.map(o=>o.label)].join(' ');l.steps.forEach((s,j)=>{const a=s.activity,known=low(read+' '+(a.given||''));for(const t of terms)if(new RegExp('(?<![a-z])'+t.trim().replace(/[/]/g,'\\/')+(t.length<4?'(?![a-z])':''),'i').test(a.predict)&&!known.includes(low(t.trim())))open.push(`${i+1}.${j+1} ${t}`);read+=' '+[a.given||'',s.text,a.test].join(' ');});});
  assert.deepEqual(open,[]);
  // No list of terms can find every missing fact (an arrangement of electrons, the formula of an ion), so the steps that need one are named.
- assert.equal(L.flatMap((l,i)=>l.steps.map((x,j)=>x.activity.given?`${i+1}.${j+1}`:'')).filter(Boolean).join(' '),'1.2 2.1 2.2 2.4 3.1 3.2 3.3 4.3 5.1 5.3 5.4 6.4 7.1 7.4 8.1 8.2 8.3 9.3 10.1 10.3 10.4 11.2 11.3 12.1 12.2 12.3 13.2 14.2 14.3 15.2 15.4 16.1 16.2 17.1 17.2 18.1 19.2 19.3 19.4 20.3 21.1 21.2 21.3 21.4 22.1 22.2 23.1 23.3 24.1 24.3 24.4');
+ assert.equal(L.flatMap((l,i)=>l.steps.map((x,j)=>x.activity.given?`${i+1}.${j+1}`:'')).filter(Boolean).join(' '),'1.2 2.1 2.2 2.4 3.1 3.2 3.3 4.3 5.1 5.3 5.4 6.4 7.1 7.4 8.1 8.2 8.3 9.3 10.1 10.3 10.4 11.2 11.3 12.1 12.2 12.3 13.2 14.1 14.2 14.3 15.2 15.4 16.1 16.2 17.1 17.2 18.1 19.2 19.3 19.4 20.3 21.1 21.2 21.3 21.4 22.1 22.2 23.1 23.3 24.1 24.2 24.3 24.4');
  const given=(i,j)=>L[i-1].steps[j-1].activity.given||'';
  // The facts stop before the answer.
- for(const [i,j,no]of[[1,2,/0\.6|600/],[2,1,/stops|melt|flat/],[2,2,/334|2,256|seven|boiling takes/],[2,4,/warm/],[3,1,/10 °C(?! for each)/],[3,2,/higher/],[3,3,/30 °C|warmer/],[5,1,/nine|9/],[7,1,/youngest|new(er|est) rock is/],[8,1,/stay/],[8,2,/190|188/],[8,3,/better|faster/],[9,3,/three times/],[10,1,/far(ther)? side|facing away/],[10,3,/sunset/],[10,4,/tilt|5°/],[11,2,/harm|help/],[12,1,/75|wavelength/],[12,2,/shorter/],[12,3,/four|square/],[16,1,/purple/],[16,2,/quarter|25/],[17,1,/rise|40/],[17,2,/37/],[18,1,/up(?!on)|uphill|higher/],[19,2,/352/],[19,3,/takes energy|release/],[21,1,/\bone\b/],[21,2,/2\+|loses two/],[21,3,/Al₂O₃|two alum/],[22,1,/doubl|twice/],[23,1,/1\.2/],[23,3,/twice|½/],[24,1,/26|1\.26/],[24,3,/fewer|decrease/],[24,4,/sodium carbonate/],[5,3,/is a gas|solid at/],[6,4,/same|sealed/],[7,4,/crack|vein|belt/],[14,2,/\bup\b|\bdown\b(?! sugar)|less|more/],[14,3,/Alaska|18|1\.2/],[20,3,/iron|26|less energy/],[21,4,/farther|easier|violent/],[22,2,/twice|doubl|1\.92/]]){assert(given(i,j),`${i}.${j} has facts`);assert.doesNotMatch(given(i,j),no,`${i}.${j}`);}
+ for(const [i,j,no]of[[1,2,/0\.6|600/],[2,1,/stops|melt|flat/],[2,2,/334|2,256|seven|boiling takes/],[2,4,/warm/],[3,1,/10 °C(?! for each)/],[3,2,/higher/],[3,3,/30 °C|warmer/],[5,1,/nine|9/],[7,1,/mirror|same|both|twin|pattern/],[8,1,/stay/],[8,2,/190|188/],[8,3,/better|faster/],[9,3,/three times/],[10,1,/far(ther)? side|facing away/],[10,3,/sunset/],[10,4,/tilt|5°/],[11,2,/harm|help/],[12,1,/75|wavelength/],[12,2,/shorter/],[12,3,/four|square/],[16,1,/purple/],[16,2,/quarter|25/],[17,1,/rise|40/],[17,2,/37/],[18,1,/up(?!on)|uphill|higher/],[19,2,/352/],[19,3,/takes energy|release/],[21,1,/\bone\b/],[21,2,/2\+|loses two/],[21,3,/Al₂O₃|two alum/],[22,1,/doubl|twice/],[23,1,/1\.2/],[23,3,/twice|½/],[24,1,/26|1\.26/],[24,3,/fewer|decrease/],[24,4,/sodium carbonate/],[5,3,/is a gas|solid at/],[6,4,/same|sealed/],[7,4,/crack|vein|belt/],[14,1,/cit(y|ies)|cars|factor|far|clean/],[24,2,/water|acid|H₂/],[14,2,/\bup\b|\bdown\b(?! sugar)|less|more/],[14,3,/Alaska|18|1\.2/],[20,3,/iron|26|less energy/],[21,4,/farther|easier|violent/],[22,2,/twice|doubl|1\.92/]]){assert(given(i,j),`${i}.${j} has facts`);assert.doesNotMatch(given(i,j),no,`${i}.${j}`);}
 });
 test('no science title or goal says what its own prediction asks',()=>{
  const L=COURSES['integrated-science'].LESSONS,t=(i,j)=>L[i-1].steps[j-1].title;

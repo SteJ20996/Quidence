@@ -48,7 +48,7 @@ The conclusion for the page is modest. The link is there because a learner who a
 
 ## What was left as it is, on purpose
 
-- Integrated Science 14.1 and 24.2, and to a lesser degree 7.1, ask something that the opening question of the lesson has already told. Changing them would put saved predictions under a different question. New questions in their place would need a new version of the lesson.
+- Integrated Science 14.1 and 24.2, and to a lesser degree 7.1, ask something that the opening question of the lesson has already told. Changing them would put saved predictions under a different question. New questions in their place would need a new version of the lesson. Later the same day they were replaced, and the list turned out to be too short: `review/step-questions-20270102.md`.
 - 11.2 has no single answer: which color is better depends on the ground. The answer says so.
 - Lesson 4, step 1 uses "ppm" in its activity before step 3 explains it.
 - Some steps of Integrated Science are still one long paragraph. Accounting was split into short ones the day before. This is a separate change, made later the same day: `review/science-paragraphs-20270102.md`.

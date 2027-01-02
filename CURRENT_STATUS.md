@@ -1,3 +1,10 @@
+## 2027-01-02 · Integrated Science: three new "Predict first" questions
+
+- **What:** in steps 7.1, 14.1 and 24.2 the opening question of the lesson had already given the answer. The new questions ask what the magnetic stripes look like on the other side of a ridge, why carbon dioxide is measured high on a mountain in Hawaii, and where the extra hydrogen in seawater comes from. The three step texts now hold what the answers need.
+- **Saved answers:** a prediction saved earlier stays with the question it answered and that question's answer, in the step, on the feedback page and in the report; one line says so. No record is rewritten. New predictions note the version of their question.
+- **Checked:** an AI reader without the answers read the questions twice, rejected one draft, and then found no answer given away. Six new tests; eleven planted mistakes are all found. `npm test` passes. The 28 browser suites are still running; the result will be added.
+- **Open:** the list of three was not complete. In Integrated Science 4.1, 5.2, 6.1, 9.1, 11.1, 14.2, 16.1, 18.1, 19.1 and 24.1, and in accounting 2.4, have the same fault and are not changed yet. No teacher and no learner has read the new questions. Record: `review/step-questions-20270102.md`.
+
 ## 2027-01-02 · Integrated Science: long step texts split into paragraphs
 
 - **What:** each of the 96 step texts was one paragraph, the longest with 147 words. Fifty steps now have two to four paragraphs, and the longest paragraph has 62 words. The other 46 steps have 60 words or fewer and stay as they were. Each break stands where the text turns to something new.
