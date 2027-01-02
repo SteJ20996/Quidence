@@ -35,7 +35,7 @@ None of these sources says whether the new questions teach better than the old o
 - **Tests.** Six new ones: the earlier wordings are frozen, the opening question and the goal do not contain the new answers, and old and new predictions are shown with their own questions in the step, on the feedback page and in the report. A record that names a version that does not exist is refused.
 - **Planted mistakes.** Eleven, one at a time; all are found.
 - **Browser.** The three steps were played at 375 and 1280 pixels with a new prediction and with a record from before the change: no errors, no overflow.
-- **Suites.** All 28 browser suites are running in both fonts; the result is not in yet.
+- **Suites.** `npm test` passes. All 28 browser suites pass in both fonts (56 of 56).
 
 ## The list of three was not complete
 
