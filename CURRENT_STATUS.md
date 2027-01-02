@@ -2,7 +2,7 @@
 
 - **What:** each of the 96 step texts was one paragraph, the longest with 147 words. Fifty steps now have two to four paragraphs, and the longest paragraph has 62 words. The other 46 steps have 60 words or fewer and stay as they were. Each break stands where the text turns to something new.
 - **Sentences:** eleven steps had a sentence of more than 36 words. Each is now two or more sentences, with the same facts and numbers. Questions, answers, titles, activities and sources are unchanged, and so is every saved answer.
-- **Checked:** a new test limits paragraphs to 65 words and sentences to 36; six planted mistakes are all found. `npm test` passes. The 28 browser suites are still running; their result will be added here.
+- **Checked:** a new test limits paragraphs to 65 words and sentences to 36; six planted mistakes are all found. `npm test` passes. All 28 browser suites pass in both fonts (56 of 56).
 - **Open:** no study found tests paragraph breaks in science lessons on a phone, and the closest one found no gain in reading speed. This makes the page easier to look at; it is not shown to improve learning. Reasons, studies and their gaps: `review/science-paragraphs-20270102.md`.
 
 ## 2027-01-02 · Financial Accounting and Integrated Science: an answer after every "Predict first" question

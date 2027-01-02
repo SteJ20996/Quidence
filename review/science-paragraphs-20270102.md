@@ -30,6 +30,7 @@ Taken together: no study found here tests paragraph breaks in science lessons on
 - A new test keeps every paragraph at 65 words or fewer and every sentence at 36 or fewer, without empty paragraphs. Six planted mistakes (two joined paragraphs, an empty one, a stray space, two long sentences put back) were all caught.
 - The older tests that read these texts still pass: the order in which terms are introduced, the numbers taken from the models, and the minus signs.
 - Lessons 7, 8 and 12, step 4, were looked at 375 px wide, and lesson 8 also at 1,280 px. Nothing runs off the side.
+- `npm test` passes, and so do all 28 browser suites in both fonts (56 of 56).
 
 ## Limits
 
