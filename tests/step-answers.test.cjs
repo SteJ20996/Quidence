@@ -1,0 +1,111 @@
+'use strict';
+// The answers to the "Predict first" questions of the accounting and Integrated Science lessons
+// (review/step-answers-20270102.md): each of the 128 has one, its sums are right, the numbers it takes from a model are
+// what that model shows at the settings the step names, and the page offers it only once a prediction is saved.
+const test=require('node:test'),assert=require('node:assert/strict');
+const Graphs=require('../assets/course-graphs.js'),harness=require('./course-dom.cjs'),F=require('../assets/check-flow.js');
+const COURSES={accounting:require('../courses/accounting/content.js'),'integrated-science':require('../courses/integrated-science/content.js')};
+const each=fn=>{for(const [course,C]of Object.entries(COURSES))C.LESSONS.forEach((l,i)=>l.steps.forEach((s,j)=>fn({course,l,i,j,s,a:s.activity,at:`${course} ${i+1}.${j+1}`})));};
+const words=x=>x.trim().split(/\s+/).length;
+
+test('each of the 128 predictions has a short answer and a reason, written for a beginner',()=>{
+ let n=0;each(({l,a,at})=>{n++;assert.deepEqual(Object.keys(a.answer),['short','why'],at);const {short,why}=a.answer;
+  for(const x of[short,why]){assert(x&&x===x.trim(),at);assert.doesNotMatch(x,/['"]|\s-\d|undefined|\s{2}/,at);}
+  assert(words(short)<=14,`${at}: the short answer has ${words(short)} words`);assert(why.endsWith('.'),at);assert(words(why)<=60,`${at}: ${words(why)} words`);
+  for(const x of why.split(/(?<=[.?!])\s+(?=[A-Z“½])/))assert(words(x)<=30,`${at}: ${words(x)} words in one sentence: ${x}`);
+  assert.equal(l.answers,undefined,at+': the list of answers is not left on the lesson');});
+ assert.equal(n,128);
+});
+
+// The key, written out a second time by hand and lesson by lesson, so an answer that is turned around or stands at the wrong step shows.
+const KEY={accounting:[['$200','$5,000','stays the same','No.'],['balance sheet','$500 lower','No.','No.'],['debit side','debit','Accounts Receivable','still agree'],['March','No','$300','Yes.'],['Wages Expense','credit','stays the same','$8,000'],['No.','stays at 3.5','uses up $500','North'],['Only the shop','corrected balance','down by $20','agree'],['No.','owes nobody','Still $5,700','$190']],
+ 'integrated-science':[['No.','0.6','to 0.3','flat slab'],['No.','Boiling','twice','warms'],['10 °C','higher','Warmer','western'],['rises','infrared','the same','example'],['Nine','Faster','Oxygen','water'],['air','same number','food','stays the same'],['At the ridge','Wider','8 million','Hot water'],['the same','190','eagles away','piglets'],['Four','Four','SUV','same force'],['away from Earth','15 days','sunset','tilted'],['dark mice','depends','More','No, not until'],['75 m','Shorter','Four','in the water'],['100 units','Eight','less energy','leaves as heat'],['May to September','Down','Alaska','No.'],['Less','6%','more slowly','check one another'],['Yes.','quarter','No.','mutation'],['far above 37','a little above','Yes.','nervous system'],['Up','300 m','shrinks','poles'],['More','352 g','takes energy','Methane'],['50 °C','20 °C','little','warms slowly'],['One','2+','Al₂O₃','Potassium'],['doubles','twice','high','slower in the cold'],['1.2 °C','two to three','Twice','less than the round before'],['26%','falls','decrease','sodium carbonate']]};
+test('each short answer is the one a second, hand-written key gives',()=>{
+ each(({course,i,j,a,at})=>assert(a.answer.short.includes(KEY[course][i][j]),`${at}: “${a.answer.short}” should say “${KEY[course][i][j]}”`));
+});
+test('every sum in an answer is right',()=>{
+ // Reads "a × b + c = d" wherever it stands in an answer, with × and ÷ before + and −. The one sum with brackets is worked out below.
+ const number=x=>x==='½'?.5:x==='¼'?.25:Number(x.replace(/[$,]/g,'')),run=text=>{const t=text.trim().split(/\s+/),out=[number(t[0])];for(let k=1;k<t.length;k+=2){const v=number(t[k+1]);if(t[k]==='×')out.push(out.pop()*v);else if(t[k]==='÷')out.push(out.pop()/v);else out.push(t[k]==='−'?-v:v);}return out.reduce((x,y)=>x+y,0);};
+ const N='[$]?(?:\\d[\\d,]*(?:\\.\\d+)?|[½¼])',sum=new RegExp(`(${N}(?: [×÷+−] ${N})+) (=|is about) ([$−]*[\\d,]+(?:\\.(\\d+))?)(%)?`,'g');let found=0; const read=text=>text.replace('1 ÷ (1 − 0.5) = 2','');
+ each(({a,at})=>{for(const [whole,left,sign,right,decimals='',percent]of read(a.answer.why).matchAll(sum)){found++;const want=(right.startsWith('−')?-1:1)*number(right.replace('−',''));assert(Math.abs(run(left)*(percent?100:1)-want)<(sign==='='?1e-9:.5*10**-decimals.length),`${at}: ${whole}`);}});
+ assert.equal(found,30,'sums read: '+found);
+ // Sums in words, in percent or to a limit, which the reader above leaves out. Each stands with the words it belongs to.
+ const C=COURSES['integrated-science'].LESSONS,why=(i,j)=>C[i-1].steps[j-1].activity.answer.why;for(const [i,j,said,ok]of[[5,1,'2 carbon + 6 hydrogen + 1 oxygen = 9',2+6+1===9],[6,2,'Before: 12 in the carbon dioxide and 6 in the water, together 18. After: 6 in the sugar and 12 in the oxygen, together 18.',6*2+6===18&&6+6*2===18],[8,2,'Cutting 1,500 in half five times would leave about 47',Math.round(1500/2**5)===47],[10,2,'about 29.5 days, and full moon comes about halfway',Math.round(29.5/2)===15],[15,2,'3% + 3% = 6%',3+3===6],[16,2,'half of one half is one quarter',.5*.5===.25],[23,3,'1 ÷ (1 − 0.5) = 2',1/(1-.5)===2],[24,1,'about 1.26 times as many hydrogen ions, and that is 26% more. If the pH falls by 0.1 ten times, there are 10 times as many',Math.abs(1.26**10-10)<.1]])assert(why(i,j).includes(said)&&ok,`${i}.${j}: ${said}`);
+});
+
+// Lesson and step: the model's settings where they are not the starting ones, what its readout has to say, and the same number in the answer.
+const MODEL=[
+ [1,2,{},/Surface area 600 µm² · Volume 1,000 µm³ · Ratio 0\.6 /,/0\.6/],[1,3,{side:5},/Ratio 1\.2 /,/= 1\.2/],[1,3,{side:20},/Ratio 0\.3 /,/= 0\.3/],[1,4,{side:6},/Ratio 1 /,/6 µm cube has a ratio of 1\./],[1,4,{shape:'flat'},/Ratio 1\.2 /,/10 µm wide but thin, has a ratio of 1\.2/],
+ [3,1,{height:1,dewPoint:0},/Crest 10 °C/,/= 10/],[3,3,{},/Far side 30 °C/,/leaves the coast at 20 °C arrives at 30 °C/],[4,3,{co2:556},/about 3 °C/,/adds about 3 °C/],[4,3,{co2:1112},/about 6 °C/,/adds about 3 °C/],
+ [5,2,{temperature:0},/about 615 m/,/615 m/],[5,2,{temperature:100},/about 719 m/,/719 m/],[5,3,{substance:'oxygen',temperature:-100},/: a gas at/,/at −100 °C it is a gas/],[5,3,{substance:'carbon-dioxide',temperature:-100},/: a solid at/,/Carbon dioxide is still solid/],[5,3,{substance:'ethanol',temperature:-100},/: a liquid at/,/Ethanol is a liquid/],[5,4,{},/about 642 m/,/640 m/],[5,4,{substance:'carbon-dioxide'},/about 411 m/,/410 m/],
+ [6,1,{},/\(93%\) came from carbon dioxide/,/93%/],[7,3,{rate:1.25,distance:100},/= 12\.5 km per million years .* about 8 million years old/,/12\.5 km per million years/],
+ [8,2,{},/Year 10: 188 foxes/,/about 188 foxes/],[8,3,{plan:'remove'},/Back to 1,000 foxes in year 20/,/1,000 foxes again in year 20/],[8,3,{plan:'release'},/Year 40: 1 fox /,/almost none are left in year 40/],
+ [9,2,{},/Braking distance 13\.8 m/,/13\.8 m/],[9,2,{speed:100},/Braking distance 55\.1 m/,/55\.1 m/],[9,3,{mass:1000},/force 7 kN/,/three times the force/],[9,3,{mass:3000},/force 21 kN/,/three times the force/],
+ [11,3,{},/1% at the start .* more than half from generation 95/,/start at 1% .* after 95 generations if the advantage is 5%/],[11,3,{advantage:1},/never more than half within 200 generations/,/more than 200 generations/],[12,1,{},/wavelength 75 m/,/= 75/],[12,2,{medium:'air'},/wavelength 17\.2 m/,/about 17 m/],[12,3,{amplitude:2},/energy 4 times/,/= 4/],
+ [13,1,{},/Small meat-eaters 100 /,/which is 100/],[13,2,{},/Larger meat-eaters 10 /,/gets 80 units instead of 10/],[13,2,{efficiency:20},/Larger meat-eaters 80 /,/gets 80 units instead of 10/],[14,3,{station:'utqiagvik'},/swing about 18 ppm/,/18 ppm in Alaska/],[14,3,{station:'south-pole'},/swing about 1\.2 ppm/,/1\.2 ppm at the South Pole/],[14,4,{},/rise about 2\.5 ppm a year/,/2\.5 ppm higher/],[15,2,{},/\(5\.9%\)/,/5\.9%/],
+ [17,1,{air:40,feedback:'none'},/40\.2 °C/,/about 40 °C after two hours/],[17,2,{air:40},/37\.7 °C/,/37\.7 °C/],[17,3,{air:0,feedback:'strong'},/36\.6 °C/,/36\.6 °C with strong/],[17,3,{air:0,feedback:'weak'},/33\.8 °C/,/33\.8 °C with weak/],[18,2,{warming:2},/moved up 308 m/,/0\.31 km/],
+ [19,1,{},/→ 274 g of carbon dioxide/,/makes about 274 g/],[19,4,{},/54\.9 g/,/55 g of carbon dioxide for methane/],[19,4,{fuel:'octane'},/69\.4 g/,/69 g for octane/],[19,4,{fuel:'ethanol'},/71\.3 g/,/71 g for ethanol/],[20,2,{coldMass:400},/both at 40 °C/,/40 °C/],[20,3,{object:'iron'},/both at 25\.8 °C/,/26 °C/],
+ [22,2,{},/10 °C warmer: 1\.92 × faster/,/1\.92 times/],[22,3,{barrier:'40',temperature:55},/: 4\.37 ×/,/4 times as large with 40/],[22,3,{barrier:'80',temperature:55},/: 19\.1 ×/,/19 times as large with 80/],[22,4,{barrier:'80',temperature:5},/: 0\.1 ×/,/one tenth/],
+ [23,4,{},/adds 64\.3% of the round before .* 2\.8 times the first warming/,/64% .* 2\.8 times/],[24,3,{},/21\.6% fewer/,/22% fewer at 420 ppm/],[24,4,{co2:1000,added:220},/Carbonate ions 264 /,/220 µmol/],[24,4,{co2:280},/Carbonate ions 262 /,/220 µmol/]];
+test('a number that a science answer takes from the model is what the model shows',()=>{
+ const C=COURSES['integrated-science'],seen=new Set();
+ for(const [i,j,set,readout,answer]of MODEL){const l=C.LESSONS[i-1],at=`${i}.${j} ${JSON.stringify(set)}`,why=l.steps[j-1].activity.answer.why;for(const k of Object.keys(set))assert(k in l.defaults,at);
+  assert.match(Graphs.lab('integrated-science',i-1,{...l.defaults,...set}).readout,readout,at);assert.match(why,answer,at);seen.add(i+'.'+j);}
+ each(({course,i,j,a})=>{if(course==='integrated-science'&&/the model/i.test(a.answer.why)&&/\d/.test(a.answer.why)&&!seen.has(`${i+1}.${j+1}`))assert.deepEqual(`${i+1}.${j+1}`,'2.1','an answer that names the model is checked against it');});
+ // 2.1 names no number of the model but its first rise; 10.2 and 24.1 are the same numbers as in the models they belong to.
+ assert.match(Graphs.lab('integrated-science',9,{...C.LESSONS[9].defaults,day:15}).readout,/full moon/);
+});
+test('a number in an accounting answer is what the model of its lesson shows',()=>{
+ const M=require('../assets/accounting-models.js'),L=COURSES.accounting.LESSONS,k=n=>(n<0?'−':'')+'$'+Math.abs(n).toLocaleString('en-US'),why=(i,j)=>{const a=L[i-1].steps[j-1].activity.answer;return a.short+' '+a.why;},says=(i,j,...xs)=>{for(const x of xs)assert(why(i,j).includes(x),`${i}.${j} should say ${x}`);};
+ const shop=(x,set={})=>M.readShop(x,{...L[5].defaults,...set}),south=shop(M.SOUTH,{revenue:5000});says(6,1,k(south.net),south.margin*100+'%');assert.equal(south.margin,shop(M.NORTH).margin);
+ const waits=shop(M.SOUTH,{collected:0});assert.equal(waits.ratio,shop(M.SOUTH).ratio);says(6,2,String(waits.ratio),k(waits.cash),k(waits.due));const half=shop(M.SOUTH,{collected:50});assert(half.operating<0);says(6,3,k(half.operating).replace('−',''),`= ${k(half.operating).replace('$','')}.`);
+ const u=M.unpaidBills(L[7].defaults);says(8,3,k(6000-u.giveUp.lines[0].amount),k(u.estimate.lines[0].amount-u.giveUp.lines[0].amount));says(8,4,k(u.again.lines[0].amount),k(L[7].defaults.later*L[7].defaults.rate/100));
+});
+
+// Plays the first lesson of a course up to its first step.
+function begin(course){const map=new Map(),h=harness(course,map);h.click('start');h.choose('unsure');h.input('explanation','First idea');h.submit();h.submit();return h;}
+const ask=h=>h.app.querySelector('[data-q-answer]'),open=h=>h.app.events.click({target:ask(h)}),shown=h=>h.app.querySelector('#q-answer-step'),events=h=>h.saved().events.filter(e=>e.type==='step_answer_shown');
+for(const course of Object.keys(COURSES))test(course+': the answer is offered once a prediction is saved, opens at once, and stays open',()=>{
+ const h=begin(course),L=h.C.LESSONS[0],esc=x=>x.replace(/&/g,'&amp;'),html=()=>h.app.innerHTML;
+ assert(!ask(h),'no link before the prediction');assert(!html().includes(esc(L.steps[0].activity.answer.why)));h.click('save-step-prediction');assert(!ask(h),'an empty prediction opens nothing');
+ h.input('stepPrediction','My own words');h.click('save-step-prediction');assert.equal(ask(h).textContent||F.ASK,F.ASK);assert(html().includes(F.ASK));assert(!shown(h)&&!html().includes(esc(L.steps[0].activity.answer.why)),'the answer waits until it is asked for');assert.equal(events(h).length,0);
+ open(h);assert(shown(h));assert(!ask(h),'the link gives way to the answer');assert(html().includes('Here is the answer.')&&html().includes(esc(L.steps[0].activity.answer.short))&&html().includes(esc(L.steps[0].activity.answer.why)));assert(html().includes('My own words'),'the prediction stays beside it');
+ assert.deepEqual(events(h).map(({at,...e})=>e),[{type:'step_answer_shown',lesson:L.id,step:0}]);
+ // The next step has a question of its own; "I'm not sure yet" is offered the answer as well.
+ h.click('next-step');assert(!ask(h)&&!shown(h));h.click('skip-step-prediction');assert(ask(h)&&!shown(h));
+ h.click('prev-step');assert(shown(h),'an opened answer stays open');h.click('next-step');assert(ask(h)&&!shown(h),'and opens no other');
+ const again=harness(course,h.map);assert(again.E.hydrate(h.saved()),'the record still opens');assert(shown(again)&&!ask(again),'step 1 comes back with its answer open');again.click('next-step');assert(ask(again)&&!shown(again),'and step 2 still offers its own');
+ assert.doesNotMatch(html(),/optional/i);
+});
+test('the feedback and the report set each prediction beside its answer, and the record keeps only what the learner wrote',()=>{
+ for(const course of Object.keys(COURSES)){const map=new Map(),h=harness(course,map),all=h.C.LESSONS;h.click('start');
+  for(const [n,l]of all.entries()){if(n)h.click('continue');h.choose('unsure');h.input('explanation','First idea');h.submit();h.submit();
+   for(let j=0;j<4;j++){if(j===1)h.click('skip-step-prediction');else{h.input('stepPrediction',`My own words ${n} ${j}`);h.click('save-step-prediction');}h.click('next-step');}
+   assert(!h.app.innerHTML.includes('step-prediction-answer'),'not beside the questions that follow');
+   for(const t of l.checks){h.choose(t.correct[0]);h.input('explanation','Because of '+t.id);h.submit();h.submit();}
+   assert.equal(h.app.all().filter(x=>x.classList.contains('step-prediction-answer')).length,4,`${course} ${n+1}`);for(const s of l.steps)assert(h.app.innerHTML.includes(s.activity.answer.why),`${course} ${n+1}`);}
+  h.click('continue');assert.equal(h.saved().view,'summary');const text=JSON.parse(map.get('cluevera_saved_reports_v1')).items[0].versions.at(-1).payload.reportText,record=JSON.stringify(h.saved());
+  for(const [n,l]of all.entries())for(const [j,s]of l.steps.entries()){const {short,why}=s.activity.answer,said=j===1?'Not sure yet.':`My own words ${n} ${j}`;assert(text.includes(`- ${s.activity.predict} ${said}\n  Answer: ${/[.!?]$/.test(short)?short:short+'.'} ${why}\n`),`${course} ${n+1}.${j+1}`);assert(!record.includes(why),'answers are not copied into the record');}
+  assert.deepEqual(h.saved().lessons.map(x=>x.stepPredictions.map(p=>p.text||p.unsure)),all.map((l,n)=>[0,1,2,3].map(j=>j===1?true:`My own words ${n} ${j}`)));assert(h.E.hydrate(h.saved()));}
+});
+test('clearing a lesson closes the answers that were opened in it, and no others',()=>{
+ const C=COURSES['integrated-science'],E=require('../assets/course-engine.js').create(C),state=E.fresh();for(const n of[0,1])E.log(state,'step_answer_shown',{lesson:C.LESSONS[n].id,step:0});state.lessonIndex=0;
+ E.clearLesson(state,0);assert.deepEqual(state.events.filter(e=>e.type==='step_answer_shown').map(e=>e.lesson),[C.LESSONS[1].id]);
+});
+test('a science prediction can be answered with what the learner has read before it',()=>{
+ // As in accounting: a word that only its own step explains has to be in the facts before the question.
+ const terms=['dew point','cloud base','carrying capacity','captive','mutation','amplitude','hertz','Hz','ridge','alleles','feedback','elevation','mole ','bond','valence','ion','concentration','pH','carbonate','larvae','hatchery','W/m²','ppm','round of','level 4','position','anatomy','photosynthesi','respir','swing','kJ/mol','potassium','balance','eclipse','condens','octane','advantage'],low=x=>x.toLowerCase(),L=COURSES['integrated-science'].LESSONS,open=[];
+ // One lesson at a time: the lessons need not be done in order.
+ L.forEach((l,i)=>{let read=[l.predict.prompt,...l.predict.options.map(o=>o.label)].join(' ');l.steps.forEach((s,j)=>{const a=s.activity,known=low(read+' '+(a.given||''));for(const t of terms)if(new RegExp('(?<![a-z])'+t.trim().replace(/[/]/g,'\\/')+(t.length<4?'(?![a-z])':''),'i').test(a.predict)&&!known.includes(low(t.trim())))open.push(`${i+1}.${j+1} ${t}`);read+=' '+[a.given||'',s.text,a.test].join(' ');});});
+ assert.deepEqual(open,[]);
+ // No list of terms can find every missing fact (an arrangement of electrons, the formula of an ion), so the steps that need one are named.
+ assert.equal(L.flatMap((l,i)=>l.steps.map((x,j)=>x.activity.given?`${i+1}.${j+1}`:'')).filter(Boolean).join(' '),'1.2 2.1 2.2 2.4 3.1 3.2 3.3 4.3 5.1 5.3 5.4 6.4 7.1 7.4 8.1 8.2 8.3 9.3 10.1 10.3 10.4 11.2 11.3 12.1 12.2 12.3 13.2 14.2 14.3 15.2 15.4 16.1 16.2 17.1 17.2 18.1 19.2 19.3 19.4 20.3 21.1 21.2 21.3 21.4 22.1 22.2 23.1 23.3 24.1 24.3 24.4');
+ const given=(i,j)=>L[i-1].steps[j-1].activity.given||'';
+ // The facts stop before the answer.
+ for(const [i,j,no]of[[1,2,/0\.6|600/],[2,1,/stops|melt|flat/],[2,2,/334|2,256|seven|boiling takes/],[2,4,/warm/],[3,1,/10 °C(?! for each)/],[3,2,/higher/],[3,3,/30 °C|warmer/],[5,1,/nine|9/],[7,1,/youngest|new(er|est) rock is/],[8,1,/stay/],[8,2,/190|188/],[8,3,/better|faster/],[9,3,/three times/],[10,1,/far(ther)? side|facing away/],[10,3,/sunset/],[10,4,/tilt|5°/],[11,2,/harm|help/],[12,1,/75|wavelength/],[12,2,/shorter/],[12,3,/four|square/],[16,1,/purple/],[16,2,/quarter|25/],[17,1,/rise|40/],[17,2,/37/],[18,1,/up(?!on)|uphill|higher/],[19,2,/352/],[19,3,/takes energy|release/],[21,1,/\bone\b/],[21,2,/2\+|loses two/],[21,3,/Al₂O₃|two alum/],[22,1,/doubl|twice/],[23,1,/1\.2/],[23,3,/twice|½/],[24,1,/26|1\.26/],[24,3,/fewer|decrease/],[24,4,/sodium carbonate/],[5,3,/is a gas|solid at/],[6,4,/same|sealed/],[7,4,/crack|vein|belt/],[14,2,/\bup\b|\bdown\b(?! sugar)|less|more/],[14,3,/Alaska|18|1\.2/],[20,3,/iron|26|less energy/],[21,4,/farther|easier|violent/],[22,2,/twice|doubl|1\.92/]]){assert(given(i,j),`${i}.${j} has facts`);assert.doesNotMatch(given(i,j),no,`${i}.${j}`);}
+});
+test('no science title or goal says what its own prediction asks',()=>{
+ const L=COURSES['integrated-science'].LESSONS,t=(i,j)=>L[i-1].steps[j-1].title;
+ for(const [i,j,no]of[[2,3,/more/i],[4,2,/infrared/],[5,2,/motion/],[6,3,/food/i],[9,4,/equal/i],[11,1,/match/],[11,4,/needs/],[13,4,/cycle|flow/],[15,3,/different/],[17,3,/smaller/],[18,3,/out of/],[20,4,/stores/],[24,2,/acid/]])assert.doesNotMatch(t(i,j),no,`${i}.${j}`);
+ for(const [i,no]of[[2,/stops rising/],[6,/not made or destroyed/],[14,/photosynthesis/],[15,/common ancestors/],[17,/close to its set point/],[18,/run out/],[23,/amplify/]])assert.doesNotMatch(L[i-1].goal,no,'goal '+i);
+});

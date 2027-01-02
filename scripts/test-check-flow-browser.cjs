@@ -45,7 +45,10 @@ const PAGES=[
 // buttons: the link opens the value and the reason. run: false for a single prediction beside a picture, with nothing to
 // go back to or to clear.
 const due=async p=>assert((await p.locator('#q-check-note').innerText()).includes(WHY),'the first press asks for a reason');
+const predicted=async p=>{await click(p,'[data-action="start"]');await fillForm('#answer-form')(p);await click(p,'[data-q-check]');await click(p,'[data-q-check]');await click(p,'[data-action="skip-step-prediction"]');};
 const CHECKED=[
+ {name:'accounting prediction',url:'/courses/accounting/',at:'.lesson-copy',check:predicted},
+ {name:'science prediction',url:'/courses/integrated-science/',at:'.lesson-copy',check:predicted},
  {name:'quick round',url:'/courses/quantitative/',at:'#quick-rounds',async check(p){await click(p,'[data-qr="start"]');const input=p.locator('input[name="qr-answer"]').first();if(await input.getAttribute('type')==='radio')await input.check();else await input.fill('1');await p.locator('input[name="qr-confidence"]').first().check();await click(p,'[data-qr="submit"]');}},
  {name:'intuition check',url:'/intuition/#sphere',at:'#answer-feedback',async check(p){await p.locator('input[name="prediction"]').first().check();await p.locator('#reason').fill('A first idea.');await click(p,'#predict-form button[type="submit"]');await click(p,'#to-check');await p.locator('#numeric').fill('1');await p.locator('#numeric').press('Enter');}},
  {name:'matrix prediction',url:'/modules/ab01/dist/matrix.html',at:'#prediction-feedback',async check(p){await click(p,'#explore-mode');await click(p,'#predict-toggle');await p.locator('#guess-x').fill('1');await p.locator('#guess-y').fill('1');await click(p,'#check-guess');},run:false},
@@ -95,6 +98,22 @@ async function playChecked(browser,origin,page,theme,width,errors){
  finally{await context.close();}
 }
 
+// Every prediction of Integrated Science (review/step-answers-20270102.md): first the facts it needs and the question, then
+// the link, then the answer of that very step. The accounting suite does the same with its own.
+async function walkSteps(browser,origin,{name,lessons:[from,to]},theme,width,errors){
+ const L=require('../courses/integrated-science/content.js').LESSONS,[context,p]=await visit(browser,theme,width,`${name}, ${theme} ${width}`,errors);
+ try{
+  await p.goto(origin+'/courses/integrated-science/');
+  for(let i=from;i<to;i++){await click(p,`[data-action="open"][data-index="${i}"]`);await fillForm('#answer-form')(p);await click(p,'[data-q-check]');await click(p,'[data-q-check]');
+   for(const [j,{activity:a}]of L[i].steps.entries()){const where=`${name}, ${theme} ${width}, step ${i+1}.${j+1}`,fits=async()=>assert(await p.evaluate(()=>document.documentElement.scrollWidth-innerWidth)<=1,where+': runs off the screen');
+    await p.locator('.step-predict').waitFor();assert.deepEqual(await p.locator('.step-predict-given').allTextContents(),a.given?[a.given]:[],where);assert.equal(await p.locator('.step-predict-question').textContent(),a.predict,where);await nothing(p,where);await fits();
+    await p.locator('#step-prediction').fill('My guess');await click(p,'[data-action="save-step-prediction"]');assert.equal(await p.locator('.q-answer').count(),0,where);await click(p,'[data-q-answer]');
+    assert.equal(await p.evaluate(()=>document.activeElement.id),'q-answer-step',where);assert.deepEqual(await p.locator('.q-answer p').allTextContents(),['Answer: '+a.answer.short,a.answer.why],where);await fits();
+    if(j===3)await tidyPage(p,{name},theme,width,'step '+(i+1));else await click(p,'[data-action="next-step"]');}}
+ }finally{await context.close();}
+}
+const WALKS=[[0,8],[8,16],[16,24]].map(lessons=>({name:`science predictions ${lessons[0]+1} to ${lessons[1]}`,lessons}));
+
 async function play(browser,origin,page,theme,width,errors){
  const where=`${page.name}, ${theme} ${width}`,contexts=[];
  // Each visit is a new browser with nothing saved.
@@ -139,9 +158,10 @@ async function play(browser,origin,page,theme,width,errors){
  const server=createServer();await new Promise(r=>server.listen(0,'127.0.0.1',r));const origin='http://127.0.0.1:'+server.address().port;
  const browser=await chromium.launch(),errors=[],failed=[],only=process.argv[2];
  const jobs=[...PAGES,...CHECKED].filter(x=>!only||x.name.includes(only)).flatMap((page,i)=>[['studio',1280],['studio',390],[['classic','paper','atlas'][i%3],320]].map(([theme,width])=>({page,theme,width})));
+ for(const page of WALKS)if(!only||page.name.includes(only))for(const [theme,width]of[['classic',1280],['paper',320]])jobs.push({page,theme,width});
  const total=jobs.length;
- await Promise.all(Array.from({length:4},async()=>{for(let j;(j=jobs.shift());)await (CHECKED.includes(j.page)?playChecked:play)(browser,origin,j.page,j.theme,j.width,errors).catch(e=>failed.push(e.message));}));
+ await Promise.all(Array.from({length:4},async()=>{for(let j;(j=jobs.shift());)await (WALKS.includes(j.page)?walkSteps:CHECKED.includes(j.page)?playChecked:play)(browser,origin,j.page,j.theme,j.width,errors).catch(e=>failed.push(e.message));}));
  await browser.close();server.close();
  if(failed.length||errors.length){console.error([...failed,...errors].join('\n\n'));process.exit(1);}
- console.log(JSON.stringify({pages:PAGES.length+CHECKED.length,played:total,result:'passed'}));
+ console.log(JSON.stringify({pages:PAGES.length+CHECKED.length+WALKS.length,played:total,result:'passed'}));
 })().catch(e=>{console.error(e);process.exit(1);});
