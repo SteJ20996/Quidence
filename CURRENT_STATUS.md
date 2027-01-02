@@ -5,6 +5,14 @@
 - **Checked:** two AI readers answered before they saw the answers. The first read all eleven and rejected the draft of accounting 2.4, which only turned the opening question round; the second read the five that had changed most and found no answer fully given. Twenty-one planted mistakes: one was missed at first, and after one more check all are found. `npm test` passes. All 28 browser suites pass in both fonts (56 of 56).
 - **Open:** no teacher and no learner has read the new questions, and the sentences changed after the second reading had no other reader. In 9.1 and 16.1 a learner who opens the explanation of the opening question sees part of the way. No study found says whether replacing such questions improves learning. Sources and their gaps: `review/step-questions-2-20270102.md`.
 
+## 2027-01-02 · Financial Accounting: three "Predict first" questions that the model answered too early
+
+- **What was wrong:** the four steps of a lesson share one model. It opens in step 1 and stays, so it can show the answer of a later step before the question is asked. All 96 questions of steps 2 to 4 in Financial Accounting and Integrated Science were checked, and 26 had this fault. The three in accounting are changed: 1.2, 5.3 and 5.4.
+- **What changed:** 1.2 and 5.3 have new questions, and the title of 5.3 fits its new one. 5.4 keeps its question; the table that answers it stays closed until step 4 is predicted. In the same model the owner's equity of the balance sheet opens with step 3. "I'm not sure yet" counts as a prediction.
+- **Saved answers:** predictions saved for the earlier questions of 1.2 and 5.3 stay with those questions and their answers. No record is rewritten.
+- **Checked:** two AI readers who saw only the page gave the intended answers and found none stated beforehand; most sentences they objected to are changed, and the record names the two that are not. Eighteen planted mistakes: one was missed at first, and all are found now. `npm test` passes. All 28 browser suites pass in both fonts (56 of 56).
+- **Open:** 23 questions of Integrated Science have the same fault and are not changed yet. The closest study supports guessing before the answer, but no study found tests an answer that stands among many other numbers, so no gain in learning is claimed. No teacher and no learner has read the new questions. List, sources and their gaps: `review/model-answers-early-20270102.md`.
+
 ## 2027-01-02 · Integrated Science: three new "Predict first" questions
 
 - **What:** in steps 7.1, 14.1 and 24.2 the opening question of the lesson had already given the answer. The new questions ask what the magnetic stripes look like on the other side of a ridge, why carbon dioxide is measured high on a mountain in Hawaii, and where the extra hydrogen in seawater comes from. The three step texts now hold what the answers need.
