@@ -280,7 +280,7 @@ const data={
       "node": "contest",
       "en": "Contest Problem Solving",
       "scope": {
-        "en": "72 problems in three banks: thinking, geometry and remainders · Six rounds on choosing the method · Nine timed sets"
+        "en": "104 problems in four banks: thinking, geometry, remainders and algebra · Six rounds on choosing the method · 13 timed sets"
       },
       "module": "contest-problems"
     },
@@ -449,6 +449,9 @@ const data={
       "contest"
     ],
     "remainders": [
+      "contest"
+    ],
+    "contestalgebra": [
       "contest"
     ],
     "businesspercent": [
@@ -1612,6 +1615,9 @@ const data={
         ],
         [
           "remainders"
+        ],
+        [
+          "contestalgebra"
         ]
       ],
       "nodes": [
@@ -1707,6 +1713,13 @@ const data={
           "en": "Reflect & unfold"
         },
         {
+          "id": "contestalgebra",
+          "x": 0.5,
+          "y": 0.21,
+          "layer": "methods",
+          "en": "Algebra with less work"
+        },
+        {
           "id": "olympiadcomb",
           "x": 0.26,
           "y": 0.13,
@@ -1795,6 +1808,16 @@ const data={
         [
           "coordinates",
           "reflect",
+          "r"
+        ],
+        [
+          "coordinates",
+          "contestalgebra",
+          "r"
+        ],
+        [
+          "expected",
+          "contestalgebra",
           "r"
         ],
         [
@@ -2243,7 +2266,7 @@ const data={
       "relatedModule": "discrete-math"
     },
     "contest": {
-      "en": "An available course: 72 multiple-choice problems in three banks, thinking, geometry and remainders, with a worked example and two practice problems for each method, rounds on choosing the method, and timed sets.",
+      "en": "An available course: 104 multiple-choice problems in four banks, thinking, geometry, remainders and algebra, with a worked example and two practice problems for each method, rounds on choosing the method, and timed sets.",
       "relatedModule": "contest-problems"
     },
     "contestshapes": {
@@ -2268,6 +2291,10 @@ const data={
     },
     "remainders": {
       "en": "Find the remainder of a number far too large to write out: follow a cycle, split the divisor, or swap each part for a smaller number.",
+      "relatedModule": "contest-problems"
+    },
+    "contestalgebra": {
+      "en": "Build the number that is asked, choose a number that is left open, or use the sum and the product of two solutions instead of solving for everything.",
       "relatedModule": "contest-problems"
     },
     "areas": {

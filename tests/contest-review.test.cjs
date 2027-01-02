@@ -9,16 +9,16 @@ const PACKET=R.packet(),byId=new Map(PACKET.map(p=>[p.id,p]));
 const decision=(id,over={})=>({taskId:id,fingerprint:byId.get(id).fingerprint,decision:'keep',difficulty:'as-labelled',note:'',at:'2026-12-04T10:00:00.000Z',...over});
 
 test('the packet holds every problem once, the ones to read first at the front',()=>{
- const all=Object.values(BANKS).flatMap(b=>b.units.flatMap(u=>u.problems));
- assert.equal(PACKET.length,72);assert.deepEqual([...PACKET.map(p=>p.id)].sort(),[...all].sort());
- assert.deepEqual(PACKET.slice(0,9).map(p=>p.id),['g24','t02','t14','t05','t17','t06','t18','r06','r22']);
- assert.ok(PACKET.slice(0,9).every(p=>p.lookFirst&&p.lookFirst.length>40));
- assert.ok(PACKET.slice(9).every(p=>p.lookFirst===null));
- // Then geometry, whose screening could not compare figures, the remainder problems and the thinking problems, each
- // bank by number.
- assert.deepEqual(PACKET.slice(9,32).map(p=>p.id),Array.from({length:23},(_,i)=>'g'+String(i+1).padStart(2,'0')));
- assert.deepEqual(PACKET.slice(32).map(p=>p.bank),[...Array(22).fill('remainders'),...Array(18).fill('thinking')]);
- for(const part of[PACKET.slice(32,54),PACKET.slice(54)]){const ns=part.map(p=>p.n);assert.deepEqual(ns,[...ns].sort((a,b)=>a-b));}
+ const all=Object.values(BANKS).flatMap(b=>Object.keys(b.problems));
+ assert.equal(PACKET.length,104);assert.deepEqual([...PACKET.map(p=>p.id)].sort(),[...all].sort());
+ assert.deepEqual(PACKET.slice(0,11).map(p=>p.id),['g24','t02','t14','t05','t17','t06','t18','r06','r22','a30','a10']);
+ assert.ok(PACKET.slice(0,11).every(p=>p.lookFirst&&p.lookFirst.length>40));
+ assert.ok(PACKET.slice(11).every(p=>p.lookFirst===null));
+ // Then geometry, whose screening could not compare figures, the algebra problems, the remainder problems and the
+ // thinking problems, each bank by number.
+ assert.deepEqual(PACKET.slice(11,34).map(p=>p.id),Array.from({length:23},(_,i)=>'g'+String(i+1).padStart(2,'0')));
+ assert.deepEqual(PACKET.slice(34).map(p=>p.bank),[...Array(30).fill('algebra'),...Array(22).fill('remainders'),...Array(18).fill('thinking')]);
+ for(const part of[PACKET.slice(34,64),PACKET.slice(64,86),PACKET.slice(86)]){const ns=part.map(p=>p.n);assert.deepEqual(ns,[...ns].sort((a,b)=>a-b));}
 });
 
 test('each packet entry carries its ledger fingerprint and the screening that kept it',()=>{

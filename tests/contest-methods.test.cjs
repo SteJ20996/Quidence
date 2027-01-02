@@ -16,7 +16,8 @@ test('each question offers the method of its problem and three others, each with
  const known=new Set(UNITS.map(u=>u.id));
  assert.deepEqual(Object.keys(M.items).sort(),ids.slice().sort());assert.equal(new Set(ids).size,ids.length);
  // Two problems have no method that stands out, so they are not asked.
- assert.deepEqual(Object.keys(PROBLEMS).filter(id=>!M.items[id]),['g08','r11']);
+ // The algebra problems came after these rounds and are in none of them; the page says so.
+ assert.deepEqual(Object.keys(PROBLEMS).filter(id=>!M.items[id]&&bankOf(id).id!=='algebra'),['g08','r11']);assert.ok(ids.every(id=>bankOf(id).id!=='algebra'));
  for(const[id,item]of Object.entries(M.items)){
   assert.equal(item.options.length,4,id);assert.equal(new Set(item.options).size,4,id);assert.ok(item.options.every(o=>known.has(o)),id);assert.ok(item.options.includes(right(id)),id);
   assert.deepEqual(Object.keys(item.why),item.options.filter(o=>o!==right(id)),id);
@@ -34,13 +35,13 @@ test('the rounds mix the banks: examples first, then practice problems, and neve
  const kind=id=>PROBLEMS[id].kind;
  assert.deepEqual(M.rounds.map(r=>r.problems.length),[12,12,12,12,11,11]);
  assert.deepEqual([...new Set(M.rounds.slice(0,2).flatMap(r=>r.problems).map(kind))],['example']);assert.deepEqual([...new Set(M.rounds.slice(2).flatMap(r=>r.problems).map(kind))],['practice']);
- assert.equal(ids.filter(id=>kind(id)==='example').length,UNITS.length,'every worked example is asked');
- for(const r of M.rounds){for(const b of Object.values(BANKS)){const n=r.problems.filter(id=>bankOf(id)===b).length;assert.ok(n===3||n===4,r.id+' '+b.id);}
+ assert.equal(ids.filter(id=>kind(id)==='example').length,UNITS.length-BANKS.algebra.units.length,'every worked example of the three older banks is asked');
+ for(const r of M.rounds){for(const b of Object.values(BANKS).filter(b=>b.id!=='algebra')){const n=r.problems.filter(id=>bankOf(id)===b).length;assert.ok(n===3||n===4,r.id+' '+b.id);}
   for(const place of[0,1,2,3]){const n=r.problems.filter(id=>M.items[id].options[place]===right(id)).length;assert.ok(n<=3,`${r.id}: the right method stands ${n} times at place ${place+1}`);}}
  ids.forEach((id,i)=>{if(i)assert.notEqual(bankOf(id),bankOf(ids[i-1]),id);for(const next of ids.slice(i+1,i+5))assert.notEqual(right(id),right(next),id+' and '+next);});
  const places=ids.map(id=>M.items[id].options.indexOf(right(id)));assert.ok(places.every((p,i)=>i<2||p!==places[i-1]||p!==places[i-2]),'the same place three times in a row');
  // Every method is offered where it does not help as well, so its name alone never gives it away.
- for(const u of UNITS)assert.ok(ids.some(id=>right(id)!==u.id&&M.items[id].options.includes(u.id)),u.id);
+ for(const u of UNITS.filter(u=>!BANKS.algebra.units.includes(u)))assert.ok(ids.some(id=>right(id)!==u.id&&M.items[id].options.includes(u.id)),u.id);
 });
 
 test('choices are saved apart from the answers, and a record that was changed is refused',()=>{

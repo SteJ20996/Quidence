@@ -117,6 +117,19 @@ function setReport(bank,run,seen={}){
  const took=run.finishedAt?Math.max(1,Math.round((Date.parse(run.finishedAt)-Date.parse(run.startedAt))/60000)):null;
  return{rows,time,restarts:run.restarts||0,minutes:run.limit===null?null:run.limit/60,standardMinutes:def?def.minutes:null,took,points:total,max:rows.length*POINTS.right,rulePoints:ruleTotal,fresh:{count:unseen.length,points:unseen.reduce((s,r)=>s+r.points,0),max:unseen.length*POINTS.right},right:rows.filter(r=>r.verdict==='right').length,wrong:rows.filter(r=>r.verdict==='wrong').length,blank:rows.filter(r=>r.verdict==='blank').length,calibration:calibration(rows.filter(r=>r.choice!==null).map(r=>({sure:r.sure,right:r.guessRight})))};
 }
+// Problems of kind 'unseen' stand in no unit: a learner meets them only in a timed set marked `unseen`, which does not name
+// their methods. For such a set, one row for each problem: its method, the result here, and the first tries on the same
+// method in practice before the set. There the method is named, so the two together show whether a learner who can use
+// a method also finds it. Null for any other set.
+const unseenIds=bank=>Object.keys(bank.problems).filter(id=>bank.problems[id].kind==='unseen');
+function unseenReport(rec,bank,run){
+ const def=setsOf(bank,run.version)?.find(x=>x.id===run.set);if(!def?.unseen)return null;
+ const problems=problemsOf(bank,run.version),practice=rec.banks[bank.id]?.practice||{},start=Date.parse(run.startedAt);
+ return run.problems.map(id=>{const p=problems[id],r=run.answers[id]||{choice:null,blank:true},unit=bank.units.find(u=>u.id===p.unit);
+  const first=unit.problems.map(x=>practice[x]?.[0]).filter(a=>a&&Date.parse(a.at)<start);
+  return{id,n:p.n,title:p.title,unit:p.unit,method:unit.title,example:unit.problems[0],verdict:verdict(r.choice,r.blank,p.answer),tried:first.length,right:first.filter(a=>a.verdict==='right').length};});
+}
+const triedText=x=>x.tried?`${x.right} of ${x.tried} right`:'no saved answers';
 // For each level of sureness: how often the chosen answer was right. The Brier score is the mean of (p − outcome)²:
 // 0 is perfect, and always saying 20% on a five-choice problem you have no idea about scores 0.16 on average.
 function calibration(list){
@@ -249,6 +262,8 @@ function markdown(rec,banks,drill=null){
    if(timeText(r))out+=`\n${timeText(r)}\n`;
    if(restartText(r))out+=`\n${restartText(r)}\n`;
    if(r.fresh.count<r.rows.length)out+=`\n${metText(r)}\n`;
+   const methods=unseenReport(rec,bank,run);
+   if(methods)out+='\nNew problems: the method was not named. Before this set, in practice (first tries):\n'+methods.map(x=>`- ${x.method}: ${triedText(x)} in practice; ${x.verdict} here (problem ${x.n})`).join('\n')+'\n\n';
    for(const row of r.rows)out+=`- Problem ${row.n}: `+(row.choice===null?'blank':row.blank?`blank, private guess (${row.choice})`+sureText(row.sure):`(${row.choice})`+sureText(row.sure))+`; ${row.verdict}, ${row.points} points. Answer: (${row.answer}).`+(row.seen?` Met before ${SEEN[row.seen]}.`:'')+'\n';
   }
   const c=overall(rec,bank);if(c.count)out+=`\n### How sure, and how often right\n\n`+c.levels.map(l=>`- ${l.label}: ${l.right} of ${l.count} right`).join('\n')+`\n\nBrier score ${c.brier} over ${c.count} answers (0 is perfect).\n`;
@@ -266,6 +281,6 @@ function markdown(rec,banks,drill=null){
  return out;
 }
 
-const api={SCHEMA,LETTERS,POINTS,SURE,sureOf,expected,decision,verdict,pointsFor,versions,problem,problemsOf,setsOf,response,validResponse,fresh,bankRecord,practise,example,TIMES,TIME_WORDS,timeOf,minutesText,timeText,startSet,openSet,answerSet,clearAnswer,restartSet,clearPractice,finishSet,elapsed,remaining,metBefore,seenBefore,setReport,restartText,metText,SEEN,calibration,overall,bankWith,methodItem,methodUnit,chooseMethod,clearMethods,methodSummary,methodCompare,COMPARE,hydrate,markdown};
+const api={SCHEMA,LETTERS,POINTS,SURE,sureOf,expected,decision,verdict,pointsFor,versions,problem,problemsOf,setsOf,response,validResponse,fresh,bankRecord,practise,example,TIMES,TIME_WORDS,timeOf,minutesText,timeText,startSet,openSet,answerSet,clearAnswer,restartSet,clearPractice,finishSet,elapsed,remaining,metBefore,seenBefore,setReport,unseenIds,unseenReport,triedText,restartText,metText,joined,SEEN,calibration,overall,bankWith,methodItem,methodUnit,chooseMethod,clearMethods,methodSummary,methodCompare,COMPARE,hydrate,markdown};
 root.QuidenceContest=api;if(typeof module==='object'&&module.exports)module.exports=api;
 })(typeof window==='undefined'?globalThis:window);

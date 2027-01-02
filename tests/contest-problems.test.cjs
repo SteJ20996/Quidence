@@ -5,6 +5,8 @@ const K=require('../courses/contest-problems/core.js'),{BANKS,FIGURES}=require('
 const BANK=BANKS.thinking,ORDER=BANK.units.flatMap(u=>u.problems);
 const GEO=BANKS.geometry,GEO_ORDER=GEO.units.flatMap(u=>u.problems),GS=require('./contest-geometry.solve.cjs');
 const REM=BANKS.remainders,REM_ORDER=REM.units.flatMap(u=>u.problems),RS=require('./contest-remainders.solve.cjs');
+// The algebra bank also holds problems of kind 'unseen': they stand in no unit and come after the others.
+const ALG=BANKS.algebra,AS=require('./contest-algebra.solve.cjs'),all=bank=>[...bank.units.flatMap(u=>u.problems),...K.unseenIds(bank)],ALG_ORDER=all(ALG);
 // The engine is tested on a stand-in bank of arithmetic problems, so its tests do not depend on the real problems.
 const FIX=require('./fixtures/contest-bank.js'),FB=FIX.BANKS.thinking;
 
@@ -106,31 +108,49 @@ test('every remainder answer is recomputed with exact whole numbers and exactly 
  for(const t of[[2,3,4],[3,2,5],[7,2,5],[2,2,2,2],[6,5,2],[10,2,3],[12,3,3]]){const n=full(t);for(let m=2;m<=120;m++)assert.equal(RS.tower(t,m),Number(n%BigInt(m)),t.join('^')+' by '+m);}
 });
 
+test('every algebra answer is recomputed and exactly one choice matches it',()=>{
+ assert.deepEqual(Object.keys(AS.SOLVE).sort(),[...ALG_ORDER].sort());
+ // A choice as a number: 22½, 87½%, $26, −5, Day 10, 6√2, 2 hours 24 minutes.
+ const value=c=>{const t=c.replace('−','-').replace(/^\$|^Day |%$/g,'');let m;
+  if((m=t.match(/^(-?\d+(?:\.\d+)?)(½)?$/)))return Number(m[1])+(m[2]?.5:0);if((m=t.match(/^(\d+)√(\d+)$/)))return m[1]*Math.sqrt(m[2]);
+  if((m=t.match(/^(\d+) hours(?: (\d+) minutes)?$/)))return m[1]*60+Number(m[2]||0);throw Error('Unreadable choice '+c);};
+ for(const id of ALG_ORDER){
+  const p=ALG.problems[id],v=AS.SOLVE[id](),ok=typeof v==='function'?v:c=>c===v;
+  assert.deepEqual(p.choices.map((c,i)=>ok(c)?K.LETTERS[i]:null).filter(Boolean),[p.answer],`${id}: computed ${typeof v==='function'?'a test':v}, choices ${p.choices.join(', ')}`);
+  // Five different values, printed from the smallest to the largest.
+  const vals=p.choices.map(value);for(let i=1;i<5;i++)assert.ok(vals[i]-vals[i-1]>.05,`${id}: ${p.choices[i-1]} and ${p.choices[i]}`);
+ }
+ // The exact elimination that some solvers use refuses facts that contradict each other or leave the answer open.
+ assert.throws(()=>AS.fixed([[1,1,5],[2,2,11]],[1,1]),/contradict/);assert.throws(()=>AS.fixed([[1,1,5]],[1,0]),/open/);
+});
+
 // The rights review of 2026-12-03 (review/source-decisions/2026-12-03-contest-problems.json) kept only problems that
 // borrow a method and ask a different question, and the new problems were screened before they were added
 // (review/source-decisions/2026-12-03-contest-new-problems.json). A problem whose definition changes needs a new entry.
 const stable=v=>Array.isArray(v)?v.map(stable):v&&typeof v==='object'?Object.fromEntries(Object.keys(v).sort().filter(k=>k!=='provenance').map(k=>[k,stable(v[k])])):v;
 const fingerprint=task=>createHash('sha256').update(JSON.stringify(stable(task))).digest('hex');
 const record=name=>JSON.parse(fs.readFileSync(path.join(__dirname,'../review/source-decisions/'+name),'utf8'));
-const REVIEW=record('2026-12-03-contest-problems.json'),SCREEN=record('2026-12-03-contest-new-problems.json'),GEO_SCREEN=record('2026-12-03-contest-geometry-problems.json'),REM_SCREEN=record('2027-01-01-contest-remainder-problems.json');
+const REVIEW=record('2026-12-03-contest-problems.json'),SCREEN=record('2026-12-03-contest-new-problems.json'),GEO_SCREEN=record('2026-12-03-contest-geometry-problems.json'),REM_SCREEN=record('2027-01-01-contest-remainder-problems.json'),ALG_SCREEN=record('2027-01-01-contest-algebra-problems.json');
 // Every entry that lets a current problem into a bank: for the thinking problems, the kept problems of the review and
-// the screened new ones; for the geometry and the remainder problems, the screened ones.
+// the screened new ones; for the geometry, the remainder and the algebra problems, the screened ones.
 const CLEARED=[...REVIEW.items.filter(x=>x.outcome==='kept').map(x=>({...x.current,credited:true})),...SCREEN.items.filter(x=>x.outcome==='kept').map(x=>({...x,credited:false}))];
-const screened=rec=>rec.items.filter(x=>x.outcome==='kept').map(x=>({...x,credited:false})),GEO_CLEARED=screened(GEO_SCREEN),REM_CLEARED=screened(REM_SCREEN);
+const screened=rec=>rec.items.filter(x=>x.outcome==='kept').map(x=>({...x,credited:false})),GEO_CLEARED=screened(GEO_SCREEN),REM_CLEARED=screened(REM_SCREEN),ALG_CLEARED=screened(ALG_SCREEN);
 
 // The checks every real bank must pass: numbering, units, the parts of a problem, a trap that names wrong choices
 // as they are printed, the record that let each problem in, letter balance and contest pace.
 function checkBank(bank,cleared,trapAgrees){
- const order=bank.units.flatMap(u=>u.problems);
+ const order=all(bank),inUnits=bank.units.flatMap(u=>u.problems);
  assert.ok(order.length>=1);assert.deepEqual(order.map(id=>bank.problems[id].n),range(1,order.length));
  assert.deepEqual(Object.keys(bank.problems).sort(),[...order].sort());
  for(const id of order){const p=bank.problems[id];
-  assert.equal(p.id,id);assert.equal(p.unit,bank.units.find(u=>u.problems.includes(id)).id);
+  assert.equal(p.id,id);assert.equal(p.unit,p.kind==='unseen'?bank.units.find(u=>u.id===p.unit)?.id:bank.units.find(u=>u.problems.includes(id)).id);
   assert.equal(p.choices.length,5);assert.ok(K.LETTERS.includes(p.answer));
   assert.ok(typeof p.title==='string'&&p.title.length>=5,id+' title');
   for(const f of['text','trap','takeaway'])assert.ok(typeof p[f]==='string'&&p[f].length>10,id+' '+f);
   assert.ok(p.steps.length>=2&&p.steps.every(s=>Array.isArray(s)&&s.length===2&&s.every(x=>typeof x==='string'&&x)),id+' steps');
-  if(p.kind==='practice')assert.ok(typeof p.hint==='string'&&p.hint.length>10,id+' hint');
+  assert.ok(p.kind==='unseen'?!inUnits.includes(id):['example','practice'].includes(p.kind),id+' kind');
+  // A hint would never be shown for a problem that stands only in a timed set.
+  if(p.kind==='practice')assert.ok(typeof p.hint==='string'&&p.hint.length>10,id+' hint');else assert.equal(p.hint,undefined,id);
   // A credit names the contest problem whose method a problem borrows; only a borrowed method is allowed.
   if(p.idea){assert.match(p.idea.source,/^20(1[6-9]|2[0-3]) (Fall )?AMC 10[AB] Problem \d+$/);
    assert.equal(p.idea.how,'idea',id+': only a borrowed method is allowed; a problem adapted from a contest problem was withdrawn by the rights review');
@@ -149,15 +169,17 @@ function checkBank(bank,cleared,trapAgrees){
   assert.equal(kept[0].credited,Boolean(p.idea),id+': a credit and the record that let it in must agree');
  }
  // No letter is the answer much more often than another, so a pattern in the key gives nothing away.
- const counts=K.LETTERS.map(L=>order.filter(id=>bank.problems[id].answer===L).length);assert.ok(Math.max(...counts)-Math.min(...counts)<=1,bank.id+' '+counts.join(' '));
- for(const s of bank.sets){assert.ok(s.problems.every(id=>bank.problems[id]?.kind==='practice'),s.id);assert.equal(new Set(s.problems).size,s.problems.length);assert.ok(s.minutes>0);}
+ for(const list of[inUnits,order]){const counts=K.LETTERS.map(L=>list.filter(id=>bank.problems[id].answer===L).length);assert.ok(Math.max(...counts)-Math.min(...counts)<=1,bank.id+' '+counts.join(' '));}
+ // A set holds practice problems, or only problems that stand nowhere else; each of those is in exactly one set.
+ for(const s of bank.sets){assert.ok(s.problems.every(id=>bank.problems[id]?.kind===(s.unseen?'unseen':'practice')),s.id);assert.equal(new Set(s.problems).size,s.problems.length);assert.ok(s.minutes>0);}
  // Contest pace is 75 minutes for 25 problems, 3 minutes each; the contest-pace set must keep it.
+ assert.deepEqual(bank.sets.filter(s=>s.unseen).flatMap(s=>s.problems).sort(),K.unseenIds(bank).sort());
  const pace=bank.sets.find(s=>s.id==='pace');assert.equal(pace.minutes,pace.problems.length*3);
  assert.equal(cleared.length,order.length,bank.id+': every entry that lets a problem in points at a problem in the bank');
 }
 
 test('the bank is complete and consistent',()=>{
- for(const bank of[BANK,GEO,REM,FB])for(const u of bank.units){
+ for(const bank of[BANK,GEO,REM,ALG,FB])for(const u of bank.units){
   assert.ok(bank.tiers.some(t=>t.id===u.tier));assert.equal(u.think.length,3);
   // A worked example, if a unit has one, comes first; everything after it is practice.
   const rest=bank.problems[u.problems[0]].kind==='example'?u.problems.slice(1):u.problems;assert.ok(rest.every(id=>bank.problems[id].kind==='practice'),u.id);
@@ -168,9 +190,12 @@ test('the bank is complete and consistent',()=>{
  checkBank(BANK,CLEARED,(p,m)=>{const head=p.trap.slice(0,m.index);if(head.endsWith('Choice '))return true;const before=head.match(/([0-9−./]+) $/);return!!before&&show(parse(before[1]))===key(p.choices[K.LETTERS.indexOf(m[1])]);});
  // In the other banks a trap prints its choice exactly as the choice is printed: "2 + √73 (D)", "Infinitely many (E)".
  const printed=(p,m,choice)=>p.trap.slice(0,m.index).endsWith(choice+' ');
- checkBank(GEO,GEO_CLEARED,printed);checkBank(REM,REM_CLEARED,printed);
+ checkBank(GEO,GEO_CLEARED,printed);checkBank(REM,REM_CLEARED,printed);checkBank(ALG,ALG_CLEARED,printed);
+ // One new problem for each algebra method, and the set that holds them does not go through the methods in order.
+ const fresh=ALG.sets.find(s=>s.unseen);assert.deepEqual(K.unseenIds(ALG).map(id=>ALG.problems[id].unit),ALG.units.map(u=>u.id));
+ assert.equal(fresh.minutes,fresh.problems.length*3);assert.notDeepEqual(fresh.problems,K.unseenIds(ALG));
  // The page finds a problem's bank from its id, so no id is in two banks; every geometry problem has a figure.
- const ids=[...ORDER,...GEO_ORDER,...REM_ORDER];assert.equal(new Set(ids).size,ids.length);
+ const ids=[...ORDER,...GEO_ORDER,...REM_ORDER,...ALG_ORDER];assert.equal(new Set(ids).size,ids.length);
  for(const id of GEO_ORDER)assert.ok(GEO.problems[id].figure,id+' has a figure');
  assert.equal(new Set(GEO_ORDER.map(id=>GEO.problems[id].figure)).size,GEO_ORDER.length,'one figure per geometry problem');
  for(const[name,fn]of Object.entries({...FIGURES,...FIX.FIGURES})){const svg=fn();assert.match(svg,/^<svg [^>]*role="img" aria-label="[^"]+" data-fit-labels>/,name);assert.doesNotMatch(svg,/NaN|undefined/,name);}
@@ -187,12 +212,12 @@ test('the rights review is recorded for every problem it looked at',()=>{
  }
  // A withdrawn problem does not come back under another id: no current problem has a withdrawn fingerprint or title.
  const withdrawn=REVIEW.items.filter(x=>x.outcome==='withdrawn');
- for(const p of[BANK,GEO,REM].flatMap(b=>Object.values(b.problems)))assert.ok(!withdrawn.some(x=>x.reviewed.title===p.title||x.reviewed.fingerprint===fingerprint(p)),p.id);
+ for(const p of[BANK,GEO,REM,ALG].flatMap(b=>Object.values(b.problems)))assert.ok(!withdrawn.some(x=>x.reviewed.title===p.title||x.reviewed.fingerprint===fingerprint(p)),p.id);
 });
 
 test('each new problem was screened before it was added, and the replaced drafts are recorded',()=>{
- for(const[screen,bank]of[[SCREEN,BANK],[GEO_SCREEN,GEO],[REM_SCREEN,REM]]){
-  const order=bank.units.flatMap(u=>u.problems);
+ for(const[screen,bank]of[[SCREEN,BANK],[GEO_SCREEN,GEO],[REM_SCREEN,REM],[ALG_SCREEN,ALG]]){
+  const order=all(bank);
   assert.equal(screen.status,'preliminary-not-cleared');assert.equal(screen.humanReviewer,null);
   assert.deepEqual(screen.items.map(x=>x.taskId),order.filter(id=>!bank.problems[id].idea));
   for(const x of screen.items){
@@ -233,7 +258,7 @@ test('scoring and the 1/4 rule',()=>{
 
 test('the real banks work with the engine',()=>{
  const rec=K.fresh(),PRACTICE=ORDER.filter(id=>BANK.problems[id].kind==='practice');
- for(const bank of[BANK,GEO,REM]){const order=bank.units.flatMap(u=>u.problems),practice=order.filter(id=>bank.problems[id].kind==='practice'),examples=order.filter(id=>bank.problems[id].kind==='example');
+ for(const bank of[BANK,GEO,REM,ALG]){const order=bank.units.flatMap(u=>u.problems),practice=order.filter(id=>bank.problems[id].kind==='practice'),examples=order.filter(id=>bank.problems[id].kind==='example');
   assert.deepEqual(examples,bank.units.map(u=>u.problems[0]),bank.id+': every unit opens with a worked example');
   for(const id of practice){const p=bank.problems[id];assert.equal(K.practise(rec,bank,id,{choice:p.answer,sure:95}).verdict,'right');}
   for(const id of examples)assert.ok(K.example(rec,bank,id,{shown:bank.problems[id].steps.length}),id);
@@ -242,11 +267,36 @@ test('the real banks work with the engine',()=>{
    const r=K.setReport(bank,run);assert.equal(r.max,6*s.problems.length);assert.equal(r.points,6+1.5*(s.problems.length-1));}}
  const saved=JSON.parse(JSON.stringify(rec));assert.deepEqual(K.hydrate(saved,BANKS),saved);
  // All banks are kept in one record and exported together; a geometry answer filed under the thinking bank is refused.
- const md=K.markdown(rec,BANKS);assert.match(md,/\n## Thinking problems\n/);assert.match(md,/\n## Geometry problems\n/);assert.match(md,/\n## Remainder problems\n/);
+ const md=K.markdown(rec,BANKS);assert.match(md,/\n## Thinking problems\n/);assert.match(md,/\n## Geometry problems\n/);assert.match(md,/\n## Remainder problems\n/);assert.match(md,/\n## Algebra problems\n/);
  const moved=JSON.parse(JSON.stringify(rec));moved.banks.thinking.practice.g02=moved.banks.geometry.practice.g02;assert.equal(K.hydrate(moved,BANKS),null);
  // A record from a version that was only on a preview is refused (and the page leaves it in storage), not read with
  // other problems.
  for(const v of['contest-thinking-1','contest-thinking-2']){const old=JSON.parse(JSON.stringify(rec));old.banks.thinking.practice[PRACTICE[0]][0].version=v;assert.equal(K.hydrate(old,BANKS),null,v);}
+});
+
+// The last algebra set holds problems that are in no unit. The engine lets a learner answer them only there, and the
+// report puts the learner's first tries on the same method, from before the set, next to the result.
+test('new problems are met only in their set, and its report names the methods afterwards',()=>{
+ const rec=K.fresh(),set=ALG.sets.find(s=>s.unseen),right=id=>({choice:ALG.problems[id].answer,sure:75}),wrong=id=>({choice:K.LETTERS.find(L=>L!==ALG.problems[id].answer),sure:50});
+ for(const id of K.unseenIds(ALG)){assert.equal(K.practise(rec,ALG,id,right(id)),null);assert.equal(K.example(rec,ALG,id,{shown:1}),null);}
+ const at=m=>`2027-01-02T10:${String(m).padStart(2,'0')}:00.000Z`;
+ const practise=(id,answer,m)=>{K.practise(rec,ALG,id,answer).at=at(m);};
+ // Before the set: one method right twice, one right and wrong, and a second try that does not count.
+ practise('a08',right('a08'),0);practise('a09',right('a09'),1);practise('a11',wrong('a11'),2);practise('a11',right('a11'),3);practise('a12',right('a12'),4);
+ const run=K.startSet(rec,ALG,set.id,at(10));assert.deepEqual(run.problems,set.problems);
+ K.answerSet(run,'a27',wrong('a27'));K.answerSet(run,'a28',right('a28'));K.finishSet(run,at(30));
+ // Practice after the start of the set is not "before the set".
+ practise('a14',right('a14'),31);
+ const rows=K.unseenReport(rec,ALG,run),row=id=>rows.find(x=>x.id===id);
+ assert.deepEqual(rows.map(x=>x.id),set.problems);assert.deepEqual([...new Set(rows.map(x=>x.method))].length,8);
+ assert.deepEqual([row('a27').verdict,row('a27').right,row('a27').tried,row('a27').example],['wrong',2,2,'a07']);
+ assert.deepEqual([row('a28').verdict,K.triedText(row('a28'))],['right','1 of 2 right']);
+ assert.deepEqual([row('a29').verdict,K.triedText(row('a29'))],['blank','no saved answers']);
+ assert.match(K.markdown(rec,BANKS),/the method was not named[\s\S]*- Ask what happens in one hour: 2 of 2 right in practice; wrong here \(problem 27\)/);
+ // No other set has this part, and taking the set again marks the problems as met.
+ const other=K.startSet(rec,ALG,'tier-c',at(40));K.finishSet(other,at(41));assert.equal(K.unseenReport(rec,ALG,other),null);
+ const again=K.startSet(rec,ALG,set.id,at(50));assert.deepEqual(K.seenBefore(rec,ALG,again),Object.fromEntries(set.problems.map(id=>[id,'set'])));
+ const saved=JSON.parse(JSON.stringify(rec));assert.deepEqual(K.hydrate(saved,BANKS),saved);
 });
 
 // contest-thinking-3 was published on 2026-12-03. contest-thinking-4 changes one sentence in the third step of problem
