@@ -709,6 +709,16 @@ test('revised questions keep every earlier answer: a finished lesson stays finis
  const up2=h.E.hydrate(half);assert(up2);assert(!h.E.lessonDone(up2,0));assert.equal(L.checks.findIndex(t=>!h.E.answered(up2,t)),1);
 });
 
+test('no lesson text is one long block, and no sentence runs on',()=>{
+ // The page shows each line of a step's text as its own paragraph.
+ const words=x=>x.trim().split(/\s+/).length;
+ for(const[i,l]of C.LESSONS.entries())for(const[j,s]of l.steps.entries())for(const p of s.text.split('\n')){
+  const where=(i+1)+'.'+(j+1);assert(p&&p===p.trim(),where+' has an empty or untrimmed paragraph');
+  assert(words(p)<=65,where+': '+words(p)+' words in one paragraph');
+  for(const x of p.split(/(?<=[.?!)])\s+(?=[A-Z“(])/))assert(words(x)<=36,where+': '+words(x)+' words in one sentence: '+x);
+ }
+});
+
 test('the revised questions balance option lengths, and the first published wordings stay frozen',()=>{
  const all=C.LESSONS.flatMap(l=>[l.predict,...l.checks]);
  const longest=all.filter(t=>{const c=t.options.find(o=>o.id==='0').label.length;return t.options.every(o=>o.id==='0'||o.label.length<c);}).length;
