@@ -5,13 +5,22 @@
 - **Checked:** two AI readers answered before they saw the answers. The first read all eleven and rejected the draft of accounting 2.4, which only turned the opening question round; the second read the five that had changed most and found no answer fully given. Twenty-one planted mistakes: one was missed at first, and after one more check all are found. `npm test` passes. All 28 browser suites pass in both fonts (56 of 56).
 - **Open:** no teacher and no learner has read the new questions, and the sentences changed after the second reading had no other reader. In 9.1 and 16.1 a learner who opens the explanation of the opening question sees part of the way. No study found says whether replacing such questions improves learning. Sources and their gaps: `review/step-questions-2-20270102.md`.
 
+## 2027-01-02 · Integrated Science: 23 "Predict first" questions that the model answered too early
+
+- **What was wrong:** the same as in the three accounting steps below. One model serves all four steps of a lesson, so it can show the answer of a later step before the question is asked. All 23 such questions in Integrated Science are changed.
+- **Nineteen keep their question:** the part of the model that answers it waits until the step is predicted, and a line under the model says what will come. "I'm not sure yet" counts as a prediction. Some controls wait, too: the eagles and the recovery plans of lesson 8, for example. A learner who goes ahead finds the parts of the steps before as well.
+- **Four have a new question:** 3.4, 11.2, 14.4 and 23.4, where the answer stood in a text or a model that an earlier step needs.
+- **Saved records:** predictions saved for the four earlier questions stay with those questions and their answers. No record is rewritten. A lesson that was never opened starts with today's settings of its model; an opened one keeps its own.
+- **Checked:** three AI readers saw only what the page shows. The first two found two real faults, the Punnett square of 16.2 and a line about 18.3; after the repair the third read the three changed lessons again and found no answer given away. `npm test` passes. The 28 browser suites are still running; their result follows.
+- **Open:** no study was found on hiding a part of a model until it is needed, so no gain in learning is claimed. No teacher and no learner has read the changes. The AI readers also found four older faults (the activities of 3.2, 18.2 and 23.3, and a sentence in lesson 6), which are not changed. List, sources and their gaps: second part of `review/model-answers-early-20270102.md`.
+
 ## 2027-01-02 · Financial Accounting: three "Predict first" questions that the model answered too early
 
 - **What was wrong:** the four steps of a lesson share one model. It opens in step 1 and stays, so it can show the answer of a later step before the question is asked. All 96 questions of steps 2 to 4 in Financial Accounting and Integrated Science were checked, and 26 had this fault. The three in accounting are changed: 1.2, 5.3 and 5.4.
 - **What changed:** 1.2 and 5.3 have new questions, and the title of 5.3 fits its new one. 5.4 keeps its question; the table that answers it stays closed until step 4 is predicted. In the same model the owner's equity of the balance sheet opens with step 3. "I'm not sure yet" counts as a prediction.
 - **Saved answers:** predictions saved for the earlier questions of 1.2 and 5.3 stay with those questions and their answers. No record is rewritten.
 - **Checked:** two AI readers who saw only the page gave the intended answers and found none stated beforehand; most sentences they objected to are changed, and the record names the two that are not. Eighteen planted mistakes: one was missed at first, and all are found now. `npm test` passes. All 28 browser suites pass in both fonts (56 of 56).
-- **Open:** 23 questions of Integrated Science have the same fault and are not changed yet. The closest study supports guessing before the answer, but no study found tests an answer that stands among many other numbers, so no gain in learning is claimed. No teacher and no learner has read the new questions. List, sources and their gaps: `review/model-answers-early-20270102.md`.
+- **Open:** 23 questions of Integrated Science had the same fault; they were changed afterwards (entry above). The closest study supports guessing before the answer, but no study found tests an answer that stands among many other numbers, so no gain in learning is claimed. No teacher and no learner has read the new questions. List, sources and their gaps: `review/model-answers-early-20270102.md`.
 
 ## 2027-01-02 · Integrated Science: three new "Predict first" questions
 

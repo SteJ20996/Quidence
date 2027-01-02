@@ -64,8 +64,13 @@ function taskHtml(t){
 }
 function select(name,label,options,value){return`<label class="control-label" for="lab-${name}">${label}<select id="lab-${name}" data-lab="${name}">${options.map(([v,t])=>`<option value="${v}" ${String(value)===String(v)?'selected':''}>${t}</option>`).join('')}</select></label>`;}
 function slider(name,label,min,max,inc,value){return`<label class="control-label" for="lab-${name}">${label}<span class="range-row"><input id="lab-${name}" data-lab="${name}" type="range" min="${min}" max="${max}" step="${inc}" value="${value}"><output id="out-${name}" for="lab-${name}">${value}</output></span></label>`;}
-function controls(){return lesson().controls.map(c=>c.options?`<label class="control-label${c.wide?' wide':''}" for="lab-${c.name}">${esc(c.label)}<select id="lab-${c.name}" data-lab="${c.name}" ${c.numeric?'data-numeric="true"':''}>${c.options.map(([v,t])=>`<option value="${v}" ${String(state.labs[state.lessonIndex][c.name])===String(v)?'selected':''}>${esc(t)}</option>`).join('')}</select></label>`:slider(c.name,esc(c.label),c.min,c.max,c.step,state.labs[state.lessonIndex][c.name])).join('');}
-function explorer(){return`<article class="card explorer"><p class="eyebrow">CHANGE · COMPARE · EXPLAIN</p><h2>Explore the example.</h2><div class="lab-controls">${controls()}</div>${lesson().motion?`<div class="motion-controls"><button type="button" class="btn primary" id="play-motion" data-action="play-motion" aria-pressed="false">Play animation</button><p id="motion-note" class="tiny" role="status">Watch the change, then pause or use a control.</p></div>`:''}<div id="live-readout" class="lab-readout" role="status" aria-live="polite" aria-atomic="true"></div><div id="lab-graphs"></div><div id="lab-formula" class="formula-box"></div><p id="lab-note" class="tiny"></p><p class="tiny">Controls explore the example; they do not submit an answer.</p>${button('reset-lab','Reset this example','quiet small')}</article>`;}
+// Which steps of this lesson have a saved (or skipped) prediction. A part of the model that answers the prediction of a
+// later step waits for it (assets/accounting-models.js, assets/science-models.js), and so does a control with a step in
+// `from`: it appears once that step, or one after it, is predicted.
+const predicted=()=>lesson().steps.map((_,k)=>!!state.lessons[state.lessonIndex].stepPredictions?.[k]);
+const openControls=()=>lesson().controls.filter(c=>!c.from||!C.predictFirst||predicted().slice(c.from-1).some(Boolean));
+function controls(){return openControls().map(c=>c.options?`<label class="control-label${c.wide?' wide':''}" for="lab-${c.name}">${esc(c.label)}<select id="lab-${c.name}" data-lab="${c.name}" ${c.numeric?'data-numeric="true"':''}>${c.options.map(([v,t])=>`<option value="${v}" ${String(state.labs[state.lessonIndex][c.name])===String(v)?'selected':''}>${esc(t)}</option>`).join('')}</select></label>`:slider(c.name,esc(c.label),c.min,c.max,c.step,state.labs[state.lessonIndex][c.name])).join('');}
+function explorer(){return`<article class="card explorer"><p class="eyebrow">CHANGE · COMPARE · EXPLAIN</p><h2>Explore the example.</h2><div class="lab-controls">${controls()}</div>${lesson().motion?`<div class="motion-controls"><button type="button" class="btn primary" id="play-motion" data-action="play-motion" aria-pressed="false">Play animation</button><p id="motion-note" class="tiny" role="status">Watch the change, then pause or use a control.</p></div>`:''}<div id="live-readout" class="lab-readout" role="status" aria-live="polite" aria-atomic="true"></div><div id="lab-graphs"></div><div id="lab-formula" class="formula-box"></div><p id="lab-note" class="tiny"></p>${openControls().length?`<p class="tiny">Controls explore the example; they do not submit an answer.</p>${button('reset-lab','Reset this example','quiet small')}`:''}</article>`;}
 function activityHtml(s,predicted){
  if(!s.activity)return`<h3>Try this</h3><p>${esc(s.try)}</p>`;
  const a=s.activity;
@@ -156,7 +161,7 @@ if(window.addEventListener)window.addEventListener('pagehide',()=>stopMotion('pa
 if(document.addEventListener)document.addEventListener('visibilitychange',()=>{if(document.hidden)stopMotion('hidden');});
 function updateExplorer(){
  if(state.view!=='lesson'||state.stage!=='learn'||blocked||!document.getElementById('lab-graphs'))return;
- const l=state.labs[state.lessonIndex],rendered=G.lab(C.MODULE,state.lessonIndex,l,C.predictFirst?lesson().steps.map((_,k)=>!!state.lessons[state.lessonIndex].stepPredictions?.[k]):undefined);
+ const l=state.labs[state.lessonIndex],rendered=G.lab(C.MODULE,state.lessonIndex,l,C.predictFirst?predicted():undefined);
  document.getElementById('lab-graphs').innerHTML=rendered.graph;
  document.getElementById('live-readout').textContent=rendered.readout;
  document.getElementById('lab-formula').textContent=rendered.formula;
@@ -259,7 +264,7 @@ app.addEventListener('click',event=>{
  else if(action==='step')step=i;
  else if(action==='prev-step'){if(step>0)step--;else state.stage='predict';}
  else if(action==='next-step'){if(step<3)step++;else if(state.lessons[state.lessonIndex].seenSteps.length===4){state.stage='check';state.questionIndex=0;}}
- else if(action==='reset-lab'){state.labs[state.lessonIndex]=E.defaultLabs()[state.lessonIndex];render();document.getElementById('lab-'+lesson().controls[0].name).focus();return;}
+ else if(action==='reset-lab'){state.labs[state.lessonIndex]=E.defaultLabs()[state.lessonIndex];render();document.getElementById('lab-'+openControls()[0].name).focus();return;}
  else if(action==='phase'){openPart(b.dataset.phase);return;}
  else if(action==='relearn'){state.stage='learn';step=0;}
  else if(action==='revise'){state.stage='check';state.questionIndex=i;}

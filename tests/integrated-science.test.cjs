@@ -146,10 +146,11 @@ test('the complete course flow saves answers and reasoning, reloads, groups less
   // Each step opens after a prediction; "not sure" counts.
   h.click('skip-step-prediction');
   const before=JSON.stringify(h.saved().records);
-  for(const c of lesson.controls)h.lab(c.name,c.options?c.options[c.options.length-1][0]:c.max);
-  assert.doesNotMatch(h.app.innerHTML,/NaN/);
-  assert.equal(JSON.stringify(h.saved().records),before,'Moving a slider is not an answer');
-  for(let j=0;j<4;j++){if(j)h.click('skip-step-prediction');h.click('next-step');}
+  // A control that would answer a later step comes with that step (from); every control is moved once.
+  const move=step=>{for(const c of lesson.controls)if((c.from||1)===step)h.lab(c.name,c.options?c.options[c.options.length-1][0]:c.max);
+   assert.doesNotMatch(h.app.innerHTML,/NaN/);assert.equal(JSON.stringify(h.saved().records),before,'Moving a slider is not an answer');};
+  move(1);
+  for(let j=0;j<4;j++){if(j){h.click('skip-step-prediction');move(j+1);}h.click('next-step');}
   for(const task of lesson.checks){h.choose(task.correct[0]);h.input('explanation','The model shows it: '+task.explanation.slice(0,40));h.submit();h.submit();}
  }
  h.click('continue');
@@ -309,7 +310,7 @@ test('a record saved before lesson 8 had chance controls opens with the plan in 
  for(let j=0;j<4;j++){h.click('skip-step-prediction');h.click('next-step');}
  for(const t of C.LESSONS[0].checks){h.choose(t.correct[0]);h.input('explanation','Because of '+t.id);h.submit();h.submit();}
  const now=h.saved(),j=C.LESSONS.findIndex(l=>l.short==='Recovering a population');
- const old=JSON.parse(JSON.stringify(now));delete old.labs[j].start;delete old.labs[j].chance;old.labs[j].eagles=40;old.labs[j].plan='both';
+ const old=JSON.parse(JSON.stringify(now));delete old.labs[j].start;delete old.labs[j].chance;old.labs[j].eagles=40;old.labs[j].plan='both';old.lessons[j].seenSteps=[0];
  const up=h.E.hydrate(JSON.parse(JSON.stringify(old)));
  assert(up,'the record opens');assert.deepEqual(up.records,old.records);assert.deepEqual(up.labs[j],{eagles:40,plan:'both',start:10,chance:'off'});
 });
@@ -626,7 +627,7 @@ test('a record saved before lesson 16 had a sample control opens with sample 1 a
  for(let j=0;j<4;j++){h.click('skip-step-prediction');h.click('next-step');}
  for(const t of C.LESSONS[0].checks){h.choose(t.correct[0]);h.input('explanation','Because of '+t.id);h.submit();h.submit();}
  const now=h.saved(),j=C.LESSONS.findIndex(l=>l.short==='Inheritance');
- const old=JSON.parse(JSON.stringify(now));delete old.labs[j].sample;old.labs[j].offspring='100';
+ const old=JSON.parse(JSON.stringify(now));delete old.labs[j].sample;old.labs[j].offspring='100';old.lessons[j].seenSteps=[0];
  const up=h.E.hydrate(JSON.parse(JSON.stringify(old)));
  assert.equal(Object.keys(old.records).length,3,'the record holds the three answers');assert(up,'the record opens');assert.deepEqual(up.records,old.records);assert.equal(up.labs[j].sample,1);assert.equal(up.labs[j].offspring,'100','a saved setting is kept');
 });

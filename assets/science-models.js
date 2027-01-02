@@ -38,7 +38,7 @@ function warming(co2){const doublings=Math.log2(co2/CO2.base);return{doublings,f
 // phone may push the crest's label down there, and the rain falls from it onto the slope. Where a cloud forms, the wet
 // windward slope is drawn green and the dry far side tan; with no cloud both are bare rock.
 let cloudSerial=0;
-function mountain(s,v){
+function mountain(s,v,far=true){
  const X0=60,X1=460,crestX=260,ground=250,kmPx=45,top=ground-s.height*kmPx,y=h=>ground-h*kmPx,slopeX=(h,side)=>side<0?X0+(crestX-X0)*h/s.height:X1-(X1-crestX)*h/s.height;
  const A=M.art,surface=x=>x<=crestX?ground-(ground-top)*(x-X0)/(crestX-X0):top+(ground-top)*(x-crestX)/(X1-crestX);
  let sc=`<path d="M20 ${ground}H${X0}V${ground+6}H20Z" ${A.tint('sea')}/><path d="M20 ${ground}H${X0}" stroke="#3e6aa0" stroke-width="2"/>`;
@@ -59,8 +59,8 @@ function mountain(s,v){
   // phone: at 4 units it was under 2 px there, too thin to keep the cloud's outline off the letters.
   b+=`<text x="44" y="${cy-6}" class="tick" stroke="#fff" stroke-width="5" stroke-linejoin="round" paint-order="stroke">cloud base ${fmt(v.base)} km</text>`;}
  const label=(x,yy,t)=>`<text x="${x}" y="${yy}" text-anchor="middle" font-size="14" fill="#263c5b">${esc(t)}</text>`;
- b+=label(X0,ground+22,'coast '+fmt(s.temperature)+' °C')+label(crestX,top-10,'crest '+fmt(v.crest)+' °C').replace('<text ','<text stroke="#fff" stroke-width="5" stroke-linejoin="round" paint-order="stroke" ')+label(X1,ground+22,'far side '+fmt(v.far)+' °C');
- return M.graphic('Air crossing a mountain range',`A ${s.height} km range. Air reaches the crest at ${fmt(v.crest)} °C and the far side at ${fmt(v.far)} °C.${v.cloud?` A cloud forms above ${fmt(v.base)} km over the windward slope and rain falls there: that slope is drawn green and the dry far side tan.`:' No cloud forms.'} Heights are to scale; widths are not.`,b);
+ b+=label(X0,ground+22,'coast '+fmt(s.temperature)+' °C')+label(crestX,top-10,'crest '+fmt(v.crest)+' °C').replace('<text ','<text stroke="#fff" stroke-width="5" stroke-linejoin="round" paint-order="stroke" ')+label(X1,ground+22,'far side'+(far?' '+fmt(v.far)+' °C':''));
+ return M.graphic('Air crossing a mountain range',`A ${s.height} km range. Air reaches the crest at ${fmt(v.crest)} °C${far?` and the far side at ${fmt(v.far)} °C`:''}.${v.cloud?` A cloud forms above ${fmt(v.base)} km over the windward slope and rain falls there: that slope is drawn green and the dry far side tan.`:' No cloud forms.'} Heights are to scale; widths are not.`,b);
 }
 // Grade 7. Substances at sea-level pressure (CRC Handbook): molar mass in atomic mass units, melting and boiling points
 // in °C. Carbon dioxide has no liquid state at this pressure: it turns from solid to gas at −78.5 °C.
@@ -336,16 +336,28 @@ function cross(p1,p2,n,sample=1){
 // the letters 12 over the square, and each bar has its name and its share on two lines over it, 34 units apart and 14
 // over the bar, in a column wide enough for "1,000 of 1,000 (100%)". On a 320 px phone, with less room between them, a
 // share was pushed down onto its bar's outline, and the parents' label pushed the letters under it onto the square.
-function punnett(s,v){
+// Before step 2 the picture shows the two parents only. The square itself would show that one box in four is white.
+const blossom=alleles=>alleles==='pp'?'white':'purple';
+function parents(s){
+ const plant=(x,name,alleles)=>{const white=blossom(alleles)==='white',petal=white?'#ffffff':'#7a4bc2';let b=`<text x="${x}" y="34" text-anchor="middle" font-size="14" fill="#52647b">${name}</text>`;
+  for(let k=0;k<5;k++){const a=(k*72-90)*Math.PI/180;b+=`<circle cx="${(x+21*Math.cos(a)).toFixed(1)}" cy="${(90+21*Math.sin(a)).toFixed(1)}" r="16" fill="${petal}" stroke="#52647b"/>`;}
+  b+=`<circle cx="${x}" cy="90" r="9" fill="#f2c14e" stroke="#52647b"/><text x="${x}" y="156" text-anchor="middle" font-size="14" fill="#263c5b">${white?'white flowers':'purple flowers'}</text>`;
+  for(let k=0;k<2;k++)b+=`<rect x="${x-46+48*k}" y="176" width="44" height="44" rx="6" fill="${alleles[k]==='P'?'#e6dcf6':'#f4f6f8'}" stroke="#52647b"/><text x="${x-24+48*k}" y="205" text-anchor="middle" font-size="18" font-weight="700" fill="#263c5b">${alleles[k]}</text>`;
+  return b+`<text x="${x}" y="246" text-anchor="middle" font-size="14" fill="#52647b">its two alleles</text>`;};
+ return M.graphic('Two parent plants',`First parent ${s.parent1}: ${blossom(s.parent1)} flowers. Second parent ${s.parent2}: ${blossom(s.parent2)} flowers.`,plant(140,'first parent',s.parent1)+plant(380,'second parent',s.parent2));
+}
+function punnett(s,v,expected=true,counted=true){
+ if(!expected)return parents(s);
  const x0=60,y0=70,c=70;let b=`<text x="${x0+c}" y="${y0-46}" text-anchor="middle" font-size="13" fill="#52647b">first parent ${s.parent1}</text><text x="${x0-34}" y="${y0+c}" text-anchor="middle" font-size="13" fill="#52647b" transform="rotate(-90 ${x0-34} ${y0+c})">second parent ${s.parent2}</text>`;
  for(let i=0;i<2;i++){b+=`<text x="${x0+c/2+i*c}" y="${y0-12}" text-anchor="middle" font-size="16" font-weight="700" fill="#263c5b">${s.parent1[i]}</text><text x="${x0-12}" y="${y0+c/2+i*c+6}" text-anchor="middle" font-size="16" font-weight="700" fill="#263c5b">${s.parent2[i]}</text>`;}
  for(let i=0;i<2;i++)for(let j=0;j<2;j++){const g=[s.parent1[i],s.parent2[j]].sort().join(''),white=g==='pp';b+=`<rect x="${x0+i*c}" y="${y0+j*c}" width="${c}" height="${c}" fill="${white?'#f4f6f8':'#e6dcf6'}" stroke="#52647b"/><circle cx="${x0+i*c+c/2}" cy="${y0+j*c+24}" r="11" fill="${white?'#ffffff':'#7a4bc2'}" stroke="#52647b"/><text x="${x0+i*c+c/2}" y="${y0+j*c+58}" text-anchor="middle" font-size="15" fill="#263c5b">${g}</text>`;}
  // Expected and counted shares of white flowers.
  const bx=240,bw=250,line=(y,label,size=13,fill='#263c5b')=>`<text x="${bx}" y="${y}" font-size="${size}" fill="${fill}">${esc(label)}</text>`,bar=(y,name,value,share)=>line(y-48,name)+line(y-14,value)+`<rect x="${bx}" y="${y}" width="${bw}" height="18" fill="#e6dcf6" stroke="#52647b"/><rect x="${bx+bw*(1-share)}" y="${y}" width="${bw*share}" height="18" fill="#ffffff" stroke="#52647b"/>`;
- const n=Number(s.offspring),counted=n?v.white/n:0;
- b+=bar(108,'Expected white:',fmt(100*v.expected.pp)+'%',v.expected.pp)+bar(210,'Counted white:',`${v.white.toLocaleString('en-US')} of ${n.toLocaleString('en-US')} (${fmt(100*counted)}%)`,counted);
- b+=line(256,'purple shaded,',12,'#52647b')+line(284,'white unshaded',12,'#52647b');
- return M.graphic('Punnett square and counted offspring',`${s.parent1} × ${s.parent2}: expected ${fmt(100*(1-v.expected.pp))}% purple and ${fmt(100*v.expected.pp)}% white. Counted ${v.purple.toLocaleString('en-US')} purple and ${v.white.toLocaleString('en-US')} white of ${n.toLocaleString('en-US')}.`,b);
+ const n=Number(s.offspring),share=n?v.white/n:0;
+ b+=bar(108,'Expected white:',fmt(100*v.expected.pp)+'%',v.expected.pp);
+ if(counted)b+=bar(210,'Counted white:',`${v.white.toLocaleString('en-US')} of ${n.toLocaleString('en-US')} (${fmt(100*share)}%)`,share);
+ const key=counted?256:154;b+=line(key,'purple shaded,',12,'#52647b')+line(key+28,'white unshaded',12,'#52647b');
+ return M.graphic(counted?'Punnett square and counted offspring':'Punnett square',`${s.parent1} × ${s.parent2}: expected ${fmt(100*(1-v.expected.pp))}% purple and ${fmt(100*v.expected.pp)}% white.${counted?` Counted ${v.purple.toLocaleString('en-US')} purple and ${v.white.toLocaleString('en-US')} white of ${n.toLocaleString('en-US')}.`:''}`,b);
 }
 // Body temperature with negative feedback, minute by minute for 2 hours. Without control the body settles at the air
 // temperature plus 12 °C (heat from cells against heat lost to the air); feedback pushes back toward the 37 °C set point.
@@ -364,7 +376,7 @@ function uphill(warming,peak,low,width){
 }
 // On a phone (12 px) the heights need about 60 units left of the mountain, and the key goes under it, a line each: at
 // the top right a tall mountain's slope runs through it. The picture is 330 units tall.
-function mountainBand(s,v){
+function mountainBand(s,v,moved=true,left=true){
  const base=250,kmPx=46,X0=72,X1=480,cx=(X0+X1)/2,y=z=>base-z*kmPx,half=z=>(X1-X0)/2*(1-z/s.peak),top=y(s.peak);
  const band=(z1,z2,paint)=>{const a=Math.min(z1,s.peak),c=Math.min(z2,s.peak);if(a>=c)return'';return`<path d="M${cx-half(a)} ${y(a)}L${cx-half(c)} ${y(c)}L${cx+half(c)} ${y(c)}L${cx+half(a)} ${y(a)}Z" ${paint}/>`;};
  // Today's band is a tint between its dashed edges; the band after warming has an outline of its own, as it may
@@ -375,7 +387,7 @@ function mountainBand(s,v){
  b=M.art.scene(b);
  for(const z of[1,2,3,4])if(z<=s.peak)b+=`<path d="M${X0-6} ${y(z)}h6" stroke="#8391a5"/><text x="${X0-10}" y="${y(z)+4}" text-anchor="end" font-size="12" fill="#52647b">${z} km</text>`;
  b+=`<text x="${cx}" y="284" text-anchor="middle" font-size="13" fill="#3e6aa0">dashed: band today</text><text x="${cx}" y="314" text-anchor="middle" font-size="13" fill="#087f76">green: band after ${fmt(s.warming)} °C</text>`;
- return M.graphic('A species’ band on a mountain',`A ${fmt(s.peak)} km mountain. Today the species lives from ${fmt(s.low)} to ${fmt(s.low+s.width)} km. After ${fmt(s.warming)} °C of warming the band moves up ${fmt(1000*v.shift)} m${v.gone?' and passes the summit':''}; ${fmt(100*v.share)}% of today’s area is left.`,b,{height:330});
+ return M.graphic('A species’ band on a mountain',`A ${fmt(s.peak)} km mountain. Today the species lives from ${fmt(s.low)} to ${fmt(s.low+s.width)} km. ${moved?`After ${fmt(s.warming)} °C of warming the band moves up ${fmt(1000*v.shift)} m${v.gone?' and passes the summit':''}${left?`; ${fmt(100*v.share)}% of today’s area is left`:''}.`:`The green band shows where the same temperatures are after ${fmt(s.warming)} °C of warming.`}`,b,{height:330});
 }
 // Chemistry in the Earth System. Fuels: formula counts, molar masses (g/mol, from C 12.011, H 1.008, O 15.999) and
 // lower heating values (kJ/mol, with water as vapor). Bonds broken and formed for one mole of fuel, with average bond
@@ -487,12 +499,18 @@ function seawater(ppm,added=0){
  h=bisect(h=>{const x=split(h);return x.hco3+2*x.co3+otherAlkalinity(h)-alkalinity;});
  return{pH:-Math.log10(h),h,...split(h),dic,alkalinity};
 }
-function model(index,s){
+// A lesson's model opens with its first step, before the predictions of the later ones. predicted says which steps have a
+// saved prediction (without it everything shows): what answers a later prediction waits for that step, or for one after
+// it, so that whoever goes ahead finds what the step needs. Each closed part says so in a line before the note.
+function model(index,s,predicted){
+ const open=step=>!predicted||predicted.slice(step-1).some(Boolean),later=(...lines)=>lines.filter(([step])=>!open(step)).map(([step,adds])=>`Step ${step} ${adds} `).join('');
+ // A line drawn only up to the setting, until its step opens.
+ const upTo=(step,x0,fn)=>open(step)?fn:x=>x<=x0?fn(x):null;
  if(index===18){const v=combustion(s.fuel,s.grams);
-  return{graph:bondBars(v)+M.table('Masses in the reaction',['Substance','Mass (g)'],[[v.formula+' burned',fmt(s.grams)],['O₂ used',fmt(v.o2)],['CO₂ made',fmt(v.co2)],['H₂O made',fmt(v.h2o)]],''),
-   readout:`${fmt(s.grams)} g of ${v.name.toLowerCase()} (${fmt(v.mol)} mol) + ${fmt(v.o2)} g of oxygen → ${fmt(v.co2)} g of carbon dioxide + ${fmt(v.h2o)} g of water · Energy released about ${fmt(v.energy)} kJ, ${fmt(v.perGram)} kJ per gram · ${fmt(v.perMJ)} g of carbon dioxide per megajoule`,
-   formula:{methane:'CH₄ + 2 O₂ → CO₂ + 2 H₂O',octane:'2 C₈H₁₈ + 25 O₂ → 16 CO₂ + 18 H₂O',ethanol:'C₂H₆O + 3 O₂ → 2 CO₂ + 3 H₂O'}[s.fuel]+'. Moles = mass ÷ molar mass; molar masses: C 12.011, H 1.008, O 15.999 g/mol. Energy released = bonds formed − bonds broken.',
-   note:'Complete burning, with the water produced as vapor. Average bond energies give an estimate within a few percent of the measured value. Gasoline is a mixture; octane stands in for it.'};}
+  return{graph:(open(3)?bondBars(v):'')+M.table('Masses in the reaction',['Substance','Mass (g)'],[[v.formula+' burned',fmt(s.grams)],['O₂ used',fmt(v.o2)],['CO₂ made',fmt(v.co2)],['H₂O made',fmt(v.h2o)]],''),
+   readout:`${fmt(s.grams)} g of ${v.name.toLowerCase()} (${fmt(v.mol)} mol) + ${fmt(v.o2)} g of oxygen → ${fmt(v.co2)} g of carbon dioxide + ${fmt(v.h2o)} g of water · Energy released about ${fmt(v.energy)} kJ, ${fmt(v.perGram)} kJ per gram${open(4)?` · ${fmt(v.perMJ)} g of carbon dioxide per megajoule`:''}`,
+   formula:{methane:'CH₄ + 2 O₂ → CO₂ + 2 H₂O',octane:'2 C₈H₁₈ + 25 O₂ → 16 CO₂ + 18 H₂O',ethanol:'C₂H₆O + 3 O₂ → 2 CO₂ + 3 H₂O'}[s.fuel]+'. Moles = mass ÷ molar mass; molar masses: C 12.011, H 1.008, O 15.999 g/mol.'+(open(3)?' Energy released = bonds formed − bonds broken.':''),
+   note:later([3,'adds a picture that shows where the energy comes from.'],[4,'compares the fuels for the same amount of energy.'])+'Complete burning, with the water produced as vapor. '+(open(3)?'Average bond energies give an estimate within a few percent of the measured value. ':'')+'Gasoline is a mixture; octane stands in for it.'};}
  if(index===19){const v=mixing(s.object,s.hotMass,s.hotTemp,s.coldMass,s.coldTemp);
   return{graph:thermometers(s,v),
    readout:`${s.hotMass} g of ${s.object==='water'?'water':s.object} at ${s.hotTemp} °C + ${s.coldMass} g of water at ${s.coldTemp} °C → both at ${fmt(v.final)} °C · About ${fmt(v.energy/1000)} kJ moved from hot to cold${s.hotTemp>v.final?` · The hot sample gave off ${fmt(v.energy/1000/(s.hotTemp-v.final))} kJ for each degree it cooled`:''}`,
@@ -506,24 +524,24 @@ function model(index,s){
  if(index===21){const b=Number(s.barrier),r=rate(s.temperature,s.concentration,b),plus10=rate(s.temperature+10,s.concentration,b)/r,
    big=x=>{if(x<1000)return fmt(x);const e=Math.floor(Math.log10(x)),m=Math.round(x/10**e*10)/10;return(m===10?'1':fmt(m))+' × 10'+String(m===10?e+1:e).replace(/./g,d=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[d]);},
    compare=[40,50,80].filter(x=>x!==b).map(o=>{const lo=Math.min(o,b),hi=Math.max(o,b);return`${lo} kJ/mol is ${big(barrierRatio(s.temperature,lo,hi))} times as fast as ${hi} kJ/mol`;}).join('; ');
-  return{graph:M.cartesian('How the rate grows with temperature',[{label:`${s.barrier} kJ/mol at ${fmt(s.concentration)} mol/L`,prefix:'Line: ',fn:t=>rate(t,s.concentration,b)}],{xmin:0,xmax:60,ymin:0,ymax:60,xlabel:'Temperature (°C)',ylabel:'Rate (× rate at 25 °C, 1 mol/L)',point:[s.temperature,r],left:80,xticks:[0,10,20,30,40,50,60],yticks:[0,10,20,30,40,50,60]}),
-   readout:`${s.temperature} °C, ${fmt(s.concentration)} mol/L, activation energy ${s.barrier} kJ/mol: ${fmt(r)} × this reaction’s rate at 25 °C and 1 mol/L · 10 °C warmer: ${fmt(plus10)} × faster · Same temperature, different barriers: ${compare}`,
+  return{graph:M.cartesian('How the rate grows with temperature',[{label:`${s.barrier} kJ/mol at ${fmt(s.concentration)} mol/L${open(2)?'':', up to your setting'}`,prefix:'Line: ',fn:upTo(2,s.temperature,t=>rate(t,s.concentration,b))}],{xmin:0,xmax:60,ymin:0,ymax:60,xlabel:'Temperature (°C)',ylabel:'Rate (× rate at 25 °C, 1 mol/L)',point:[s.temperature,r],left:80,xticks:[0,10,20,30,40,50,60],yticks:[0,10,20,30,40,50,60]}),
+   readout:`${s.temperature} °C, ${fmt(s.concentration)} mol/L, activation energy ${s.barrier} kJ/mol: ${fmt(r)} × this reaction’s rate at 25 °C and 1 mol/L ${open(2)?`· 10 °C warmer: ${fmt(plus10)} × faster `:''}· Same temperature, different barriers: ${compare}`,
    formula:'Rate ∝ concentration × e^(−Ea ÷ RT), with R = 8.314 J/(mol·K) and T in kelvins. The exponential term is the share of collisions with at least the activation energy Ea. Two barriers at the same temperature differ by e^((Ea₁ − Ea₂) ÷ RT).',
-   note:'Each line compares one reaction with itself at 25 °C, so it shows how strongly temperature matters. Different barriers differ far more: at 25 °C a reaction with 40 kJ/mol is about 10 million times as fast as one with 80 kJ/mol, if their collisions are otherwise alike, which is how a catalyst speeds a reaction. A simple reaction whose rate is proportional to one concentration; collisions also become more frequent as particles speed up, by under 2% for each 10 °C, which the lab leaves out.'};}
+   note:later([2,'draws the rest of the line and shows what 10 °C more does to the rate.'])+'Each line compares one reaction with itself at 25 °C, so it shows how strongly temperature matters. Different barriers differ far more: at 25 °C a reaction with 40 kJ/mol is about 10 million times as fast as one with 80 kJ/mol, if their collisions are otherwise alike, which is how a catalyst speeds a reaction. A simple reaction whose rate is proportional to one concentration; collisions also become more frequent as particles speed up, by under 2% for each 10 °C, which the lab leaves out.'};}
  if(index===22){const v=feedback(s.forcing,s.vapor==='on',s.albedo==='on',s.clouds==='on');
   return{graph:M.cartesian('Warming as the feedback loop goes round',[{label:'Total warming after each round',prefix:'Line: ',fn:x=>v.rounds[Math.min(12,Math.floor(x))]}],{xmin:0,xmax:12,ymin:0,ymax:10,xlabel:'Round of the feedback loop',ylabel:'Warming (°C)',point:[12,v.rounds[12]],left:80,xticks:[0,2,4,6,8,10,12],yticks:[0,2,4,6,8,10]}),
    readout:`${fmt(s.forcing)} W/m²: ${fmt(v.first)} °C with no feedbacks · Each round adds ${fmt(100*v.f)}% of the round before · Total ${fmt(v.total)} °C, ${fmt(v.gain)} times the first warming`,
    formula:'First warming = extra energy ÷ 3.22 W/m² per °C. Total = first warming ÷ (1 − f), where f = (sum of the feedbacks that are on) ÷ 3.22. Feedbacks in W/m² per °C: water vapor 1.30 (with the change in how fast air cools with height), ice and snow 0.35, clouds 0.42.',
    note:'Central values from the IPCC’s 2021 assessment. They give about 3.4 °C for doubled carbon dioxide; the IPCC’s best estimate, combining several lines of evidence, is about 3 °C, likely 2.5–4 °C. The model is the eventual warming, after centuries.'};}
- if(index===23){const added=s.added||0,v=seawater(s.co2,added),pre=seawater(280),more=v.h/pre.h,carb=v.co3/pre.co3,top=added?9:8.3;
+ if(index===23){const added=open(4)?s.added||0:0,v=seawater(s.co2,added),pre=seawater(280),more=v.h/pre.h,carb=v.co3/pre.co3,top=added?9:8.3;
   const change=(r,noun)=>r>=1?`${fmt(100*(r-1))}% more ${noun}`:`${fmt(100*(1-r))}% fewer ${noun}`;
   const series=[{label:'pH of seawater in balance with the air',prefix:'Line: ',fn:c=>seawater(c).pH}];
   if(added)series.push({label:`With ${added} µmol/kg of sodium carbonate added`,prefix:'Line: ',fn:c=>seawater(c,added).pH});
   return{graph:M.cartesian('Surface seawater pH against carbon dioxide',series,{xmin:280,xmax:1000,ymin:7.6,ymax:top,xlabel:'Carbon dioxide (ppm)',ylabel:'pH',point:[s.co2,v.pH],left:80,xticks:[280,400,600,800,1000],yticks:added?[7.6,7.8,8,8.2,8.4,8.6,8.8,9]:[7.6,7.7,7.8,7.9,8,8.1,8.2,8.3]})
-    +M.table('Compared with 280 ppm, before industry',['Quantity','At 280 ppm','Now'],[['Sodium carbonate added (µmol/kg)','0',String(added)],['pH',fmt(pre.pH),fmt(v.pH)],['Hydrogen ions','1',fmt(more)+' times'],['Carbonate ions (µmol/kg)',fmt(pre.co3*1e6),fmt(v.co3*1e6)]],''),
-   readout:`${s.co2} ppm${added?` and ${added} µmol/kg of sodium carbonate added`:''}: pH ${v.pH.toFixed(2)} · ${change(more,'hydrogen ions')} than at 280 ppm · Carbonate ions ${fmt(v.co3*1e6)} µmol/kg, ${change(carb,'').trim()} than at 280 ppm`,
-   formula:'pH = −log₁₀[H⁺]. CO₂ + H₂O ⇌ H₂CO₃ ⇌ H⁺ + HCO₃⁻ and H⁺ + CO₃²⁻ ⇌ HCO₃⁻, with seawater’s equilibrium constants at 25 °C. Sodium carbonate, Na₂CO₃, adds carbonate ions: the dissolved carbon rises by the amount added and the alkalinity by twice that.',
-   note:'Surface seawater at 25 °C in balance with the air; sodium carbonate is added afterward, in a closed tank. This model’s pH falls by about 0.1 between 280 ppm and 370 ppm, the level around 2000, close to estimates from measurements (about 0.11 from 1770 to 2000), and by about 0.14 at 420 ppm. Cold polar water holds less carbonate, so it has lost more pH (about 0.16 in the Arctic) and warm tropical water less. Water out of balance with the air, and coastal water affected by upwelling, rivers and living things, varies further.'};}
+    +M.table('Compared with 280 ppm, before industry',['Quantity','At 280 ppm','Now'],[...(open(4)?[['Sodium carbonate added (µmol/kg)','0',String(added)]]:[]),['pH',fmt(pre.pH),fmt(v.pH)],['Hydrogen ions','1',fmt(more)+' times'],...(open(3)?[['Carbonate ions (µmol/kg)',fmt(pre.co3*1e6),fmt(v.co3*1e6)]]:[])],''),
+   readout:`${s.co2} ppm${added?` and ${added} µmol/kg of sodium carbonate added`:''}: pH ${v.pH.toFixed(2)} · ${change(more,'hydrogen ions')} than at 280 ppm${open(3)?` · Carbonate ions ${fmt(v.co3*1e6)} µmol/kg, ${change(carb,'').trim()} than at 280 ppm`:''}`,
+   formula:'pH = −log₁₀[H⁺]. CO₂ + H₂O ⇌ H₂CO₃ ⇌ H⁺ + HCO₃⁻'+(open(3)?' and H⁺ + CO₃²⁻ ⇌ HCO₃⁻':'')+', with seawater’s equilibrium constants at 25 °C.'+(open(4)?' Sodium carbonate, Na₂CO₃, adds carbonate ions: the dissolved carbon rises by the amount added and the alkalinity by twice that.':''),
+   note:later([3,'adds a row for the carbonate ions.'],[4,'adds a control for a test.'])+'Surface seawater at 25 °C in balance with the air'+(open(4)?'; sodium carbonate is added afterward, in a closed tank':'')+'. This model’s pH falls by about 0.1 between 280 ppm and 370 ppm, the level around 2000, close to estimates from measurements (about 0.11 from 1770 to 2000), and by about 0.14 at 420 ppm. Cold polar water '+(open(3)?'holds less carbonate, so it ':'')+'has lost more pH (about 0.16 in the Arctic) and warm tropical water less. Water out of balance with the air, and coastal water affected by upwelling, rivers and living things, varies further.'};}
  if(index===12){const v=foodChain(s.producers,s.efficiency,s.levels);
   return{graph:pyramid(v,s.levels),
    readout:`${v.energy.map((x,k)=>LEVELS[k]+' '+(x>=1?fmt(x):x.toPrecision(2))).join(' → ')} · The top level gets ${100*v.share>=1?fmt(100*v.share):(100*v.share).toPrecision(2)}% of the plants’ energy; the rest leaves the chain, mostly as heat`,
@@ -539,36 +557,36 @@ function model(index,s){
    note:'The model is a smooth curve built from typical values for each station (NOAA Global Monitoring Laboratory). For Mauna Loa, NOAA’s measured monthly means for 2016–2025 are drawn too: the real swing and growth rate vary from year to year. From December 2022 to early July 2023, after Mauna Loa erupted, NOAA measured at Maunakea, 34 km away. Data: Dr. Xin Lan, NOAA Global Monitoring Laboratory (gml.noaa.gov/ccgg/trends), and Dr. Ralph Keeling, Scripps Institution of Oceanography (scrippsco2.ucsd.edu).'};}
  if(index===14){const v=lineages(s.split,s.rate);
   return{graph:alignment(v),
-   readout:`${fmt(s.split)} million years since the shared ancestor · Each lineage changed about ${v.changes} of 1,000 positions · ${v.diff} positions differ (${fmt(100*v.share)}%); 2 × rate × time predicts ${fmt(100*v.expected)}%`,
-   formula:'Expected share that differs ≈ 2 × (share changed per lineage per 10 million years) × (time ÷ 10 million years), while the share is small.',
-   note:'Changes are placed at random, so a position can change twice and a difference can disappear. Real genes change at different rates, and real clocks are checked against dated fossils.'};}
+   readout:`${fmt(s.split)} million years since the shared ancestor ${open(2)?`· Each lineage changed about ${v.changes} of 1,000 positions · ${v.diff} positions differ (${fmt(100*v.share)}%); 2 × rate × time predicts ${fmt(100*v.expected)}%`:`· ${v.diff} of 1,000 positions differ`}`,
+   formula:!open(2)?'A position differs when the two sequences hold different letters there.':'Expected share that differs ≈ 2 × (share changed per lineage per 10 million years) × (time ÷ 10 million years), while the share is small.',
+   note:later([2,'shows how to work out the share of positions that differ.'])+'Changes are placed at random, so a position can change twice and a difference can disappear. Real genes change at different rates, and real clocks are checked against dated fossils.'};}
  if(index===15){const n=Number(s.offspring),v=cross(s.parent1,s.parent2,n,Number(s.sample)||1);
-  return{graph:punnett(s,v),
-   readout:`${s.parent1} × ${s.parent2}: expected PP ${fmt(100*v.expected.PP)}%, Pp ${fmt(100*v.expected.Pp)}%, pp ${fmt(100*v.expected.pp)}%, so ${fmt(100*(1-v.expected.pp))}% purple · Counted ${n.toLocaleString('en-US')} offspring: ${v.purple.toLocaleString('en-US')} purple, ${v.white.toLocaleString('en-US')} white (${fmt(100*v.white/n)}% white)`,
-   formula:'Each parent passes on one allele, each with a chance of 1/2. The chance of a combination is the product: for Pp × Pp, pp has a chance of 1/2 × 1/2 = 1/4.',
-   note:'The counts are a random sample drawn by the computer. Each sample number gives its own sample, the same one each time, so a result can be checked again. Real crosses also depend on how many seeds grow.'};}
+  return{graph:punnett(s,v,open(2),open(3)),
+   readout:`${open(2)?`${s.parent1} × ${s.parent2}: expected PP ${fmt(100*v.expected.PP)}%, Pp ${fmt(100*v.expected.Pp)}%, pp ${fmt(100*v.expected.pp)}%, so ${fmt(100*(1-v.expected.pp))}% purple`:`First parent ${s.parent1}: ${blossom(s.parent1)} flowers · Second parent ${s.parent2}: ${blossom(s.parent2)} flowers`}${open(3)?` · Counted ${n.toLocaleString('en-US')} offspring: ${v.purple.toLocaleString('en-US')} purple, ${v.white.toLocaleString('en-US')} white (${fmt(100*v.white/n)}% white)`:''}`,
+   formula:open(2)?'Each parent passes on one allele, each with a chance of 1/2. The chance of a combination is the product: for Pp × Pp, pp has a chance of 1/2 × 1/2 = 1/4.':'One P is enough for purple flowers. Only pp gives white flowers.',
+   note:!open(3)?later([2,'crosses the two plants and shows which offspring to expect.'],[3,'adds a sample of offspring to count.']).trim():'The counts are a random sample drawn by the computer. Each sample number gives its own sample, the same one each time, so a result can be checked again. Real crosses also depend on how many seeds grow.'};}
  if(index===16){const v=body(s.air,s.feedback),state=v.final>=40?' · heat stroke danger':v.final<35?' · hypothermia':'';
   return{graph:M.cartesian(`Core temperature in ${s.air} °C air`,[{label:`Feedback: ${s.feedback}`,fn:x=>curve(v.series)(x)},{label:'Set point, 37 °C',fn:()=>BODY.setPoint}],{xmin:0,xmax:120,ymin:10,ymax:60,xlabel:'Minutes',ylabel:'Core temperature (°C)',left:80,xticks:[0,30,60,90,120],yticks:[10,20,30,37,50,60]}),
    readout:`Air ${s.air} °C, feedback ${s.feedback}: core temperature after 2 hours ${fmt(v.final)} °C, ${fmt(Math.abs(v.final-BODY.setPoint))} °C ${v.final>=BODY.setPoint?'above':'below'} the set point${state}`,
    formula:'Each minute: change = 0.002 × (air − core) + 0.024 + feedback × (37 − core). Feedback strength: none 0, weak 0.01, normal 0.04, strong 0.12.',
    note:'A made-up model of a person at rest without clothes or shelter, roughly at the speed of a real body. Real feedback is not a straight line: sweating needs water and shivering needs food, and both have limits. A core above about 42 °C is fatal.'};}
  if(index===17){const v=uphill(s.warming,s.peak,s.low,s.width);
-  return{graph:mountainBand(s,v),
-   readout:v.above?`The band today starts at or above the ${fmt(s.peak)} km summit: lower the band or raise the mountain.`:`Band today ${fmt(s.low)}–${fmt(Math.min(s.low+s.width,s.peak))} km · After ${fmt(s.warming)} °C: ${v.gone?'above the summit, so no suitable area is left':`${fmt(v.z1)}–${fmt(v.top)} km`}, moved up ${fmt(1000*v.shift)} m · Area left ${fmt(100*v.share)}% of today’s`,
-   formula:'Move uphill = warming ÷ 6.5 °C per km. On a cone, the area above height z is proportional to (summit − z)², so a band’s area is (summit − bottom)² − (summit − top)².',
-   note:'A cone-shaped mountain with a steady cooling rate. Real slopes differ in shape, sun, soil and moisture, and species respond to more than average temperature.'};}
+  return{graph:mountainBand(s,v,open(2),open(3)),
+   readout:v.above?`The band today starts at or above the ${fmt(s.peak)} km summit: lower the band or raise the mountain.`:`Band today ${fmt(s.low)}–${fmt(Math.min(s.low+s.width,s.peak))} km · ${open(2)?`After ${fmt(s.warming)} °C: ${v.gone?'above the summit'+(open(3)?', so no suitable area is left':''):`${fmt(v.z1)}–${fmt(v.top)} km`}, moved up ${fmt(1000*v.shift)} m`:`Green: where the same temperatures are found after ${fmt(s.warming)} °C of warming`}${open(3)?` · Area left ${fmt(100*v.share)}% of today’s`:''}`,
+   formula:!open(2)?'Air cools by about 6.5 °C for each kilometer up.':'Move uphill = warming ÷ 6.5 °C per km.'+(open(3)?' On a cone, the area above height z is proportional to (summit − z)², so a band’s area is (summit − bottom)² − (summit − top)².':''),
+   note:later([2,'shows how far the band moves.'],[3,'compares how much ground the two bands cover.'])+'A cone-shaped mountain with a steady cooling rate. Real slopes differ in shape, sun, soil and moisture, and species respond to more than average temperature.'};}
  if(index===8){const v=crash(s.mass,s.speed,s.road),road=s.road==='dry'?'dry':'wet',kmh=x=>x/3.6;
-  const graph=s.view==='energy'?M.cartesian('Kinetic energy against speed',[{label:`${s.mass.toLocaleString('en-US')} kg`,fn:x=>s.mass*kmh(x)**2/2000},{label:'1,000 kg, for comparison',fn:x=>1000*kmh(x)**2/2000}],{xmin:0,xmax:130,ymin:0,ymax:2000,xlabel:'Speed (km/h)',ylabel:'Kinetic energy (kJ)',point:[s.speed,v.energy/1000],left:80,xticks:[0,20,40,60,80,100,120],yticks:[0,500,1000,1500,2000]})
+  const graph=s.view==='energy'||!open(2)?M.cartesian('Kinetic energy against speed',[{label:`${s.mass.toLocaleString('en-US')} kg`,fn:x=>s.mass*kmh(x)**2/2000},{label:'1,000 kg, for comparison',fn:x=>1000*kmh(x)**2/2000}],{xmin:0,xmax:130,ymin:0,ymax:2000,xlabel:'Speed (km/h)',ylabel:'Kinetic energy (kJ)',point:[s.speed,v.energy/1000],left:80,xticks:[0,20,40,60,80,100,120],yticks:[0,500,1000,1500,2000]})
    :M.cartesian(`Stopping distance on a ${road} road`,[{label:'Braking distance',fn:x=>kmh(x)**2/(2*v.rate)},{label:'Reaction distance (1.5 s)',fn:x=>kmh(x)*STOP.reaction}],{xmin:0,xmax:130,ymin:0,ymax:170,xlabel:'Speed (km/h)',ylabel:'Distance (m)',point:[s.speed,v.braking],left:80,xticks:[0,20,40,60,80,100,120],yticks:[0,50,100,150]});
   return{graph,
-   readout:`${s.mass.toLocaleString('en-US')} kg at ${s.speed} km/h (${fmt(v.v)} m/s): kinetic energy ${fmt(v.energy/1000)} kJ · Reaction distance ${fmt(v.reaction)} m · Braking distance ${fmt(v.braking)} m · Braking force ${fmt(v.force/1000)} kN`,
-   formula:'Kinetic energy = ½ × mass × speed². Speed in m/s = km/h ÷ 3.6. Reaction distance = speed × 1.5 s. Braking distance = speed² ÷ (2 × braking rate). Braking force = mass × braking rate (force = mass × acceleration, a high school idea).',
-   note:`An ideal stop on a level road, slowing by ${v.rate} m/s every second (${v.rate} m/s²), a typical rate on a ${road} road. Real braking depends on tires, brakes and the road surface, heavy trucks need farther to stop, and reaction times vary from driver to driver.`};}
+   readout:`${s.mass.toLocaleString('en-US')} kg at ${s.speed} km/h (${fmt(v.v)} m/s): kinetic energy ${fmt(v.energy/1000)} kJ${open(2)?` · Reaction distance ${fmt(v.reaction)} m · Braking distance ${fmt(v.braking)} m · Braking force ${fmt(v.force/1000)} kN`:''}`,
+   formula:'Kinetic energy = ½ × mass × speed². Speed in m/s = km/h ÷ 3.6.'+(open(2)?' Reaction distance = speed × 1.5 s. Braking distance = speed² ÷ (2 × braking rate). Braking force = mass × braking rate (force = mass × acceleration, a high school idea).':''),
+   note:!open(2)?later([2,'adds the distances it takes to stop, with a choice of road and of graph.']).trim():`An ideal stop on a level road, slowing by ${v.rate} m/s every second (${v.rate} m/s²), a typical rate on a ${road} road. Real braking depends on tires, brakes and the road surface, heavy trucks need farther to stop, and reaction times vary from driver to driver.`};}
  if(index===9){const v=moon(s.day);
   return{graph:moonView(s,v),
-   readout:`Day ${fmt(s.day)} after new moon: ${v.name} · ${Math.round(100*v.lit)}% of the face we see is lit · Rises at about ${clock(v.rise)}`,
-   formula:'The lit part grows from 0 at new moon to 100% at full moon (day 14.8) and back, following lit fraction = (1 − cos(360° × day ÷ 29.53)) ÷ 2. Rising time ≈ 6 a.m. + 24 hours × day ÷ 29.53.',
-   note:'Not to scale: the Moon is about 30 Earth-widths from Earth, and the Sun about 400 times farther away than the Moon. Rising times are averages; real times shift with the season and the place.'};}
+   readout:`Day ${fmt(s.day)} after new moon: ${v.name} · ${Math.round(100*v.lit)}% of the face we see is lit${open(3)?` · Rises at about ${clock(v.rise)}`:''}`,
+   formula:(open(2)?'The lit part grows from 0 at new moon to 100% at full moon (day 14.8) and back, following lit fraction = (1 − cos(360° × day ÷ 29.53)) ÷ 2.':'The Sun always lights half of the Moon. How much of that half we see depends on where the Moon is.')+(open(3)?' Rising time ≈ 6 a.m. + 24 hours × day ÷ 29.53.':''),
+   note:later([2,'adds a rule for the lit part.'],[3,'shows when the Moon rises.'])+'Not to scale: the Moon is about 30 Earth-widths from Earth, and the Sun about 400 times farther away than the Moon.'+(open(3)?' Rising times are averages; real times shift with the season and the place.':'')};}
  if(index===10){const v=selection(s.ground,s.advantage,s.start),at=g=>Math.round(100*v.series[g]);
   return{graph:M.cartesian(`Dark mice on ${s.ground==='lava'?'dark lava':'pale rock'}`,[{label:'Share of dark mice',prefix:'Line: ',fn:x=>100*curve(v.series)(x)}],{xmin:0,xmax:200,ymin:0,ymax:100,xlabel:'Generation',ylabel:'Dark mice (%)',point:[100,100*v.series[100]],left:80,xticks:[0,50,100,150,200],yticks:[0,25,50,75,100]}),
    readout:`Dark mice: ${s.start}% at the start · ${at(50)}% after 50 generations · ${at(100)}% after 100 · ${at(200)}% after 200 · ${s.ground==='sand'?(s.start>0&&s.advantage>0?'dark fur becomes rarer each generation':'no change'):v.half===null?'never more than half within 200 generations':`more than half from generation ${v.half}`}`,
@@ -578,9 +596,9 @@ function model(index,s){
   const series=[{label:`${s.frequency} Hz, amplitude ${s.amplitude}`,prefix:shown?undefined:'Line: ',fn:signal}];if(shown)series.push({label:'the digital version, one number every 2 ms',fn:t=>signal(2*Math.floor(t/2+1e-9))});
   const numbers=shown?' · First samples: '+[0,2,4,6,8,10].map(t=>{const x=signal(t);return(Math.abs(x)<.005?0:x).toFixed(2).replace('-','−');}).join(', '):'';
   return{graph:M.cartesian('Pressure at one place over 0.1 s',series,{xmin:0,xmax:100,ymin:-4.5,ymax:4.5,xlabel:'Time (ms)',ylabel:'Pressure change',left:80,xticks:[0,25,50,75,100],yticks:[-4,-2,0,2,4]}),
-   readout:`${v.name}, ${s.frequency} Hz: wavelength ${fmt(v.wavelength)} m · One wave every ${fmt(1000*v.period)} ms, ${fmt(v.inWindow)} wave${v.inWindow===1?'':'s'} in 0.1 s · Amplitude ${s.amplitude}: energy ${v.energy} times that of amplitude 1${numbers}`,
-   formula:'Wavelength = speed ÷ frequency. Time for one wave = 1 ÷ frequency. Energy grows with amplitude²: twice the amplitude, four times the energy.',
-   note:'Speeds are typical values: sound speed changes with temperature, and in seawater also with depth and saltiness. The graph shows the wave passing one place over time; ms means thousandths of a second. The samples are drawn far apart so they can be seen; a real hydrophone takes about 256,000 a second.'};}
+   readout:`${v.name}, ${s.frequency} Hz: wavelength ${fmt(v.wavelength)} m · One wave every ${fmt(1000*v.period)} ms, ${fmt(v.inWindow)} wave${v.inWindow===1?'':'s'} in 0.1 s · Amplitude ${s.amplitude}${open(3)?`: energy ${v.energy} times that of amplitude 1`:''}${numbers}`,
+   formula:'Wavelength = speed ÷ frequency. Time for one wave = 1 ÷ frequency.'+(open(3)?' Energy grows with amplitude²: twice the amplitude, four times the energy.':''),
+   note:later([3,'shows how much energy the wave carries.'])+'Speeds are typical values: sound speed changes with temperature, and in seawater also with depth and saltiness. The graph shows the wave passing one place over time; ms means thousandths of a second. The samples are drawn far apart so they can be seen; a real hydrophone takes about 256,000 a second.'};}
  if(index===4){const v=particles(s.substance,s.temperature),state=v.state==='melting'?'at its melting point, solid and liquid together':v.state==='boiling'?'at its boiling point, liquid and gas together':'a '+v.state;
   const counts=Object.entries(v.atoms).map(([e,n])=>n+' '+ELEMENT[e]).join(', ');
   // The notes under the molecule; three elements (ethanol) take two lines. A 12 px line on a 320 px phone is 30 to 32
@@ -595,19 +613,19 @@ function model(index,s){
    note:'The box shows how particles are arranged, not their real size or spacing; every arrow uses the same scale. Speeds are typical values: at any moment some molecules move much faster and some much slower. Molecules are drawn flat, but most, such as methane, are three-dimensional. States are for sea-level pressure.'};}
  if(index===5){const v=reaction(s.reaction,s.times),list=side=>side.parts.map(p=>p.count+' '+p.formula).join(' + ');
   const rows=[['C','Carbon'],['H','Hydrogen'],['O','Oxygen']].map(([e,name])=>[name,String(v.before.atoms[e]),String(v.after.atoms[e])]);
-  return{graph:M.graphic(v.name+': mass before and after',`Before: ${list(v.before)}, ${fmt(v.before.mass)} u. After: ${list(v.after)}, ${fmt(v.after.mass)} u.`,massBars(v))+M.table('Atoms before and after',['Element','Before','After'],rows,''),
+  return{graph:M.graphic(v.name+': mass before and after',`Before: ${list(v.before)}, ${fmt(v.before.mass)} u. After: ${list(v.after)}, ${fmt(v.after.mass)} u.`,massBars(v))+(open(2)?M.table('Atoms before and after',['Element','Before','After'],rows,''):''),
    readout:`Before: ${list(v.before)} = ${fmt(v.before.mass)} u · After: ${list(v.after)} = ${fmt(v.after.mass)} u${v.fromAir?` · Of each sugar molecule’s ${v.fromAir.sugar} u, ${v.fromAir.fromCO2} u (${Math.round(100*v.fromAir.fromCO2/v.fromAir.sugar)}%) came from carbon dioxide`:''}`,
    formula:{photosynthesis:'6 CO₂ + 6 H₂O → C₆H₁₂O₆ + 6 O₂',respiration:'C₆H₁₂O₆ + 6 O₂ → 6 CO₂ + 6 H₂O',methane:'CH₄ + 2 O₂ → CO₂ + 2 H₂O'}[s.reaction]+'. Atom masses, rounded: hydrogen 1, carbon 12, oxygen 16 atomic mass units (u).',
-   note:{photosynthesis:'One reaction, repeated. Experiments show that the oxygen gas comes from the water and the sugar’s oxygen from carbon dioxide; an equation alone cannot show that. Real plants turn sugar into wood, proteins and other substances, and use some of it for their own energy. Atomic masses go beyond grade 7: the atom counts are the core evidence.',respiration:'The overall change only: cells release the energy in many small steps. Atomic masses go beyond grade 7: the atom counts are the core evidence.',methane:'Complete burning only. A flame short of oxygen also makes carbon monoxide and soot. Atomic masses go beyond grade 7: the atom counts are the core evidence.'}[s.reaction]};}
+   note:later([2,'adds a table that counts the atoms.'])+{photosynthesis:'One reaction, repeated. Experiments show that the oxygen gas comes from the water and the sugar’s oxygen from carbon dioxide; an equation alone cannot show that. Real plants turn sugar into wood, proteins and other substances, and use some of it for their own energy. Atomic masses go beyond grade 7: the atom counts are the core evidence.',respiration:'The overall change only: cells release the energy in many small steps. Atomic masses go beyond grade 7: the atom counts are the core evidence.',methane:'Complete burning only. A flame short of oxygen also makes carbon monoxide and soot. Atomic masses go beyond grade 7: the atom counts are the core evidence.'}[s.reaction]};}
  if(index===6){const v=seafloor(s.rate,s.distance);
   return{graph:stripes(s,v),
    readout:`Spreading ${fmt(s.rate)} cm per year on each side = ${fmt(v.kmPerMyr)} km per million years · Sample ${s.distance} km from the ridge: about ${fmt(v.age)} million years old${v.known?`, magnetized ${v.normal?'like today’s field':'opposite to today’s field'}`:''}`,
    formula:'Age = distance ÷ speed. 1 cm per year = 10 km per million years. The dark stripe around the ridge reaches rock 780,000 years old.',
    note:'Real ridges change speed over time, and their stripes are blurred and offset by faults. Stripe ages are rounded from the geomagnetic polarity time scale for the last 5.2 million years.'};}
- if(index===7){const start=s.start??FOX.start,chance=s.chance??'off',v=foxes(s.eagles,s.plan,start),whole=n=>Math.round(n).toLocaleString('en-US'),count=n=>whole(n)+(whole(n)==='1'?' fox':' foxes');
-  const formula=`Each year: foxes next year = foxes + 0.3 × foxes × (1 − foxes ÷ 1,500) − foxes taken by eagles + foxes released. Eagles arrive in year 5; the plan starts in year ${start}.`;
+ if(index===7){const start=open(3)?s.start??FOX.start:FOX.start,chance=open(3)?s.chance??'off':'off',plan=open(3)?s.plan:'none',eagles=open(2)?s.eagles:0,v=foxes(eagles,plan,start),whole=n=>Math.round(n).toLocaleString('en-US'),count=n=>whole(n)+(whole(n)==='1'?' fox':' foxes');
+  const formula=`Each year: foxes next year = foxes + 0.3 × foxes × (1 − foxes ÷ 1,500) ${open(2)?'− foxes taken by eagles ':''}${open(3)?'+ foxes released':''}`.trim()+'.'+(open(3)?` Eagles arrive in year 5; the plan starts in year ${start}.`:open(2)?' Eagles arrive in year 5.':''),wait=later([2,'adds eagles that hunt the foxes.'],[3,'adds two recovery plans and the effects of chance.']);
   if(chance!=='off'){
-   const runs=Object.fromEntries(Object.keys(PLAN_NAMES).map(p=>[p,foxRuns(s.eagles,p,start,chance,FOX_CHANCE.runs,p===s.plan?FOX_CHANCE.shown:0)])),mine=runs[s.plan],of=n=>`${n.toLocaleString('en-US')} of ${FOX_CHANCE.runs.toLocaleString('en-US')}`;
+   const runs=Object.fromEntries(Object.keys(PLAN_NAMES).map(p=>[p,foxRuns(eagles,p,start,chance,FOX_CHANCE.runs,p===plan?FOX_CHANCE.shown:0)])),mine=runs[plan],of=n=>`${n.toLocaleString('en-US')} of ${FOX_CHANCE.runs.toLocaleString('en-US')}`;
    // Two panels: all 40 years, then a close-up of the years after the plan starts, where small numbers decide.
    // A red dot marks the year an island's wild foxes died out (during releases its line stays at the released foxes).
    // The lines run off the top of the close-up and are clipped there. Their coordinates are geometry, written as SVG
@@ -621,47 +639,50 @@ function model(index,s){
     for(const path of mine.paths)b+=`<path d="${line(path)}" clip-path="url(#fox-clip-${x0})" fill="none" stroke="${path[40]>0?'#2f6fa3':'#a84324'}" stroke-opacity=".55" stroke-width="1.5"/>`;
     b+=`<path d="${line(v.series)}" clip-path="url(#fox-clip-${x0})" fill="none" stroke="#1f2a3a" stroke-width="2.5" stroke-dasharray="7 5"/>`;
     for(const t of mine.diedAt)if(t!==null&&t>=x0)b+=`<circle cx="${at(px(t))}" cy="${py(0)}" r="4" fill="#a84324"/>`;
-    if(!x0&&s.plan!=='none')b+=`<path d="M${px(start)} 45V240" stroke="#7a5a00" stroke-dasharray="3 4"/><text x="${px(start)+4}" y="58" class="tick">plan starts</text>`;
+    if(!x0&&plan!=='none')b+=`<path d="M${px(start)} 45V240" stroke="#7a5a00" stroke-dasharray="3 4"/><text x="${px(start)+4}" y="58" class="tick">plan starts</text>`;
     // The y axis's title reads across, over the top of the axis, as on the shared axes (M.cartesian).
     return b+'<text x="275" y="291" text-anchor="middle" class="axis-label">Year</text><text x="86" y="28" class="axis-label">Foxes</text>';};
-   const lost=mine.diedAt.filter(t=>t!==null).length,kind=chance==='bad'?'each fox’s luck and bad years':'each fox’s luck',from=s.plan==='none'?'':`, plan from year ${start}`;
-   const graph=M.graphic('Twenty simulated islands with chance',`${PLAN_NAMES[s.plan]}, eagles taking ${s.eagles}%${from}, with ${kind}. Thin lines: ${FOX_CHANCE.shown} simulated islands (blue: foxes on the island in year 40, red: none). Red dots: the year an island’s wild foxes died out. Dashed line: the model without chance.`,panel(0,2000,[0,500,1000,1500,2000]))
+   const lost=mine.diedAt.filter(t=>t!==null).length,kind=chance==='bad'?'each fox’s luck and bad years':'each fox’s luck',from=plan==='none'?'':`, plan from year ${start}`;
+   const graph=M.graphic('Twenty simulated islands with chance',`${PLAN_NAMES[plan]}, eagles taking ${eagles}%${from}, with ${kind}. Thin lines: ${FOX_CHANCE.shown} simulated islands (blue: foxes on the island in year 40, red: none). Red dots: the year an island’s wild foxes died out. Dashed line: the model without chance.`,panel(0,2000,[0,500,1000,1500,2000]))
     +M.graphic('Close-up: 0 to 100 foxes',`The same ${FOX_CHANCE.shown} islands from year ${start} to year 40. Red dots mark the year an island’s wild foxes died out; while foxes are being released, its line stays at the released foxes.`,panel(start,100,[0,25,50,75,100]))
-    +M.table(`Out of ${FOX_CHANCE.runs.toLocaleString('en-US')} simulated islands, with ${kind}: on how many the wild foxes died out, on how many at least ${FOX_CHANCE.viable} foxes are left in year 40, and the typical number in year 40`,['Plan','Died out',`${FOX_CHANCE.viable} or more in year 40`,'Typical in year 40'],Object.keys(PLAN_NAMES).map(p=>[PLAN_NAMES[p]+(p===s.plan?' (chosen)':''),whole(runs[p].diedOut),whole(runs[p].viable),whole(runs[p].median)]),
+    +M.table(`Out of ${FOX_CHANCE.runs.toLocaleString('en-US')} simulated islands, with ${kind}: on how many the wild foxes died out, on how many at least ${FOX_CHANCE.viable} foxes are left in year 40, and the typical number in year 40`,['Plan','Died out',`${FOX_CHANCE.viable} or more in year 40`,'Typical in year 40'],Object.keys(PLAN_NAMES).map(p=>[PLAN_NAMES[p]+(p===plan?' (chosen)':''),whole(runs[p].diedOut),whole(runs[p].viable),whole(runs[p].median)]),
      (chance==='bad'?'Each plan faces the same bad years on each island. ':'')+`On ${whole(runs.none.before)} islands the wild foxes died out by year ${start}, before any plan could start. Captive-bred foxes come from foxes caught when the plan starts, so an island with none left then gets no releases. Studies of real foxes treat fewer than about ${FOX_CHANCE.viable} as close to lost. The typical number is the median: the middle island when all ${FOX_CHANCE.runs.toLocaleString('en-US')} are put in order.`,'count-table');
    return{graph,
-    readout:`${PLAN_NAMES[s.plan]}: wild foxes died out on ${of(mine.diedOut)} simulated islands (${whole(mine.before)} of them by year ${start}); ${FOX_CHANCE.viable} or more foxes in year 40 on ${of(mine.viable)} · Shown: ${FOX_CHANCE.shown} islands, ${lost} died out · Without chance: lowest ${count(v.lowest)}`,
+    readout:`${PLAN_NAMES[plan]}: wild foxes died out on ${of(mine.diedOut)} simulated islands (${whole(mine.before)} of them by year ${start}); ${FOX_CHANCE.viable} or more foxes in year 40 on ${of(mine.viable)} · Shown: ${FOX_CHANCE.shown} islands, ${lost} died out · Without chance: lowest ${count(v.lowest)}`,
     formula:formula+' With chance on, each year’s number of wild foxes is a random whole number whose average is the model’s value'+(chance==='bad'?'. About 1 year in 10 is a bad year that halves that value; the other years are a little better, so over many years it averages out':'')+'. Released foxes are added after the draw.',
     note:'A made-up model, not island fox data: the 1-in-10 bad years and the other numbers are invented, so the results show a pattern, not real odds. It leaves out inbreeding, too few mates, disease spreading from fox to fox, and chance in the captive breeding itself.'};
   }
-  const series=s.plan==='none'?[{label:'No plan',prefix:'Line: ',fn:curve(v.series)}]:[{label:PLAN_NAMES[s.plan],fn:curve(v.series)},{label:'No plan',fn:curve(v.none)}];
+  const series=plan==='none'?[{label:open(3)?'No plan':'Foxes on the island',prefix:'Line: ',fn:curve(v.series)}]:[{label:PLAN_NAMES[plan],fn:curve(v.series)},{label:'No plan',fn:curve(v.none)}];
   const recovery=v.lowest>=1000?'Never below 1,000 foxes':v.back?`Back to 1,000 foxes in year ${v.back}`:'Not back to 1,000 foxes within 40 years';
   return{graph:M.cartesian('Island foxes over 40 years',series,{xmin:0,xmax:40,ymin:0,ymax:1600,xlabel:'Year',ylabel:'Foxes',point:[start,v.series[start]],left:80,xticks:[0,5,10,20,30,40],yticks:[0,500,1000,1500]}),
-   readout:`Year ${start}: ${count(v.series[start])} · Year 40: ${count(v.series[40])} · Lowest: ${count(v.lowest)} · ${recovery}`,
+   readout:`Year ${start}: ${count(v.series[start])} · Year 40: ${count(v.series[40])} · Lowest: ${count(v.lowest)}${open(3)?` · ${recovery}`:''}`,
    formula,
-   note:'A made-up model, not island fox data. Without chance, it gives one smooth number each year. Real populations are counts of single animals: in a small one, a few unlucky deaths or one bad year of drought or disease can wipe it out. Turn chance on to see it.'};}
+   note:wait+'A made-up model, not island fox data.'+(open(3)?' Without chance, it gives one smooth number each year. Real populations are counts of single animals: in a small one, a few unlucky deaths or one bad year of drought or disease can wipe it out. Turn chance on to see it.':'')};}
  if(index===0){const v=cell(s.side,s.shape);
-  return{graph:M.cartesian('Surface area for each unit of volume',[{label:'Cube: 6 ÷ side',fn:x=>6/x},{label:'Flat slab: 12 ÷ side',fn:x=>12/x}],{xmin:2,xmax:20,ymin:0,ymax:6.5,xlabel:'Side length (µm)',ylabel:'Surface area ÷ volume (per µm)',point:[s.side,v.ratio],left:80,xticks:[2,5,10,15,20],yticks:[0,1,2,3,4,5,6]}),
-   readout:`Side ${s.side} µm · Surface area ${fmt(v.area)} µm² · Volume ${fmt(v.volume)} µm³ · Ratio ${fmt(v.ratio)} per µm`,
-   formula:s.shape==='flat'?'Slab s × s × s/4: surface area = 3s², volume = s³/4, ratio = 12/s.':'Cube with side s: surface area = 6s², volume = s³, ratio = 6/s.',
-   note:'Real cells are not cubes or slabs. The model keeps only how surface and volume change with size and shape.'};}
+  return{graph:!open(2)?M.cartesian('Volume as the cell grows',[{label:'Cube: side³',fn:x=>x**3},{label:'Flat slab: side³ ÷ 4',fn:x=>x**3/4}],{xmin:2,xmax:20,ymin:0,ymax:8000,xlabel:'Side length (µm)',ylabel:'Volume (µm³)',point:[s.side,v.volume],left:80,xticks:[2,5,10,15,20],yticks:[0,2000,4000,6000,8000]})
+    :M.cartesian('Surface area for each unit of volume',[{label:'Cube: 6 ÷ side',fn:x=>6/x},{label:'Flat slab: 12 ÷ side',fn:x=>12/x}],{xmin:2,xmax:20,ymin:0,ymax:6.5,xlabel:'Side length (µm)',ylabel:'Surface area ÷ volume (per µm)',point:[s.side,v.ratio],left:80,xticks:[2,5,10,15,20],yticks:[0,1,2,3,4,5,6]}),
+   readout:`Side ${s.side} µm · Surface area ${fmt(v.area)} µm² · Volume ${fmt(v.volume)} µm³${open(2)?` · Ratio ${fmt(v.ratio)} per µm`:''}`,
+   formula:s.shape==='flat'?'Slab s × s × s/4: surface area = 3s², volume = s³/4'+(open(2)?', ratio = 12/s.':'.'):'Cube with side s: surface area = 6s², volume = s³'+(open(2)?', ratio = 6/s.':'.'),
+   note:later([2,'changes the graph to compare the surface with the volume.'])+'Real cells are not cubes or slabs. The model keeps only how surface and volume change with size and shape.'};}
  if(index===1){const v=heating(s.mass,s.energy);
   const state=v.stage==='melting'?`melting: ${fmt(100*v.fraction)}% of the ice has melted`:v.stage==='boiling'?`boiling: ${fmt(100*v.fraction)}% of the water has boiled away`:v.stage==='all steam'?'all the water has boiled away; the model stops here':v.stage;
-  return{graph:M.cartesian('Temperature as energy is added',[{label:'Ice, then water, then steam at 1 atmosphere',prefix:'Line: ',fn:v.curve}],{xmin:0,xmax:Math.max(200,Math.ceil(v.total*1.05/100)*100),ymin:-30,ymax:115,xlabel:'Energy added (kJ)',ylabel:'Temperature (°C)',point:[Math.min(s.energy,v.total),v.temperature],left:80,yticks:[-20,0,20,40,60,80,100]})
-    +M.table('Energy for each stage',['Stage','Energy (kJ)'],[['Warm the ice from −20 °C to 0 °C',fmt(v.stages[0])],['Melt the ice',fmt(v.stages[1])],['Warm the water from 0 °C to 100 °C',fmt(v.stages[2])],['Boil the water away',fmt(v.stages[3])]],''),
+  // Until step 2 the line stops at the energy added. Step 1 adds the first 20 kJ, which are easier to see on a short axis.
+  const near=!open(2)&&s.energy<=50;
+  return{graph:M.cartesian('Temperature as energy is added',[{label:open(2)?'Ice, then water, then steam at 1 atmosphere':'Temperature so far',prefix:'Line: ',fn:upTo(2,s.energy,v.curve)}],{xmin:0,xmax:near?50:Math.max(200,Math.ceil(v.total*1.05/100)*100),ymin:-30,ymax:115,xlabel:'Energy added (kJ)',ylabel:'Temperature (°C)',point:[Math.min(s.energy,v.total),v.temperature],left:80,yticks:[-20,0,20,40,60,80,100]})
+    +(open(2)?M.table('Energy for each stage',['Stage','Energy (kJ)'],[['Warm the ice from −20 °C to 0 °C',fmt(v.stages[0])],['Melt the ice',fmt(v.stages[1])],['Warm the water from 0 °C to 100 °C',fmt(v.stages[2])],['Boil the water away',fmt(v.stages[3])]],''):''),
    readout:`Mass ${s.mass} g · Energy added ${s.energy} kJ · Temperature ${fmt(v.temperature)} °C · ${state}`,
-   formula:'Warming: energy = mass × c × temperature change, with c = 2.09 J/(g·°C) for ice and 4.18 J/(g·°C) for water. Melting takes 334 J/g; boiling takes 2,256 J/g.',
-   note:'An ideal, stirred sample at 1 atmosphere that loses no energy to its surroundings.'};}
+   formula:'Warming: energy = mass × c × temperature change, with c = 2.09 J/(g·°C) for ice and 4.18 J/(g·°C) for water.'+(open(2)?' Melting takes 334 J/g; boiling takes 2,256 J/g.':''),
+   note:later([2,'draws the whole line and adds a table of the energy that each part of it takes.'])+'An ideal, stirred sample at 1 atmosphere that loses no energy to its surroundings.'};}
  if(index===2){const v=rainShadow(s.temperature,s.dewPoint,s.height);
-  return{graph:mountain(s,v),
-   readout:`Cloud base ${v.cloud?fmt(v.base)+' km':'above the crest: no cloud'} · Crest ${fmt(v.crest)} °C · Far side ${fmt(v.far)} °C, dew point ${fmt(v.farDew)} °C`,
-   formula:'Without cloud, rising air cools 10 °C per km and sinking air warms 10 °C per km. Cloud base ≈ 125 m × (temperature − dew point). Inside cloud, air cools about 5 °C per km.',
-   note:s.dewPoint>s.temperature?'The dew point cannot be above the air temperature; the model treats the air as already saturated.':'A simplified model that overstates the far-side warming. It assumes all the condensed water falls out and that the far side is at sea level; real air keeps some cloud, and the floor of Owens Valley is over 1 km high. The cooling rate inside cloud also depends on temperature.'};}
+  return{graph:mountain(s,v,open(3)),
+   readout:`Cloud base ${v.cloud?fmt(v.base)+' km':'above the crest: no cloud'} · Crest ${fmt(v.crest)} °C${open(3)?` · Far side ${fmt(v.far)} °C, dew point ${fmt(v.farDew)} °C`:''}`,
+   formula:'Without cloud, rising air cools 10 °C per km'+(open(3)?' and sinking air warms 10 °C per km':'')+'. Cloud base ≈ 125 m × (temperature − dew point). Inside cloud, air cools about 5 °C per km.',
+   note:later([3,'shows the temperature and the dew point on the far side.'])+(s.dewPoint>s.temperature?'The dew point cannot be above the air temperature; the model treats the air as already saturated.':open(3)?'A simplified model that overstates the far-side warming. It assumes all the condensed water falls out and that the far side is at sea level; real air keeps some cloud, and the floor of Owens Valley is over 1 km high. The cooling rate inside cloud also depends on temperature.':'A simplified model: the cooling rate inside cloud also depends on temperature.')};}
  const v=warming(s.co2);
- return{graph:M.cartesian('Eventual warming from carbon dioxide alone',[{label:'About 3 °C for each doubling',prefix:'Line: ',fn:c=>CO2.warming*Math.log2(c/CO2.base)}],{xmin:278,xmax:1112,ymin:0,ymax:6.5,xlabel:'Carbon dioxide (parts per million)',ylabel:'Eventual warming (°C)',point:[s.co2,v.warming],left:80,xticks:[278,556,834,1112],yticks:[0,1,2,3,4,5,6]}),
+ return{graph:M.cartesian('Eventual warming from carbon dioxide alone',[{label:open(3)?'About 3 °C for each doubling':'Eventual warming, up to your setting',prefix:'Line: ',fn:upTo(3,s.co2,c=>CO2.warming*Math.log2(c/CO2.base))}],{xmin:278,xmax:1112,ymin:0,ymax:6.5,xlabel:'Carbon dioxide (parts per million)',ylabel:'Eventual warming (°C)',point:[s.co2,v.warming],left:80,xticks:[278,556,834,1112],yticks:[0,1,2,3,4,5,6]}),
   readout:`Carbon dioxide ${s.co2} ppm, ${fmt(v.times)} times the level before industry · Extra energy kept at first ${fmt(v.forcing)} W/m² · Eventual warming about ${fmt(v.warming)} °C`,
-  formula:'About 3 °C of eventual warming and about 3.9 W/m² of extra energy kept at first for each doubling: 278 → 556 → 1,112 ppm. Between doublings, count the fraction of a doubling: warming ≈ 3 °C × log₂(CO₂ ÷ 278 ppm).',
-  note:'Carbon dioxide alone, after the ocean has caught up, which takes centuries. The warming measured so far, about 1.2 °C averaged over 2015–2024 compared with 1850–1900, also reflects other greenhouse gases, particles that cool, and the ocean’s delay.'};
+  formula:!open(3)?'More carbon dioxide means more extra energy kept at first, and more warming until the balance returns.':'About 3 °C of eventual warming and about 3.9 W/m² of extra energy kept at first for each doubling: 278 → 556 → 1,112 ppm. Between doublings, count the fraction of a doubling: warming ≈ 3 °C × log₂(CO₂ ÷ 278 ppm).',
+  note:later([3,'draws the rest of the line and adds the rule behind it.'])+'Carbon dioxide alone, after the ocean has caught up, which takes centuries. The warming measured so far, about 1.2 °C averaged over 2015–2024 compared with 1850–1900, also reflects other greenhouse gases, particles that cool, and the ocean’s delay.'};
 }
 const api={barrierRatio,model,measured,MLO_MONTHLY,cell,heating,rainShadow,warming,particles,reaction,seafloor,foxes,foxRuns,poisson,FOX_CHANCE,crash,moon,selection,wave,foodChain,keeling,lineages,cross,body,uphill,combustion,mixing,ionic,rate,feedback,seawater,FUELS,BOND,MOLAR,SPECIFIC,ELEMENTS,FEEDBACK,SEA,STATIONS,CO2_TREND,BODY,LAPSE,SITES,STOP,MONTH,MEDIA,WATER,AIR,CO2,SUBSTANCES,REACTIONS,NORMAL,FOX,FOUNDERS,AMU};
 if(typeof module==='object'&&module.exports)module.exports=api;else root.QuidenceScienceModels=api;

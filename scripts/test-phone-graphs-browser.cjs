@@ -341,6 +341,10 @@ async function main(){
       for(const c of picks)combos=combos.flatMap(s=>c.options.map(o=>({...s,[c.name]:Array.isArray(o)?o[0]:o.value})));
       const states=combos.flatMap(s=>[s,...ends.flatMap(c=>[c.min,c.max].map(end=>({...s,[c.name]:end})))]);
       for(const s of states){try{labs+='<div class="lab-graphs">'+G.lab(C.MODULE,i,s).graph+'</div>';}catch(e){/* a state the lab does not draw */}}
+      // Where a model keeps something back until a step is predicted, its picture is drawn in those states too, each
+      // different picture once (review/model-answers-early-20270102.md).
+      if(C.predictFirst){const plain=x=>x.replace(/-\d+(?=[-")])/g,''),drawn=new Set();for(const s of states){let all;try{all=G.lab(C.MODULE,i,s).graph;}catch(e){continue;}drawn.add(plain(all));}
+       for(const s of states)for(const k of[1,2,3]){let part;try{part=G.lab(C.MODULE,i,s,[1,2,3,4].map(j=>j<=k)).graph;}catch(e){continue;}if(!drawn.has(plain(part))){drawn.add(plain(part));labs+='<div class="lab-graphs" data-part="">'+part+'</div>';}}}
       investigations+=G.investigation(C.MODULE,i)||'';});
      // Each picture in the container the course page draws it in, so it is as wide as a learner sees it: a lab
      // picture in the explorer card beside the lesson (301 px on a 375 px phone, 599 px on a 1,280 px screen), an

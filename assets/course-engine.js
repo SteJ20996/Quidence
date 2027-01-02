@@ -103,10 +103,12 @@ function last(state,id){return state.records[id]?.submissions.at(-1)||null;}
 // A course may append lessons. A record saved under an earlier version whose
 // lessons are still the first ones gains empty places for the new lessons;
 // its answers, drafts and history are kept exactly, and an event records the change.
-// A lab control added to a lesson after a record was saved takes its default value; every saved setting is kept.
+// A lab control added to a lesson after a record was saved takes its default value. Every setting of a lesson that the
+// learner has opened is kept; a lesson that was never opened holds no choice of theirs and starts with today's settings.
+const unopened=(raw,i)=>Array.isArray(raw.lessons)&&Array.isArray(raw.lessons[i]?.seenSteps)&&!raw.lessons[i].seenSteps.length;
 function fillLabs(raw){
  if(!raw||!Array.isArray(raw.labs)||raw.labs.length!==C.LESSONS.length)return raw;
- return{...raw,labs:raw.labs.map((lab,i)=>lab&&typeof lab==='object'&&!Array.isArray(lab)?{...clone(C.LESSONS[i].defaults),...lab}:lab)};
+ return{...raw,labs:raw.labs.map((lab,i)=>lab&&typeof lab==='object'&&!Array.isArray(lab)?{...clone(C.LESSONS[i].defaults),...(unopened(raw,i)?{}:lab)}:lab)};
 }
 function upgrade(raw){
  const prior=raw&&(C.PREVIOUS||[]).find(p=>p.version===raw.contentVersion);
