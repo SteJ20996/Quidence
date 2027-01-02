@@ -1,9 +1,16 @@
+## 2027-01-02 · Integrated Science and Financial Accounting: eleven more new "Predict first" questions
+
+- **What:** in science steps 4.1, 5.2, 6.1, 9.1, 11.1, 14.2, 16.1, 18.1, 19.1 and 24.1 and in accounting step 2.4, too, the opening question of the lesson had already given the answer. All eleven have new questions. Eight step texts now hold what the answers need, and the title of 14.2, which gave the new answer away, is changed.
+- **Saved answers:** as with the first three, a prediction saved earlier stays with the question it answered and that question's answer. No record is rewritten, and the earlier wordings are frozen by a test. Accounting now has the same protection as science.
+- **Checked:** two AI readers answered before they saw the answers. The first read all eleven and rejected the draft of accounting 2.4, which only turned the opening question round; the second read the five that had changed most and found no answer fully given. Twenty-one planted mistakes: one was missed at first, and after one more check all are found. `npm test` passes. The 28 browser suites are still running in both fonts.
+- **Open:** no teacher and no learner has read the new questions, and the sentences changed after the second reading had no other reader. In 9.1 and 16.1 a learner who opens the explanation of the opening question sees part of the way. No study found says whether replacing such questions improves learning. Sources and their gaps: `review/step-questions-2-20270102.md`.
+
 ## 2027-01-02 · Integrated Science: three new "Predict first" questions
 
 - **What:** in steps 7.1, 14.1 and 24.2 the opening question of the lesson had already given the answer. The new questions ask what the magnetic stripes look like on the other side of a ridge, why carbon dioxide is measured high on a mountain in Hawaii, and where the extra hydrogen in seawater comes from. The three step texts now hold what the answers need.
 - **Saved answers:** a prediction saved earlier stays with the question it answered and that question's answer, in the step, on the feedback page and in the report; one line says so. No record is rewritten. New predictions note the version of their question.
 - **Checked:** an AI reader without the answers read the questions twice, rejected one draft, and then found no answer given away. Six new tests; eleven planted mistakes are all found. `npm test` passes. All 28 browser suites pass in both fonts (56 of 56).
-- **Open:** the list of three was not complete. In Integrated Science 4.1, 5.2, 6.1, 9.1, 11.1, 14.2, 16.1, 18.1, 19.1 and 24.1, and in accounting 2.4, have the same fault and are not changed yet. No teacher and no learner has read the new questions. Record: `review/step-questions-20270102.md`.
+- **Open:** the list of three was not complete. In Integrated Science 4.1, 5.2, 6.1, 9.1, 11.1, 14.2, 16.1, 18.1, 19.1 and 24.1, and in accounting 2.4, had the same fault; they were replaced afterwards (entry above). No teacher and no learner has read the new questions. Record: `review/step-questions-20270102.md`.
 
 ## 2027-01-02 · Integrated Science: long step texts split into paragraphs
 

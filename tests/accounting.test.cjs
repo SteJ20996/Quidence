@@ -130,7 +130,7 @@ test('the numbers that the lessons quote come out of their models',()=>{
  const text=i=>L[i].steps.map(s=>s.text+' '+s.try).join(' '),t=A.totals([M.OPEN]);
  assert.deepEqual([t.assets,t.liabilities,t.equity],[8000,3000,5000]);assert.match(text(0),/\$8,000 of assets and owes \$3,000, so owner’s equity is \$5,000/);
  const e=M.monthEntries(L[1].defaults);assert.equal(A.incomeStatement(e).netIncome,1500);assert.equal(A.equityStatement(e).ending,9500);assert.equal(A.cashFlow(e).operating,-500);assert.equal(A.balances(e).receivable,2000);
- assert.match(text(1),/net income is \$1,500, and owner’s equity ends the month at \$9,500/);assert.match(text(1),/Operating cash is −\$500/);
+ assert.match(text(1),/net income is \$1,500, and owner’s equity ends the month at \$9,500/);assert.match(text(1),/Cash from operating is −\$500/);
  // Lesson 5: the closing entries it describes, the $7,500 it ends with, and what is left in the accounts one month later.
  const d=L[4].defaults,april=M.aprilEntries(d),end=M.closed({...d,stage:'all'}),[first,second,third]=end.map(e=>e.lines.map(l=>[l.account,l.side,l.amount]));
  assert.deepEqual(first,[['revenue','debit',4500],['capital','credit',4500]]);assert.deepEqual(second,[['capital','debit',2500],['rent','credit',1000],['wages','credit',1500]]);assert.deepEqual(third,[['capital','debit',500],['withdrawals','credit',500]]);
@@ -178,7 +178,7 @@ test('a prediction can be answered with what the learner has read before it',()=
  let read='';const open=[];L.forEach((l,i)=>{l.steps.forEach((s,j)=>{const a=s.activity,known=low(read+' '+(a.given||''));for(const t of terms)if(low(a.predict).includes(low(t))&&!known.includes(low(t)))open.push(`${i+1}.${j+1} ${t}`);
   for(const [said]of a.predict.matchAll(/(?<=\bthe )\$[\d,]+/g))if(!(a.given||'').includes(said)&&a.predict.split(said).length<3)open.push(`${i+1}.${j+1} ${said}`);read+=' '+[a.given||'',s.text].join(' ');});});
  assert.deepEqual(open,[]);
- const given=(i,j)=>L[i-1].steps[j-1].activity.given;assert.deepEqual(L.flatMap((l,i)=>l.steps.flatMap((s,j)=>s.activity.given?[i+1+'.'+(j+1)]:[])),['1.4','2.1','3.1','3.4','6.1','6.2','6.3','6.4','7.2','7.3','7.4','8.1','8.2','8.3','8.4']);
+ const given=(i,j)=>L[i-1].steps[j-1].activity.given;assert.deepEqual(L.flatMap((l,i)=>l.steps.flatMap((s,j)=>s.activity.given?[i+1+'.'+(j+1)]:[])),['1.4','2.1','2.4','3.1','3.4','6.1','6.2','6.3','6.4','7.2','7.3','7.4','8.1','8.2','8.3','8.4']);
  const says=(i,j,...xs)=>{for(const x of xs)assert(given(i,j).includes(x),`${i}.${j} ${x}`);},k=n=>'$'+n.toLocaleString('en-US'),north=M.readShop(M.NORTH,L[5].defaults),south=M.readShop(M.SOUTH,L[5].defaults),r=M.reconcile(L[6].defaults),u=M.unpaidBills(L[7].defaults);
  says(6,1,`North has ${k(north.revenue)} of revenue and ${k(north.net)} of net income. So its share is ${north.margin*100}%`,`South has ${k(south.revenue)} of revenue, ${k(south.expenses)} of expenses and ${k(south.net)} of net income, so its share is ${south.margin*100}%`);
  says(6,3,`does ${k(south.revenue)} of repairs in June. Its expenses are ${k(south.expenses)}, and it pays ${k(south.revenue-south.uncollected-south.operating)} of them`);says(6,4,`${k(north.revenue)} of revenue and ${k(north.net)}`,`${k(south.revenue)} of revenue and ${k(south.net)}`);

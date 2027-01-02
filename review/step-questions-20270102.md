@@ -39,7 +39,7 @@ None of these sources says whether the new questions teach better than the old o
 
 ## The list of three was not complete
 
-`step-answers-20270102.md` named only these three. For this change, all 128 questions were set beside the opening question of their lesson, and more of them ask what it has already told. They are not changed yet.
+`step-answers-20270102.md` named only these three. For this change, all 128 questions were set beside the opening question of their lesson, and more of them ask what it has already told. They were not changed with these three. The eleven in the first two lines below were replaced later the same day; see `step-questions-2-20270102.md`.
 
 - **Told by the opening question itself:** 4.1, 5.2, 6.1, 9.1, 11.1, 14.2, 16.1, 18.1 and 19.1 in Integrated Science. 4.1 and 6.1 repeat it almost word for word.
 - **Told by its explanation, for a learner who opens it:** 24.1 in Integrated Science, and 2.4 in Financial Accounting.
