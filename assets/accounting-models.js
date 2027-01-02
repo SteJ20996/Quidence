@@ -160,7 +160,10 @@ function closed(s){const c=A.closingEntries(aprilEntries(s));return[c.revenue,c.
 // What the shop does in May, whatever happened to April's accounts.
 const MAY=[A.entry('cash','revenue',3500,'operating'),A.entry('rent','cash',RENT,'operating'),A.entry('wages','cash',1200,'operating'),A.entry('withdrawals','cash',400,'financing')];
 const CLOSING_TEXT={revenue:'Closing entry for revenue',expenses:'Closing entry for the expenses',all:'Closing entry for the withdrawals'};
-function closing(s){
+// Two parts of this model answer a later step's prediction: what the balance sheet says (step 3) and the accounts one
+// month later (step 4). While the page says that such a step is not predicted yet, its part stays closed.
+function closing(s,predicted){
+ const open=step=>!predicted||!!predicted[step-1];
  const april=aprilEntries(s),done=closed(s),now=[...april,...done],x=A.balances(april),y=A.balances(now),equity=A.balanceSheet(now).equity,net=A.incomeStatement(april).netIncome;
  // A long name takes two lines, 34 units apart: a 12 px line on a 320 px phone is 30 to 32 units high.
  const base=224,unit=184/12000,W=58,names={revenue:'Revenue',rent:'Rent',wages:'Wages',withdrawals:'Taken|out',capital:'Owner’s|Capital'},adds=id=>id==='revenue'||id==='capital';
@@ -174,9 +177,9 @@ function closing(s){
  const entryTable=done.length?journal(CLOSING_TEXT[s.stage]+', in dollars',done.at(-1)):'';
  const may=A.incomeStatement(MAY),shown=A.incomeStatement([...now,...MAY]),took=[MAY,[...now,...MAY]].map(e=>A.balances(e).withdrawals),same=shown.netIncome===may.netIncome&&took[0]===took[1];
  const next=books('On May 31, before May is closed, in dollars',['Line','In May','In the accounts'],[{label:'Repair revenue',cells:[may.totalRevenue,shown.totalRevenue]},{label:'Expenses',cells:[may.totalExpenses,shown.totalExpenses]},{label:'Net income',cells:[may.netIncome,shown.netIncome],total:true},{label:'Taken out by the owner',cells:took}],'three');
- const result=resultName(net).toLowerCase(),say={before:'Owner’s Capital still shows the amount from the start of April. The balance sheet also adds the revenue and subtracts the expenses and withdrawals that are not closed yet, so its owner’s equity is already right.',revenue:'All of April’s revenue is now in Owner’s Capital. No expense has been taken away from it yet.',expenses:`So far, Owner’s Capital has gone ${net<0?'down':net?'up':'neither up nor down'}${net?` by ${money(Math.abs(net))}: the ${result} of April`:''}.`,all:'Only the permanent accounts still hold an amount. May’s revenue and expenses start from zero.'};
- return{graph:key([[COLOR.equity,'Owner’s Capital, and what adds to it'],[TAKES,'What takes away from it']])+picture+figure(entryTable+accounts+next,same?'May’s statements can be made straight from the accounts.':'If nothing more is closed, the accounts mix April with May.'),
-  readout:`Owner’s Capital = ${money(y.capital)} · Owner’s equity on the balance sheet = ${money(equity)} · Cash = ${money(y.cash)}`,
+ const result=resultName(net).toLowerCase(),say={before:'Owner’s Capital still shows the amount from the start of April.'+(open(3)?' The balance sheet also adds the revenue and subtracts the expenses and withdrawals that are not closed yet, so its owner’s equity is already right.':''),revenue:'All of April’s revenue is now in Owner’s Capital. No expense has been taken away from it yet.',expenses:`So far, Owner’s Capital has gone ${net<0?'down':net?'up':'neither up nor down'}${net?` by ${money(Math.abs(net))}: the ${result} of April`:''}.`,all:'Only the permanent accounts still hold an amount. May’s revenue and expenses start from zero.'};
+ return{graph:key([[COLOR.equity,'Owner’s Capital, and what adds to it'],[TAKES,'What takes away from it']])+picture+(open(4)?figure(entryTable+accounts+next,same?'May’s statements can be made straight from the accounts.':'If nothing more is closed, the accounts mix April with May.'):figure(entryTable+accounts,'Step 4 adds one more table here: the same accounts at the end of May.')),
+  readout:`Owner’s Capital = ${money(y.capital)}${open(3)?` · Owner’s equity on the balance sheet = ${money(equity)}`:''} · Cash = ${money(y.cash)}`,
   formula:`Owner’s Capital when everything is closed: ${money(x.capital)} ${net<0?'−':'+'} ${money(Math.abs(net))} − ${money(s.withdrawals)} = ${money(x.capital+net-s.withdrawals)}`,note:say[s.stage]};
 }
 // Lesson 6: two shops at the end of June, each with the balance sheet it started the month with and one lump for each
@@ -321,7 +324,8 @@ function neverPaid(s){
  const picture=M.graphic('Net income when the shop waits',`October: net income of ${money(early)}. November: ${money(late+s.lost)} before the write-off. Subtract ${money(s.lost)}. Net income is ${money(late)}.`,flat([{title:'October',max:2000,rows:[row('Net income',early,COLOR.equity)]},{title:'November',max:2000,rows:[row('Before',late+s.lost,COLOR.equity,{next:late+s.lost}),less('Write-off',late+s.lost,s.lost),row('Net income',late,COLOR.equity)]}],160),{height:238});
  return{graph:picture+figure(months('Both months without an estimate, in dollars',r.wait)+journal('Entry on November 20, in dollars',r.waited),`The repair for this bill is part of October’s ${money(A.incomeStatement(r.october).totalRevenue)}.`),readout:`Net income without an estimate: October = ${money(early)} · November = ${money(late)}`,formula:`November: 8,200 − 6,600 − ${plainAmount(s.lost)} = ${plainAmount(late)}`,note:`October’s statements were finished on November 1. They show that customers owe ${money(OWED)}, as if all of it would come in.`};
 }
-function model(index,s){return[equation,threeStatements,debitsCredits,rightMonth,closing,reading,bankCheck,neverPaid][index](s);}
+// predicted, if given, says for each step of the lesson whether its prediction is saved. Without it every part is shown.
+function model(index,s,predicted){return[equation,threeStatements,debitsCredits,rightMonth,closing,reading,bankCheck,neverPaid][index](s,predicted);}
 const api={model,books,figure,incomeTable,balanceTable,cashTable,journal,beside,effects,effectText,plainAmount,OPEN,EVENTS,WRONG,entryFor,recorded,monthEntries,monthRows,CASES,aprilEntries,closed,CLOSING,MAY,NORTH,SOUTH,readShop,reconcile,OCTOBER,unpaidBills};
 if(typeof module==='object'&&module.exports)module.exports=api;else root.QuidenceAccountingModels=api;
 })(typeof window==='undefined'?globalThis:window);

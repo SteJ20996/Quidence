@@ -156,7 +156,7 @@ if(window.addEventListener)window.addEventListener('pagehide',()=>stopMotion('pa
 if(document.addEventListener)document.addEventListener('visibilitychange',()=>{if(document.hidden)stopMotion('hidden');});
 function updateExplorer(){
  if(state.view!=='lesson'||state.stage!=='learn'||blocked||!document.getElementById('lab-graphs'))return;
- const l=state.labs[state.lessonIndex],rendered=G.lab(C.MODULE,state.lessonIndex,l);
+ const l=state.labs[state.lessonIndex],rendered=G.lab(C.MODULE,state.lessonIndex,l,C.predictFirst?lesson().steps.map((_,k)=>!!state.lessons[state.lessonIndex].stepPredictions?.[k]):undefined);
  document.getElementById('lab-graphs').innerHTML=rendered.graph;
  document.getElementById('live-readout').textContent=rendered.readout;
  document.getElementById('lab-formula').textContent=rendered.formula;
